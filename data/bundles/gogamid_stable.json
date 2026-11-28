@@ -2,21 +2,30 @@
   "bundle": "gogamid",
   "channel": "stable",
   "repo_url": "https://github.com/gogamid/morphed",
-  "created_at": "2026-11-28T16:10:50",
-  "version": "1.1.0",
-  "description": "## [1.1.0](https://github.com/gogamid/morphed/compare/v1.0.3...v1.1.0) (2026-11-28)\n\n### ✨ New Features\n\n* **projectivy:** unlock premium and fix theme preset import ([081f343](https://github.com/gogamid/morphed/commit/081f3430a0739fcf3611cd0c1d173e301807974b))",
+  "created_at": "2026-11-28T20:01:04",
+  "version": "1.2.1",
+  "description": "## [1.2.1](https://github.com/gogamid/morphed/compare/v1.2.0...v1.2.1) (2026-11-28)\n\n### 🐛 Bug Fixes\n\n* **projectivy:** make the renamed-icon fallback opt-in ([6962a81](https://github.com/gogamid/morphed/commit/6962a81b156d642985f84ea4d049170bc6b68245))",
   "apps": [
     {
       "app_name": "Projectivy Launcher",
       "package": "com.spocky.projengmenu",
       "patches": [
         {
+          "name": "Fix icon pack for renamed apps",
+          "description": "Optional: uses the icon pack's art when its appfilter still names an old package or activity (CloudStream, GeForce NOW). Off by default because it switches those two cards from their colourful banners to the pack's tinted artwork.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "4.74"
+          ]
+        },
+        {
           "name": "Fix theme preset import",
-          "description": "Fixes importing appearance presets (Settings > Appearance > Themes > Presets), which otherwise fails with an error because the .pltheme archive is not unwrapped before decryption.",
+          "description": "Fixes importing appearance presets (Settings > Appearance > Themes > Import), which fails with an error because the appearance decryptor uses a wrong key-material offset.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "4.73"
+            "4.74"
           ]
         },
         {
@@ -25,7 +34,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "4.73"
+            "4.74"
           ]
         }
       ],
@@ -49,10 +58,10 @@
     }
   ],
   "patches_name": "Morphed Patches",
-  "fingerprint": "9f50d3e172fceea7c57a5d5b019ccb2d174f10beb4c39f138f9e1a1a93ea3551",
-  "release_notes": "## Projectivy Launcher 4.73 · premium + preset import fix\n\nThis release adds **Projectivy Launcher** (`com.spocky.projengmenu`, 4.73 / versionCode 98, TV) to Morphed.\n\n### ✨ Unlock Premium\n\nPort of the Projectivy premium patch from [nl-morphe-patches](https://gitlab.com/johninnld/nl-morphe-patches) (GPL-3), itself adapted from `saiesh-morphe-patches`.\n\n- Bypasses the native licensing wrapper.\n- Starts the premium state unlocked and neutralises the billing setter, so unpaid/expired responses cannot re-lock features.\n- Re-applying is safe; the setter is pinned by signature because distribution builds differ in R8 field types.\n\n### 🐛 Fix theme preset import\n\n**Settings → Appearance → Themes → Presets** always failed with *“An error occurred while retrieving config file.”*\n\nCause: the importer passes the whole `.pltheme` ZIP to the appearance decryptor, which expects `key material | IV | AES-CBC ciphertext`. A ZIP is not block-aligned, so decryption throws `IllegalBlockSizeException: WRONG_FINAL_BLOCK_LENGTH`.\n\nFix: unwrap `appearance.plbackup` from the archive before decryption. Plain settings backups still pass through unchanged, so backup restore keeps working.\n\n### How to use\n\n1. Select **Projectivy Launcher 4.73** in Morphe.\n2. Enable **Unlock Premium** and **Fix theme preset import** (both on by default).\n3. Patch and install as an update.\n\n### Status & credits\n\nPatch application is verified against the published APK with the Morphe CLI; on-device verification of the preset import is in progress.\n\nCredits: [johninnld/nl-morphe-patches](https://gitlab.com/johninnld/nl-morphe-patches), Saiesh Nitin Shirodkar, and the earlier vendor-hook port by hxreborn.\n",
-  "release_tag": "v1.1.0",
-  "release_date": "2026-11-28T16:11:21Z",
+  "fingerprint": "4988deb8c3dfc63fbd88f1db4ee0156ff786cdae299a059eaa5f6c67539b3b08",
+  "release_notes": "## Projectivy Launcher 4.74 · premium + working preset import\n\nMorphed now targets the **latest Projectivy 4.74** (versionCode 101, arm64-v8a + armeabi-v7a\nbundle) instead of 4.73.\n\n### ✨ Unlock Premium\n\nSame approach as before, re-verified on 4.74: premium state starts unlocked and the billing\nsetter is neutralised, while the native licensing wrapper is left untouched so premium-only UI\n(including Presets) stays visible.\n\n### 🐛 Fix theme preset import\n\n4.74 renames the same code (`y71` → `v81`, `s0` → `r0`) but keeps the bug: the offset byte is\ninitialised to **2**, while appearance backups are `key material (16) | IV (16) | ciphertext`.\nThe decryptor therefore read 18 + 16 bytes and every preset failed with\n`IllegalBlockSizeException: WRONG_FINAL_BLOCK_LENGTH`.\n\nThe patch discovers the decryptor by its `walt_sent_me` key-derivation constant, reads the offset\nfield from its first instruction, and sets it to `0`. No obfuscated names are hard-coded, so it\nsurvives the renames between 4.73 and 4.74.\n\n**Verified on a real Android TV:** bundled presets apply instantly, and exporting + restoring a\nsettings backup works without resetting the app.\n\n### 🎨 Optional: icon pack for renamed apps\n\n`Fix icon pack for renamed apps` is shipped **off by default**. Some icon packs (Journey's\nBlueprint) still list old components for CloudStream (`AccountSelectActivity2`) and GeForce NOW\n(old Shield Hub package), so those two cards fall back to their colourful TV banners. Enable the\npatch to map them onto the pack's tinted artwork instead. It only acts when the active pack\nactually ships that drawable.\n\n### Using it\n\n1. Select Projectivy Launcher **4.74** in Morphe.\n2. Keep **Unlock Premium** and **Fix theme preset import** enabled.\n3. Optionally enable **Fix icon pack for renamed apps**.\n4. Patch the `.apkm`, then install.\n\nCredits: [nl-morphe-patches](https://gitlab.com/johninnld/nl-morphe-patches) (GPL-3) for the\npremium port; decryptor and icon analysis by Morphed.\n",
+  "release_tag": "v1.2.1",
+  "release_date": "2026-11-28T20:09:41Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/36050790?v=4&s=128",
