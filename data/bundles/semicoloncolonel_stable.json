@@ -2,10 +2,190 @@
   "bundle": "semicoloncolonel",
   "channel": "stable",
   "repo_url": "https://github.com/semicoloncolonel/tv-morphe-patches",
-  "created_at": "2026-11-18T01:19:15",
-  "version": "1.1.2",
-  "description": "### Bug fixes\n\n- **MLB**: Skip ads no longer breaks a playlist that starts with an ad. Removing that ad also removed the lines that begin the playlist, so the video could not play. An encryption or map change right before an ad break is now kept as well.\n- **YouTube TV**: Block tracking now answers each blocked request with an empty response, as intended. Before, the blocked request returned nothing, which could cause errors in the page.",
+  "created_at": "2026-11-28T02:01:54",
+  "version": "1.2.0",
+  "description": "### New apps\n\n- **ABC News**: Skip ads removes the ads in on-demand videos and the ads shown when a video is paused. Hide update prompt stops the app from asking for, or requiring, an update.\n- **CBS News**: Skip ads, off by default, removes the ads before on-demand videos and local station streams. Hide \"Are you still watching?\" and Opt out of data sale & sharing are also included.\n- **CNBC** and **NBC News**: Skip ads removes the ads in on-demand clips. Ads in the live stream still play.\n- **CNN**: Allow screenshots, off by default, lets you take screenshots and screen recordings of the app.\n- **Fandango at Home**: Mask ads covers the ads in free titles with a \"We'll be right back!\" screen and mutes them.\n- **Fox Local**: Opt out of data sale & sharing starts the app opted out of the sale and sharing of your data.\n- **Fox News**: Skip ads removes the video ads and pause ads in on-demand videos and the targeted ads on live channels. Opt out of data sale & sharing is also included.\n- **Movies Anywhere**: The app is supported with the shared patches listed below.\n- **MS NOW**: Skip ads removes the ads in on-demand clips, and Use the public web app loads the public MS NOW web app instead of the test version this build loads. The supported version, 7.10.2, is a beta, so it is marked experimental.\n- **The Roku Channel**: Skip ads removes the Roku bumper, pre-roll, and mid-roll ads from on-demand videos. Disable Pairip license check lets the patched app start. Its Block analytics & tracking and Hide device identifiers are experimental and have not been tested on a device yet.\n\nEvery new app also has Block analytics & tracking and Hide device identifiers, and every one except The Roku Channel has Disable auto-updates. ABC News, CBS News, Fandango at Home, Fox Local, Fox News, and Movies Anywhere also have Force highest quality. All of these are off by default.\n\n### New patches\n\n- **Fox One**: Skip splash sound opens 1.21.0 with its silent splash animation. Without it, the patched app plays a few seconds of static at launch.\n\n### Supported versions\n\n- Apple TV 17.0.4, Disney+ 26.21.0+rc3-2026.11.17, Fox One 1.21.0, HBO Max 22.1.0.82, JustWatch 26.45.4, NBA 1.2.0.20261103221954 and 1.4.0.20261113201204, NFL 18.28.0 and 18.29.0, Peacock 7.11.200, Starz 6.12.2, Tubi 10.46.5000, and YT TV+ 8.02.300 and 8.03.300. The earlier versions are still supported.\n\n### Changes\n\n- **MLB** and **Pluto TV**: Translate ad break screen is now the Show it in your language option of Mask live ad breaks, off by default. If you used Translate ad break screen, turn on that option when you patch.\n\n### Bug fixes\n\n- **Apple TV**: Show release times now shows the time for evening releases in the Americas. Before, a release that fell on the next day in UTC kept its label without a time.\n- **JustWatch**: GmsCore support no longer crashes the app when it starts Firebase In-App Messaging.",
   "apps": [
+    {
+      "app_name": "Fandango at Home",
+      "package": "air.com.vudu.air.downloadertablet",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's analytics, ad measurement, and marketing services.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "10.20.a016"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "10.20.a016"
+          ]
+        },
+        {
+          "name": "Force highest quality",
+          "description": "Plays the highest quality your device and plan allow, instead of lowering it to match the measured connection speed. Turn it off if videos buffer.",
+          "use": false,
+          "options": [
+            {
+              "key": "highestBitrate",
+              "description": "Keeps each title at its highest bitrate, whatever the measured connection speed."
+            },
+            {
+              "key": "anyDisplay",
+              "description": "Offers 4K UHD editions when the TV output is below 4K. The device still needs Widevine L1 and HDCP 2.2."
+            }
+          ],
+          "compatible_versions": [
+            "10.20.a016"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your device from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the device. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Smart-home setup in the app can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops the app's scans for Bluetooth devices and beacons, and hides paired devices from it. Smart-home setup in the app stops working. Remotes and controllers keep working."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background."
+            }
+          ],
+          "compatible_versions": [
+            "10.20.a016"
+          ]
+        },
+        {
+          "name": "Mask ads",
+          "description": "Covers the ads in free titles with a \"We'll be right back!\" screen and mutes them.",
+          "use": true,
+          "options": [
+            {
+              "key": "translate",
+              "description": "Experimental. Shows the ad break cover in your device's language when it is Arabic, Chinese, French, German, Greek, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, or Vietnamese. Other languages show English. The translations come from a translation service, so some may read awkwardly. Please submit corrections or rewrites through GitHub issues."
+            }
+          ],
+          "compatible_versions": [
+            "10.20.a016"
+          ]
+        }
+      ],
+      "developer": "air.com"
+    },
+    {
+      "app_name": "ABC News: Live & Breaking",
+      "package": "com.abc.abcnews",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's analytics, ad measurement, and marketing services.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "11.12.0",
+            "11.13.0"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "11.12.0",
+            "11.13.0"
+          ]
+        },
+        {
+          "name": "Force highest quality",
+          "description": "Plays each video at its highest quality instead of lowering it to match the measured connection speed.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "11.12.0",
+            "11.13.0"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your device from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the device. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Smart-home setup in the app can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops the app's scans for Bluetooth devices and beacons, and hides paired devices from it. Smart-home setup in the app stops working. Remotes and controllers keep working."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background."
+            }
+          ],
+          "compatible_versions": [
+            "11.12.0",
+            "11.13.0"
+          ]
+        },
+        {
+          "name": "Hide update prompt",
+          "description": "Stops the app from asking for, or requiring, an update from Google Play.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.12.0",
+            "11.13.0"
+          ]
+        },
+        {
+          "name": "Skip ads",
+          "description": "Removes the ads in on-demand videos and the ads shown when a video is paused.",
+          "use": true,
+          "options": [
+            {
+              "key": "maskLiveAds",
+              "description": "Covers live ad breaks with a \"We'll be right back!\" screen and mutes them."
+            }
+          ],
+          "compatible_versions": [
+            "11.12.0",
+            "11.13.0"
+          ]
+        }
+      ],
+      "developer": "Disney"
+    },
     {
       "app_name": "Prime Video",
       "package": "com.amazon.amazonvideo.livingroom",
@@ -55,6 +235,7 @@
           ],
           "compatible_versions": [
             "17.0.3",
+            "17.0.4",
             "17.0.2"
           ]
         },
@@ -65,6 +246,7 @@
           "options": [],
           "compatible_versions": [
             "17.0.3",
+            "17.0.4",
             "17.0.2"
           ]
         },
@@ -75,6 +257,7 @@
           "options": [],
           "compatible_versions": [
             "17.0.3",
+            "17.0.4",
             "17.0.2"
           ]
         },
@@ -90,6 +273,7 @@
           ],
           "compatible_versions": [
             "17.0.3",
+            "17.0.4",
             "17.0.2"
           ]
         }
@@ -170,7 +354,12 @@
           "name": "Mask live ad breaks",
           "description": "Covers live gambling-ad breaks with a notice.",
           "use": false,
-          "options": [],
+          "options": [
+            {
+              "key": "translate",
+              "description": "Experimental. Shows the ad break cover in your device's language when it is Arabic, Chinese, French, German, Greek, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, or Vietnamese. Other languages show English. The translations come from a translation service, so some may read awkwardly. Please submit corrections or rewrites through GitHub issues."
+            }
+          ],
           "compatible_versions": [
             "26.21.0.76"
           ]
@@ -178,15 +367,6 @@
         {
           "name": "Skip ads",
           "description": "Removes the ads before on-demand videos.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "26.21.0.76"
-          ]
-        },
-        {
-          "name": "Translate ad break screen",
-          "description": "Experimental. Shows the \"We'll be right back!\" screen in your device's language when it is Arabic, Chinese, French, German, Greek, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, or Vietnamese. Other languages show English. The translations come from a translation service. Please submit corrections or rewrites through GitHub issues.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -207,6 +387,7 @@
           "options": [],
           "compatible_versions": [
             "6.12.1",
+            "6.12.2",
             "6.12.0"
           ]
         },
@@ -217,6 +398,7 @@
           "options": [],
           "compatible_versions": [
             "6.12.1",
+            "6.12.2",
             "6.12.0"
           ]
         },
@@ -248,6 +430,7 @@
           ],
           "compatible_versions": [
             "6.12.1",
+            "6.12.2",
             "6.12.0"
           ]
         },
@@ -258,6 +441,7 @@
           "options": [],
           "compatible_versions": [
             "6.12.1",
+            "6.12.2",
             "6.12.0"
           ]
         },
@@ -268,11 +452,224 @@
           "options": [],
           "compatible_versions": [
             "6.12.1",
+            "6.12.2",
             "6.12.0"
           ]
         }
       ],
       "developer": "Starz Entertainment, LLC"
+    },
+    {
+      "app_name": "CBS News - Live Breaking News",
+      "package": "com.cbsnews.ott",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's analytics, ad measurement, and marketing services.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.6.0-1792693002"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.6.0-1792693002"
+          ]
+        },
+        {
+          "name": "Force highest quality",
+          "description": "Plays each video at its highest quality instead of lowering it to match the measured connection speed.",
+          "use": false,
+          "options": [
+            {
+              "key": "highestBitrate",
+              "description": "Keeps each video at its highest bitrate, whatever the measured connection speed."
+            },
+            {
+              "key": "ignoreDeviceLimits",
+              "description": "Ignores the bitrate and resolution limits CBS can set for your device model."
+            }
+          ],
+          "compatible_versions": [
+            "8.6.0-1792693002"
+          ]
+        },
+        {
+          "name": "Hide \"Are you still watching?\"",
+          "description": "Stops the \"Are you still watching?\" prompt from pausing long viewing sessions.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.6.0-1792693002"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your device from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the device. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Smart-home setup in the app can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops the app's scans for Bluetooth devices and beacons, and hides paired devices from it. Smart-home setup in the app stops working. Remotes and controllers keep working."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background."
+            }
+          ],
+          "compatible_versions": [
+            "8.6.0-1792693002"
+          ]
+        },
+        {
+          "name": "Opt out of data sale & sharing",
+          "description": "Starts the app opted out of the sale and sharing of your data.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.6.0-1792693002"
+          ]
+        },
+        {
+          "name": "Skip ads",
+          "description": "Removes the ads before on-demand videos and local station streams.",
+          "use": false,
+          "options": [
+            {
+              "key": "maskLiveAds",
+              "description": "Covers live ad breaks with a \"We'll be right back!\" screen and mutes them."
+            }
+          ],
+          "compatible_versions": [
+            "8.6.0-1792693002"
+          ]
+        }
+      ],
+      "developer": "CBS Interactive, Inc."
+    },
+    {
+      "app_name": "CNBC: Business & Stock News",
+      "package": "com.cnbc.client",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the analytics, audience-measurement, and attribution services in the app and its web pages.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "7.10.0"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "7.10.0"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your device from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the device. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Smart-home setup in the app can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops the app's scans for Bluetooth devices and beacons, and hides paired devices from it. Smart-home setup in the app stops working. Remotes and controllers keep working."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background."
+            }
+          ],
+          "compatible_versions": [
+            "7.10.0"
+          ]
+        },
+        {
+          "name": "Skip ads",
+          "description": "Removes the ads in on-demand clips. Ads in the live stream still play.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.10.0"
+          ]
+        }
+      ],
+      "developer": "Versant Media, LLC"
+    },
+    {
+      "app_name": "CNN",
+      "package": "com.cnn.mobile.android.tv",
+      "patches": [
+        {
+          "name": "Allow screenshots",
+          "description": "Lets you take screenshots and screen recordings of the app.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "26.10.1"
+          ]
+        },
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the analytics and audience-measurement services in the app's web pages.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "26.10.1"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "26.10.1"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Gives the app's web pages a zeroed advertising ID with ad tracking limited.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "26.10.1"
+          ]
+        }
+      ],
+      "developer": "CNN"
     },
     {
       "app_name": "Disney+",
@@ -284,7 +681,8 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "26.20.0+rc3-2026.11.02"
+            "26.20.0+rc3-2026.11.02",
+            "26.21.0+rc3-2026.11.17"
           ]
         },
         {
@@ -293,7 +691,8 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "26.20.0+rc3-2026.11.02"
+            "26.20.0+rc3-2026.11.02",
+            "26.21.0+rc3-2026.11.17"
           ]
         },
         {
@@ -323,7 +722,8 @@
             }
           ],
           "compatible_versions": [
-            "26.20.0+rc3-2026.11.02"
+            "26.20.0+rc3-2026.11.02",
+            "26.21.0+rc3-2026.11.17"
           ]
         },
         {
@@ -332,7 +732,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "26.20.0+rc3-2026.11.02"
+            "26.20.0+rc3-2026.11.02",
+            "26.21.0+rc3-2026.11.17"
           ]
         },
         {
@@ -341,7 +742,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "26.20.0+rc3-2026.11.02"
+            "26.20.0+rc3-2026.11.02",
+            "26.21.0+rc3-2026.11.17"
           ]
         },
         {
@@ -350,7 +752,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "26.20.0+rc3-2026.11.02"
+            "26.20.0+rc3-2026.11.02",
+            "26.21.0+rc3-2026.11.17"
           ]
         }
       ],
@@ -521,7 +924,8 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "1.20.0"
+            "1.20.0",
+            "1.21.0"
           ]
         },
         {
@@ -530,7 +934,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.20.0"
+            "1.20.0",
+            "1.21.0"
           ]
         },
         {
@@ -539,7 +944,8 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "1.20.0"
+            "1.20.0",
+            "1.21.0"
           ]
         },
         {
@@ -569,7 +975,8 @@
             }
           ],
           "compatible_versions": [
-            "1.20.0"
+            "1.20.0",
+            "1.21.0"
           ]
         },
         {
@@ -578,7 +985,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.20.0"
+            "1.20.0",
+            "1.21.0"
           ]
         },
         {
@@ -587,11 +995,182 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.20.0"
+            "1.20.0",
+            "1.21.0"
+          ]
+        },
+        {
+          "name": "Skip splash sound",
+          "description": "Opens the app with the silent splash animation, without the launch sound.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.20.0",
+            "1.21.0"
           ]
         }
       ],
       "developer": "Fox Digital Services, LLC"
+    },
+    {
+      "app_name": "FOX LOCAL: Live News & Weather",
+      "package": "com.fox.fts.android",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's analytics, ad measurement, and marketing services.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.18.1",
+            "2.19.1"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.18.1",
+            "2.19.1"
+          ]
+        },
+        {
+          "name": "Force highest quality",
+          "description": "Plays the highest quality the stream offers, instead of lowering it to match the measured connection speed. Turn it off if videos buffer.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.18.1",
+            "2.19.1"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your device from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the device. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Smart-home setup in the app can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops the app's scans for Bluetooth devices and beacons, and hides paired devices from it. Smart-home setup in the app stops working. Remotes and controllers keep working."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background."
+            }
+          ],
+          "compatible_versions": [
+            "2.18.1",
+            "2.19.1"
+          ]
+        },
+        {
+          "name": "Opt out of data sale & sharing",
+          "description": "Starts the app opted out of the sale and sharing of your data.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.18.1",
+            "2.19.1"
+          ]
+        }
+      ],
+      "developer": "Fox Television Stations, Inc."
+    },
+    {
+      "app_name": "FOX News - Daily Breaking News",
+      "package": "com.foxnews.android",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's analytics, ad measurement, and marketing services.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.6.0"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.6.0"
+          ]
+        },
+        {
+          "name": "Force highest quality",
+          "description": "Plays the highest quality the stream offers, instead of lowering it to match the measured connection speed. Turn it off if videos buffer.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.6.0"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your device from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the device. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Smart-home setup in the app can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops the app's scans for Bluetooth devices and beacons, and hides paired devices from it. Smart-home setup in the app stops working. Remotes and controllers keep working."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background."
+            }
+          ],
+          "compatible_versions": [
+            "5.6.0"
+          ]
+        },
+        {
+          "name": "Opt out of data sale & sharing",
+          "description": "Starts the app opted out of the sale and sharing of your data.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.6.0"
+          ]
+        },
+        {
+          "name": "Skip ads",
+          "description": "Removes the video ads and pause ads in on-demand videos and the targeted ads on live channels.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.6.0"
+          ]
+        }
+      ],
+      "developer": "FOX News Network, LLC"
     },
     {
       "app_name": "YouTube for Android TV",
@@ -603,7 +1182,9 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.32.300"
+            "7.32.300",
+            "8.02.300",
+            "8.03.300"
           ]
         }
       ],
@@ -635,7 +1216,9 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "18.27.0"
+            "18.27.0",
+            "18.28.0",
+            "18.29.0"
           ]
         },
         {
@@ -644,7 +1227,9 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "18.27.0"
+            "18.27.0",
+            "18.28.0",
+            "18.29.0"
           ]
         },
         {
@@ -674,7 +1259,9 @@
             }
           ],
           "compatible_versions": [
-            "18.27.0"
+            "18.27.0",
+            "18.28.0",
+            "18.29.0"
           ]
         },
         {
@@ -683,7 +1270,9 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "18.27.0"
+            "18.27.0",
+            "18.28.0",
+            "18.29.0"
           ]
         },
         {
@@ -692,7 +1281,9 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "18.27.0"
+            "18.27.0",
+            "18.28.0",
+            "18.29.0"
           ]
         },
         {
@@ -701,7 +1292,9 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "18.27.0"
+            "18.27.0",
+            "18.28.0",
+            "18.29.0"
           ]
         }
       ],
@@ -743,7 +1336,8 @@
           "options": [],
           "compatible_versions": [
             "26.43.8",
-            "26.44.5"
+            "26.44.5",
+            "26.45.4"
           ]
         },
         {
@@ -753,7 +1347,8 @@
           "options": [],
           "compatible_versions": [
             "26.43.8",
-            "26.44.5"
+            "26.44.5",
+            "26.45.4"
           ]
         },
         {
@@ -763,7 +1358,8 @@
           "options": [],
           "compatible_versions": [
             "26.43.8",
-            "26.44.5"
+            "26.44.5",
+            "26.45.4"
           ]
         },
         {
@@ -782,7 +1378,8 @@
           ],
           "compatible_versions": [
             "26.43.8",
-            "26.44.5"
+            "26.44.5",
+            "26.45.4"
           ]
         },
         {
@@ -813,7 +1410,8 @@
           ],
           "compatible_versions": [
             "26.43.8",
-            "26.44.5"
+            "26.44.5",
+            "26.45.4"
           ]
         },
         {
@@ -823,7 +1421,8 @@
           "options": [],
           "compatible_versions": [
             "26.43.8",
-            "26.44.5"
+            "26.44.5",
+            "26.45.4"
           ]
         },
         {
@@ -833,7 +1432,8 @@
           "options": [],
           "compatible_versions": [
             "26.43.8",
-            "26.44.5"
+            "26.44.5",
+            "26.45.4"
           ]
         },
         {
@@ -843,7 +1443,8 @@
           "options": [],
           "compatible_versions": [
             "26.43.8",
-            "26.44.5"
+            "26.44.5",
+            "26.45.4"
           ]
         },
         {
@@ -853,7 +1454,8 @@
           "options": [],
           "compatible_versions": [
             "26.43.8",
-            "26.44.5"
+            "26.44.5",
+            "26.45.4"
           ]
         },
         {
@@ -863,11 +1465,85 @@
           "options": [],
           "compatible_versions": [
             "26.43.8",
-            "26.44.5"
+            "26.44.5",
+            "26.45.4"
           ]
         }
       ],
       "developer": "JustWatch GmbH"
+    },
+    {
+      "app_name": "Movies Anywhere",
+      "package": "com.moviesanywhere.goo",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's analytics, ad measurement, and marketing services.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.33.0-tv"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.33.0-tv"
+          ]
+        },
+        {
+          "name": "Force highest quality",
+          "description": "Plays the highest quality your device and plan allow, instead of lowering it to match the measured connection speed. Turn it off if videos buffer.",
+          "use": false,
+          "options": [
+            {
+              "key": "highestBitrate",
+              "description": "Keeps each title at its highest bitrate, whatever the measured connection speed."
+            },
+            {
+              "key": "anyDisplay",
+              "description": "Offers 4K editions, in HDR10 or Dolby Vision when the TV supports it, when the TV output is below 4K. The device still needs Widevine L1 and HDCP 2.2."
+            }
+          ],
+          "compatible_versions": [
+            "1.33.0-tv"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your device from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the device. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Smart-home setup in the app can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops the app's scans for Bluetooth devices and beacons, and hides paired devices from it. Smart-home setup in the app stops working. Remotes and controllers keep working."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background."
+            }
+          ],
+          "compatible_versions": [
+            "1.33.0-tv"
+          ]
+        }
+      ],
+      "developer": "Movies Anywhere"
     },
     {
       "app_name": "NBA: Live Games & Scores",
@@ -879,6 +1555,8 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "1.2.0.20261103221954",
+            "1.4.0.20261113201204",
             "1.1.0.20261026155843"
           ]
         },
@@ -888,6 +1566,8 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "1.2.0.20261103221954",
+            "1.4.0.20261113201204",
             "1.1.0.20261026155843"
           ]
         },
@@ -918,6 +1598,8 @@
             }
           ],
           "compatible_versions": [
+            "1.2.0.20261103221954",
+            "1.4.0.20261113201204",
             "1.1.0.20261026155843"
           ]
         },
@@ -927,6 +1609,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "1.2.0.20261103221954",
+            "1.4.0.20261113201204",
             "1.1.0.20261026155843"
           ]
         },
@@ -936,6 +1620,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "1.2.0.20261103221954",
+            "1.4.0.20261113201204",
             "1.1.0.20261026155843"
           ]
         },
@@ -945,11 +1631,95 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "1.2.0.20261103221954",
+            "1.4.0.20261113201204",
             "1.1.0.20261026155843"
           ]
         }
       ],
       "developer": "NBA Properties, Inc."
+    },
+    {
+      "app_name": "MS NOW: Live & Breaking News",
+      "package": "com.nbcnews.msnbc.mobile",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the analytics, audience-measurement, and attribution services in the app and its web pages.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "7.10.2"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "7.10.2"
+          ]
+        },
+        {
+          "name": "Hide developer menu",
+          "description": "Removes the developer menu and the hint about it that appears when the app starts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.10.2"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your device from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the device. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Smart-home setup in the app can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops the app's scans for Bluetooth devices and beacons, and hides paired devices from it. Smart-home setup in the app stops working. Remotes and controllers keep working."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background."
+            }
+          ],
+          "compatible_versions": [
+            "7.10.2"
+          ]
+        },
+        {
+          "name": "Skip ads",
+          "description": "Removes the ads in on-demand clips. Ads in the live stream still play.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.10.2"
+          ]
+        },
+        {
+          "name": "Use the public web app",
+          "description": "Loads the public MS NOW web app. This build of the app loads a test version of it.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.10.2"
+          ]
+        }
+      ],
+      "developer": "Versant Media, LLC"
     },
     {
       "app_name": "NewsNation",
@@ -1112,6 +1882,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "7.11.200",
             "7.10.200"
           ]
         },
@@ -1121,6 +1892,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "7.11.200",
             "7.10.200"
           ]
         },
@@ -1151,6 +1923,7 @@
             }
           ],
           "compatible_versions": [
+            "7.11.200",
             "7.10.200"
           ]
         },
@@ -1160,6 +1933,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "7.11.200",
             "7.10.200"
           ]
         },
@@ -1169,6 +1943,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "7.11.200",
             "7.10.200"
           ]
         }
@@ -1219,25 +1994,25 @@
       "developer": "Plex, Inc."
     },
     {
-      "app_name": "Tubi: Free Movies & Live TV",
-      "package": "com.tubitv",
+      "app_name": "Roku App (Official)",
+      "package": "com.roku.web.trc",
       "patches": [
         {
           "name": "Block analytics & tracking",
-          "description": "Stops the app's analytics, ad measurement, and marketing services.",
+          "description": "Stops the analytics and audience-measurement services in the app's web pages. Experimental, not yet tested on a device.",
           "use": false,
           "options": [],
           "compatible_versions": [
-            "10.44.5001"
+            "2.0.90"
           ]
         },
         {
-          "name": "Disable auto-updates",
-          "description": "Stops the Play Store from replacing the patched app with the official version.",
-          "use": false,
+          "name": "Disable Pairip license check",
+          "description": "Lets the patched app start by skipping Google's Pairip license check.",
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "10.44.5001"
+            "2.0.90"
           ]
         },
         {
@@ -1267,7 +2042,74 @@
             }
           ],
           "compatible_versions": [
-            "10.44.5001"
+            "2.0.90"
+          ]
+        },
+        {
+          "name": "Skip ads",
+          "description": "Removes the Roku bumper, pre-roll, and mid-roll ads from videos.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.0.90"
+          ]
+        }
+      ],
+      "developer": "Roku, Inc. & its affiliates"
+    },
+    {
+      "app_name": "Tubi: Free Movies & Live TV",
+      "package": "com.tubitv",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's analytics, ad measurement, and marketing services.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "10.44.5001",
+            "10.46.5000"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "10.44.5001",
+            "10.46.5000"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your device from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the device. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Smart-home setup in the app can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops the app's scans for Bluetooth devices and beacons, and hides paired devices from it. Smart-home setup in the app stops working. Remotes and controllers keep working."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background."
+            }
+          ],
+          "compatible_versions": [
+            "10.44.5001",
+            "10.46.5000"
           ]
         },
         {
@@ -1276,7 +2118,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "10.44.5001"
+            "10.44.5001",
+            "10.46.5000"
           ]
         },
         {
@@ -1285,7 +2128,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "10.44.5001"
+            "10.44.5001",
+            "10.46.5000"
           ]
         },
         {
@@ -1294,7 +2138,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "10.44.5001"
+            "10.44.5001",
+            "10.46.5000"
           ]
         },
         {
@@ -1303,7 +2148,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "10.44.5001"
+            "10.44.5001",
+            "10.46.5000"
           ]
         },
         {
@@ -1312,7 +2158,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "10.44.5001"
+            "10.44.5001",
+            "10.46.5000"
           ]
         },
         {
@@ -1321,7 +2168,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "10.44.5001"
+            "10.44.5001",
+            "10.46.5000"
           ]
         }
       ],
@@ -1337,7 +2185,8 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         },
         {
@@ -1346,7 +2195,8 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         },
         {
@@ -1376,7 +2226,8 @@
             }
           ],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         },
         {
@@ -1385,7 +2236,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         },
         {
@@ -1394,7 +2246,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         },
         {
@@ -1408,7 +2261,8 @@
             }
           ],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         }
       ],
@@ -1424,7 +2278,8 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         },
         {
@@ -1433,7 +2288,8 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         },
         {
@@ -1463,7 +2319,8 @@
             }
           ],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         },
         {
@@ -1472,7 +2329,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         },
         {
@@ -1481,7 +2339,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         },
         {
@@ -1495,11 +2354,76 @@
             }
           ],
           "compatible_versions": [
-            "22.0.0.36"
+            "22.0.0.36",
+            "22.1.0.82"
           ]
         }
       ],
       "developer": "WarnerMedia Global Digital Services, LLC"
+    },
+    {
+      "app_name": "NBC News: Breaking News & Live",
+      "package": "com.zumobi.msnbc",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the analytics, audience-measurement, and attribution services in the app and its web pages.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "7.9.1"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "7.9.1"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your device from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the device. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Smart-home setup in the app can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops the app's scans for Bluetooth devices and beacons, and hides paired devices from it. Smart-home setup in the app stops working. Remotes and controllers keep working."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background."
+            }
+          ],
+          "compatible_versions": [
+            "7.9.1"
+          ]
+        },
+        {
+          "name": "Skip ads",
+          "description": "Removes the ads in on-demand clips. Ads in the live stream still play.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.9.1"
+          ]
+        }
+      ],
+      "developer": "NBC News Digital LLC"
     },
     {
       "app_name": "PlutoTV: Stream Free Movies/TV",
@@ -1575,7 +2499,12 @@
           "name": "Mask live ad breaks",
           "description": "Covers live ad breaks with a \"We'll be right back!\" screen and mutes them.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "translate",
+              "description": "Experimental. Shows the ad break cover in your device's language when it is Arabic, Chinese, French, German, Greek, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, or Vietnamese. Other languages show English. The translations come from a translation service, so some may read awkwardly. Please submit corrections or rewrites through GitHub issues."
+            }
+          ],
           "compatible_versions": [
             "17.4.0",
             "17.3.0"
@@ -1600,27 +2529,17 @@
             "17.4.0",
             "17.3.0"
           ]
-        },
-        {
-          "name": "Translate ad break screen",
-          "description": "Experimental. Shows the \"We'll be right back!\" screen in your device's language when it is Arabic, Chinese, French, German, Greek, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, or Vietnamese. Other languages show English. The translations come from a translation service. Please submit corrections or rewrites through GitHub issues.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "17.4.0",
-            "17.3.0"
-          ]
         }
       ],
       "developer": "Pluto, Inc."
     }
   ],
   "patches_name": "semicoloncolonel",
-  "fingerprint": "49cb731ae66a9966e7c58932431fef6c8487e818cb1c739c376d71a046b6f38f",
-  "release_notes": "# [1.2.0-dev.16](https://github.com/semicoloncolonel/tv-morphe-patches/compare/v1.2.0-dev.15...v1.2.0-dev.16) (2026-11-20)\n\n\n### Bug Fixes\n\n* testing Disney+ (Android TV) 26.21.0+rc3-2026.11.17 ([363d1ce](https://github.com/semicoloncolonel/tv-morphe-patches/commit/363d1ce62d0450798b004b362fda02665c0699dd))\n",
-  "release_tag": "v1.2.0-dev.16",
-  "release_date": "2026-11-20T10:23:51Z",
-  "isPreRelease": true,
+  "fingerprint": "e2780bad800605c5c856fcd82b4ae9e736310c0afd561f37432e148c1f1aa9fc",
+  "release_notes": "### New apps\n\n- **ABC News**: Skip ads removes the ads in on-demand videos and the ads shown when a video is paused. Hide update prompt stops the app from asking for, or requiring, an update.\n- **CBS News**: Skip ads, off by default, removes the ads before on-demand videos and local station streams. Hide \"Are you still watching?\" and Opt out of data sale & sharing are also included.\n- **CNBC** and **NBC News**: Skip ads removes the ads in on-demand clips. Ads in the live stream still play.\n- **CNN**: Allow screenshots, off by default, lets you take screenshots and screen recordings of the app.\n- **Fandango at Home**: Mask ads covers the ads in free titles with a \"We'll be right back!\" screen and mutes them.\n- **Fox Local**: Opt out of data sale & sharing starts the app opted out of the sale and sharing of your data.\n- **Fox News**: Skip ads removes the video ads and pause ads in on-demand videos and the targeted ads on live channels. Opt out of data sale & sharing is also included.\n- **Movies Anywhere**: The app is supported with the shared patches listed below.\n- **MS NOW**: Skip ads removes the ads in on-demand clips, and Use the public web app loads the public MS NOW web app instead of the test version this build loads. The supported version, 7.10.2, is a beta, so it is marked experimental.\n- **The Roku Channel**: Skip ads removes the Roku bumper, pre-roll, and mid-roll ads from on-demand videos. Disable Pairip license check lets the patched app start. Its Block analytics & tracking and Hide device identifiers are experimental and have not been tested on a device yet.\n\nEvery new app also has Block analytics & tracking and Hide device identifiers, and every one except The Roku Channel has Disable auto-updates. ABC News, CBS News, Fandango at Home, Fox Local, Fox News, and Movies Anywhere also have Force highest quality. All of these are off by default.\n\n### New patches\n\n- **Fox One**: Skip splash sound opens 1.21.0 with its silent splash animation. Without it, the patched app plays a few seconds of static at launch.\n\n### Supported versions\n\n- Apple TV 17.0.4, Disney+ 26.21.0+rc3-2026.11.17, Fox One 1.21.0, HBO Max 22.1.0.82, JustWatch 26.45.4, NBA 1.2.0.20261103221954 and 1.4.0.20261113201204, NFL 18.28.0 and 18.29.0, Peacock 7.11.200, Starz 6.12.2, Tubi 10.46.5000, and YT TV+ 8.02.300 and 8.03.300. The earlier versions are still supported.\n\n### Changes\n\n- **MLB** and **Pluto TV**: Translate ad break screen is now the Show it in your language option of Mask live ad breaks, off by default. If you used Translate ad break screen, turn on that option when you patch.\n\n### Bug fixes\n\n- **Apple TV**: Show release times now shows the time for evening releases in the Americas. Before, a release that fell on the next day in UTC kept its label without a time.\n- **JustWatch**: GmsCore support no longer crashes the app when it starts Firebase In-App Messaging.\n",
+  "release_tag": "v1.2.0",
+  "release_date": "2026-11-28T02:02:19Z",
+  "isPreRelease": false,
   "stars": 2,
   "avatarUrl": "https://avatars.githubusercontent.com/u/18729473?v=4&s=128",
   "repoDescription": "Patches for Android TV streaming apps",

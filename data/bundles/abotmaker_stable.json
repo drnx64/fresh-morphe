@@ -2,9 +2,9 @@
   "bundle": "abotmaker",
   "channel": "stable",
   "repo_url": "https://github.com/abotmaker/gboard-rambler-enhancements",
-  "created_at": "2026-11-27T04:17:00",
-  "version": "1.3.6",
-  "description": "Hex waveforms & auto-learn + Rambler productivity suite for Gboard: Long-press Spacebar trigger, Auto-Learn From Fixes (opt-in Beta with toast), Smart Search Bars, Toolbar button, Per-App Instructions, Voice Snippets, Find & Replace, Dictation Stats/History, Personal Dictionary, Contacts & JSON Backup. Stacks cleanly with GboardWu v4.5.0+.",
+  "created_at": "2026-11-28T09:31:00",
+  "version": "1.3.8",
+  "description": "Hex waveforms & auto-learn + Rambler productivity suite for Gboard: Long-press Spacebar trigger, Dictation Haptics (opt-in), Auto-Learn From Fixes (opt-in Beta with toast), Smart Search Bars, Toolbar button, Per-App Instructions, Voice Snippets, Find & Replace, Dictation Stats/History, Personal Dictionary, Contacts & JSON Backup. Stacks cleanly with GboardWu v4.5.0+.",
   "apps": [
     {
       "app_name": "Gboard - the Google Keyboard",
@@ -62,7 +62,7 @@
         },
         {
           "name": "Rambler Productivity Tools",
-          "description": "Long-press Spacebar trigger, Auto-Learn From Fixes (Beta), Smart Search Bars, Rambler toolbar button, Voice Send/Search, Snippets, Find & Replace, private Stats & History with 1-Tap Fix & Learn, Auto Retry, Longer Sessions, and JSON Backup.",
+          "description": "Long-press Spacebar trigger, Dictation Haptics (opt-in), Auto-Learn From Fixes (Beta), Smart Search Bars, Rambler toolbar button, Voice Send/Search, Snippets, Find & Replace, private Stats & History with 1-Tap Fix & Learn, Auto Retry, Longer Sessions, and JSON Backup.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -85,10 +85,10 @@
     }
   ],
   "patches_name": "Gboard Rambler Enhancements",
-  "fingerprint": "7d392c4dfc6d802e56fcd74e6c3c5d9ebb52939f647e54dc7397278eef1c60ae",
-  "release_notes": "### ✨ Improvements\n\n* **Auto-Learn From My Fixes is now opt-in (Beta):**\n  * Defaults to **OFF** until explicitly enabled under **Voice actions, snippets & replace → Auto-learn from fixes (Beta)**.\n  * Adds a **`BETA`** pill badge next to the **Auto-learn from my fixes** toggle and hides the sub-rows while OFF (unless you already have saved learned fixes to review or clear).\n",
-  "release_tag": "v1.3.6",
-  "release_date": "2026-11-27T03:20:37Z",
+  "fingerprint": "5ac435b4a53334f1e07df676888178b487be07430786b6b039e00c86cbd2bbea",
+  "release_notes": "### 🐛 Bug Fixes\n\n* **Fix Dictation Haptics staying silent when Android \"Touch feedback\" is OFF:**\n  * Removed the early bailout on `Settings.System.HAPTIC_FEEDBACK_ENABLED == 0` for the explicit opt-in **Dictation haptics** toggle.\n  * On Android 13+, uses `USAGE_TOUCH` when system Touch feedback is ON and falls back to `USAGE_ALARM` (pure vibrator channel, no sound) when Touch feedback is OFF so `VibratorManagerService` does not silently drop the cue.\n  * Uses crisp hardware haptic primitives (`PRIMITIVE_CLICK` / `PRIMITIVE_TICK`) on Android 11+ when supported, with automatic fallbacks to `EFFECT_CLICK` / `EFFECT_TICK` and `createOneShot`.\n",
+  "release_tag": "v1.3.8",
+  "release_date": "2026-11-28T08:33:29Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/27537518?v=4&s=128",

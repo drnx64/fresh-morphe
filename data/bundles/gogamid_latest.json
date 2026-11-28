@@ -2,10 +2,35 @@
   "bundle": "gogamid",
   "channel": "latest",
   "repo_url": "https://github.com/gogamid/morphed",
-  "created_at": "2026-11-24T11:47:52",
-  "version": "1.0.3",
-  "description": "## [1.0.3](https://github.com/gogamid/morphed/compare/v1.0.2...v1.0.3) (2026-11-24)\n\n### 🐛 Bug Fixes\n\n* **rossmann:** activate coupons from the Coupons tab and notify on success ([999dd90](https://github.com/gogamid/morphed/commit/999dd9049f4d0f18af2f2d5303f8702090b28dce))\n* **rossmann:** register before application startup branches ([4932edb](https://github.com/gogamid/morphed/commit/4932edb94860b428e929bb479bcc6bb6aa8a8d25))",
+  "created_at": "2026-11-28T16:10:50",
+  "version": "1.1.0",
+  "description": "## [1.1.0](https://github.com/gogamid/morphed/compare/v1.0.3...v1.1.0) (2026-11-28)\n\n### ✨ New Features\n\n* **projectivy:** unlock premium and fix theme preset import ([081f343](https://github.com/gogamid/morphed/commit/081f3430a0739fcf3611cd0c1d173e301807974b))",
   "apps": [
+    {
+      "app_name": "Projectivy Launcher",
+      "package": "com.spocky.projengmenu",
+      "patches": [
+        {
+          "name": "Fix theme preset import",
+          "description": "Fixes importing appearance presets (Settings > Appearance > Themes > Presets), which otherwise fails with an error because the .pltheme archive is not unwrapped before decryption.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.73"
+          ]
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "Unlocks premium features by bypassing the native check and keeping the app's premium feature gates unlocked.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.73"
+          ]
+        }
+      ],
+      "developer": "Spocky"
+    },
     {
       "app_name": "Rossmann - Coupons & Angebote",
       "package": "de.rossmann.app.android",
@@ -24,10 +49,10 @@
     }
   ],
   "patches_name": "Morphed Patches",
-  "fingerprint": "4fea29e382995e195b2d49e07535177353092299e7895f447e74f55445e5da4d",
-  "release_notes": "## [1.0.3](https://github.com/gogamid/morphed/compare/v1.0.2...v1.0.3) (2026-11-24)\n\n### 🐛 Bug Fixes\n\n* **rossmann:** activate coupons from the Coupons tab and notify on success ([999dd90](https://github.com/gogamid/morphed/commit/999dd9049f4d0f18af2f2d5303f8702090b28dce))\n* **rossmann:** register before application startup branches ([4932edb](https://github.com/gogamid/morphed/commit/4932edb94860b428e929bb479bcc6bb6aa8a8d25))\n",
-  "release_tag": "v1.0.3",
-  "release_date": "2026-11-24T11:48:27Z",
+  "fingerprint": "4d7e4ca1dff4f78781ed73ecf4074468d9be8f162fadf044880fe953f0a698f4",
+  "release_notes": "## Projectivy Launcher 4.73 · premium + preset import fix\n\nThis release adds **Projectivy Launcher** (`com.spocky.projengmenu`, 4.73 / versionCode 98, TV) to Morphed.\n\n### ✨ Unlock Premium\n\nPort of the Projectivy premium patch from [nl-morphe-patches](https://gitlab.com/johninnld/nl-morphe-patches) (GPL-3), itself adapted from `saiesh-morphe-patches`.\n\n- Bypasses the native licensing wrapper.\n- Starts the premium state unlocked and neutralises the billing setter, so unpaid/expired responses cannot re-lock features.\n- Re-applying is safe; the setter is pinned by signature because distribution builds differ in R8 field types.\n\n### 🐛 Fix theme preset import\n\n**Settings → Appearance → Themes → Presets** always failed with *“An error occurred while retrieving config file.”*\n\nCause: the importer passes the whole `.pltheme` ZIP to the appearance decryptor, which expects `key material | IV | AES-CBC ciphertext`. A ZIP is not block-aligned, so decryption throws `IllegalBlockSizeException: WRONG_FINAL_BLOCK_LENGTH`.\n\nFix: unwrap `appearance.plbackup` from the archive before decryption. Plain settings backups still pass through unchanged, so backup restore keeps working.\n\n### How to use\n\n1. Select **Projectivy Launcher 4.73** in Morphe.\n2. Enable **Unlock Premium** and **Fix theme preset import** (both on by default).\n3. Patch and install as an update.\n\n### Status & credits\n\nPatch application is verified against the published APK with the Morphe CLI; on-device verification of the preset import is in progress.\n\nCredits: [johninnld/nl-morphe-patches](https://gitlab.com/johninnld/nl-morphe-patches), Saiesh Nitin Shirodkar, and the earlier vendor-hook port by hxreborn.\n",
+  "release_tag": "v1.1.0",
+  "release_date": "2026-11-28T16:11:21Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/36050790?v=4&s=128",

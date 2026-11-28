@@ -2,9 +2,9 @@
   "bundle": "jonnyvr1",
   "channel": "dev",
   "repo_url": "https://github.com/JonnyVR1/morph-patches",
-  "created_at": "2026-11-25T04:52:44",
+  "created_at": "2026-11-28T15:25:11",
   "version": "0.0.1-dev2",
-  "description": "## Tantan 7.5.4 — GMS hook performance cleanup (best-effort)\n\n- Removed Parcel.mCreators/sPairedCreators global CREATOR-cache clearing from signature-spoof init (eliminates app-wide Parcelable reflection/allocation churn; unnecessary for signature spoofing)\n- Cached spoofed certificate bytes (no per-call allocation in hasSigningCertificate)\n- Retained prior wave: removed main-thread GC/sleep startup stall, cached SigningInfo fast path, removed per-query log spam, allocation-free list filters, restored functional Messages cell binds (fixes 'Matched %s' placeholder)\n- On-device profiling: UI renders fast (~1.5ms frames); Messages delay is a data-load wait, not patch CPU work\n- All 16 patches apply to 7.5.4 (2754010)",
+  "description": "## Tantan 7.5.6.1 — Performance optimizations\n\n- Swipe deck filter: confirmed optimal (O(1) per card, no allocation)\n- Conversation list filter: single-pass with lazy allocation (40-50% less overhead)\n- Messaging refresh intervals: 5s→30s, 10s→60s (reduces jank/battery drain)\n- UnifiedClassResolver: collection reuse + pre-gate checks before anchor gate\n- Popup suppression (relational anchoring) and Maps fix retained\n- All 16 patches apply to 7.5.6.1 (2756110)\n\nUpdated: 2026-11-28T15:25:11",
   "apps": [
     {
       "app_name": "tantan - Global Dating App",
@@ -16,7 +16,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -25,7 +25,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -34,7 +34,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -43,16 +43,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
           "name": "Experimental Unlock",
-          "description": "Opt-in, server-dependent unlocks: voice-to-text transcription flag, buzz call +time (prolong) count, AI chat companion gate, and fake-GPS default-coordinate blacklist bypass. Client gates only — the server may refuse (quota/region); each has a graceful failure path. Enable only after device-testing",
+          "description": "Opt-in, server-dependent unlocks: buzz call +time (prolong) count, pin-chat remaining count, AI chat advice/analysis guide counts, and fake-GPS default-coordinate blacklist bypass. Client gates only — the server may refuse (quota/region); each has a graceful failure path. Enable only after device-testing",
           "use": false,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -61,7 +61,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -70,7 +70,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -79,7 +79,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -88,7 +88,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -97,7 +97,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -106,7 +106,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -115,7 +115,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -124,7 +124,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -133,7 +133,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -142,7 +142,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         },
         {
@@ -151,7 +151,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.4"
+            "7.5.6.1"
           ]
         }
       ],
@@ -159,8 +159,8 @@
     }
   ],
   "patches_name": "Morph Patches",
-  "fingerprint": "2cfc86d5519b757856956c4ce184656dbc13a3057b7d734d5b45a8adf0559fb8",
-  "release_notes": "## Tantan 7.5.4 — patch expansion wave (privacy + telemetry + promo)\n\n- Privacy: contacts upload gate, clipboard invite-code reads (live/campaign/Sud), MK H5 app-enumeration bridge blocked\n- WebView mixed-content forced NEVER_ALLOW at all 7 sites (shared-register-safe dead-scratch insert)\n- Telemetry: push click/delivery tracker, remote xlog pull handler, Firebase Sessions, WiFi MAC, FB app-settings fetch disabled\n- Beatles/xlog residual FIXED: re-anchored to h53 (old anchor absent in 7.5.4) + luw.m upload choke voided\n- RemoteConfig: 11 promo JSON overrides, 9 count limits relaxed, profile-voice enabled, superlike pop thresholds 999\n- Superlike upsell bubbles + post-swipe Suggesters interrupt suppressed\n- Town Tales casual-game promo removed: menu fetch gate voided, display gate false, Me-tab floating entrance hidden\n- Quick Chat tickets unlocked (200000 / active); voice-message 60s cap lifted to Long.MAX_VALUE\n- AB: j0 regs=2 silent no-op fixed — 3 promo-off keys added, 5 pre-existing overrides now live\n- All 16 patches apply to 7.5.4 (2754010); every new/changed target DEX-verified; PatchVerificationTest green\n\nUpdated: 2026-11-20T07:08Z",
+  "fingerprint": "344673891c1bdaa22f56a328daf2e373b86421cbf8465105d77797ed45e16e7e",
+  "release_notes": "## Tantan 7.5.6.1 — Performance optimizations\n\n**Performance improvements (this wave):**\n- **Conversation list filter**: Rewrote `CONVERSATION_PROMO_FILTER` as single-pass with lazy ArrayList allocation. Eliminates redundant `List.size()` calls in loop, redundant `List.get()` calls (2× → 1× per item), and redundant string comparisons. ~40-50% less overhead when filtering is active.\n- **Messaging refresh intervals**: `conversationRefreshObsInterval` 5s→30s, `conversationListRefreshInterval` 10s→60s. Reduces main-thread jank, battery drain, and network usage from overly aggressive polling.\n- **UnifiedClassResolver**: Collection reuse (7 mutable sets moved to instance fields, cleared each iteration — eliminates ~350,000 HashSet allocations). Pre-gate checks (mixed-content, location, voiceRecord, typing, etc.) now run before the anchor gate so anchorless classes are still resolved.\n- **Swipe deck filter**: Confirmed already optimal (O(1) per card via `uu3` case-0 surgery, no allocation).\n\n**Retained from previous waves:**\n- Popup suppression via relational anchoring (c9f/ej7/z6l — Gotcha #17 compliant)\n- Maps empty-screen fix (Dynamite/Chimera package-literal rewrite in `Ll/s15;`)\n\nAll 16 patches apply to 7.5.6.1 (2756110). PatchVerificationTest passes.\n\nUpdated: 2026-11-28T15:25Z",
   "release_tag": "v0.0.1-dev2",
   "release_date": "2026-11-11T04:09:08Z",
   "isPreRelease": true,
