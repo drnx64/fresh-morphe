@@ -3,8 +3,8 @@
   "channel": "stable",
   "repo_url": "https://github.com/JAPofc/japatch",
   "created_at": "2026-11-26T06:49:05",
-  "version": "1.0.31",
-  "description": "### ✨ New Features\n\n* **Discord - Drafts that survive a restart:** An unsent message now stays where you left it when Discord closes, restarts or crashes, and is waiting the next time that chat opens. Discord already keeps a draft per chat but never saves it on this build, so it died with the app; JaPatch writes that same draft down as you type and puts it back, with nothing guessed about the message bar. A draft typed in the session always beats the saved one, sending clears it the usual way, and nothing is sent to Discord\n* **JaPatch - Kept drafts page:** Settings shows how many chats are holding a draft right now, in every language JaPatch ships\n\n### 🐛 Bug Fixes\n\n* **JaPatch - Server time's 24-hour switch:** Fixed the switch doing nothing. It was drawn with a component from a module that does not export it, so the row fell back to a plain one, and the setting itself was missing from the list the runtime accepts, so every flip was refused. Fixed at the source, and the test that should have caught it now reads every switch instead of only the two shapes it knew about\n* **JaPatch - Server time's hint line:** Fixed the sentence under the clock staying English while the rest of the page was translated. It was put together before reaching the translation, so no language could ever match it\n",
+  "version": "1.0.32",
+  "description": "### ✨ New Features\n\n* **JaPatch - Last online, one tap from the You bar:** The bar button's menu carries a fourth row now: Settings, Friends, Open bookmarks and Last online, and that last row opens the Last online page directly instead of the list of features\n* **JaPatch - Pick the bar button's icon:** Better you bar has an Icon choice: Grid, Settings, Friends or Bookmarks. It is a bar button like the others, so it cannot cover a screen or push the account name aside; only the icon on the bar changes\n\n### 🐛 Bug Fixes\n\n* **Discord - Nicknames on this phone actually change the name:** Fixed saving a name looking like it worked while nothing changed. Two faults, both silent: the list of saved names is a table, and the settings writer turns every value that is not text into a switch, so the name was stored as `true`; and the swap looked for the server on the message itself, while a chat row usually carries only its channel. The table now stays a table, the server is read through the channel exactly the way the menu row reads it, and saving redraws the message it came from instead of waiting for the chat to be reopened\n* **JaPatch - The bar button's icon follows the pick:** Fixed the button being drawn once and never listening, so choosing Friends still showed the grid. It now follows the setting, and a test fails if that subscription ever goes away\n* **JaPatch - Nicknames page is not empty any more:** Fixed the page clearing the person it had just been opened for, taking the name box, which is drawn from that person, away before it could be painted. The box now shows the name already saved for that person and stays put; only Cancel clears it\n\n### 🔧 Improvements\n\n* **JaPatch - Save cannot store nothing:** The button stays grey with a reason until a name is typed, and a save only reports success after reading the name back out of the settings file\n* **JaPatch - Three tests that would have caught these:** One saves a nickname through the real settings writer and swaps it onto a message, one holds the bar button to reading its setting, one holds the Nicknames page to keeping its person\n",
   "apps": [
     {
       "app_name": "Discord - Talk, Play, Hang Out",
@@ -49,6 +49,33 @@
         {
           "name": "Banners in Do Not Disturb",
           "description": "New messages still pop up at the top while you're on Do Not Disturb, without a sound.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "351.11 - Stable"
+          ]
+        },
+        {
+          "name": "Better You bar",
+          "description": "Settings and Favorites buttons in the row at the top of the servers tab.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "351.11 - Stable"
+          ]
+        },
+        {
+          "name": "Better folder",
+          "description": "Closes every folder in the server list each time Discord starts, so the list starts short.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "351.11 - Stable"
+          ]
+        },
+        {
+          "name": "Better friend list",
+          "description": "A Friends button in the You bar, with how many friends are online.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -433,6 +460,15 @@
           ]
         },
         {
+          "name": "Junk cleanup",
+          "description": "Removes the Nitro, Shop and Quests buttons, the gift button and the call button.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "351.11 - Stable"
+          ]
+        },
+        {
           "name": "Keep Bluetooth audio clear in calls",
           "description": "Headphones stay in music quality in calls. Your phone's mic picks up your voice.",
           "use": true,
@@ -462,6 +498,15 @@
         {
           "name": "Keep message edit history",
           "description": "Every version of a message you can see is kept on this phone and shown above it, struck through, oldest first.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "351.11 - Stable"
+          ]
+        },
+        {
+          "name": "Last online",
+          "description": "Remembers when you last saw someone online. Nothing is sent to Discord.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -604,6 +649,15 @@
           ]
         },
         {
+          "name": "Role options",
+          "description": "Hold a role on a profile to copy its name and colour.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "351.11 - Stable"
+          ]
+        },
+        {
           "name": "Save profile pictures and banners",
           "description": "Hold a profile to save its picture or banner through Android's own Save to screen.",
           "use": true,
@@ -730,6 +784,15 @@
           ]
         },
         {
+          "name": "Smoother animations",
+          "description": "Change the speed and easing of the animations Discord already plays.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "351.11 - Stable"
+          ]
+        },
+        {
           "name": "Stay in calls when you are alone",
           "description": "Discord leaves a voice channel by itself after three minutes alone. This stops that one timer, so you stay until you press Disconnect.",
           "use": true,
@@ -845,16 +908,25 @@
           "compatible_versions": [
             "351.11 - Stable"
           ]
+        },
+        {
+          "name": "Your own wave message",
+          "description": "The Wave button in a DM sends your words and sticker instead of the hello.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "351.11 - Stable"
+          ]
         }
       ],
       "developer": "Discord Inc."
     }
   ],
   "patches_name": "JAPofc",
-  "fingerprint": "8b4cae65344471b5fbee52988a45a0cec24ee77b30aadca8f136e4525ef0ea1c",
-  "release_notes": "### ✨ New Features\n\n* **Discord - Drafts that survive a restart:** An unsent message now stays where you left it when Discord closes, restarts or crashes, and is waiting the next time that chat opens. Discord already keeps a draft per chat but never saves it on this build, so it died with the app; JaPatch writes that same draft down as you type and puts it back, with nothing guessed about the message bar. A draft typed in the session always beats the saved one, sending clears it the usual way, and nothing is sent to Discord\n* **JaPatch - Kept drafts page:** Settings shows how many chats are holding a draft right now, in every language JaPatch ships\n\n### 🐛 Bug Fixes\n\n* **JaPatch - Server time's 24-hour switch:** Fixed the switch doing nothing. It was drawn with a component from a module that does not export it, so the row fell back to a plain one, and the setting itself was missing from the list the runtime accepts, so every flip was refused. Fixed at the source, and the test that should have caught it now reads every switch instead of only the two shapes it knew about\n* **JaPatch - Server time's hint line:** Fixed the sentence under the clock staying English while the rest of the page was translated. It was put together before reaching the translation, so no language could ever match it\n",
-  "release_tag": "v1.0.31",
-  "release_date": "2026-11-28T08:31:34Z",
+  "fingerprint": "782d34c8d54f7e504e1782fff6a04cce36ef38f8ad96309356aaf63e8fec74f5",
+  "release_notes": "### ✨ New Features\n\n* **JaPatch - Pick the You bar button's icon:** Better you bar has an Icon choice now: Grid, Settings, Friends or Bookmarks, and the button on the bar wears the one you pick. It is a bar button like the others, so it cannot cover a screen or push the account name aside\n* **JaPatch - Last online, one tap from the You bar:** The bar button's menu carries a fourth row: Settings, Friends, Open bookmarks and Last online, and that row opens the Last online page directly instead of the list of features\n* **JaPatch - And more new features:** This page names the two that matter most here; the rest of this release's additions are already inside the app, so open JaPatch settings and read the Features list to see everything that is there\n\n### 🐛 Bug Fixes\n\n* **Discord - Nicknames on this phone actually change the name:** Fixed saving a name looking like it worked while nothing changed. Two silent faults: the list of saved names is a table, and the settings writer turns every value that is not text into a switch, so the name was stored as `true`; and the swap looked for the server on the message itself, while a chat row usually carries only its channel. The table stays a table now, the server is read through the channel the way the menu row reads it, and saving redraws the message it came from instead of waiting for the chat to be reopened\n* **JaPatch - Nicknames page is not empty any more:** Fixed the page clearing the person it had just been opened for, which took the name box with it, since the box is drawn from that person. It shows the name already saved for them and stays put; only Cancel clears it\n* **JaPatch - The bar button's icon follows the pick:** Fixed the button being drawn once and never listening, so choosing Friends still showed the grid. It follows the setting now, and a test fails if that subscription ever goes away\n\n### 🔧 Improvements\n\n* **JaPatch - Save cannot store nothing:** The button stays grey with the reason written under the box until a name is typed, and a save only reports success after reading the name back out of the settings file\n* **JaPatch - Three tests that would have caught these:** One saves a nickname through the real settings writer and swaps it onto a message, one holds the bar button to reading its setting, one holds the Nicknames page to keeping its person. All three fail on the release before this one\n",
+  "release_tag": "v1.0.32",
+  "release_date": "2026-11-29T07:46:31Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/327371478?v=4&s=128",

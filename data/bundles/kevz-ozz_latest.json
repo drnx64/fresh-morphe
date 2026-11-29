@@ -2,9 +2,9 @@
   "bundle": "kevz-ozz",
   "channel": "latest",
   "repo_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
-  "created_at": "2026-11-28T11:36:33",
-  "version": "0.0.3",
-  "description": "### ✨ New Features\n\n* **Discord - Official Morphe Signing (`MorpheSig1`):** Releases are now Ed25519-signed in the `.mpp` ZIP comment with the public key published in `morphe-signing.pub` and `patches-bundle.json`, plus a custom `patches-bundle.png` source icon and auto-generated `PATCHES.md`\n* **Discord - Three-tier Risk Warnings:** Added clear Safe / Client-Only / Account Risk labels in Morphe patch descriptions, in-app warning cards, and a confirmation dialog before enabling any Account Risk patch (`badges`, `quests`, `platformSpoof`, `silentDelete`, `silentEdit`, `fastDeleteChannels`); all features still start off by default\n* **Discord - Live character counter:** Shows a live `count / limit` badge (`2000` or `4000` for Nitro) in the chat composer with configurable show thresholds\n* **Discord - Persistent message drafts:** Saves unsent channel drafts locally in `bettercord-drafts.json` and restores them automatically after restarting Discord\n* **Discord - Quick privacy toggles:** One-tap controls in Bettercord Hub & settings for Online/Idle/DND/Invisible status, Activity Sharing, Hide Typing, and a one-tap Stealth preset\n* **Discord - Pitch-black AMOLED theme:** Built-in pure `#000000` OLED dark theme across React Native and native Android chat surfaces with selectable accent colors and zero external theme URL needed\n* **Discord - Scheduled quiet hours:** Silences in-app message banners and/or chimes during a configurable daily 24-hour window without changing your online status\n* **Discord - Share message as quote:** Adds a Share as quote action to message hold menus that opens Android's native share sheet with formatted quote text and attribution\n* **Discord - Voice volume boost (up to 400%):** Raises per-user and stream voice volume sliders above Discord's 200% cap up to 300%, 400%, or 500%\n\n### 🐛 Bug Fixes\n\n* **Discord - Rich Presence Studio:** Fixed external image URL resolution by calling `ApplicationAssetUtils.getAssetIds` (`#8652`) instead of `fetchAssetIds`, which returned a map rather than an array\n* **Discord - Custom status presets:** Fixed `clearAfter` expiry values by resolving Discord's `ClearAfterValues` enum (`#11095`) instead of passing raw strings\n* **Discord - Call connect & join vibration:** Fixed connection state matching by resolving `RTCConnectionStates` from Discord constants (`#1087`) instead of relying solely on hardcoded strings\n* **Discord - Patch Health & Self-Test:** Fixed 3 contract checks (`removedAlerts` `#7446`/`#9037` and `hiddenChannels` `#17696`) that checked nested methods instead of `default`, and split telemetry into Contracts Loaded vs Hooks Fired plus Risk Tier\n* **Discord - Language settings:** Fixed missing translation-source disclosure by adding a note that non-English packs are machine-translated\n",
+  "created_at": "2026-11-29T06:56:40",
+  "version": "0.0.5",
+  "description": "### 🐛 Bug Fixes\n\n* **Discord - Pitch-black AMOLED theme:** Fixed Pitch-black AMOLED turning off after restarting Discord and accent color changes not applying immediately\n* **Discord - Custom themes:** Fixed built-in offline themes (`Catppuccin Mocha`, `Nord Frost`, `Tokyo Night`, `Rose Pine`, `Gruvbox Dark`, `Solarized Dark`) turning off after restarting Discord\n\n### 🔧 Improvements\n\n* **Discord:** Organized all 154 patches into clear Morphe Manager sections (`Core & Branding`, `Chat & Messages`, `Voice & Media`, `Appearance & Themes`, `Servers & Profiles`, `Privacy`, and `Account Risk`) with curated Recommended defaults and all Account Risk patches off by default\n* **Discord - Custom branding:** Added a simple Side-by-side vs Replace stock Discord install mode selector and optional App name hint while keeping Custom branding off by default\n",
   "apps": [
     {
       "app_name": "Discord - Talk, Play, Hang Out",
@@ -22,7 +22,7 @@
         {
           "name": "Account switcher",
           "description": "Switch between multiple Discord accounts from the You tab, your profile bar or Settings.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -31,7 +31,7 @@
         {
           "name": "Alert when you're removed",
           "description": "Get a heads-up when a friend unfriends you, or a server kicks or bans you. Based on RemovedConnectionAlerts by iyu46.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -40,7 +40,7 @@
         {
           "name": "Always expand profile bios",
           "description": "Removes line clamping on user profile bios so full About Me text is readable without tapping View Full Bio.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -49,7 +49,7 @@
         {
           "name": "Always open links externally",
           "description": "Opens all web links directly in your default browser instead of Discord's in-app browser.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -58,7 +58,7 @@
         {
           "name": "Always trust links and files",
           "description": "Opens links and files without Discord's \"Are you sure?\" warnings. Based on AlwaysTrust by zt and Trwy.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -67,7 +67,7 @@
         {
           "name": "Anonymous file names",
           "description": "Files you send get a random name instead of the one on your phone. Based on Anonymous File Names by k1ng_op.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -76,7 +76,7 @@
         {
           "name": "Auto-mute / deafen on voice join",
           "description": "Automatically mute your mic or deafen when joining a voice channel without fighting manual unmuting.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -85,7 +85,7 @@
         {
           "name": "Auto-mute new servers",
           "description": "Automatically mutes and suppresses @everyone/@here/role pings on newly joined servers without touching existing ones.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -94,7 +94,7 @@
         {
           "name": "Auto-spoiler media uploads",
           "description": "Automatically marks outgoing photos, videos, or all file uploads as spoilers across all chats, servers, or NSFW channels.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -103,7 +103,7 @@
         {
           "name": "Banners in Do Not Disturb",
           "description": "New messages still pop up at the top while you're on Do Not Disturb, without a sound.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -137,9 +137,18 @@
           ]
         },
         {
+          "name": "Browse & save server emojis",
+          "description": "Adds Browse emojis & stickers to any server hold menu with search, CDN link copy, and gallery download.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "352.17 - Stable"
+          ]
+        },
+        {
           "name": "Bulk delete messages",
           "description": "Select multiple messages and delete them all at once, in one chat or across channels, servers and DMs.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -148,7 +157,7 @@
         {
           "name": "Bypass NSFW and spoiler gates",
           "description": "Auto-reveals blurred spoilers and bypasses client-side NSFW channel and sensitive media gates.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -157,7 +166,7 @@
         {
           "name": "Bypass client slowmode lock",
           "description": "Unlocks the message composer during slowmode and auto-queues early messages to send the instant slowmode ends.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -166,7 +175,7 @@
         {
           "name": "Call connect & join vibration",
           "description": "Crisp haptic pulse when a voice call connects, disconnects, or when someone joins your empty voice channel.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -175,7 +184,7 @@
         {
           "name": "Clean channel names",
           "description": "Removes emoji and symbols from channel names, and can show spaces instead of dashes.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -184,7 +193,7 @@
         {
           "name": "Clean chat input buttons",
           "description": "Individually hide the Gift Nitro, Apps/Commands, or Voice Message buttons from the message composer bar.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -202,7 +211,7 @@
         {
           "name": "Clone emojis and stickers",
           "description": "Tap a custom emoji or sticker in chat to add it to one of your servers. Based on ExpressionCloner by Ven.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -211,7 +220,7 @@
         {
           "name": "Complete Quests automatically",
           "description": "Account risk: Finishes video, Play and Activity Quests in the background using desktop heartbeats. Discord may pause Quests or restrict accounts.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -220,7 +229,7 @@
         {
           "name": "Complete badges automatically",
           "description": "Account risk: Sends simulated desktop PC game heartbeats toward Hours Played and Unique Games badges. Violates Discord ToS.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -238,7 +247,7 @@
         {
           "name": "Confirm before calling",
           "description": "Asks before starting voice or video calls so you never dial by accident, or skips Discord's call prompt.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -247,7 +256,7 @@
         {
           "name": "Confirm before reacting",
           "description": "Asks before adding reactions on older messages or tap-reactions so scrolling never adds accidental reactions.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -256,7 +265,7 @@
         {
           "name": "Copy Spotify track & cover art",
           "description": "One-tap menu on user profiles to copy the song/artist, track URL, open in Spotify, or download 640px album cover art.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -265,6 +274,15 @@
         {
           "name": "Copy bot & webhook embeds",
           "description": "Adds a Copy Embed action to message hold menus to copy formatted embed titles, fields, descriptions, and links.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "352.17 - Stable"
+          ]
+        },
+        {
+          "name": "Copy code blocks",
+          "description": "Adds a Copy code block row to message hold menus to copy fenced code blocks cleanly without surrounding text.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -283,7 +301,7 @@
         {
           "name": "Copy profile info & connections",
           "description": "One-tap copy sheet on user profiles for bio, display name, pronouns, status, and linked platform accounts.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -292,7 +310,7 @@
         {
           "name": "Custom Rich Presence",
           "description": "Rich Presence Studio: custom Playing/Streaming/Listening/Watching/Competing status with images, 2 clickable buttons, party size, timers, and saved profiles.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -300,16 +318,16 @@
         },
         {
           "name": "Custom branding",
-          "description": "Installs Bettercord as its own app next to the normal Discord app, with the name, color and icon you pick. It starts signed out and keeps its own settings. Notifications work in both.",
+          "description": "Optional: Install side-by-side next to stock Discord, or pick a custom app name, icon color, and icon picture. Leave OFF to keep the normal Discord name and package.",
           "use": false,
           "options": [
             {
               "key": "appName",
-              "description": "Type the name shown under the icon on your home screen and in your app list."
+              "description": "Name shown under the icon. Leave as Bettercord, or clear / type Discord to keep the original name."
             },
             {
               "key": "packageName",
-              "description": "Type any name made of lowercase words joined by dots, like com.discord.bettercord. A name other than com.discord installs Bettercord next to the normal Discord app. Type com.discord to replace Discord instead."
+              "description": "Side-by-side installs next to Play Store Discord without uninstalling it first. Replace overwrites stock Discord."
             },
             {
               "key": "iconBackground",
@@ -335,7 +353,7 @@
         {
           "name": "Custom idle time",
           "description": "Choose how long Discord waits before setting you to Idle, or never. Discord's own time is 10 minutes.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -344,7 +362,7 @@
         {
           "name": "Custom in-app branding",
           "description": "Customize Bettercord's Settings title, Hub wordmark, and optional chat input placeholder live inside Discord.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -353,7 +371,7 @@
         {
           "name": "Custom status presets",
           "description": "Save unlimited Discord custom statuses (emoji, text, expiry, and online/idle/DND presence) and switch in one tap.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -371,7 +389,7 @@
         {
           "name": "Delete without a trace",
           "description": "Account risk: Blanks your message before deleting it, creating extra rapid API calls per delete.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -389,7 +407,7 @@
         {
           "name": "Direct friend invite links",
           "description": "Create, share, and revoke direct discord.gg friend invite links straight from Bettercord settings.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -443,7 +461,7 @@
         {
           "name": "Double-tap to reply",
           "description": "Double-tap a message to reply, or your own to edit it. Triple-tap your own to delete it. Based on Geastures+ by kmmiio99o.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -461,7 +479,7 @@
         {
           "name": "Edit messages on this phone",
           "description": "Hold any message and change how it reads to you. Only you see the change.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -470,7 +488,7 @@
         {
           "name": "Edit servers locally",
           "description": "Give any server your own name and icon. Only you see them. Based on EditServers by mwittrien.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -479,7 +497,7 @@
         {
           "name": "Edit without \"(edited)\"",
           "description": "Account risk: Edit a message without the \"(edited)\" tag by re-sending and deleting the old one (extra API calls; latest message only).",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -497,7 +515,7 @@
         {
           "name": "Exact message timestamps",
           "description": "Shows seconds in message timestamps and exact edit times next to edited messages.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -506,7 +524,7 @@
         {
           "name": "Expand the message bar",
           "description": "Adds a button to the top right of the message bar that opens it up tall, so you can see much more of what you're typing.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -515,7 +533,7 @@
         {
           "name": "Fake deafen",
           "description": "Look deafened in a call while you can still hear. Choose whether your mic stays muted.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -524,7 +542,7 @@
         {
           "name": "Fast delete channels",
           "description": "Account risk: Delete a channel without confirmation or from its hold menu. Needs Manage Channels. Permanent, no undo.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -551,7 +569,7 @@
         {
           "name": "Fix unknown mentions",
           "description": "@unknown-user mentions are looked up and show the person's name. Based on ValidUser by fshin, o.oer and kmmiio99o.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -560,7 +578,7 @@
         {
           "name": "Force Krisp fullband noise cancellation",
           "description": "Client-only: Unlocks Discord's Krisp fullband voice noise cancellation option locally on Android devices.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -569,7 +587,7 @@
         {
           "name": "Freeze animated stickers",
           "description": "Stops looping animated stickers in chat until you tap them, saving battery and reducing visual clutter.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -578,7 +596,7 @@
         {
           "name": "Full typing usernames",
           "description": "Shows full usernames and exact counts in the typing indicator bar instead of \"Several people are typing...\".",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -587,7 +605,7 @@
         {
           "name": "Full-screen chat in landscape",
           "description": "Chat fills the screen sideways. Swipe from the left for servers and channels.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -605,7 +623,7 @@
         {
           "name": "Hide blocked or ignored messages",
           "description": "Removes the \"blocked messages\" and \"ignored messages\" rows from chat, and can hide replies to them too. From Rain.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -614,7 +632,7 @@
         {
           "name": "Hide profile cosmetics",
           "description": "Hide avatar decorations, profile effects, nameplates, and server clan tags across chat and profiles.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -623,7 +641,7 @@
         {
           "name": "Hide system messages",
           "description": "Filters noisy join, boost, pin, thread creation, and poll result system notices from chat.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -641,7 +659,7 @@
         {
           "name": "HypeSquad house",
           "description": "Join or leave a HypeSquad house (Bravery, Brilliance or Balance) from Bettercord settings. Discord limits how often you can change house.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -650,7 +668,7 @@
         {
           "name": "Icon packs",
           "description": "Replace Discord's icons with community icon packs or a custom icon pack link. Works with Themes+ icon packs.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -668,7 +686,7 @@
         {
           "name": "Keep Bluetooth audio clear in calls",
           "description": "Headphones stay in music quality in calls. Your phone's mic picks up your voice.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -695,7 +713,7 @@
         {
           "name": "Keep screen awake in calls",
           "description": "Holds Android's native screen wake lock while you are in a voice/video call or stream, and releases it automatically when you leave.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -704,7 +722,7 @@
         {
           "name": "Leave group DMs silently",
           "description": "Leave group DMs without the \"left the group\" message. Based on SilentLeave by coder.gg.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -713,7 +731,7 @@
         {
           "name": "Listen along",
           "description": "Play what a friend is listening to on Spotify, from their profile. Needs Spotify Premium.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -731,7 +749,7 @@
         {
           "name": "Live voice call timer",
           "description": "Shows an always-visible live elapsed call duration timer in voice channels and call headers.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -740,7 +758,7 @@
         {
           "name": "Load full-quality images",
           "description": "Pictures in chat and full screen load as uploaded, not as Discord's smaller, compressed copy, and profile pictures stay sharp. Based on Uncompressed Discord Images by Knewest and HighResProfileImages by Kawtious.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -749,7 +767,7 @@
         {
           "name": "Local keyword highlights",
           "description": "Highlights messages matching custom keywords or phrases locally in chat and notifies you without needing an @mention.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -758,7 +776,7 @@
         {
           "name": "Local message bookmarks",
           "description": "Save unlimited messages on this phone from any message menu, search them and jump back later with no Nitro required.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -767,7 +785,7 @@
         {
           "name": "Material You colors",
           "description": "Colors Discord to match your wallpaper, in light and dark. Wallpaper colors need Android 12 or newer.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -776,7 +794,7 @@
         {
           "name": "Message highlights",
           "description": "Pick bar width and colors for replies, mentions and deleted messages.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -785,7 +803,7 @@
         {
           "name": "Mutual group DMs",
           "description": "Profiles show the group DMs you share with that person.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -794,7 +812,7 @@
         {
           "name": "Open Spotify links in app",
           "description": "Routes open.spotify.com links directly into the native Spotify Android app via spotify: URIs.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -803,7 +821,7 @@
         {
           "name": "Pastel name colors",
           "description": "Names without a role color get a soft pastel one.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -812,7 +830,7 @@
         {
           "name": "Pause invites",
           "description": "Hold a server's icon to pause its invites until you resume them, to stop a raid. Needs Manage Server.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -830,7 +848,7 @@
         {
           "name": "Permissions viewer",
           "description": "Hold any server, channel, or user profile to inspect all resolved Discord permissions and role sources.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -848,7 +866,7 @@
         {
           "name": "Personal note badges",
           "description": "Shows a subtle indicator on messages from people you've saved a personal Discord note on, with quick note viewing from hold menus.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -857,6 +875,15 @@
         {
           "name": "Pin DMs to top",
           "description": "Pin favorite direct messages and group DMs to the top of your Direct Messages list.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "352.17 - Stable"
+          ]
+        },
+        {
+          "name": "Pinned favorite channels",
+          "description": "Star any text or voice channel from its hold menu into a 1-tap Favorite Channels list.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -875,7 +902,7 @@
         {
           "name": "Platform spoof",
           "description": "Account risk: Spoofs Gateway identify payload as desktop, web or console instead of mobile. Violates Discord ToS; use at your own risk.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -884,6 +911,15 @@
         {
           "name": "Prevent voice note cancel",
           "description": "Stops accidental gesture slips or switching apps from cancelling a voice message recording.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "352.17 - Stable"
+          ]
+        },
+        {
+          "name": "Preview Discord message links",
+          "description": "Hold any message containing a discord.com/channels/... link to inspect the linked message or jump straight to it.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -893,7 +929,7 @@
         {
           "name": "Preview servers without joining",
           "description": "Open a server from its ID or invite link and read it without joining. Based on GuildLurk by fshin.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -911,7 +947,7 @@
         {
           "name": "Quick text macros & timestamps",
           "description": "Expand /shrug, /tableflip, /lenny, dynamic /ts Discord timestamps and your own custom chat macros without touching code blocks.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -920,7 +956,7 @@
         {
           "name": "Quick text transforms",
           "description": "Transform messages or drafts into mock case, letter spoilers, l33tspeak, uppercase, or code blocks.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -929,7 +965,7 @@
         {
           "name": "Quote & forward anywhere",
           "description": "Forward any message (text, attachments, embeds, and attribution) to any DM or channel, bypassing forward restrictions.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -938,7 +974,7 @@
         {
           "name": "Read all button",
           "description": "A button under Direct Messages that marks servers, DMs or both as read.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -956,7 +992,7 @@
         {
           "name": "Reduce chat animations",
           "description": "Disables heavy super reaction burst animations and custom animated typing indicators.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -965,7 +1001,7 @@
         {
           "name": "Remove anything",
           "description": "Tap a button you never use to remove it, right where it is: turn on removal mode, then tap the red X on the voice message, attach, gift, call, video, search, Quests, Shop or Nitro buttons, the Quests banner, attach menu items, message menu rows and quick reactions, profile menu items, Settings rows and more. Bring them back any time in Bettercord.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -974,7 +1010,7 @@
         {
           "name": "Reply without pinging",
           "description": "Replies start with the ping off, so nobody gets pinged unless you turn it on.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -992,7 +1028,7 @@
         {
           "name": "Reverse image search",
           "description": "Hold any image, sticker, or profile avatar to search it instantly in Google Lens, SauceNAO, TinEye, IQDB, or Yandex.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1001,7 +1037,7 @@
         {
           "name": "Role info and member viewer",
           "description": "Tap any role on a profile to view its color hex, ID, mention, and cached server members with that role.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1028,7 +1064,7 @@
         {
           "name": "Scheduled quiet hours",
           "description": "Automatically silences in-app message banners and sounds during a daily schedule without changing your online status.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1055,7 +1091,7 @@
         {
           "name": "Send audio as voice messages",
           "description": "Audio files are sent as voice messages. Android 10 or newer.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1064,7 +1100,7 @@
         {
           "name": "Send long messages",
           "description": "Type past the character limit. Long messages are sent in parts, split between lines or words. Based on SplitLargeMessages by sunnie.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1073,7 +1109,7 @@
         {
           "name": "Send silent messages",
           "description": "Sends messages silently without push notifications (@silent), with a quick toggle option.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1082,7 +1118,7 @@
         {
           "name": "Server info",
           "description": "Hold a server's icon to see its details, boosts and friends there. Based on ServerInfo by fshin.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1091,7 +1127,7 @@
         {
           "name": "Server member & online count",
           "description": "Displays live online and total member counts in server menus and headers using GuildMemberCountStore.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1109,7 +1145,7 @@
         {
           "name": "Show device indicators",
           "description": "Desktop, mobile, web, console or VR icons next to names, colored by status.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1136,7 +1172,7 @@
         {
           "name": "Show me your name",
           "description": "Displays @username next to display names and server nicknames in chat messages.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1145,7 +1181,7 @@
         {
           "name": "Show owner and mod tags",
           "description": "Shows an Owner, Admin, Manager or Mod tag next to people's names in chat. Based on StaffTag by mwittrien.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1154,7 +1190,7 @@
         {
           "name": "Show timeout duration",
           "description": "A tag next to timed-out people says how long until they can talk again. Based on ShowTimeoutDuration by Ven.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1163,7 +1199,7 @@
         {
           "name": "Skip block/ignore confirmation",
           "description": "Skips Discord's multi-step confirmation sheets for instant one-tap blocking and ignoring.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1172,7 +1208,7 @@
         {
           "name": "Skip delete confirmation",
           "description": "Messages and link previews are removed right away, with no \"Are you sure?\". It can't be undone.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1181,7 +1217,7 @@
         {
           "name": "Skip pin confirmation",
           "description": "Pins and unpins messages without asking first. Based on NoConfirmPin by Skamt.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1190,7 +1226,7 @@
         {
           "name": "Skip server onboarding",
           "description": "Automatically dismisses mandatory multi-page server onboarding quizzes when opening Community servers.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1199,7 +1235,7 @@
         {
           "name": "Startup & memory profiler",
           "description": "Surfaces measured Discord cold-start phase timings, live Hermes JS heap stats, and one-tap cache trimming.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1208,7 +1244,7 @@
         {
           "name": "Tap mentions to open profiles",
           "description": "Tap an @mention in the message bar to see who it is. Based on ClickableMentions by mwittrien.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1217,7 +1253,7 @@
         {
           "name": "Translate messages",
           "description": "Messages in other languages show in yours. Their text is sent to Google Translate, without your account.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1226,7 +1262,7 @@
         {
           "name": "Translate outgoing messages",
           "description": "Translate messages you send via /tr <lang> or auto-translate mode using Google Translate while keeping mentions, emojis, and code intact.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1235,7 +1271,7 @@
         {
           "name": "Unfriend & request guard",
           "description": "Configure extra confirmation before removing friends or enable one-tap friend request cleanup.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1271,7 +1307,7 @@
         {
           "name": "Unlock Spotify free features",
           "description": "Client-only: Bypasses Spotify Premium checks inside Discord and falls back to launching tracks directly in your Spotify app.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1298,7 +1334,7 @@
         {
           "name": "Use your phone's emojis",
           "description": "In chat, reactions and the emoji picker, or from an emoji font you import.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1307,7 +1343,7 @@
         {
           "name": "Use your phone's font",
           "description": "Replaces Discord's font everywhere with your phone's or one you import. Android 9 or newer.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1316,7 +1352,7 @@
         {
           "name": "User activity notifications",
           "description": "Shows a notice when chosen friends or users change status, start typing or send a message. Based on UserNotif by cywrx and coder.gg.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1325,7 +1361,7 @@
         {
           "name": "User and server reviews",
           "description": "Read and write reviews on profiles and servers, from the community ReviewDB service (manti.vendicated.dev).",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1341,9 +1377,18 @@
           ]
         },
         {
+          "name": "Voice call sleep timer",
+          "description": "Set a 15-120 minute countdown that automatically disconnects you from voice calls with a 1-minute warning.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "352.17 - Stable"
+          ]
+        },
+        {
           "name": "Voice channel join & leave alerts",
           "description": "Shows an in-app toast when someone joins or leaves your current voice call and keeps a recent activity log.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1352,7 +1397,7 @@
         {
           "name": "Voice channel options",
           "description": "Choose the volume, audio output and sounds for voice channels.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1361,7 +1406,7 @@
         {
           "name": "Voice channel status editor",
           "description": "View, edit, or clear Voice Channel Status text from mobile voice panels and channel hold menus.",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "352.17 - Stable"
@@ -1381,10 +1426,10 @@
     }
   ],
   "patches_name": "Kevz-ozz",
-  "fingerprint": "d4abe6f48751c81981263da2527f48c5530ccfc5b8955e14a3b4cbe3dbc39014",
-  "release_notes": "## [0.0.3](https://github.com/Kevz-ozz/Bettercord-Patches/compare/v0.0.2...v0.0.3) (2026-11-28)\n\n### ✨ New Features\n\n* **Discord - Official Morphe Signing (`MorpheSig1`):** Releases are now Ed25519-signed in the `.mpp` ZIP comment with the public key published in `morphe-signing.pub` and `patches-bundle.json`, plus a custom `patches-bundle.png` source icon and auto-generated `PATCHES.md`\n* **Discord - Three-tier Risk Warnings:** Added clear Safe / Client-Only / Account Risk labels in Morphe patch descriptions, in-app warning cards, and a confirmation dialog before enabling any Account Risk patch (`badges`, `quests`, `platformSpoof`, `silentDelete`, `silentEdit`, `fastDeleteChannels`); all features still start off by default\n* **Discord - Live character counter:** Shows a live `count / limit` badge (`2000` or `4000` for Nitro) in the chat composer with configurable show thresholds\n* **Discord - Persistent message drafts:** Saves unsent channel drafts locally in `bettercord-drafts.json` and restores them automatically after restarting Discord\n* **Discord - Quick privacy toggles:** One-tap controls in Bettercord Hub & settings for Online/Idle/DND/Invisible status, Activity Sharing, Hide Typing, and a one-tap Stealth preset\n* **Discord - Pitch-black AMOLED theme:** Built-in pure `#000000` OLED dark theme across React Native and native Android chat surfaces with selectable accent colors and zero external theme URL needed\n* **Discord - Scheduled quiet hours:** Silences in-app message banners and/or chimes during a configurable daily 24-hour window without changing your online status\n* **Discord - Share message as quote:** Adds a Share as quote action to message hold menus that opens Android's native share sheet with formatted quote text and attribution\n* **Discord - Voice volume boost (up to 400%):** Raises per-user and stream voice volume sliders above Discord's 200% cap up to 300%, 400%, or 500%\n\n### 🐛 Bug Fixes\n\n* **Discord - Rich Presence Studio:** Fixed external image URL resolution by calling `ApplicationAssetUtils.getAssetIds` (`#8652`) instead of `fetchAssetIds`, which returned a map rather than an array\n* **Discord - Custom status presets:** Fixed `clearAfter` expiry values by resolving Discord's `ClearAfterValues` enum (`#11095`) instead of passing raw strings\n* **Discord - Call connect & join vibration:** Fixed connection state matching by resolving `RTCConnectionStates` from Discord constants (`#1087`) instead of relying solely on hardcoded strings\n* **Discord - Patch Health & Self-Test:** Fixed 3 contract checks (`removedAlerts` `#7446`/`#9037` and `hiddenChannels` `#17696`) that checked nested methods instead of `default`, and split telemetry into Contracts Loaded vs Hooks Fired plus Risk Tier\n* **Discord - Language settings:** Fixed missing translation-source disclosure by adding a note that non-English packs are machine-translated\n",
-  "release_tag": "v0.0.3",
-  "release_date": "2026-11-28T11:41:45Z",
+  "fingerprint": "7c0dae274c5fc90ddbdf03d6ec4ce9df8e50f64eb6db99b13d531ac16a40dd29",
+  "release_notes": "## [0.0.5](https://github.com/Kevz-ozz/Bettercord-Patches/compare/v0.0.4...v0.0.5) (2026-11-29)\n\n### 🐛 Bug Fixes\n\n* **Discord - Pitch-black AMOLED theme:** Fixed Pitch-black AMOLED turning off after restarting Discord and accent color changes not applying immediately\n* **Discord - Custom themes:** Fixed built-in offline themes (`Catppuccin Mocha`, `Nord Frost`, `Tokyo Night`, `Rose Pine`, `Gruvbox Dark`, `Solarized Dark`) turning off after restarting Discord\n\n### 🔧 Improvements\n\n* **Discord:** Organized all 154 patches into clear Morphe Manager sections (`Core & Branding`, `Chat & Messages`, `Voice & Media`, `Appearance & Themes`, `Servers & Profiles`, `Privacy`, and `Account Risk`) with curated Recommended defaults and all Account Risk patches off by default\n* **Discord - Custom branding:** Added a simple Side-by-side vs Replace stock Discord install mode selector and optional App name hint while keeping Custom branding off by default\n",
+  "release_tag": "v0.0.5",
+  "release_date": "2026-11-29T07:09:37Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/88216232?v=4&s=128",

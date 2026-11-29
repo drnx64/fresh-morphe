@@ -2,9 +2,9 @@
   "bundle": "freeteaspoon",
   "channel": "latest",
   "repo_url": "https://github.com/FreeTeaspoon/Gboard-patches",
-  "created_at": "2026-11-22T14:22:34",
-  "version": "4.3.0-wispr.2",
-  "description": "Bridge 0.3.2 restores Gboard dictation after the Wispr Flow 2.8.8 update. It also supports Wispr Flow 2.8.5 and 2.8.7. Update the LSPosed bridge and restart Wispr Flow. If you already have the Gboard patch from v4.3.0-wispr.1, you can keep using it.\n\nFor a new setup, use Android 14 or later and patch Gboard 18.5.4.993608717-release-arm64-v8a with Wispr Flow selected in Morphe. Enable the bridge in LSPosed with Wispr Flow as its scope.",
+  "created_at": "2026-11-29T12:26:00",
+  "version": "4.5.1",
+  "description": "Based on upstream v4.5.0. Includes DuckDuckGo Email Protection and Wispr Flow.\n\n- Sync images and screenshots with Web Clipboard, use the new toolbar editing buttons, and back up and restore Gboard data.\n- Includes upstream's expanded settings languages, Rambler Auto Stop, and Frosted Glass fixes.\n\nPatch Gboard `18.5.4.993608717-release-arm64-v8a` in Morphe. Select **DuckDuckGo Email Protection** or **Wispr Flow** to enable those patches. Wispr Flow uses the included LSPosed bridge 0.3.2 on Android 14 or newer, with Wispr Flow 2.8.5, 2.8.7, or 2.8.8.",
   "apps": [
     {
       "app_name": "Gboard - the Google Keyboard",
@@ -48,7 +48,7 @@
         },
         {
           "name": "Backup & Restore",
-          "description": "匯出或還原全部 Patches 設定，並備份、比較及還原 Gboard PB/XML flag store\nExport or restore all Patches settings, and back up, compare, or restore the Gboard PB/XML flag store.",
+          "description": "匯出或還原 Patches 設定與 Gboard 個人化資料，並備份、比較及還原 Gboard PB/XML flag store\nExport or restore Patches settings and Gboard personal data, and back up, compare, or restore the Gboard PB/XML flag store.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -300,12 +300,16 @@
         },
         {
           "name": "Package Rename",
-          "description": "將套件名稱改成 dev.jason.com.google.android.inputmethod.latin，並可自訂 App 名稱，以便共存安裝\nRename the package to dev.jason.com.google.android.inputmethod.latin and allow a custom app name so it can be installed alongside the official Gboard.",
+          "description": "將套件名稱改成可自訂的值(預設 dev.jason.com...latin)，並可自訂 App 名稱，以便共存安裝\nRename the package to a configurable name (default dev.jason.com...latin) and allow a custom app name so it can be installed alongside the official Gboard.",
           "use": true,
           "options": [
             {
               "key": "app_display_name",
               "description": ""
+            },
+            {
+              "key": "package_name",
+              "description": "必須是有效的 Android 套件名稱。選官方套件名稱 com.google.android.inputmethod.latin 時只改 App 名稱、不改套件名稱，無法與官方 Gboard 共存安裝；其他工具改過的套件名稱不受支援。\nMust be a valid Android package name. Choosing the official package com.google.android.inputmethod.latin changes only the app name and keeps the package, so it cannot be installed alongside the official Gboard. Packages renamed by other tools are not supported."
             }
           ],
           "compatible_versions": [
@@ -333,6 +337,15 @@
         {
           "name": "Settings Homepage Override",
           "description": "允許切換新版或舊版 Gboard 設定頁面\nAllow switching between the new and legacy Gboard settings pages.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.5.4.993608717-release-arm64-v8a"
+          ]
+        },
+        {
+          "name": "Shift + Backspace Forward Delete",
+          "description": "按住 Shift 再按退格鍵，會刪除游標右邊的字，作用等同電腦鍵盤的 Delete 鍵。\nHold Shift and press Backspace to delete the character after the cursor, like the Delete key on a computer keyboard.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -368,7 +381,7 @@
         },
         {
           "name": "Toolbar Editing Buttons",
-          "description": "將全選、複製、剪下與貼上加入選單。\nAdd Select All, Copy, Cut and Paste to the menu.",
+          "description": "將全選、複製、剪下、貼上、向前刪除、行首／行尾、Tab 與方向鍵等按鈕加入選單。\nAdd editing and cursor buttons such as Select All, Copy, Cut, Paste, Forward Delete, Home/End, Tab, and arrows to the menu.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -404,7 +417,7 @@
         },
         {
           "name": "Wispr Flow",
-          "description": "Start Wispr Flow from Gboard's toolbar and use its native dictation controls. Requires Android 14+ and the companion LSPosed bridge scoped to Wispr Flow 2.8.5 or 2.8.7.",
+          "description": "Start Wispr Flow from Gboard's toolbar and use its native dictation controls. Requires Android 14+ and the companion LSPosed bridge scoped to Wispr Flow 2.8.5, 2.8.7, or 2.8.8.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -443,11 +456,11 @@
     }
   ],
   "patches_name": "Gboard Patches",
-  "fingerprint": "309bcfefa66682516d8b167a80a4f773ed69a563de2c154b900276bc118144b2",
-  "release_notes": "Adds an optional Wispr Flow button to Gboard's toolbar menu. Dictation uses Gboard's native voice controls and keeps recording while the keyboard is hidden. Reopen Gboard in a text field to cancel or insert the transcript.\n\nUse the included Wispr Flow keyboard bridge 0.3.1 with LSPosed scoped to Wispr Flow 2.8.5 or 2.8.7. Requires Android 14 or newer. Refresh the source in Morphe and select Wispr Flow when patching Gboard 18.5.4.993608717-release-arm64-v8a.\n\nIncludes DuckDuckGo Email Protection and upstream v4.3.0 with Frosted Glass fixes.\n\nIf you installed a debug build of the bridge, uninstall it before installing this signed APK. Enable the module again in LSPosed and restart Wispr Flow.\n\nThe patch, extension, calculator, and bridge suites passed all 1,584 tests.\n",
-  "release_tag": "v4.3.0-wispr.1",
-  "release_date": "2026-11-21T13:23:06Z",
-  "isPreRelease": true,
+  "fingerprint": "834e9d5663f56bd31d6304a143cb2ef67505902ef392d266d46302105c87b610",
+  "release_notes": "Based on upstream v4.5.0. Includes DuckDuckGo Email Protection and Wispr Flow.\n\n- Sync images and screenshots with Web Clipboard, use the new toolbar editing buttons, and back up and restore Gboard data.\n- Includes upstream's expanded settings languages, Rambler Auto Stop, and Frosted Glass fixes.\n\nPatch Gboard `18.5.4.993608717-release-arm64-v8a` in Morphe. Select **DuckDuckGo Email Protection** or **Wispr Flow** to enable those patches. Wispr Flow uses the included LSPosed bridge 0.3.2 on Android 14 or newer, with Wispr Flow 2.8.5, 2.8.7, or 2.8.8.\n",
+  "release_tag": "v4.5.1",
+  "release_date": "2026-11-29T13:18:10Z",
+  "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/76246708?v=4&s=128",
   "repoDescription": "Morphe patches for Gboard with practical upgrades for global users and Taiwan-focused enhancements.",
