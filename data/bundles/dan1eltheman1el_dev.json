@@ -2,9 +2,9 @@
   "bundle": "dan1eltheman1el",
   "channel": "dev",
   "repo_url": "https://github.com/Dan1elTheMan1el/Morphe-Patches",
-  "created_at": "2026-11-22T22:02:59",
-  "version": "1.9.0",
-  "description": "## [1.9.0](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.8.1...v1.9.0) (2026-11-22)\n\n### 🐛 Bug Fixes\n\n* **Raid Party:** Raid Party Premium ([c17ee52](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/c17ee52bec52e8755f434d82b65fb03c520663ca))\n\n### ✨ New Features\n\n* **memoryeditor:** Universal live memory editor patch ([a363f4c](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/a363f4c1cfff4937b6a395071a6b5f18a2a1ca51))",
+  "created_at": "2026-11-30T07:10:08",
+  "version": "1.10.0",
+  "description": "## [1.10.0](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.9.0...v1.10.0) (2026-11-30)\n\n### 🐛 Bug Fixes\n\n* **DeFit++:** Remove time remaining counter instead of fighting it ([dd70128](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/dd70128ba6ea2f97b182008836b4ce0990f4ba2d))\n* **Google Maps:** 26.47 support ([ef6ad9c](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/ef6ad9c83e4e1ad16a2f5d2770fd7357377ebc7f))\n* **Google Maps:** Fix Ditto animation stutter on AA ([f1474fd](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/f1474fd0e3838fb10fc63f7e1c841b0249567c67))\n* **Google Maps:** Fixed Ditto navatar not showing up in vehicles menu ([8917fd5](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/8917fd5ddce4d7442180284ef070e15d418947e3))\n\n### ✨ New Features\n\n* **Campfire:** Added account switcher menu (long press or open profile) ([4a70d7a](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/4a70d7a00a094d942574660789645d18a8b7cae5))\n* **DeFit++:** Set distance to stop Defit automatically at ([f70662c](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/f70662cdb37681cb4835eaf39c72a18c4f85c84b))\n* **Google Maps:** Add 3D animated Ditto Pokemon navigation avatar, and show Navatar in all transport modes ([c045cb1](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/c045cb1ad0354404d3c593e6e7c499d8237bd432))\n* **Google Maps:** Dropped reliance on Dutch patches and switching to accommodate bearinminds patches. Credits to Dutch patches for AA support. ([21f1981](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/21f1981f59ea2b41e6f6413a531be5c2dd656e61))\n* **Google Maps:** Find hub people and other icons in AA display / during drive ([7905e6c](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/7905e6c9586834cdf914157b042b08f3f8832223))\n* **Google Maps:** Initial patch release: fix for nl-morphe-patches on 26.47 ([44258f4](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/44258f468bb5459ecb1f60ac3fdfcdcd5e57d7c0))\n* **Google Maps:** Show Pokemon GO Plus session statistics live on maps and car display ([8cd0f8b](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/8cd0f8b61276a5df658a372a85ba3bf9fc023bc8))",
   "apps": [
     {
       "app_name": "Poke Genie -Remote Raid IV PvP",
@@ -44,6 +44,16 @@
       "app_name": "DeFit",
       "package": "com.fitness.debugger",
       "patches": [
+        {
+          "name": "Auto Stop After Distance",
+          "description": "Adds a toggle and a km field to the main screen that turn sync off automatically once the session reaches the set distance.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "0.8.2a",
+            "0.9.3"
+          ]
+        },
         {
           "name": "Custom Branding",
           "description": "Changes DeFit's app name, header title, and displayed version.",
@@ -109,7 +119,7 @@
         },
         {
           "name": "Unlimited Time Bypass",
-          "description": "Removes the ad requirement and grants the target DeFit version's maximum active time when the button is pressed.",
+          "description": "Removes DeFit's active-time limit entirely so sync never expires and the time-remaining readout stops counting down, then hides the ad-time UI. Only the on/off sync switch matters.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -119,6 +129,78 @@
         }
       ],
       "developer": "DeFit Development Inc."
+    },
+    {
+      "app_name": "Google Maps",
+      "package": "com.google.android.apps.maps",
+      "patches": [
+        {
+          "name": "Ditto navigation vehicle",
+          "description": "Adds an animated Ditto to the 3D vehicles you can pick for navigation. On first launch, Maps opens the Pokémon X/Y Ditto model page (The Models Resource) in an in-app browser; tap download once and Maps builds Ditto from it. Then pick him while navigating (tap the arrow).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.47.00.1022347503",
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Find Hub people on Android Auto",
+          "description": "Shows the people sharing their location with you on the Android Auto map, with their profile photo, like Home and Work. Use with a patch that puts Maps' own map on the car screen. With \"Show all map icons while navigating\", they also stay on the phone map during navigation.",
+          "use": true,
+          "options": [
+            {
+              "key": "photoPinSize",
+              "description": "Pixel size Maps asks for when it loads a photo pin. Maps' own 80 px looks small and blurry on a car screen. Also applies to the photo pins of your own saved lists."
+            }
+          ],
+          "compatible_versions": [
+            "26.47.00.1022347503",
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Native navigation for Android Auto",
+          "description": "Shows this patched Maps' own live map on Android Auto (and Gearslip / DriveDeck) with standard navigation controls, instead of the stock Maps app. Use with bearinmind's \"Bypass Play Services checks\", which stops Android Auto's signature check from crashing a re-signed Maps.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.47.00.1022347503",
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Navigation vehicle in all travel modes",
+          "description": "Shows the 3D vehicle you picked for driving (or your custom one) while navigating on foot, by bike, two-wheeler, taxi or transit too, instead of the plain arrow.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.47.00.1022347503",
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Pokémon GO auto-catcher stats",
+          "description": "Shows your Pokémon GO auto-catcher's catches, spins and runaways in a small box like the speedometer, with a connection dot, on the phone and on Android Auto. Needs notification access, which Maps asks for on first launch.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.47.00.1022347503",
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Show all map icons while navigating",
+          "description": "Keeps place icons (restaurants, shops, gas stations) and your pins (Home, Work, saved places, Find Hub people) on the map during navigation, on the phone and in Android Auto.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.47.00.1022347503",
+            "26.44.06.1006895251"
+          ]
+        }
+      ],
+      "developer": "Google LLC"
     },
     {
       "app_name": "YouTube",
@@ -174,6 +256,15 @@
       "app_name": "Scopely Explore Campfire",
       "package": "com.nianticlabs.campfire",
       "patches": [
+        {
+          "name": "Account switcher",
+          "description": "Keeps multiple accounts signed in. Long-press your profile picture in the tab bar, or use the button under Add Friends, to switch accounts or add another.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2026.42.1"
+          ]
+        },
         {
           "name": "Live chat reconnect",
           "description": "Keeps chats updating live: reconnects the real-time message connection when it drops (e.g. after the app was in the background) and restores the chat's subscriptions.",
@@ -367,10 +458,10 @@
     }
   ],
   "patches_name": "DanielTheManiel's Morphe Patches",
-  "fingerprint": "9a2648e1dd53dfb429f2220e07e8da7bdef19b9063f0798ad6ad1f8c84d527ab",
-  "release_notes": "## [1.9.0](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.8.1...v1.9.0) (2026-11-22)\n\n### 🐛 Bug Fixes\n\n* **Raid Party:** Raid Party Premium ([c17ee52](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/c17ee52bec52e8755f434d82b65fb03c520663ca))\n\n### ✨ New Features\n\n* **memoryeditor:** Universal live memory editor patch ([a363f4c](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/a363f4c1cfff4937b6a395071a6b5f18a2a1ca51))\n",
-  "release_tag": "v1.9.0",
-  "release_date": "2026-11-22T22:03:44Z",
+  "fingerprint": "95353896d0a23dda64345acdfe95a1f27856e78cf589370bdf75d6af55639607",
+  "release_notes": "## [1.10.0](https://github.com/Dan1elTheMan1el/Morphe-Patches/compare/v1.9.0...v1.10.0) (2026-11-30)\n\n### 🐛 Bug Fixes\n\n* **DeFit++:** Remove time remaining counter instead of fighting it ([dd70128](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/dd70128ba6ea2f97b182008836b4ce0990f4ba2d))\n* **Google Maps:** 26.47 support ([ef6ad9c](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/ef6ad9c83e4e1ad16a2f5d2770fd7357377ebc7f))\n* **Google Maps:** Fix Ditto animation stutter on AA ([f1474fd](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/f1474fd0e3838fb10fc63f7e1c841b0249567c67))\n* **Google Maps:** Fixed Ditto navatar not showing up in vehicles menu ([8917fd5](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/8917fd5ddce4d7442180284ef070e15d418947e3))\n\n### ✨ New Features\n\n* **Campfire:** Added account switcher menu (long press or open profile) ([4a70d7a](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/4a70d7a00a094d942574660789645d18a8b7cae5))\n* **DeFit++:** Set distance to stop Defit automatically at ([f70662c](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/f70662cdb37681cb4835eaf39c72a18c4f85c84b))\n* **Google Maps:** Add 3D animated Ditto Pokemon navigation avatar, and show Navatar in all transport modes ([c045cb1](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/c045cb1ad0354404d3c593e6e7c499d8237bd432))\n* **Google Maps:** Dropped reliance on Dutch patches and switching to accommodate bearinminds patches. Credits to Dutch patches for AA support. ([21f1981](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/21f1981f59ea2b41e6f6413a531be5c2dd656e61))\n* **Google Maps:** Find hub people and other icons in AA display / during drive ([7905e6c](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/7905e6c9586834cdf914157b042b08f3f8832223))\n* **Google Maps:** Initial patch release: fix for nl-morphe-patches on 26.47 ([44258f4](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/44258f468bb5459ecb1f60ac3fdfcdcd5e57d7c0))\n* **Google Maps:** Show Pokemon GO Plus session statistics live on maps and car display ([8cd0f8b](https://github.com/Dan1elTheMan1el/Morphe-Patches/commit/8cd0f8b61276a5df658a372a85ba3bf9fc023bc8))\n",
+  "release_tag": "v1.10.0",
+  "release_date": "2026-11-30T07:10:49Z",
   "isPreRelease": false,
   "stars": 7,
   "avatarUrl": "https://avatars.githubusercontent.com/u/179581632?v=4&s=128",

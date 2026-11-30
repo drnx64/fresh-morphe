@@ -43,16 +43,7 @@
       "package": "com.cloudflare.onedotonedotonedotone",
       "patches": [
         {
-          "name": "Disable Analytics / Telemetry",
-          "description": "Disables all Cloudflare telemetry by no-oping the analytics bundle builder and the Firebase event dispatchers.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "6.38.11"
-          ]
-        },
-        {
-          "name": "Disable SSL Pinning",
+          "name": "Disable SSL pinning",
           "description": "Bypasses OkHttp certificate pinning on Cloudflare API calls to allow TLS traffic inspection.",
           "use": false,
           "options": [],
@@ -61,7 +52,16 @@
           ]
         },
         {
-          "name": "Spoof WARP+ Unlimited UI",
+          "name": "Disable analytics / telemetry",
+          "description": "Disables all Cloudflare telemetry by no-oping the analytics bundle builder and the Firebase event dispatchers.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.38.11"
+          ]
+        },
+        {
+          "name": "Spoof WARP+ unlimited UI",
           "description": "Forces WarpPlusState to UNLIMITED on every AccountData instance by intercepting the primary constructor before the account type field is written.",
           "use": true,
           "options": [],
@@ -102,7 +102,7 @@
           ]
         },
         {
-          "name": "Bypass Signature Check",
+          "name": "Bypass signature check",
           "description": "Skips the repack signature hash check in LoadingActivity that closes the app before it can start.",
           "use": true,
           "options": [],
@@ -111,7 +111,7 @@
           ]
         },
         {
-          "name": "Remove Ads",
+          "name": "Remove ads",
           "description": "Removes banner, splash and hot open-screen ads.",
           "use": true,
           "options": [],
@@ -127,9 +127,18 @@
       "package": "com.locket.locket",
       "patches": [
         {
-          "name": "Bypass SSL Pinning",
+          "name": "Bypass SSL pinning",
           "description": "For TLS debugging: trusts user-installed CA certificates, skips OkHttp certificate pinning and accepts any hostname, so a local proxy can inspect HTTPS traffic. Not selected by default.",
           "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
+          "name": "Keep Gold badge toggle state local",
+          "description": "Makes the 'Locket Gold badge' toggle work without a subscription. The last on/off position is stored in Locket's local MMKV state file and restored after a restart, instead of being written to Locket's servers, which reject badge changes from unsubscribed accounts. Client-side only: the badge is not stored on Locket's servers.",
+          "use": true,
           "options": [],
           "compatible_versions": [
             "1.247.3"
@@ -171,7 +180,7 @@
       "package": "com.pioneerdj.wedj",
       "patches": [
         {
-          "name": "Disable Analytics / Telemetry",
+          "name": "Disable analytics / telemetry",
           "description": "Stops WeDJ's Mobylog tracking client from uploading playback, device-connection and startup app-check events.",
           "use": true,
           "options": [],
@@ -180,7 +189,7 @@
           ]
         },
         {
-          "name": "Unlock Unlimited Playback",
+          "name": "Unlock unlimited playback",
           "description": "Makes WeDJ treat the \"Unlock Unlimited Playback\" in-app purchase as owned. The free-version limit that stops playback after loading a few tracks is removed and the purchase entry disappears from the track browser. Use WeDJ 1.1.1.3 on Android 9-12 and 1.1.4.5 on Android 13+. Client-side only: the Play Store transaction itself is not simulated.",
           "use": true,
           "options": [],
@@ -228,7 +237,7 @@
       "package": "vn.vtv.vtvgo",
       "patches": [
         {
-          "name": "Block Product Ad Banners",
+          "name": "Block product ad banners",
           "description": "Points the product-ad API endpoint at a non-existent path so in-app ad banners are not loaded. Best effort: ads embedded in content responses are not affected.",
           "use": true,
           "options": [],
@@ -237,7 +246,7 @@
           ]
         },
         {
-          "name": "Disable Analytics / Telemetry",
+          "name": "Disable analytics / telemetry",
           "description": "Disables Firebase Analytics, Crashlytics and Performance, stops Sentry uploads and turns off Facebook app events. The firebase_data_collection_default_enabled flag also prevents the SDKs from re-enabling collection.",
           "use": true,
           "options": [],
@@ -246,7 +255,7 @@
           ]
         },
         {
-          "name": "Remove Ad ID Permissions",
+          "name": "Remove ad ID permissions",
           "description": "Removes the advertising ID, Privacy Sandbox ad-services and Play install-referrer permissions. Device identification used for device management is left untouched.",
           "use": true,
           "options": [],
@@ -255,7 +264,7 @@
           ]
         },
         {
-          "name": "Remove Calendar Permissions",
+          "name": "Remove calendar permissions",
           "description": "Removes calendar read/write permissions. Programme reminders will no longer work.",
           "use": false,
           "options": [],
@@ -264,7 +273,7 @@
           ]
         },
         {
-          "name": "Remove Video Ads",
+          "name": "Remove video ads",
           "description": "Removes VTVGo pre-roll, mid-roll, welcome TVC and other VAST/IMA ads by rejecting ad requests before playback starts.",
           "use": true,
           "options": [],
@@ -273,7 +282,7 @@
           ]
         },
         {
-          "name": "Trust User Certificates",
+          "name": "Trust user certificates",
           "description": "Adds user-installed CA certificates to the network security config so native traffic can be inspected with a debugging proxy. Flutter's Dart HTTP stack keeps its own trust store.",
           "use": false,
           "options": [],
@@ -295,7 +304,7 @@
     }
   ],
   "patches_name": "App Patches",
-  "fingerprint": "3284334eb77846dcaaa7ac80d6921c7bc5bc02f4ec5ae88fecae92352682d06b",
+  "fingerprint": "1945a41d73eb2f6ec9a33b372edbcf4d6826150855695b71be3e4292c7b5143f",
   "release_notes": "## [1.9.0](https://github.com/toidicakhia/morphe-app-patches/compare/v1.8.0...v1.9.0) (2026-11-28)\r\n\r\n### ✨ New Features\r\n\r\n* **locket:** support 1.247.3 with Gold unlock, SSL pinning bypass, and Firebase signing certificate spoof ([cf51d98](https://github.com/toidicakhia/morphe-app-patches/commit/cf51d987f0faaca1ae13c9e42050026384ef91d1))\r\n* **proxyman:** add Unlock Pro patch ([2961e35](https://github.com/toidicakhia/morphe-app-patches/commit/2961e3531ea92915ca65c09e515fbbef883d4adb))\r\n* add Ko-fi funding link ([366d05e](https://github.com/toidicakhia/morphe-app-patches/commit/366d05ec1bc610f5ce923f6d3d4b839b5ac0b1d5))\r\n\r\n### 🐛 Bug Fixes\r\n\r\n* correct the Ko-fi username in FUNDING.yml ([2fcce68](https://github.com/toidicakhia/morphe-app-patches/commit/2fcce681c8e97083a71a6110f2cd1303ae61543e))\r\n\r\n### ♻️ Refactors\r\n\r\n* remove the Locket spoofer server and Remote Config overrides patches and the port-plan document ([cf51d98](https://github.com/toidicakhia/morphe-app-patches/commit/cf51d987f0faaca1ae13c9e42050026384ef91d1))\r\n* remove semantic-release automation ([1f05574](https://github.com/toidicakhia/morphe-app-patches/commit/1f05574f9920840d2d3c6f6211fd1832e701a71e))\r\n\r\n### 🛠️ Maintenance\r\n\r\n* bump Gradle wrapper from 9.8.2 to 9.9.1 ([fcc770c](https://github.com/toidicakhia/morphe-app-patches/commit/fcc770c6c1280088ec5fabd1b3cdaaf7d246b933))\r\n",
   "release_tag": "v1.9.0",
   "release_date": "2026-11-28T06:29:11Z",
