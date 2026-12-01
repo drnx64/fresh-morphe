@@ -2,9 +2,9 @@
   "bundle": "lokesh-sparrow",
   "channel": "stable",
   "repo_url": "https://github.com/lokesh-sparrow/loki-patches",
-  "created_at": "2026-11-27T18:42:30",
-  "version": "3.6.1",
-  "description": "## 3.6.1 (2026-11-27)\n\n### Fixes\n- **IMO HD:** Hide emoji suggestions now also hides the emoji row on phones where it still showed, such as Samsung foldables.\n\n**62 patches for 11 apps.** Full list in the [README](https://github.com/lokesh-sparrow/loki-patches#apps).",
+  "created_at": "2026-11-30T21:24:44",
+  "version": "3.7.0",
+  "description": "## 3.7.0 (2026-11-30)\n\n### New Features\n- **ChatGPT:** ChatGPT joins the bundle - Hide ads, Hide upgrade prompts, Hide follow-up suggestions, Export chats as Markdown, Copy answers as plain text, Open links in your browser, Temporary chats by default, Remove telemetry and GmsCore support.\n- **Gboard:** Gboard joins the bundle - Pixel features (grammar check, Scan Text, Writing Tools, Rambler voice typing), Pixel look, Clipboard history (up to 500 clips, copied passwords deleted after 1 hour), Incognito, Rambler auto-stop, Signature check and Install next to the original.\n\n### Fixes\n- **LinkedIn:** Material You no longer stops patching on LinkedIn builds without its spacer views.\n- **LinkedIn:** Disable screenshot share sheet works again on LinkedIn 4.1.1276.\n- Change package name is only shown as applied when you chose it, not when Gboard's or Google Photos' Install next to the original renamed the app.\n\n### Improvements\n- LinkedIn, ChatGPT, IMO HD and Gboard patches are grouped under headings in Morphe Manager, other apps show a plain list, and every patch description is shorter.\n\n**78 patches for 13 apps.** Full list in the [README](https://github.com/lokesh-sparrow/loki-patches#apps).",
   "apps": [
     {
       "app_name": "Document Scanner - PDF Creator",
@@ -12,7 +12,7 @@
       "patches": [
         {
           "name": "Allow clone",
-          "description": "Lets the app run under a package name made by the Change package name patch: the app compares its own package name with the original at start-up and shuts itself down when they differ.",
+          "description": "Lets the app run under a package name changed by Change package name; otherwise it shuts itself down.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -32,7 +32,7 @@
         },
         {
           "name": "Enable premium features (Doc Scanner)",
-          "description": "Turns on the app's paid features (unlimited scans, cloud upload, OCR, PDF passwords, compression, signatures, themes). Ads are removed by Hide ads (Doc Scanner).",
+          "description": "Turns on the paid features: unlimited scans, cloud upload, OCR, PDF passwords, compression, signatures and themes.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -42,7 +42,7 @@
         },
         {
           "name": "GmsCore support (Doc Scanner)",
-          "description": "Routes Google sign-in, Google Drive and Firebase push through MicroG-RE (GmsCore) instead of Google Play services. Signs the push registration with Doc Scanner's original certificate, so notifications still arrive on a re-signed build, and keeps text recognition (OCR) on real Play services. MicroG-RE has to be installed and signed in to a Google account.",
+          "description": "Google sign-in, Drive and notifications work through MicroG-RE instead of Google Play services. MicroG-RE must be installed and signed in.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -85,7 +85,7 @@
       "patches": [
         {
           "name": "GmsCore support (Google Photos)",
-          "description": "Routes Google sign-in and Firebase push through MicroG-RE (GmsCore) instead of Google Play services, and signs the push registration with Google Photos' original certificate, so the account backs up from a re-signed build. MicroG-RE has to be installed and signed in to the same Google account.",
+          "description": "Google sign-in and backup work through MicroG-RE instead of Google Play services. MicroG-RE must be signed in to the same Google account.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -95,7 +95,7 @@
         },
         {
           "name": "Install next to the original (Google Photos)",
-          "description": "Installs the patched Google Photos as a separate app (package name + \".loki\"), so the Photos that came with the phone does not have to be removed. Needs \"GmsCore support (Google Photos)\" to sign in. Turn backup off in the original Photos so the two do not both upload.",
+          "description": "Installs as a separate app next to the original Photos. Needs GmsCore support to sign in; turn backup off in the original Photos.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -105,7 +105,7 @@
         },
         {
           "name": "Only real camera photos count as Camera",
-          "description": "Google Photos treats everything under DCIM as Camera, so screenshots and other apps' DCIM folders are always backed up with it. Only DCIM/Camera counts; the rest become normal device folders you choose in Photos' own Backup settings. A switch in Loki Patches restores Photos' rule.",
+          "description": "Only DCIM/Camera counts as Camera, so screenshots and other DCIM folders become normal folders you choose to back up.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -115,12 +115,82 @@
         },
         {
           "name": "Unlimited backup (Pixel XL)",
-          "description": "One switch for the whole Pixel XL entitlement: Photos believes it may back up unlimited original-quality photos, and every upload reports this phone as a Pixel XL so Google marks it free. New photos then read \"doesn't take up space in your account storage\". Google lists the phone as a Pixel XL under your account's devices; creations Google renders on its servers still use your quota.",
+          "description": "Backs up original-quality photos for free by reporting the phone as a Pixel XL. Creations Google makes on its servers still use your storage.",
           "use": true,
           "options": [],
           "compatible_versions": [
             "8.1.0.1023737660",
             "8.2.1.1030128190"
+          ]
+        }
+      ],
+      "developer": "Google LLC"
+    },
+    {
+      "app_name": "Gboard - the Google Keyboard",
+      "package": "com.google.android.inputmethod.latin",
+      "patches": [
+        {
+          "name": "Clipboard history (Gboard)",
+          "description": "Keeps clips up to 30 days or forever and shows up to 500 of them. Copied passwords are still deleted after 1 hour; pinned clips stay.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.6.10.1002251336-release-arm64-v8a"
+          ]
+        },
+        {
+          "name": "Incognito (Gboard)",
+          "description": "Keeps incognito on in the apps you pick, or in all apps: nothing typed there is learned or saved. Off to start. Voice typing is off in incognito.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.6.10.1002251336-release-arm64-v8a"
+          ]
+        },
+        {
+          "name": "Install next to the original (Gboard)",
+          "description": "Installs as a separate keyboard, \"Gboard (Loki)\", next to the Gboard that came with the phone.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.6.10.1002251336-release-arm64-v8a"
+          ]
+        },
+        {
+          "name": "Pixel features (Gboard)",
+          "description": "Grammar check, Scan Text, Writing Tools and Rambler voice typing, as on a Pixel. Gboard reports a Pixel 9 Pro to Google (a switch turns this off).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.6.10.1002251336-release-arm64-v8a"
+          ]
+        },
+        {
+          "name": "Pixel look (Gboard)",
+          "description": "Rounded keys, the Google Sans type face and bigger emoji in the candidate strip, as on a Pixel. Only how the keyboard draws itself changes.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.6.10.1002251336-release-arm64-v8a"
+          ]
+        },
+        {
+          "name": "Rambler auto-stop (Gboard)",
+          "description": "Rambler stops by itself after 3, 5, 10 or 20 seconds of silence. Off until you pick a time.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.6.10.1002251336-release-arm64-v8a"
+          ]
+        },
+        {
+          "name": "Signature check (Gboard)",
+          "description": "Tells Gboard it is Google's own build, so the Pixel-only features reach a patched copy. Only Gboard's check about itself is answered.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.6.10.1002251336-release-arm64-v8a"
           ]
         }
       ],
@@ -204,7 +274,7 @@
         },
         {
           "name": "Spoof signature (IMO)",
-          "description": "Makes IMO believe it is still the original app after patching, so the phone verification code is sent again and push notifications keep working. Without it the app runs but never receives an SMS.",
+          "description": "Makes IMO believe it is the original app, so the verification SMS and notifications keep working.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -220,7 +290,7 @@
       "patches": [
         {
           "name": "AMOLED black bars",
-          "description": "Turns the dark top bar, bottom bar, side menu and the other screens the app draws pure black, matching the feed that the AMOLED black setting already covers. Needs Material You.",
+          "description": "Makes the top and bottom bars, side menu and other app screens pure black, matching the feed. Needs Material You.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -230,7 +300,7 @@
         },
         {
           "name": "Anonymous profile viewing",
-          "description": "Adds an option (off by default, experimental) to visit profiles without being listed in \"Who viewed your profile\": the analytics events of profile pages are not sent.",
+          "description": "Optional and experimental: visit profiles without showing up in \"Who viewed your profile\".",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -310,7 +380,7 @@
         },
         {
           "name": "Feed filters",
-          "description": "Adds a set of filters that are off until turned on in Loki Patches: focus mode, celebrations, job cards, reposts, posts from other people's activity, \"Recommended for you\", video posts, games, the \"New posts\" pill and \"See translation\".",
+          "description": "Adds filters, off until turned on: focus mode, celebrations, job cards, reposts, \"Recommended for you\", videos, games and more.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -320,7 +390,7 @@
         },
         {
           "name": "GmsCore support (LinkedIn)",
-          "description": "Routes \"Continue with Google\" and Firebase push through MicroG-RE (GmsCore) instead of Google Play services. Signs the FCM registration with LinkedIn's original certificate, so notifications still arrive on a re-signed build. MicroG-RE has to be installed and signed in to a Google account.",
+          "description": "Continue with Google and notifications work through MicroG-RE instead of Google Play services. MicroG-RE must be installed and signed in.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -390,7 +460,7 @@
         },
         {
           "name": "Material You",
-          "description": "Takes the colors from your wallpaper (Android 12+): the accent replaces LinkedIn blue and the green of the selected filters, and the backgrounds, cards, bars and borders become Material 3 surfaces. Some screens LinkedIn draws from its servers may keep their own colors.",
+          "description": "Takes LinkedIn's colors from your wallpaper (Android 12+). Some screens LinkedIn sends from its servers keep their own colors.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -493,7 +563,7 @@
       "patches": [
         {
           "name": "All codecs",
-          "description": "Replaces MX Player's stripped decoder with the custom codec 1.87.0, so AC3, E-AC3, DTS, DTS-HD, TrueHD and MLP audio play. The codec is downloaded while patching from USBhost's public MX_FFmpeg release and checked against its SHA-256, then written into the app: nothing to set up afterwards.",
+          "description": "Adds AC3, E-AC3, DTS, DTS-HD, TrueHD and MLP audio. The codec (MX_FFmpeg 1.87.0) is downloaded and checked while patching.",
           "use": true,
           "options": [
             {
@@ -507,7 +577,7 @@
         },
         {
           "name": "GmsCore support (MX Player Pro)",
-          "description": "Routes Google sign-in and Google Drive through MicroG-RE (GmsCore) instead of Google Play services, so MX Player Pro can sign in to Google Drive on a re-signed build. MicroG-RE has to be installed and signed in to a Google account.",
+          "description": "Google sign-in and Google Drive work through MicroG-RE instead of Google Play services. MicroG-RE must be installed and signed in.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -516,7 +586,7 @@
         },
         {
           "name": "Skip license check",
-          "description": "MX Player Pro asks Google Play to confirm the purchase and locks itself when the answer is missing, which is always the case for a patched copy. The check is skipped and the app counts as licensed.",
+          "description": "MX Player Pro locks itself when Google Play cannot confirm the purchase, as with any patched copy. The check is skipped.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -527,12 +597,100 @@
       "developer": "com.mxtech"
     },
     {
+      "app_name": "ChatGPT",
+      "package": "com.openai.chatgpt",
+      "patches": [
+        {
+          "name": "Copy answers as plain text (ChatGPT)",
+          "description": "Copying an answer gives clean text: no ** stars, # headings or [link](...) marks. Code is kept as is.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.2026.328"
+          ]
+        },
+        {
+          "name": "Export chats as Markdown (ChatGPT)",
+          "description": "Adds Export as Markdown to every chat's ⋮ menu: the chat is saved as a .md file in Downloads/ChatGPT, ready to share.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.2026.328"
+          ]
+        },
+        {
+          "name": "GmsCore support (ChatGPT)",
+          "description": "Continue with Google and notifications work through MicroG-RE instead of Google Play services. MicroG-RE must be installed and signed in.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.2026.328"
+          ]
+        },
+        {
+          "name": "Hide ads (ChatGPT)",
+          "description": "Hides the sponsored cards ChatGPT shows below answers and in search on the Free and Go plans. Answers, chats and images are not changed.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.2026.328"
+          ]
+        },
+        {
+          "name": "Hide follow-up suggestions (ChatGPT)",
+          "description": "Hides the suggested next questions under answers and the floating follow-up button.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.2026.328"
+          ]
+        },
+        {
+          "name": "Hide upgrade prompts (ChatGPT)",
+          "description": "Hides the Try Plus and free-trial pop-ups, the upgrade banners and invite prompts. Your plan does not change.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.2026.328"
+          ]
+        },
+        {
+          "name": "Open links in your browser (ChatGPT)",
+          "description": "Links open in your default browser app instead of ChatGPT's in-app browser tab.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.2026.328"
+          ]
+        },
+        {
+          "name": "Remove telemetry (ChatGPT)",
+          "description": "Stops crash reports, usage tracking and app events going to Sentry, Datadog, Segment and OpenAI. Chats and sign-in are not affected.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.2026.328"
+          ]
+        },
+        {
+          "name": "Temporary chats by default (ChatGPT)",
+          "description": "Every new chat starts as a temporary chat: not saved to history, not used for training.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.2026.328"
+          ]
+        }
+      ],
+      "developer": "OpenAI"
+    },
+    {
       "app_name": "Splitwise",
       "package": "com.splitwise.splitwisemobile",
       "patches": [
         {
           "name": "AMOLED black (Splitwise)",
-          "description": "Real black instead of dark grey in Splitwise's dark mode: backgrounds, screens, bottom sheets, the status and navigation bars and the group charts. Cards stay a shade lighter so they stand out. AMOLED screens switch black pixels off, which saves battery. Light mode is unchanged. Can be switched off in Loki Patches > Appearance.",
+          "description": "Pure black instead of dark grey in dark mode; cards stay a shade lighter. Switch in Loki Patches > Appearance.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -541,7 +699,7 @@
         },
         {
           "name": "Enable premium features (Splitwise)",
-          "description": "Treats the account as Pro and switches on the paid features: unlimited expense entries, search, charts, spreadsheet export, currency conversion, group totals history and stats, default splits, reminders, balance alerts, trip dates, larger receipt images and itemization.",
+          "description": "Treats the account as Pro: unlimited expenses, search, charts, export, currency conversion, reminders, itemization and the other Pro features.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -550,7 +708,7 @@
         },
         {
           "name": "GmsCore support (Splitwise)",
-          "description": "Routes Google sign-in, Google Drive and Firebase push through MicroG-RE (GmsCore) instead of Google Play services. Signs the push registration with Splitwise's original certificate, so notifications still arrive on a re-signed build, and keeps receipt OCR on real Play services. MicroG-RE has to be installed and signed in to a Google account.",
+          "description": "Google sign-in, Drive and notifications work through MicroG-RE instead of Google Play services. MicroG-RE must be installed and signed in.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -559,7 +717,7 @@
         },
         {
           "name": "Hide Pro ads and upsells",
-          "description": "Removes the full-screen ad after adding an expense, the ad in Activity, the Pro diamond, the Pro account and Pro Duo cards, the Pro Pass prompts, the Pro tour screen, the hiring promo and the rate-the-app prompt.",
+          "description": "Removes Splitwise's ads, the Pro upsells and cards, the Pro tour, the hiring promo and the rate-the-app prompt.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -584,7 +742,7 @@
       "patches": [
         {
           "name": "Enable premium features (Truecaller)",
-          "description": "Makes the premium features the app decides on the device available, the plan read as Gold instead of Free, hides the after-call screen (switch in Loki Patches > Calls) and lets you view profiles and search numbers without the other person being told (switches in Loki Patches > Privacy). Call Assistant and Family Sharing stay off. Who viewed me, who searched for me, caller ID for unknown numbers and fraud insurance show only what Truecaller's servers send to the account.",
+          "description": "Turns on the premium features the app decides on the phone, plus switches to hide the after-call screen and to view profiles and search privately.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -594,7 +752,7 @@
         },
         {
           "name": "GmsCore support (Truecaller)",
-          "description": "Routes Google sign-in, the Google Drive backup of contacts and call logs, and Firebase push through MicroG-RE (GmsCore) instead of Google Play services. Signs the FCM registration with Truecaller's original certificate, so notifications still arrive on a re-signed build. MicroG-RE has to be installed and signed in to a Google account.",
+          "description": "Google sign-in, Drive backup and notifications work through MicroG-RE instead of Google Play services. MicroG-RE must be installed and signed in.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -604,7 +762,7 @@
         },
         {
           "name": "Hide ads (Truecaller)",
-          "description": "Removes Truecaller's ads: in the call history, the after-call screen, search results and the rest of the app. Works on its own, with or without premium.",
+          "description": "Removes ads from the call history, the after-call screen, search results and the rest of the app.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -621,7 +779,7 @@
       "patches": [
         {
           "name": "Remove 1DM+ promotions",
-          "description": "Removes the app's own upsell: the \"Install 1DM+\" banner at the bottom, the \"Install Shoppers Search\" button on the empty download list and the offer strip under the tabs.",
+          "description": "Removes the Install 1DM+ banner, the Install Shoppers Search button and the offer strip under the tabs.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -667,10 +825,10 @@
     }
   ],
   "patches_name": "Loki Patches",
-  "fingerprint": "93c63790bcea15f04015d0e71fafb29524d2cfeb5a7da795a59823a16114b7fd",
-  "release_notes": "## 3.6.1 (2026-11-27)\n\n### Fixes\n- **IMO HD:** Hide emoji suggestions now also hides the emoji row on phones where it still showed, such as Samsung foldables.\n\n**62 patches for 11 apps.** Full list in the [README](https://github.com/lokesh-sparrow/loki-patches#apps).",
-  "release_tag": "v3.6.1",
-  "release_date": "2026-11-27T18:42:45Z",
+  "fingerprint": "174a2e801f8d4a752e015599c064b0ab46186c2385a48e7f3bc806c9969fff9f",
+  "release_notes": "## 3.7.0 (2026-11-30)\n\n### New Features\n- **ChatGPT:** ChatGPT joins the bundle - Hide ads, Hide upgrade prompts, Hide follow-up suggestions, Export chats as Markdown, Copy answers as plain text, Open links in your browser, Temporary chats by default, Remove telemetry and GmsCore support.\n- **Gboard:** Gboard joins the bundle - Pixel features (grammar check, Scan Text, Writing Tools, Rambler voice typing), Pixel look, Clipboard history (up to 500 clips, copied passwords deleted after 1 hour), Incognito, Rambler auto-stop, Signature check and Install next to the original.\n\n### Fixes\n- **LinkedIn:** Material You no longer stops patching on LinkedIn builds without its spacer views.\n- **LinkedIn:** Disable screenshot share sheet works again on LinkedIn 4.1.1276.\n- Change package name is only shown as applied when you chose it, not when Gboard's or Google Photos' Install next to the original renamed the app.\n\n### Improvements\n- LinkedIn, ChatGPT, IMO HD and Gboard patches are grouped under headings in Morphe Manager, other apps show a plain list, and every patch description is shorter.\n\n**78 patches for 13 apps.** Full list in the [README](https://github.com/lokesh-sparrow/loki-patches#apps).",
+  "release_tag": "v3.7.0",
+  "release_date": "2026-11-30T21:24:59Z",
   "isPreRelease": false,
   "stars": 3,
   "avatarUrl": "https://avatars.githubusercontent.com/u/144280457?v=4&s=128",

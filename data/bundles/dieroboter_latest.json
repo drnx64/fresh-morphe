@@ -2,9 +2,9 @@
   "bundle": "dieroboter",
   "channel": "latest",
   "repo_url": "https://github.com/dieroboter/morphe-patches",
-  "created_at": "2026-11-04T19:20:39",
-  "version": "1.5.6",
-  "description": "## [1.5.6](https://github.com/dieroboter/morphe-patches/compare/v1.5.5...v1.5.6) (2026-11-04)\n\n### Updated App Support\n\n* File Manager 3.8.5 support, drop 3.8.3 ([d9f5125](https://github.com/dieroboter/morphe-patches/commit/d9f5125fe3070c294b951189b85db90ec4e1ac10))",
+  "created_at": "2026-12-01T00:25:48",
+  "version": "1.6.0",
+  "description": "## [1.6.0](https://github.com/dieroboter/morphe-patches/compare/v1.5.6...v1.6.0) (2026-11-30)\n\n### New Features\n\n* add 120 Hz rendering patch for Flappy Bird ([7614a43](https://github.com/dieroboter/morphe-patches/commit/7614a434200ae5699faec4d5b01d0824e7d12e8c))\n* add controller and keyboard support patch for Flappy Bird ([c5e0d40](https://github.com/dieroboter/morphe-patches/commit/c5e0d40b0f8b954c930ee9f9645cb803247bf0fb))\n* add modern audio behavior patch for Flappy Bird ([b00dae7](https://github.com/dieroboter/morphe-patches/commit/b00dae702f89ab63203dbf8ee2920c3cf234ebfc))\n* add desktop windowing patch for Flappy Bird ([5657c88](https://github.com/dieroboter/morphe-patches/commit/5657c8810cc3ddf8bf2bb1b79117f769853d86e4))\n* add Mark as game patch for Flappy Bird ([f3b0d68](https://github.com/dieroboter/morphe-patches/commit/f3b0d687b7cd5349e6c2ef561e2fb24c15ab6fec))\n\n### Bug Fixes\n\n* play Flappy Bird sound effects in silent and vibrate mode ([493820a](https://github.com/dieroboter/morphe-patches/commit/493820ac6f4ab252f07f8a47afaed4ce6127bb54))",
   "apps": [
     {
       "app_name": "File Manager",
@@ -133,6 +133,15 @@
       "package": "com.dotgears.flappybird",
       "patches": [
         {
+          "name": "120 Hz rendering",
+          "description": "Draws at the display's refresh rate (up to 120 Hz) while the game logic keeps running at its original fixed 60 steps per second of real time, so gameplay is identical at 60, 90 or 120 Hz. Bird, pipes and ground are drawn at an exact prediction of their next logic step (no added input delay); menus, the score panel and fades continue their motion between steps.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.3"
+          ]
+        },
+        {
           "name": "Adapt to modern displays",
           "description": "Adapts the game world to the display: the world height is computed at startup from the screen size, and the scene, pipe and texture geometry follows it, so the game adapts to any screen from 4:3 up through tall phones without bars. On screens shorter than the original 16:9 the background is anchored to the ground, so its skyline and bushes stay sitting on the ground instead of sinking behind it. Also adds display-cutout and immersive window handling and moves the per-frame texture setup to a one-time init call.",
           "use": true,
@@ -142,8 +151,44 @@
           ]
         },
         {
+          "name": "Controller and keyboard support",
+          "description": "Gamepad A, X and Start, keyboard Space and Enter, and D-pad centre and up act as a tap: they press Play on the menus and flap during play.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.3"
+          ]
+        },
+        {
           "name": "Convert to 64-bit",
           "description": "Removes the bundled 32-bit native libraries (libandengine.so for armeabi, armeabi-v7a and x86). The engine's native loading is exception-guarded in the stock code and falls back to its Java implementation, so the game becomes ABI-neutral and installs on 64-bit-only devices.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.3"
+          ]
+        },
+        {
+          "name": "Desktop windowing",
+          "description": "Makes the game resizable in desktop windows, split screen and freeform windows without restarting the current round. The game keeps its aspect ratio inside the window.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.3"
+          ]
+        },
+        {
+          "name": "Mark as game",
+          "description": "Declares the app as a game, so Android lists it with games and can apply its game settings (Game Mode, Game Dashboard).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.3"
+          ]
+        },
+        {
+          "name": "Modern audio behavior",
+          "description": "Tags the sound effects as game audio and plays them at 40% while another app is playing media.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -467,10 +512,10 @@
     }
   ],
   "patches_name": "dieroboter Patches",
-  "fingerprint": "46dd058cc5134dd1604247262220079cb043162e37ec3a1f08ac216093f8e647",
-  "release_notes": "## [1.5.6](https://github.com/dieroboter/morphe-patches/compare/v1.5.5...v1.5.6) (2026-11-04)\n\n### Updated App Support\n\n* File Manager 3.8.5 support, drop 3.8.3 ([d9f5125](https://github.com/dieroboter/morphe-patches/commit/d9f5125fe3070c294b951189b85db90ec4e1ac10))\n",
-  "release_tag": "v1.5.6",
-  "release_date": "2026-11-04T19:21:30Z",
+  "fingerprint": "a3d12c7a47b11ed13da52bb972dd93bc8f501a066c9d8139461ff9c3f9f38724",
+  "release_notes": "## [1.6.0](https://github.com/dieroboter/morphe-patches/compare/v1.5.6...v1.6.0) (2026-11-30)\r\n\r\n### New Features\r\n\r\n* add 120 Hz rendering patch for Flappy Bird ([7614a43](https://github.com/dieroboter/morphe-patches/commit/7614a434200ae5699faec4d5b01d0824e7d12e8c))\r\n* add controller and keyboard support patch for Flappy Bird ([c5e0d40](https://github.com/dieroboter/morphe-patches/commit/c5e0d40b0f8b954c930ee9f9645cb803247bf0fb))\r\n* add modern audio behavior patch for Flappy Bird ([b00dae7](https://github.com/dieroboter/morphe-patches/commit/b00dae702f89ab63203dbf8ee2920c3cf234ebfc))\r\n* add desktop windowing patch for Flappy Bird ([5657c88](https://github.com/dieroboter/morphe-patches/commit/5657c8810cc3ddf8bf2bb1b79117f769853d86e4))\r\n* add Mark as game patch for Flappy Bird ([f3b0d68](https://github.com/dieroboter/morphe-patches/commit/f3b0d687b7cd5349e6c2ef561e2fb24c15ab6fec))\r\n\r\n### Bug Fixes\r\n\r\n* play Flappy Bird sound effects in silent and vibrate mode ([493820a](https://github.com/dieroboter/morphe-patches/commit/493820ac6f4ab252f07f8a47afaed4ce6127bb54))\r\n",
+  "release_tag": "v1.6.0",
+  "release_date": "2026-12-01T00:14:54Z",
   "isPreRelease": false,
   "stars": 12,
   "avatarUrl": "https://avatars.githubusercontent.com/u/87614015?v=4&s=128",
