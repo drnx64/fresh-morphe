@@ -2,9 +2,9 @@
   "bundle": "load-morphe",
   "channel": "latest",
   "repo_url": "https://github.com/dballagi/load-morphe-patches",
-  "created_at": "2026-11-30T17:36:43",
-  "version": "1.1.0",
-  "description": "BBC News and Evie Launcher patches.\n\n- Dark live reporting: Makes BBC live-reporting webpages follow the app's light or dark theme.\n- Hide subscription prompts: Hides Piano subscription popups without changing your subscription status.\n- Remove ads: Removes BBC display ads and their layout containers, and disables client-side media ad tags.\n- Fix icon search: Fixes icon matching and adds grouped search across all installed icon packs.\n- Folder icon colour: Adds folder-background colour, opacity and independent size controls with closed- and open-folder previews.\n- Menu themes: Adds Material 3-inspired System, Light, and Dark menus with wallpaper colours on Android 12+.\n- Per-app icon size: Adds an icon-size slider with preview and reset to App options, without resizing labels or touch targets.\n- Transparent system bars: Keeps Evie's launcher system bars transparent and removes display-cutout letterboxing.\n- Local backup and restore: Replaces retired Google Drive backup with ZIP export/import through Android's file picker. Requires Android 11+.\n- 64-bit compatibility: Adds matching official 64-bit native libraries and fixes obsolete permission and image-cache references.\n- Optimize resources: Losslessly recompresses PNG images and removes Android-version resource variants superseded on Android 8+. Keeps all architectures, languages and screen densities.\n- Minimal launcher: Removes optional permissions and their contacts, badges, wallpaper picker, lock and import features. Keeps core launching, uninstall and local customization. Requires Android 11+.\n- Offline mode: Removes Evie's network permission, telemetry, crash reporting, push and ads; keeps local launching and ZIP backups. Requires Android 11+.\n- Optional permissions: Removes blanket permission requests and unused permissions, makes location opt-in, and adds system-settings shortcuts.",
+  "created_at": "2026-12-02T17:32:38",
+  "version": "1.2.0",
+  "description": "BBC News and Evie Launcher patches.\n\n- Dark live reporting: Makes BBC News and Sport live webpages follow the app theme, including while loading.\n- Hide subscription prompts: Hides native Piano subscription prompts and live-page purchase overlays without changing your subscription status.\n- Remove ads: Removes BBC display ads and their layout containers, and disables client-side media ad tags.\n- Disable video autoplay: Requires tapping Play for article videos and prevents automatic next-video playback.\n- Block WebView tracking: Blocks known analytics endpoints before BBC News/Sport WebView subresource requests are sent. Preserves main-frame navigation and other hosts.\n- Disable advertising SDK initialization: Skips Prebid and Google Mobile Ads startup and removes the Mobile Ads startup provider. Pair with Remove ads to suppress ad requests.\n- Disable usage analytics: Disables Echo/ATI, Comscore, Chartbeat, Firebase Analytics/Crashlytics, Airship analytics, Permutive profiling and Optimizely events while retaining playback, sign-in, push and feature configuration.\n- Fix icon search: Fixes icon matching and adds grouped search across all installed icon packs.\n- Folder icon colour: Adds folder-background colour, opacity and independent size controls with closed- and open-folder previews.\n- Menu themes: Adds Material 3-inspired System, Light, and Dark menus with wallpaper colours on Android 12+.\n- Per-app icon size: Adds an icon-size slider with preview and reset to App options, without resizing labels or touch targets.\n- Transparent system bars: Keeps Evie's launcher system bars transparent and removes display-cutout letterboxing.\n- Local backup and restore: Replaces retired Google Drive backup with ZIP export/import through Android's file picker. Requires Android 11+.\n- 64-bit compatibility: Adds matching official 64-bit native libraries and fixes obsolete permission and image-cache references.\n- Optimize resources: Losslessly recompresses PNG images and removes Android-version resource variants superseded on Android 8+. Keeps all architectures, languages and screen densities.\n- Minimal launcher: Removes optional permissions and their contacts, badges, wallpaper picker, lock and import features. Keeps core launching, uninstall and local customization. Requires Android 11+.\n- Offline mode: Removes Evie's network permission, telemetry, crash reporting, push and ads; keeps local launching and ZIP backups. Requires Android 11+.\n- Optional permissions: Removes blanket permission requests and unused permissions, makes location opt-in, and adds system-settings shortcuts.",
   "apps": [
     {
       "app_name": "BBC: World News & Stories",
@@ -12,7 +12,7 @@
       "patches": [
         {
           "name": "Dark live reporting",
-          "description": "Makes BBC live-reporting webpages follow the app's light or dark theme.",
+          "description": "Makes BBC News and Sport live webpages follow the app theme, including while loading.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -21,7 +21,7 @@
         },
         {
           "name": "Hide subscription prompts",
-          "description": "Hides Piano subscription popups without changing your subscription status.",
+          "description": "Hides native Piano subscription prompts and live-page purchase overlays without changing your subscription status.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -31,6 +31,42 @@
         {
           "name": "Remove ads",
           "description": "Removes BBC display ads and their layout containers, and disables client-side media ad tags.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2026.10.0"
+          ]
+        },
+        {
+          "name": "Disable video autoplay",
+          "description": "Requires tapping Play for article videos and prevents automatic next-video playback.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2026.10.0"
+          ]
+        },
+        {
+          "name": "Block WebView tracking",
+          "description": "Blocks known analytics endpoints before BBC News/Sport WebView subresource requests are sent. Preserves main-frame navigation and other hosts.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2026.10.0"
+          ]
+        },
+        {
+          "name": "Disable advertising SDK initialization",
+          "description": "Skips Prebid and Google Mobile Ads startup and removes the Mobile Ads startup provider. Pair with Remove ads to suppress ad requests.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2026.10.0"
+          ]
+        },
+        {
+          "name": "Disable usage analytics",
+          "description": "Disables Echo/ATI, Comscore, Chartbeat, Firebase Analytics/Crashlytics, Airship analytics, Permutive profiling and Optimizely events while retaining playback, sign-in, push and feature configuration.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -148,10 +184,10 @@
     }
   ],
   "patches_name": "dballagi",
-  "fingerprint": "b04e160fc9fcdfd40fcab180a400cc36b80dcf597a76665d1e2a458697f9f4ff",
-  "release_notes": "## What's new\n\n### Evie Launcher\n- **New optional Optimize resources patch:** losslessly recompresses PNG images and removes Android-version resource variants superseded on supported devices. Retains supported architectures, languages and screen densities. Local comparisons measured a 62,848-byte APK reduction; results can vary with packaging. This does not change Morphe's final ZIP compression settings.\n- **Safer local backups:** enforces preference-file size, nesting and token budgets before constructing the restore JSON object tree, and applies the same limits on export. Rejects malformed UTF-8 and unsupported JSON syntax before replacing live launcher data.\n- **Offline cleanup:** disables retired feed, internal browser and video components. External browser searches remain available.\n- **Compatibility cleanup:** removes the obsolete exported Recents activity declaration whose implementation is absent from the original APK.\n- Handles Optimize resources running after Offline mode has removed promotional images.\n\n### Manager source\n- Includes the custom Load Patches source icon added since v1.0.1.\n- Retains v1.0.1's Manager-compatible release timestamp format.\n\nBBC News patches are unchanged. These are targeted hardening improvements, not a claim that a remotely exploitable vulnerability was demonstrated or that every legacy dependency has been modernized.\n\n## Compatibility and installation\n- Evie Launcher **2.14.8**; BBC News **2026.10.0**. Original supported APK/APKM files are required.\n- Evie patches require **Android 8+**; Local backup and restore, Offline mode and Minimal launcher require **Android 11+**.\n- All patches, including Optimize resources, are off by default. Refresh the source in Morphe Manager, select the desired patches, and patch the original app again.\n- Keep your existing signing key to update in place. Back up app data first; uninstalling Evie can erase its layout and settings.\n\n## Validation and downloads\n- Local validation: **26 JVM tests, 4 JavaScript checks and 29 offline publication scenarios passed**. Resource comparisons verified retained file-resource IDs, names, configurations and paths, unchanged decoded PNG data/metadata, and byte-identical DEX/native-library payloads between optimized and equivalent non-optimized outputs. The all-patches build was also installed and launched on a phone without clearing app data.\n- Download **patches-1.1.0.mpp**, or refresh the remote source in Morphe Manager. **SHA256SUMS** covers the bundle and both metadata files. No patched APKs are distributed.\n\n**Full changes:** https://github.com/dballagi/load-morphe-patches/compare/v1.0.1...v1.1.0",
-  "release_tag": "v1.1.0",
-  "release_date": "2026-11-30T17:37:29Z",
+  "fingerprint": "a5e8e2f52decaf1648a823291377a537bfc203914201b8a92cfa31246e2c685b",
+  "release_notes": "## BBC privacy, playback and live-page improvements\n\n### New optional patches\n- **Disable video autoplay** — Require tapping Play for article videos and prevent automatic next-video playback. Audio is unchanged.\n- **Disable usage analytics** — Disable BBC analytics, crash reporting, audience profiling and event reporting while retaining playback, push and feature configuration.\n- **Disable advertising SDK initialization** — Skip Prebid and Google Mobile Ads startup. Pair with **Remove ads**.\n- **Block WebView tracking** — Block known tracking endpoints in embedded BBC News and Sport pages without blocking content, account or media hosts.\n\n### Fixes\n- Restore video rendering when ad removal is enabled.\n- Hide purchase overlays on live-reporting pages without changing subscription status or account checks.\n- Extend live-page theming to BBC Sport and improve dark-mode loading surfaces.\n\n### Branding\n- Rename the bundle to **Load patches**.\n- Introduce a centered grayscale **L** icon.",
+  "release_tag": "v1.2.0",
+  "release_date": "2026-12-02T17:43:21Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/111386682?v=4&s=128",

@@ -2,9 +2,9 @@
   "bundle": "jonnyvr1",
   "channel": "latest",
   "repo_url": "https://github.com/JonnyVR1/morph-patches",
-  "created_at": "2026-11-28T21:00:00",
-  "version": "0.0.1-dev2",
-  "description": "## Tantan 7.5.6.1 — Town Tales + 2-line promo fixes\n\n- **Fixed Town Tales swipe card:** `casualGameManager` resolver anchored on `/intl-live-casualGameMenu` string which moved to shared dispatcher `c03` (case 25) in 7.5.6.1. Added pre-gate resolver using relational shape (CasualGameButton field + static (Z)V method) to find `Ll/p63;`. DEX-verified: `p63.a(Z)V` returns void at [0].\n- **Fixed 2-line promos (\"99+ people liked you\", \"2 are online\"):** Updated see-anim bubble class from `Ll/upf0;` to `Ll/bcj;` (method `B()I` → `o()I`), removed dead `Ll/g350;` patch (class doesn't exist), relaxed `friendsOnlinePopupClassFingerprint` to single string anchor. DEX-verified: `bcj.o()I` returns 0 at [0].\n- **kbf case-28 guard** (likers-float banner) confirmed intact.\n- All 16 patches apply to 7.5.6.1 (2756110).\n\nUpdated: 2026-11-28T21:00:00",
+  "created_at": "2026-12-04T00:55:00",
+  "version": "0.0.1-dev6",
+  "description": "## Tantan 7.5.7 (2757010) — all patchsets migrated; sole supported version\n\n- **0.0.1-dev6 — 7.5.7 migration (re-anchored + DEX-verified):** every patchset ported from 7.5.6.1 to 7.5.7. Systemic renames absorbed via named constants (Rx type Ll/vpf->Ll/zqf; LikersTriggerBy enum back to its stable DEX name). Previously hardcoded obfuscated blocks re-anchored relationally (never by reused descriptor): Town Tales swipe card `Ll/ibn;->b` (register-hardened GONE kill), see-anim bubble `Ll/gdj;->o` (MagicBubble.SEE_ANIM anchor, duration->0), fake-match page `Ll/wad;` (private setup helper voided, lambda dispatcher untouched), NewMeet 99+ badge `Ll/dze;` (7.5.7 R.id), see-entry card `Ll/x0a;` (Pair(int,int,User) anchor, getters->empty), Dynamite loader `Ll/u15;` (Maps load fixed), pop-queue `Ll/cpg;`, growth-push `Ll/e22;`, matched-float `Ll/fb0;`, home coordinator `Ll/hef;`, match poster `Ll/qr6;`, match anim `Ll/jm2;`, official-advert `Ll/lrf;`, decor-banner float `Ll/eu0;`, liked-you/online pill sink `Ll/sbf;->f0` — all confirmed in the patched DEX. Retired as redundant/unsafe: kbf case-28 guard, ddf see-anim builders, zx6 subtitle kill (data-level drop already covers it). 16/16 patches apply, 643 changed classes, zero anchor drift.\n- **0.0.1-dev5 — server-driven promo audit (subagent sweep, DEX-verified):** four more campaign surfaces killed. (1) **See-purchase-guide dialog** on the swipe deck (OMS \"p_no_match_see_purchase_guide_view\", rcf dispatcher case-1 guard — previously a known pending item, case-entry detection now fixed). (2) **official_advert banner** — server \"advert_ok_\" campaign render `Ll/hqf;->b(Act,ViewGroup)` voided. (3) **Home decor-banner float family** — every promo banner (server-posted via cu0) converges on one render sink `Ll/cu0;->e(tt0)`, now voided: covers g50/gaf/mc4/tw3/CoreBusinessServiceIml posters at once, present and future. (4) **Pop-queue bypass kill** — 11 direct enqueue callers bypassed the dev4 zng void; the entire sgj/MagicBubble family now also dies at its single display gate `Ll/zng;->m(sgj,Z)` (returns false = did not show, queue drains cleanly). Audited and deliberately left alone: deck-insert cards (shared merge with real users — swipe-break risk), boost-peak flags (no UI; PremiumUnlock covers boost UI), showAsDropDown menus/tooltips (functional), push/OMS/FigureMessage render sites (already dead from earlier releases).\n- **0.0.1-dev4 — ALL floating promo popups blocked:** a DEX-wide inventory of every PopupWindow.showAtLocation call site (37) produced a generic FloatingPopupBlocker: the sgj/MagicBubble pop-queue funnel `Ll/zng;->n/o` voided (entire bubble family — see-anim, recall, inner-push, quick-chat, VIP tips, match-send), the server growth-push campaign renderer (c22 case 1 — the two-line \"X people liked you / X online now\" pop you saw), the matched-text float (db0 case 11), the open-app \"person like you\" float (ddf.d0), the match-notification poster (nr6.f), the online-match animation (hm2), plus a sweep voiding dedicated float runners. AppCompat submenus, keyboard/IME popups, live pushers, match celebration and click tooltips are untouched by construction. All sites anchored by stable strings, framework descriptors or parameter-type shapes — no obfuscated names. DEX-verified; shipped build byte-identical patch code to the DEX-verified patch run.\n- **Two-line see_tips pill (\"X people liked you\" / \"X people are online\") blocked generically:** the ONLY code that flips the pill VISIBLE is `Ll/naf;->g0(CharSequence,String,Figure,String,D,ul)V` — now `return-void` (pill defaults to gone in `new_main.xml`). Two streams reach it: the kbf(28)-guarded bcj feed (ddf:3596) AND a filterless `yk9(25)` raw `CoreLikers.Q()` bypass (ddf:3541 → `ddf.L0` count gate with NO trigger check → `ddf.V` → `wdf.f0`) — which is why the previous case-28 guard alone left the pill showing. Line 2 text is server-driven (`FigureMessage.template`), so only the sink-level kill covers any server campaign. Classes resolved RELATIONALLY (update-resilient, no obfuscated names in anchors): `Ll/wdf;` = the only class declaring BOTH `ProfileCardStackOpt` and `HomeViewUSLayout` typed fields → its unique `f0(String,String,String,I,I,Figure,D,*)V` → its sole Figure-taking void callee = the pill sink. Cardinality checks at every hop. DEX-verified.\n- **Swipe-home affiliate banner killed:** `Ll/xh9;->b(FrameLayout,F,F)V` (the ONLY method adding `IntlDiscountEntryBannerView` to the home slot `wdf.g`) is now `return-void`. The slot stays VISIBLE but childless → wrap_content collapses to 0 height (no gap). `oh3.S` is already forced false by PremiumUnlock, but server-driven campaigns may bypass `e()` — voiding the add-method is the definitive kill. Class resolved by stable constructor-call anchor `IntlDiscountEntryBannerView;.<init>` + `(FrameLayout,F,F)V` shape (cardinality 1). DEX-verified.\n- **Fixed promo rows AND the blank-row gap (generic, name-agnostic):** promo names (\"cindy lee\", \"smile\", ...) are server-supplied usernames — never matched. The Messages display filter in `t03.r` now DROPS any row whose `id` starts with `fake_conversation` (the app's own universal fake-cell id convention — covers greeting/oof/blindbox/surprise-gift/profile/live-activities/marriage/instant-chat cells, present and future) or whose `convType` is `intlSeeChatRequest` / `fakeReceiveLikeGuideSVip` / `fakeIntlReceiveLikeGuideSVip` / `local_instant_chat_guide`. Data-level drop removes the row entirely. Real one-sided chats (`fake_one_side*`) and normal matches untouched. DEX-verified.\n- **Fixed \"smile / instant chat guide\" promo:** creator lambda `Ll/y93;` `call()V` case guard suppresses `local_instant_chat_guide` creation at source. DEX-verified.\n- **Town Tales swipe-deck card suppressed:** `IntlVipCard` churn-back promo hidden via bind-method kill; class resolved by stable string fingerprint `\"e_intl_vip_churnback\"` (cardinality 1). DEX-verified.\n- Previous fixes retained (7.5.6.1 generation; re-anchored for 7.5.7 where the names were reused — see the dev6 bullet).\n- All 16 patches apply to 7.5.7 (2757010) — the sole supported version.\n\nUpdated: 2026-12-04T00:55:00",
   "apps": [
     {
       "app_name": "tantan - Global Dating App",
@@ -16,7 +16,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -25,7 +25,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -34,7 +34,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -43,7 +43,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -52,7 +52,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -61,7 +61,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -70,7 +70,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -79,7 +79,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -88,7 +88,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -97,7 +97,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -106,7 +106,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -115,7 +115,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -124,7 +124,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -133,7 +133,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -142,7 +142,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         },
         {
@@ -151,7 +151,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.5.6.1"
+            "7.5.7"
           ]
         }
       ],
@@ -159,10 +159,10 @@
     }
   ],
   "patches_name": "Morph Patches",
-  "fingerprint": "03cf2d6881a404113c3d9b4b97d0436bd015b23e4af1d60b715640f8f8647e26",
-  "release_notes": "## Tantan 7.5.6.1 — Performance optimizations\n\n**Performance improvements (this wave):**\n- **Conversation list filter**: Rewrote `CONVERSATION_PROMO_FILTER` as single-pass with lazy ArrayList allocation. Eliminates redundant `List.size()` calls in loop, redundant `List.get()` calls (2× → 1× per item), and redundant string comparisons. ~40-50% less overhead when filtering is active.\n- **Messaging refresh intervals**: `conversationRefreshObsInterval` 5s→30s, `conversationListRefreshInterval` 10s→60s. Reduces main-thread jank, battery drain, and network usage from overly aggressive polling.\n- **UnifiedClassResolver**: Collection reuse (7 mutable sets moved to instance fields, cleared each iteration — eliminates ~350,000 HashSet allocations). Pre-gate checks (mixed-content, location, voiceRecord, typing, etc.) now run before the anchor gate so anchorless classes are still resolved.\n- **Swipe deck filter**: Confirmed already optimal (O(1) per card via `uu3` case-0 surgery, no allocation).\n\n**Retained from previous waves:**\n- Popup suppression via relational anchoring (c9f/ej7/z6l — Gotcha #17 compliant)\n- Maps empty-screen fix (Dynamite/Chimera package-literal rewrite in `Ll/s15;`)\n\nAll 16 patches apply to 7.5.6.1 (2756110). PatchVerificationTest passes.\n\nUpdated: 2026-11-28T15:25Z",
-  "release_tag": "v0.0.1-dev2",
-  "release_date": "2026-11-11T04:09:08Z",
+  "fingerprint": "372a219b959194354a309bdd9db02abd135a327d6a34f2732b31279a0e2605d0",
+  "release_notes": "All 16 patchsets migrated to Tantan intl 7.5.7 (2757010) - now the sole supported version. Systemic renames absorbed via named constants; previously hardcoded obfuscated blocks re-anchored relationally (Town Tales ibn, see-anim gdj, fake-match wad, NewMeet dze, see-entry x0a, pop-queue cpg, floats e22/fb0/hef/qr6/jm2, advert lrf, banner eu0, pill sink sbf.f0, Dynamite u15). Register-hardened Town Tales kill. Retired 4 unsafe/redundant blocks. 643 changed classes, zero anchor drift, every kill DEX-verified. Update Morph to dev6 to force re-patch.",
+  "release_tag": "v0.0.1-dev6",
+  "release_date": "2026-12-04T09:52:54Z",
   "isPreRelease": true,
   "stars": 6,
   "avatarUrl": "https://avatars.githubusercontent.com/u/949967?v=4&s=128",

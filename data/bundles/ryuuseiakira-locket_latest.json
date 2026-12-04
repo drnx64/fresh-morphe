@@ -2,9 +2,9 @@
   "bundle": "ryuuseiakira-locket",
   "channel": "latest",
   "repo_url": "https://github.com/RyuuseiAkira/locket-patches",
-  "created_at": "2026-11-27T15:57:19",
-  "version": "1.0.0",
-  "description": "## 1.0.0 (2026-11-27)\n\n### ✨ New Features\n\n* Add ad removal, update bypass, telemetry blocking, prompt hiding, and watermark removal patches ([028b9c3](https://github.com/RyuuseiAkira/locket-patches/commit/028b9c30f26b47ce8a585afe52be8de8120e00e0))\n* Add Unlock Gold patch for Locket Widget ([7ea8486](https://github.com/RyuuseiAkira/locket-patches/commit/7ea8486e8481864c26d126158bcf9c919bebed49))\n* Add zoom gesture smoothness and telephoto zoom toggle patches ([b1ec15e](https://github.com/RyuuseiAkira/locket-patches/commit/b1ec15e027d5e55402eb59bf6c9af9f73e74287b))\n\n### 🐛 Bug Fixes\n\n* Add mavenCentral to plugin repositories and enable Gradle cache ([2d0841b](https://github.com/RyuuseiAkira/locket-patches/commit/2d0841b52ab91ad563c1efcbfec5df9d360a40e5))\n* Align morphe-patches-library 2.3.1 and guava dependency ([92ca3a6](https://github.com/RyuuseiAkira/locket-patches/commit/92ca3a699fac87ba41a86ee50a6ac4219d44c687))\n* Remove camera patches and harden HBC instruction scanning ([26e4457](https://github.com/RyuuseiAkira/locket-patches/commit/26e44573bf8d1c30085af195a2f3270394600d86))\n* Reserve outgoing Hermes call frame slots across camera patches ([fba4c49](https://github.com/RyuuseiAkira/locket-patches/commit/fba4c4916e2d9b4b02cf97f78c28018fe625c687))\n* Resolve relocated functions when scanning HBC batches ([c28bd9e](https://github.com/RyuuseiAkira/locket-patches/commit/c28bd9e847a7d37ae2ad490e136d472068409513))",
+  "created_at": "2026-12-04T11:21:01",
+  "version": "1.2.0",
+  "description": "## [1.2.0](https://github.com/RyuuseiAkira/locket-patches/compare/v1.1.1...v1.2.0) (2026-12-04)\n\n### ✨ New Features\n\n* Add 7 new Locket patches (HQ media, overlays, save moments, captions, unmirror, chat ghost, screenshot privacy) ([44b9a08](https://github.com/RyuuseiAkira/locket-patches/commit/44b9a08f9362f1b494c27d22d352b1d603b7db83))\n* Add in-app Settings menu, faster camera shutter, and History reactions fix ([c87f025](https://github.com/RyuuseiAkira/locket-patches/commit/c87f0253c78f52f2f05f132db5d9f74543f790e4))\n* Add Locket Gold ring & cosmetic/UX patches, Locket-native Settings UI, and toggleability docs ([4c770fc](https://github.com/RyuuseiAkira/locket-patches/commit/4c770fcf1140fa44aaf1051632054b78c41971d7))\n* add persistent diagnostic logging, crash recorder, and Export log in Settings ([c2b6400](https://github.com/RyuuseiAkira/locket-patches/commit/c2b640030127a4dd5b5f3ef979261180baa7ae47))\n* Add Unsend & delete patch (Group Chat, >24h DM, History) and update docs for all 23 patches ([2480c16](https://github.com/RyuuseiAkira/locket-patches/commit/2480c16ad0a649eb3647c68c97bfa51acddec39b))\n* Modularize Hermes engine, single-pass bundle pipeline, declarative feature registry, cached JS guards, and async logger ([a778d12](https://github.com/RyuuseiAkira/locket-patches/commit/a778d1231d94ad2bd192ba32f6989be54cc60cb4))\n* polish Settings UI, add patch categories & options, fix runtime toggle gaps ([a62cbbe](https://github.com/RyuuseiAkira/locket-patches/commit/a62cbbe71aa1cb683e50f60f9971c3c2801e80ad))\n* Scope Gold heart badge to self, enable all patches by default, default badge/ghost/haptics OFF in settings ([8c861eb](https://github.com/RyuuseiAkira/locket-patches/commit/8c861eb2a5d105053eb2bf4aed52db98a15b1471))\n\n### 🐛 Bug Fixes\n\n* Harden Hermes assembler/relocator/validator, optimize string spans, and fix Android logger & delete icon ([e3a83e6](https://github.com/RyuuseiAkira/locket-patches/commit/e3a83e6c523604ca094c7b5546422f2b3b230910))\n* **high-quality-media:** Add configurable upload quality (default 92%) so 2160px uploads stay within storage limits ([42bbee3](https://github.com/RyuuseiAkira/locket-patches/commit/42bbee376cdabb11f42156be1af7ef5998ec0146))\n* reserve 8 Call2 outgoing StackFrameLayout slots in GuardWithRNFBConfig ([4fcddeb](https://github.com/RyuuseiAkira/locket-patches/commit/4fcddeba79708555327e05f5a468bb232dcd6aa3))\n* resolve RNFBConfigModule via Bridgeless __turboModuleProxy and preserve stack-top frameSize ([0c509fa](https://github.com/RyuuseiAkira/locket-patches/commit/0c509fa476bc68086625cb746a7701c6aff31f24))\n* **test:** Handle nullable Patch.description in FasterCameraShutterPatchTest ([2a7ceda](https://github.com/RyuuseiAkira/locket-patches/commit/2a7ceda92db43e5ae243056d5cd2793e247d3db0))\n* use GetByVal for non-identifier config keys and call getConstants() first on JavaInteropTurboModule ([6b00327](https://github.com/RyuuseiAkira/locket-patches/commit/6b00327804ddfdf37eb0fc9bc82a83bcea2a51be))",
   "apps": [
     {
       "app_name": "Locket Widget",
@@ -12,55 +12,271 @@
       "patches": [
         {
           "name": "Bypass forced updates",
-          "description": "Prevents forced update dialogs, Google Play in-app update flows, and automatic review prompts.",
+          "description": "Prevents forced update dialogs, Google Play in-app update flows, and automatic review prompts. [Toggle in Settings: Live (native Play update flow)]",
           "use": true,
           "options": [],
           "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Chat ghost mode",
+          "description": "Suppresses read receipts in 1-on-1 DMs and Group Chats while still clearing your local unread badge. [Toggle in Settings: Restart (defaults OFF)]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Default back camera",
+          "description": "Starts the main camera on the back lens instead of the front selfie camera. [Patch-time only]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Disable haptic feedback",
+          "description": "Disables vibration and haptic feedback across camera, tabs, and buttons. [Toggle in Settings: Restart (defaults OFF)]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
             "1.247.1"
           ]
         },
         {
           "name": "Disable tracking and analytics",
-          "description": "Disables AppsFlyer, Amplitude, Sentry tracing, Firebase Analytics logging, and native camera debug telemetry.",
+          "description": "Disables AppsFlyer, Amplitude, Sentry crash/tracing, Firebase Analytics/Performance, and native telemetry. [Toggle in Settings: Live (native dispatchers & Promise hooks; manifest flags stay disabled)]",
           "use": true,
           "options": [],
           "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Faster camera shutter",
+          "description": "Uses fast preview snapshots on Android 14+ (API 34+) instead of full-capture takePhoto. Trades HDR/low-light quality for shutter speed. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Fix reactions in History",
+          "description": "Includes from_memory: true in History reaction requests so reactions register on the server. [Patch-time only]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Frosted background blur",
+          "description": "Enables Locket's frosted glass background blur across navigation bars, reply bars, and sheets. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Ghost mode",
+          "description": "Prevents Locket from marking viewed History moments as seen. [Toggle in Settings: Restart (defaults OFF)]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
             "1.247.1"
           ]
         },
         {
           "name": "Hide upgrade and invite prompts",
-          "description": "Hides Gold subscription banners, feature discovery popups, settings upsells, and rewarded referral prompts.",
-          "use": false,
+          "description": "Hides Gold subscription banners, feature discovery popups, settings upsells, and rewarded referral prompts. [Toggle in Settings: Restart]",
+          "use": true,
           "options": [],
           "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "High-quality media",
+          "description": "Uploads high-quality photos (92% WebP/JPEG, 1440px+), unlocks 1080p extended camera video recording, and loads full-res photos in History. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [
+            {
+              "key": "imageUploadSizePx",
+              "description": "Square upload resolution for captured and gallery Moment photos (1020–2160 px). Note: 2160 px requires <= 92% quality to stay within Locket's storage upload limit."
+            },
+            {
+              "key": "imageUploadQualityPercent",
+              "description": "WebP/JPEG compression quality for Moment uploads (80–100%). 100% at 2160px exceeds Locket's storage file-size limit; 90–92% keeps 4K uploads working cleanly."
+            },
+            {
+              "key": "videoResolutionPx",
+              "description": "Target resolution for in-app camera video recording (720–2160 px)."
+            },
+            {
+              "key": "maxRecordingSeconds",
+              "description": "Maximum camera video recording length in seconds (3–60 s)."
+            }
+          ],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Locket Gold ring & badge",
+          "description": "Shows the client-side Locket Gold avatar ring and self-only Gold heart badge locally. [Toggle in Settings: Restart (badge defaults OFF)]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
             "1.247.1"
           ]
         },
         {
           "name": "Remove ads",
-          "description": "Disables history feed ads, ad reporting, and client-side ad eligibility gates.",
+          "description": "Disables history feed ads, ad reporting, client-side ad eligibility gates, and Nimbus ad SDK startup. [Toggle in Settings: Restart]",
           "use": true,
           "options": [],
           "compatible_versions": [
+            "1.247.3",
             "1.247.1"
           ]
         },
         {
           "name": "Remove share watermarks",
-          "description": "Strips Locket overlay watermarks from shared History and Moment images while preserving normal saving and scaling.",
-          "use": false,
+          "description": "Strips Locket overlay watermarks from shared History and Moment images while preserving normal saving and scaling. [Toggle in Settings: Live]",
+          "use": true,
           "options": [],
           "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Save & share any moment",
+          "description": "Unlocks History sharing on restricted/celebrity accounts, exports raw video Memories as MP4, and removes Rewind watermarks. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Screenshot & recording privacy",
+          "description": "Blocks Android 14+ screenshot detection callbacks, strips FLAG_SECURE restrictions, and disables Sentry UI screenshot capture. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Settings menu",
+          "description": "Adds a Locket-styled 'Locket Patches' bottom sheet inside Locket's Support settings to toggle patches live or on restart, plus a master Pause all patches switch.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Unlimited captions",
+          "description": "Raises the 36-char single-line and 4-line / 200-char multi-line Moment caption limits. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [
+            {
+              "key": "maxLines",
+              "description": "Maximum visible lines for multi-line Moment captions (4–30)."
+            },
+            {
+              "key": "maxMultilineChars",
+              "description": "Maximum character count for multi-line Moment captions (200–5000)."
+            },
+            {
+              "key": "maxSingleLineChars",
+              "description": "Maximum character count for single-line overlay captions (36–1000)."
+            }
+          ],
+          "compatible_versions": [
+            "1.247.3",
             "1.247.1"
           ]
         },
         {
           "name": "Unlock Gold",
-          "description": "Unlocks client-side Locket Gold features by overriding the remote config subscription check.",
+          "description": "Unlocks client-side Locket Gold features, preserves custom Gold app icons/widget frames/camera themes across launches, and unlocks the seasonal Year of the Horse app icon. [Toggle in Settings: Restart]",
           "use": true,
           "options": [],
           "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Unlock all caption overlays",
+          "description": "Unlocks Music, Weather, Location, Review, Streak, and all time-locked decorative camera overlays 24/7. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Unmirror front camera",
+          "description": "Horizontally flips front-camera selfies so preview and uploaded photos match what you see. [Toggle in Settings: Restart (defaults OFF)]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Unsend & delete",
+          "description": "Unlocks Group Chat message unsend, removes the 24-hour DM unsend limit, and enables deleting any History moment. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [
+            {
+              "key": "skipConfirmation",
+              "description": "Unsend messages and delete moments immediately on tap without showing a confirmation dialog."
+            }
+          ],
+          "compatible_versions": [
+            "1.247.3",
+            "1.247.1"
+          ]
+        },
+        {
+          "name": "Upload videos from camera roll",
+          "description": "Allows selecting and uploading videos from the device gallery alongside photos. [Patch-time only; requires Unlock Gold]",
+          "use": true,
+          "options": [
+            {
+              "key": "maxVideoSizeMiB",
+              "description": "Pre-transcode file-size limit for videos picked from the gallery (16–2047 MiB)."
+            }
+          ],
+          "compatible_versions": [
+            "1.247.3",
             "1.247.1"
           ]
         }
@@ -69,11 +285,11 @@
     }
   ],
   "patches_name": "Locket Patches",
-  "fingerprint": "ff77321ad7c77010813647032b4d439900783f77a3c726fa599bbe5a532f8e72",
-  "release_notes": "## 1.0.0 (2026-11-27)\n\n### ✨ New Features\n\n* Add ad removal, update bypass, telemetry blocking, prompt hiding, and watermark removal patches ([028b9c3](https://github.com/RyuuseiAkira/locket-patches/commit/028b9c30f26b47ce8a585afe52be8de8120e00e0))\n* Add Unlock Gold patch for Locket Widget ([7ea8486](https://github.com/RyuuseiAkira/locket-patches/commit/7ea8486e8481864c26d126158bcf9c919bebed49))\n* Add zoom gesture smoothness and telephoto zoom toggle patches ([b1ec15e](https://github.com/RyuuseiAkira/locket-patches/commit/b1ec15e027d5e55402eb59bf6c9af9f73e74287b))\n\n### 🐛 Bug Fixes\n\n* Add mavenCentral to plugin repositories and enable Gradle cache ([2d0841b](https://github.com/RyuuseiAkira/locket-patches/commit/2d0841b52ab91ad563c1efcbfec5df9d360a40e5))\n* Align morphe-patches-library 2.3.1 and guava dependency ([92ca3a6](https://github.com/RyuuseiAkira/locket-patches/commit/92ca3a699fac87ba41a86ee50a6ac4219d44c687))\n* Remove camera patches and harden HBC instruction scanning ([26e4457](https://github.com/RyuuseiAkira/locket-patches/commit/26e44573bf8d1c30085af195a2f3270394600d86))\n* Reserve outgoing Hermes call frame slots across camera patches ([fba4c49](https://github.com/RyuuseiAkira/locket-patches/commit/fba4c4916e2d9b4b02cf97f78c28018fe625c687))\n* Resolve relocated functions when scanning HBC batches ([c28bd9e](https://github.com/RyuuseiAkira/locket-patches/commit/c28bd9e847a7d37ae2ad490e136d472068409513))\n",
-  "release_tag": "v1.0.0",
-  "release_date": "2026-11-27T15:57:59Z",
-  "isPreRelease": false,
+  "fingerprint": "0c40adb6b5f926b8b8a6b2f446c9d6b14d8cffe48fbfc4da7f5494c2d3d12222",
+  "release_notes": "## [1.3.0-dev.5](https://github.com/RyuuseiAkira/locket-patches/compare/v1.3.0-dev.4...v1.3.0-dev.5) (2026-12-04)\n\n### ✨ New Features\n\n* **settings:** expose all 13 Morphe patch options as runtime in-app settings ([f000307](https://github.com/RyuuseiAkira/locket-patches/commit/f00030799685e2426e91499c9ef9802d5d5f1efc))\n",
+  "release_tag": "v1.3.0-dev.5",
+  "release_date": "2026-12-04T15:02:09Z",
+  "isPreRelease": true,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/96759633?v=4&s=128",
   "repoDescription": "",

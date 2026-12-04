@@ -1,0 +1,62 @@
+{
+  "bundle": "hmy0901",
+  "channel": "dev",
+  "repo_url": "https://github.com/hmy0901/GPhotos-MediaScanner",
+  "created_at": "2026-12-03T13:46:07Z",
+  "version": "1.0.0-beta.1",
+  "description": "## [1.1.0](https://github.com/hmy0901/GPhotos-MediaScanner/compare/v1.0.0-beta.1...v1.1.0) (2026-12-03)\n\n### Highlights\n- **Fix Issue #1 (Backup-Settings Navigation Freeze)**: Replaced coarse DB locks with `ReentrantReadWriteLock` + lock-free UI snapshots and isolated filesystem/SAF I/O off the Main UI thread.\n- **200MB Backup File Size Limit Bypass (`bypass200MbLimit`, default `true`)**: Raises hardcoded `209715200L` (200 MiB) size checks to 10 GiB (gracefully skipping if server-side flags are used) + new `customScanRoots` Patch Option.\n- **Version-Agnostic Google Photos Support**: Removed strict version lock (`7.92.0.977185651` / `7.92.x` verified baseline).",
+  "apps": [
+    {
+      "app_name": "Google Photos (Morphe)",
+      "package": "app.morphe.android.apps.photos",
+      "patches": [
+        {
+          "name": "Independent media scanner",
+          "description": "Enables Google Photos to discover, display, classify, and back up local photos and videos (including >200MB files) directly from the filesystem and SAF document trees without blocking the UI thread, even when Android's native MediaStore is empty, stale, or broken.",
+          "use": true,
+          "options": [
+            {
+              "key": "bypass200MbLimit",
+              "description": "Raises hardcoded 200 MiB (209715200 bytes) backup/upload file size limits to 10 GiB. Gracefully skips the bytecode size hook if the target APK uses server-side flags instead of a hardcoded constant."
+            },
+            {
+              "key": "customScanRoots",
+              "description": "Semicolon- or newline-separated absolute directory paths to scan in background workers (e.g., /storage/usb0/DVR;/storage/sdcard1/Dashcam)."
+            }
+          ],
+          "compatible_versions": []
+        }
+      ],
+      "developer": "app.morphe"
+    },
+    {
+      "app_name": "Google Photos",
+      "package": "com.google.android.apps.photos",
+      "patches": [
+        {
+          "name": "Independent media scanner",
+          "description": "Enables Google Photos to discover, display, classify, and back up local photos and videos (including >200MB files) directly from the filesystem and SAF document trees without blocking the UI thread, even when Android's native MediaStore is empty, stale, or broken.",
+          "use": true,
+          "options": [
+            {
+              "key": "bypass200MbLimit",
+              "description": "Raises hardcoded 200 MiB (209715200 bytes) backup/upload file size limits to 10 GiB. Gracefully skips the bytecode size hook if the target APK uses server-side flags instead of a hardcoded constant."
+            },
+            {
+              "key": "customScanRoots",
+              "description": "Semicolon- or newline-separated absolute directory paths to scan in background workers (e.g., /storage/usb0/DVR;/storage/sdcard1/Dashcam)."
+            }
+          ],
+          "compatible_versions": []
+        }
+      ],
+      "developer": "Google LLC"
+    }
+  ],
+  "patches_name": "GPhotos-MediaScanner",
+  "fingerprint": "98afbfcc70c3218bf8618a2e72cefa5e23803797b728ccbbe43f08ae28d4983c",
+  "release_notes": "# GPhotos-MediaScanner `v1.0.0-beta.1` (Pre-Release)\n\nIndependent local media scanner patch bundle (`.mpp`, compatible with Morphe) for **Google Photos** (`com.google.android.apps.photos` / `app.morphe.android.apps.photos`), enabling local and USB/SD media discovery, folder classification, and cloud backup even when Android's native `MediaStore` is empty, incomplete, stale, or broken.\n\n## Verified Release Artifact (Preserved Tested Baseline)\n\n| File | Size | SHA-256 |\n| :--- | :-: | :--- |\n| **`patches-1.0.0.mpp`** | `743,153` bytes | `1a01459b8d9ceaade9ce3303269984588dcc6f9173b39dbbff4c3fe80024478e` |\n| **`SHA256SUMS.txt`** | `85` bytes | Checksum manifest for `patches-1.0.0.mpp` |\n\n> This `.mpp` bundle is the exact byte-for-byte artifact verified on physical hardware and emulators; it has not been modified or rebuilt.\n\n## Validation Results\n\n- **Physical Device (User-Confirmed)**:\n  - **Device**: FYT L6315 UIS7862 automotive head unit\n  - **OS**: Android 10 (API 29)\n  - **Setup**: Existing patched Google Photos + MicroG\n  - **USB external storage video discovery**: **PASS**\n  - **Actual Google Photos cloud backup of USB video files**: **PASS**\n- **Live Emulators**:\n  - **Android 10 (API 29, SQLite 3.22.0)**: Empty native `MediaStore` -> `4/4` items discovered (`217 ms`), SHA-1 `dedup_key` fingerprinting, `local_media`/`media` ingestion, side-by-side coexistence with stock Google Photos, live add/rename/delete verified, `0` crashes (`PASS`).\n  - **Android 15 (API 35)**: Empty native `MediaStore` -> `4/4` items discovered (`578 ms`), `DCIM/Camera` vs `DCIM/Dashcam` classification verified, `0` crashes (`PASS`).\n- **Automated Suite & Compatibility**:\n  - `19/19` validation scenarios passed.\n  - Zero-conflict coexistence verified across all 5 configurations (`A`–`E`, both execution orders) with `rushiranpise/morphe-patches v1.23.1` (`Fix DCIM folder classification`, `Enable DCIM folders backup control`, `GmsCore support`, `Spoof features`, `Change package name`).\n\n## Known Issue\n\n- **Main-page freeze after changing backup folder settings**: After changing backup folder settings and returning to the Google Photos main page, the app may freeze.\n  - **Workaround**: Remove Google Photos from Android's recent tasks list and reopen it to restore normal operation.\n  - **Status**: Root cause is **not yet confirmed**. Intentionally not modified in `v1.0.0-beta.1` to preserve the verified working baseline for future debugging.\n\n## Installation\n\n1. Download `patches-1.0.0.mpp` and `SHA256SUMS.txt`, and verify the SHA-256 hash.\n2. Import `patches-1.0.0.mpp` in Morphe Manager (optionally alongside `rushiranpise/morphe-patches`).\n3. Patch a legitimate Google Photos APK (verified on `7.92.0.977185651` and `7.96.0.996044120`; target-aligned with `7.98.0.1001971222` and compatible `7.x` releases) with **`Independent media scanner`** enabled.\n4. Grant standard Storage permission (no root and no `MANAGE_EXTERNAL_STORAGE` required on Android 10; MicroG required for cloud sign-in on non-root renamed builds).\n\nSee [`docs/installation.md`](https://github.com/hmy0901/GPhotos-MediaScanner/blob/main/docs/installation.md) and [`docs/installation-zh-TW.md`](https://github.com/hmy0901/GPhotos-MediaScanner/blob/main/docs/installation-zh-TW.md) for full details.\n\n---\n\n*Licensed under GPLv3 (`LICENSE` + `NOTICE` + `THIRD_PARTY_NOTICES.md`). Independent open-source project; not affiliated with Google LLC or the Morphe project.*\n\n### Tracked Issue\n- Known backup-settings navigation freeze: https://github.com/hmy0901/GPhotos-MediaScanner/issues/1\n\r\n",
+  "release_tag": "v1.0.0-beta.1",
+  "release_date": "2026-12-03T13:46:07Z",
+  "isPreRelease": true
+}

@@ -2,9 +2,9 @@
   "bundle": "fuku856-smartlife",
   "channel": "latest",
   "repo_url": "https://github.com/Fuku856/smartlife-patches",
-  "created_at": "2026-11-19T04:29:11",
-  "version": "1.2.1",
-  "description": "## [1.2.1](https://github.com/Fuku856/smartlife-patches/compare/v1.2.0...v1.2.1) (2026-11-19)\n\n### 🐛 Bug Fixes\n\n* remove ads and ad-related traffic ([#10](https://github.com/Fuku856/smartlife-patches/issues/10)) ([ef31c59](https://github.com/Fuku856/smartlife-patches/commit/ef31c5977a8483b812283df94d41403de1a29312)), closes [#11](https://github.com/Fuku856/smartlife-patches/issues/11)",
+  "created_at": "2026-12-03T06:02:16",
+  "version": "1.3.0",
+  "description": "## [1.3.0](https://github.com/Fuku856/smartlife-patches/compare/v1.2.1...v1.3.0) (2026-12-03)\n\n### 🐛 Bug Fixes\n\n* address review findings in the settings screen ([e3ad68a](https://github.com/Fuku856/smartlife-patches/commit/e3ad68abb47be0899f592aef7e32f8bf85a11248))\n* harden the liquid glass layout and settings switch ([4705ed7](https://github.com/Fuku856/smartlife-patches/commit/4705ed71810e2dfdf29112e16945cb67af6eea5e))\n* harden the settings screen colors and keep project metadata in one place ([9a2ed54](https://github.com/Fuku856/smartlife-patches/commit/9a2ed54aee82adb9ec00229372c903e860ee4845))\n* keep Home and Profile reachable when hiding navigation tabs ([24e7e9c](https://github.com/Fuku856/smartlife-patches/commit/24e7e9c749a03f35a93fa655cba8daf7f5b712d3))\n* keep the home theme from resetting the liquid glass bar ([36ae521](https://github.com/Fuku856/smartlife-patches/commit/36ae521fec3437721a2df3253a0135a481b2ed3b))\n* keep the liquid glass bar working on Android 7.x ([2cdf24f](https://github.com/Fuku856/smartlife-patches/commit/2cdf24f2e579e028cc5af5597119a30d767d8776))\n* make the liquid glass layout pause instead of freezing, and cut its cost ([9a396b9](https://github.com/Fuku856/smartlife-patches/commit/9a396b98ead87d010dccf341ef724e5c92286e78))\n* open links from the activity and mark local builds with uncommitted changes ([6a3c545](https://github.com/Fuku856/smartlife-patches/commit/6a3c5453eda724eb5f84484d48d79e92a3d6420b))\n* show only applied patches in settings and restructure sections ([7deae9a](https://github.com/Fuku856/smartlife-patches/commit/7deae9a1842957a78e4f9d03acf2202cd8052dd1))\n* stack the AI entry above the liquid glass bar ([4f22ca6](https://github.com/Fuku856/smartlife-patches/commit/4f22ca6245452e7b8f80ac13812c258f4e7363d3))\n* unwrap ContextWrapper and harden restart fallback ([769ff30](https://github.com/Fuku856/smartlife-patches/commit/769ff30f3baa8d79677d1631506f52410e2f98f1))\n\n### ✨ New Features\n\n* add a separate toggle to hide the AI Plus badge ([587233a](https://github.com/Fuku856/smartlife-patches/commit/587233a9949e966c6b7baa40d7380dc5dbaa6ed6))\n* add Hide navigation tabs patch ([d6577d9](https://github.com/Fuku856/smartlife-patches/commit/d6577d951ec1ef85a0dbfea00906aebb7a0d2e95)), closes [#15](https://github.com/Fuku856/smartlife-patches/issues/15)\n* add Liquid glass navigation bar patch ([1e3101a](https://github.com/Fuku856/smartlife-patches/commit/1e3101a80f55a8edf9dd2ec999880b65d64bfc68)), closes [#16](https://github.com/Fuku856/smartlife-patches/issues/16)\n* ask about restarting before the settings screen closes ([331c066](https://github.com/Fuku856/smartlife-patches/commit/331c0667907737827dc3d4c7b10a0264eb9c3003))\n* draw the restart prompt in the new settings style ([516dcd7](https://github.com/Fuku856/smartlife-patches/commit/516dcd74f45d903cec3b7c74916edc394a9b54be))\n* prompt to restart the app after changing patch settings ([741c8d0](https://github.com/Fuku856/smartlife-patches/commit/741c8d0a294976c606593805409c1883c81da438)), closes [#29](https://github.com/Fuku856/smartlife-patches/issues/29)\n* redesign the patch settings screen ([355cf0e](https://github.com/Fuku856/smartlife-patches/commit/355cf0ee20d456c935367cff6095e4a1aac95a4c))\n* select the Liquid glass navigation bar patch by default ([9abd39c](https://github.com/Fuku856/smartlife-patches/commit/9abd39c8b15bb5c4075d1ee790576a4ea96e19b8))\n* separate the settings screen categories with dividers ([9085419](https://github.com/Fuku856/smartlife-patches/commit/908541925310dd0c8f30fdc21c5d64936953c1e6))\n* show version and GitHub link in the settings screen ([a3b4349](https://github.com/Fuku856/smartlife-patches/commit/a3b434939c940b68d037b156f3a50fc48bde1339))",
   "apps": [
     {
       "app_name": "SmartLife: Smart Living",
@@ -28,6 +28,16 @@
               "description": "Removes the analytics, log-upload, API event, page tracking and AppsFlyer attribution startup pipelines so they never start."
             }
           ],
+          "compatible_versions": [
+            "7.12.6",
+            "7.12.0"
+          ]
+        },
+        {
+          "name": "Hide AI Plus badge",
+          "description": "Hides the AI \"Plus\" badge (the AI subscription trial entry) next to the \"+\" button at the top of the home tab, while keeping the AI assistant itself. The badge is always hidden while \"Hide AI assistant\" hides the AI assistant. This is a runtime toggle in the in-app \"SmartLife Patches\" settings screen. Hidden by default.",
+          "use": true,
+          "options": [],
           "compatible_versions": [
             "7.12.6",
             "7.12.0"
@@ -87,8 +97,28 @@
           ]
         },
         {
+          "name": "Hide navigation tabs",
+          "description": "Lets you remove the Explore, Smart and Mall tabs from the bottom navigation bar. Each tab is a runtime toggle in the in-app \"SmartLife Patches\" settings screen. Home and Profile always stay. All tabs are shown by default.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.12.6",
+            "7.12.0"
+          ]
+        },
+        {
           "name": "Hide scene recommendations",
           "description": "Hides the recommended scenes (\"お勧め\") shown under the automation and tap-to-run lists of the smart tab. This is a runtime toggle in the in-app \"SmartLife Patches\" settings screen. Hidden by default.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.12.6",
+            "7.12.0"
+          ]
+        },
+        {
+          "name": "Liquid glass navigation bar",
+          "description": "Turns the bottom navigation bar into a floating glass capsule with an animated selection lens that you can drag between tabs. The screen behind it is refracted on Android 13 and newer; older versions get a translucent capsule. It can be switched off in the in-app \"SmartLife Patches\" settings screen.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -121,10 +151,10 @@
     }
   ],
   "patches_name": "SmartLife Patches",
-  "fingerprint": "9637ff0b6d89ede7ea0748270d26e630b5ee9202fdb6b88cdcc2cd710092954e",
-  "release_notes": "## [1.2.1](https://github.com/Fuku856/smartlife-patches/compare/v1.2.0...v1.2.1) (2026-11-19)\n\n### 🐛 Bug Fixes\n\n* remove ads and ad-related traffic ([#10](https://github.com/Fuku856/smartlife-patches/issues/10)) ([ef31c59](https://github.com/Fuku856/smartlife-patches/commit/ef31c5977a8483b812283df94d41403de1a29312)), closes [#11](https://github.com/Fuku856/smartlife-patches/issues/11)\n\n\n### 📝 Details\n\n**Hide ads**\n* Hide the AdMob native ad (with the \"i\" badge and an install button) shown above Favorites on the home screen. It does not read the app's ad flags and is not listed in the home layout config, so earlier versions of this patch could not remove it.\n* Stop AdMob ad slots on the home and profile screens.\n* Stop the AdMob startup and login subsystems added in SmartLife 7.12.6.\n* Remove the marketing card, PID banner and shopping mall from Home, and the advertising, welfare banner and mall rows from Profile.\n* Also stop the AppsFlyer attribution pipeline.\n* New options: `Stop ad subsystems`, `Remove Home/Profile ad entries`, and `Remove ad services (experimental)` (off by default). The experimental option now matches the service names the app actually uses.\n\n**Disable telemetry**\n* Stop the analytics, log-upload, API event, page-tracking, notification-permission stats and AppsFlyer attribution subsystems from starting.\n* New option: `Stop tracking subsystems`.\n\n**General**\n* App config files are now edited structurally instead of by text replacement. A config file that is missing or cannot be read is skipped with a warning instead of failing the whole patch.\n\nPatches apply to SmartLife 7.12.0 and 7.12.6.\n",
-  "release_tag": "v1.2.1",
-  "release_date": "2026-11-19T04:29:58Z",
+  "fingerprint": "4f260adf7f58efcb1c73529dbff3acbcbe5f1018e11e1964461a6100f5d63d8c",
+  "release_notes": "## [1.3.0](https://github.com/Fuku856/smartlife-patches/compare/v1.2.1...v1.3.0) (2026-12-03)\n\n### 🐛 Bug Fixes\n\n* address review findings in the settings screen ([e3ad68a](https://github.com/Fuku856/smartlife-patches/commit/e3ad68abb47be0899f592aef7e32f8bf85a11248))\n* harden the liquid glass layout and settings switch ([4705ed7](https://github.com/Fuku856/smartlife-patches/commit/4705ed71810e2dfdf29112e16945cb67af6eea5e))\n* harden the settings screen colors and keep project metadata in one place ([9a2ed54](https://github.com/Fuku856/smartlife-patches/commit/9a2ed54aee82adb9ec00229372c903e860ee4845))\n* keep Home and Profile reachable when hiding navigation tabs ([24e7e9c](https://github.com/Fuku856/smartlife-patches/commit/24e7e9c749a03f35a93fa655cba8daf7f5b712d3))\n* keep the home theme from resetting the liquid glass bar ([36ae521](https://github.com/Fuku856/smartlife-patches/commit/36ae521fec3437721a2df3253a0135a481b2ed3b))\n* keep the liquid glass bar working on Android 7.x ([2cdf24f](https://github.com/Fuku856/smartlife-patches/commit/2cdf24f2e579e028cc5af5597119a30d767d8776))\n* make the liquid glass layout pause instead of freezing, and cut its cost ([9a396b9](https://github.com/Fuku856/smartlife-patches/commit/9a396b98ead87d010dccf341ef724e5c92286e78))\n* open links from the activity and mark local builds with uncommitted changes ([6a3c545](https://github.com/Fuku856/smartlife-patches/commit/6a3c5453eda724eb5f84484d48d79e92a3d6420b))\n* show only applied patches in settings and restructure sections ([7deae9a](https://github.com/Fuku856/smartlife-patches/commit/7deae9a1842957a78e4f9d03acf2202cd8052dd1))\n* stack the AI entry above the liquid glass bar ([4f22ca6](https://github.com/Fuku856/smartlife-patches/commit/4f22ca6245452e7b8f80ac13812c258f4e7363d3))\n* unwrap ContextWrapper and harden restart fallback ([769ff30](https://github.com/Fuku856/smartlife-patches/commit/769ff30f3baa8d79677d1631506f52410e2f98f1))\n\n### ✨ New Features\n\n* add a separate toggle to hide the AI Plus badge ([587233a](https://github.com/Fuku856/smartlife-patches/commit/587233a9949e966c6b7baa40d7380dc5dbaa6ed6))\n* add Hide navigation tabs patch ([d6577d9](https://github.com/Fuku856/smartlife-patches/commit/d6577d951ec1ef85a0dbfea00906aebb7a0d2e95)), closes [#15](https://github.com/Fuku856/smartlife-patches/issues/15)\n* add Liquid glass navigation bar patch ([1e3101a](https://github.com/Fuku856/smartlife-patches/commit/1e3101a80f55a8edf9dd2ec999880b65d64bfc68)), closes [#16](https://github.com/Fuku856/smartlife-patches/issues/16)\n* ask about restarting before the settings screen closes ([331c066](https://github.com/Fuku856/smartlife-patches/commit/331c0667907737827dc3d4c7b10a0264eb9c3003))\n* draw the restart prompt in the new settings style ([516dcd7](https://github.com/Fuku856/smartlife-patches/commit/516dcd74f45d903cec3b7c74916edc394a9b54be))\n* prompt to restart the app after changing patch settings ([741c8d0](https://github.com/Fuku856/smartlife-patches/commit/741c8d0a294976c606593805409c1883c81da438)), closes [#29](https://github.com/Fuku856/smartlife-patches/issues/29)\n* redesign the patch settings screen ([355cf0e](https://github.com/Fuku856/smartlife-patches/commit/355cf0ee20d456c935367cff6095e4a1aac95a4c))\n* select the Liquid glass navigation bar patch by default ([9abd39c](https://github.com/Fuku856/smartlife-patches/commit/9abd39c8b15bb5c4075d1ee790576a4ea96e19b8))\n* separate the settings screen categories with dividers ([9085419](https://github.com/Fuku856/smartlife-patches/commit/908541925310dd0c8f30fdc21c5d64936953c1e6))\n* show version and GitHub link in the settings screen ([a3b4349](https://github.com/Fuku856/smartlife-patches/commit/a3b434939c940b68d037b156f3a50fc48bde1339))\n",
+  "release_tag": "v1.3.0",
+  "release_date": "2026-12-03T06:03:10Z",
   "isPreRelease": false,
   "stars": 4,
   "avatarUrl": "https://avatars.githubusercontent.com/u/174919143?v=4&s=128",

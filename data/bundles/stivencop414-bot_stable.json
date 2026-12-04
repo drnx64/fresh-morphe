@@ -2,9 +2,9 @@
   "bundle": "stivencop414-bot",
   "channel": "stable",
   "repo_url": "https://github.com/stivencop414-bot/Morphe-Vix-Patches",
-  "created_at": "2026-11-24T05:04:41",
-  "version": "0.4.2",
-  "description": "## [0.4.2](https://github.com/stivencop414-bot/PatchLab/compare/v0.4.1...v0.4.2) (2026-11-24)\n\n### 🐛 Bug Fixes\n\n* **meitu:** use instructions.size instead of -1 for <clinit> insertion (fixes IndexOutOfBoundsException) ([6d400b8](https://github.com/stivencop414-bot/PatchLab/commit/6d400b8a08ed46852237c11493397b3bf1cef3a6))",
+  "created_at": "2026-12-04T12:48:45",
+  "version": "0.13.0",
+  "description": "## [0.13.0](https://github.com/stivencop-lab/PatchLab/compare/v0.12.0...v0.13.0) (2026-12-04)\n\n### ✨ New Features\n\n* **youtube:** add Premium header logo, nav/player mods, and fix seek stability ([#22](https://github.com/stivencop-lab/PatchLab/issues/22)) ([e259a2d](https://github.com/stivencop-lab/PatchLab/commit/e259a2d83902d29b8647b7d8c95a25a0d95c1935))",
   "apps": [
     {
       "app_name": "TV Colombia Play - TDT En vivo",
@@ -16,7 +16,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1015"
+            "1016"
           ]
         },
         {
@@ -25,7 +25,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1015"
+            "1016"
           ]
         },
         {
@@ -34,7 +34,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1015"
+            "1016"
           ]
         }
       ],
@@ -109,6 +109,198 @@
         }
       ],
       "developer": "Caracol Televisión S.A."
+    },
+    {
+      "app_name": "YouTube",
+      "package": "com.google.android.youtube",
+      "patches": [
+        {
+          "name": "Allow screenshots and screen recording",
+          "description": "Disables the secure flag on the player's `SurfaceView` so screenshots and screen recording work. DRM-protected streams may still be blanked by Android codecs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Background playback and PiP",
+          "description": "Enables background audio playback when the screen is turned off or switching apps, enables floating Picture-in-Picture (PiP) mini-window playback over other apps by default, and unlocks YouTube's built-in Background play settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Change package name",
+          "description": "Installs the patched YouTube under a different package name, next to the original app (the original cannot be replaced by an app with another signature). Renames the app's own permissions, content providers and launcher shortcuts so both apps can be installed together. Signing in with a Google account needs the \"GmsCore support\" patch and microG RE.",
+          "use": true,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "The package name of the patched app. It must differ from com.google.android.youtube."
+            }
+          ],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Customize navigation bar",
+          "description": "Adds PatchLab settings toggles to hide the Shorts tab or the Create (+) button in the bottom navigation bar.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Disable analytics and telemetry",
+          "description": "Stops YouTube from enabling Firebase Analytics collection, disables server-configured native log sampling, strips Advertising ID permissions from `AndroidManifest.xml`, removes tracking parameters (`si`, `pp`, `feature`, `utm_*`) from shared links, and bypasses `youtube.com/redirect` warnings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "GmsCore support",
+          "description": "Lets YouTube use MicroG-RE (GmsCore, package `app.revanced.android.gms`) instead of Google Play services, so you can sign in with a Google account. Required for non-root installs; MicroG-RE must be installed (https://github.com/MorpheApp/MicroG-RE/releases/latest). If it cannot be reached on launch, the app says so and opens that page. Works with or without \"Change package name\"; without it, the app keeps the original package name.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Hide Cast buttons",
+          "description": "Hides the Cast device picker button (`MdxMediaRouteButton`) and the player overlay Cast entry point (`MdxEntryPointButton`).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Hide Shorts components",
+          "description": "Hides the Subscribe button overlay inside Shorts and removes Shorts shelves and cards from feeds.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Hide cinematic ambient backdrop",
+          "description": "Hides the blurred `CinematicImageView` backdrop behind watch pages to reduce GPU/battery usage.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Hide live chat components",
+          "description": "Hides the live chat message list (`LiveChatRecyclerView`), banners, and swipeable container. Choosing this removes the in-chat UI for live streams.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Hide promos and popups",
+          "description": "Hides bottom promo banners (`Mealbar`), first-run tutorial coach marks (`ClingTutorialView`, `ClingView`), and HATS survey prompts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "PatchLab settings",
+          "description": "Adds an in-app PatchLab settings menu inside YouTube Settings to toggle SponsorBlock, Shorts hiding, ad blocking, and player/privacy enhancements.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Player enhancements",
+          "description": "Adds PatchLab settings toggles to hide creator endscreen cards, hide channel watermarks, and disable autoplay countdowns.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Premium header logo",
+          "description": "Replaces the top YouTube header wordmark with the YouTube Premium logo (toggleable in PatchLab settings).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Remove ads",
+          "description": "Blocks video ads, Shorts/feed sponsored cards, shopping panels, fullscreen ad dialogs, ad WebViews, brand/CTA overlays, and in-player app install promos while keeping all normal player and miniplayer controls intact.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "SponsorBlock",
+          "description": "Automatically skips sponsored segments, self-promotions, and optional intro/outro sections using SponsorBlock, configurable in PatchLab settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Spoof video streams",
+          "description": "Spoofs player streaming requests via ANDROID_VR / IOS / VISIONOS clients and disables SABR/Onesie enforcement so non-root playback works reliably without Play Integrity tokens.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        },
+        {
+          "name": "Stability and startup fixes",
+          "description": "Fixes ContentProvider null-map startup crashes, prevents Litho layout-loop crashes (2026 Recap and animated Shorts), skips the launch splash animation, and bypasses forced app updates.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.46.523",
+            "21.46.524"
+          ]
+        }
+      ],
+      "developer": "Google LLC"
     },
     {
       "app_name": "Meitu : Photo & Video Editor",
@@ -207,10 +399,10 @@
     }
   ],
   "patches_name": "ViX Patches",
-  "fingerprint": "6d3141b5044f30eae80f27ea9f43d6b8f60aa192cb365b565eea4b93ba07f3ee",
-  "release_notes": "## [0.4.2](https://github.com/stivencop414-bot/PatchLab/compare/v0.4.1...v0.4.2) (2026-11-24)\n\n### 🐛 Bug Fixes\n\n* **meitu:** use instructions.size instead of -1 for <clinit> insertion (fixes IndexOutOfBoundsException) ([6d400b8](https://github.com/stivencop414-bot/PatchLab/commit/6d400b8a08ed46852237c11493397b3bf1cef3a6))\n",
-  "release_tag": "v0.4.2",
-  "release_date": "2026-11-24T05:05:22Z",
+  "fingerprint": "f412617147e4527e4583daf09a7d8f5cf3a036e22e38091c2d4ff99d933416a1",
+  "release_notes": "## [0.13.0](https://github.com/stivencop-lab/PatchLab/compare/v0.12.0...v0.13.0) (2026-12-04)\n\n### ✨ New Features\n\n* **youtube:** add Premium header logo, nav/player mods, and fix seek stability ([#22](https://github.com/stivencop-lab/PatchLab/issues/22)) ([e259a2d](https://github.com/stivencop-lab/PatchLab/commit/e259a2d83902d29b8647b7d8c95a25a0d95c1935))\n",
+  "release_tag": "v0.13.0",
+  "release_date": "2026-12-04T12:49:36Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/316012607?v=4&s=128",
