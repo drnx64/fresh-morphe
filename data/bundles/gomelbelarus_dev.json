@@ -2,16 +2,16 @@
   "bundle": "gomelbelarus",
   "channel": "dev",
   "repo_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches",
-  "created_at": "2026-12-04T22:24:38Z",
-  "version": "1.0.0",
-  "description": "## [1.0.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/releases/tag/v1.0.0) (2026-12-04)\n\n### ✨ New Features\n\n* свежий набор патчей для Plus Messenger: No ADS, Anti-delete, App name Telegram, Replace resources и др.",
+  "created_at": "2026-12-05T21:33:02",
+  "version": "1.7.0",
+  "description": "## [1.7.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.6.3...v1.7.0) (2026-12-05)\n\n### ✨ New Features\n\n* v1.7.0 — exclude 9 patches, add 3 MT Manager adapted patches ([df38262](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/df382626d8cd38a50c91a632c6e490473e46a3ee))",
   "apps": [
     {
       "app_name": "Plus Messenger",
       "package": "org.telegram.plus",
       "patches": [
         {
-          "name": "0 Signature Killer",
+          "name": "1 Signature Killer",
           "description": "Удаляет проверку подписи приложения (Signature Killer): хэш подписи всегда сравнивается с пустой строкой, IsClone: True никогда не появляется. Выполняется самым первым. Автор: Айфона нет (4PDA).",
           "use": true,
           "options": [],
@@ -20,8 +20,8 @@
           ]
         },
         {
-          "name": "APK cleanup",
-          "description": "Удаляет папки kotlin, com, fabric, META-INF, okhttp3, org, assets/dexopt, служебные файлы в корне APK (*.properties, *.proto, version.txt, builddef.lst, DebugProbesKt.bin и т.д.), конфигурацию рекламных сервисов gma_ad_services_config (res/XrZ.xml) и лишние бинарные файлы локализаций из assets (остаются ru и en). Автор: Айфона нет (4PDA).",
+          "name": "Anti-delete",
+          "description": "Вечное анти-удаление (по AntiDelete_PlusMessenger.txt): удалённые собеседником сообщения остаются в чате с красной пометкой «удалено · ». Лимит 3000 ID. Собственное удаление работает как обычно. Автор: EgorKon (4PDA).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -29,8 +29,17 @@
           ]
         },
         {
-          "name": "Anti-delete",
-          "description": "Вечное анти-удаление (по AntiDelete_PlusMessenger.txt): удалённые собеседником сообщения остаются в чате с красной пометкой «удалено · ». Лимит 3000 ID. Собственное удаление работает как обычно. Автор: ЕгорКрон EgorKron (4PDA).",
+          "name": "Anti-disappearing media",
+          "description": "Сохраняет секретные медиа (фото/видео с таймером) в устройстве после просмотра: callback уничтожения при закрытии проигрывателя пропускается для секретных сообщений.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "13.4.3.0"
+          ]
+        },
+        {
+          "name": "Anti-screenshot notification",
+          "description": "Прекращает отправку уведомлений об снимке автору сообщения: ветка TL_messages_sendScreenshotNotification в Lwzb.l0 обходится через общий хвост.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -39,7 +48,25 @@
         },
         {
           "name": "App name Telegram",
-          "description": "Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram». Автор: Айфона нет (4PDA).",
+          "description": "Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram»: AppName и ShortAppName из res/values/strings.xml.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "13.4.3.0"
+          ]
+        },
+        {
+          "name": "Bypass channel restrictions",
+          "description": "Отключает ограничения каналов и чатов: restriction_reason пусто, sensitive-поля всегда доступны, окно запрета открытия чата не показывается, проверка открытия всегда успешна.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "13.4.3.0"
+          ]
+        },
+        {
+          "name": "Bypass content restrictions",
+          "description": "Убирает ограничения запрета пересылки (no-forwards): предикаты isChatNoForwards, isUserNoForwards, MessageObject.v5/w и прямые чтения Message.noforwards фиксируются в false.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -65,8 +92,8 @@
           ]
         },
         {
-          "name": "Force Russian language",
-          "description": "Принудительно использует русский язык только при выбранном украинском, белорусском или русском языке: заменяет localization_uk.bin и localization_be.bin на localization_ru.bin, остальные языки оставляют без изменений. Автор: Айфона нет (4PDA).",
+          "name": "Download speed boost",
+          "description": "Увеличивает размер чанка загрузки до 1 МБ и максимальное число параллельных запросов до 12 в FileLoadOperation.updateParams (Lq25.r).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -74,8 +101,8 @@
           ]
         },
         {
-          "name": "Hide proxy sponsor",
-          "description": "Убирает спонсорский канал, который закрепляет прокси (promo data). Автор: Айфона нет (4PDA).",
+          "name": "Premium (local)",
+          "description": "Локальный премиум: поле TLRPC$User.premium фиксируется в true, локальный флаг блокировки премиум (premiumLocked) никогда не записывается — аккаунт считается премиумом без подключения к реальным премиум-сервисам.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -83,53 +110,8 @@
           ]
         },
         {
-          "name": "Hide sponsored messages",
-          "description": "Убирает рекламные (спонсорские) посты в каналах и ботах. Автор: Айфона нет (4PDA).",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "13.4.3.0"
-          ]
-        },
-        {
-          "name": "Hide themes app prompt",
-          "description": "Убирает предложение установить приложение тем Plus Messenger (диалог при запуске и баннер в списке чатов). Автор: Айфона нет (4PDA).",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "13.4.3.0"
-          ]
-        },
-        {
-          "name": "Hide video ads",
-          "description": "Убирает рекламу в видео. Автор: Айфона нет (4PDA).",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "13.4.3.0"
-          ]
-        },
-        {
-          "name": "Remove Plus channel link",
-          "description": "Удаляет ссылку https://t.me/plusmsgr и вызов строки «ChannelLink» в j0a.q(), а также саму строку ChannelLink из strings.xml и public.xml. Автор: Айфона нет (4PDA).",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "13.4.3.0"
-          ]
-        },
-        {
-          "name": "Remove ads menu item",
-          "description": "Удаляет из меню настроек пункт «Реклама» (рекламный экран). Автор: Айфона нет (4PDA).",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "13.4.3.0"
-          ]
-        },
-        {
-          "name": "Remove themes house ad",
-          "description": "В op2: «OnHouseNativeAdClicked» → \"\", удалены ссылка на Google Play и пакет es.rafalense.telegram.themes; нажатие на рекламу тем ничего не делает. Автор: Айфона нет (4PDA).",
+          "name": "Remove ads",
+          "description": "Отключает все источники рекламы: sponsored-сообщения, промо-загрузку, рекламу в ленте/поиске и видео-рекламу.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -146,8 +128,8 @@
           ]
         },
         {
-          "name": "Support link DroidModded",
-          "description": "Заменяет ссылку на группу Plus (https://t.me/+uufT4kle-OU0ZTJk) на https://t.me/DroidModded. Автор: Айфона нет (4PDA).",
+          "name": "Ukrainian to Russian language",
+          "description": "При выбранном украинском языке загружает русский словарь: localization_uk.bin заменяется на localization_ru.bin в mgk.a(Locale).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -155,8 +137,8 @@
           ]
         },
         {
-          "name": "Theme editor blue color",
-          "description": "Подсказка HEX-цвета в редакторе темы (i0): FF009688 (зелёный Plus) → FF2196F3 (синий). Автор: Айфона нет (4PDA).",
+          "name": "Удаление мусорных файлов",
+          "description": "Удаляет папки kotlin, com, fabric, META-INF, okhttp3, org, assets/dexopt, служебные файлы в корне APK (*.properties, *.proto, version.txt, builddef.lst, DebugProbesKt.bin и т.д.), конфигурацию рекламных сервисов gma_ad_services_config (res/XrZ.xml) и лишние бинарные файлы локализаций из assets (остаются ru и en). Также меняет ссылку поддержки на t.me/DroidModded, подсказку цвета в редакторе темы на синий FF2196F3 и отключает домашнюю рекламу тем Plus. Автор: Айфона нет (4PDA).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -168,10 +150,10 @@
     }
   ],
   "patches_name": "Plus Messenger Patches",
-  "fingerprint": "f5f85f5309b4c2541844f04edbe3cc9ef5c19ebfc0b5e3c4cc842672bb0bc763",
-  "release_notes": "Fresh patch set for Plus Messenger: No ADS, Anti-delete, App name Telegram, Replace resources and more.",
-  "release_tag": "v1.0.0",
-  "release_date": "2026-12-04T22:24:38Z",
+  "fingerprint": "6cb0b5a770651a582db2e73e942066a62d9b99748bb0df07a195c2fb60bb8b97",
+  "release_notes": "## [1.7.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v1.6.3...v1.7.0) (2026-12-05)\n\n### ✨ New Features\n\n* v1.7.0 — exclude 9 patches, add 3 MT Manager adapted patches ([df38262](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/df382626d8cd38a50c91a632c6e490473e46a3ee))\n",
+  "release_tag": "v1.7.0",
+  "release_date": "2026-12-05T21:33:34Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/114251957?v=4&s=128",

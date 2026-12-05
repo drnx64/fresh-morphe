@@ -2,9 +2,9 @@
   "bundle": "anime-witcher",
   "channel": "latest",
   "repo_url": "https://github.com/catsmoker/anime-witcher-patches",
-  "created_at": "2026-11-06T12:14:20",
-  "version": "1.3.0",
-  "description": "## [1.3.0](https://github.com/catsmoker/anime-witcher-patches/compare/v1.2.0...v1.3.0) (2026-11-06)\n\n### 🐛 Bug Fixes\n\n* correct PNG channel order in icon badge; remove crashing About credit typeface injection [skip ci] ([2cf90b5](https://github.com/catsmoker/anime-witcher-patches/commit/2cf90b5792a868a396633ffa4f25f5a631465aa3))\n* replace AWT/ImageIO icon badging with portable PNG renderer [skip ci] ([99c2d6d](https://github.com/catsmoker/anime-witcher-patches/commit/99c2d6d63eadc90d7dcd8beb7591ec2621208860))\n\n### ✨ New Features\n\n* add AMOLED black theme patch; consolidate TV and rebranding patches ([8fe3ff2](https://github.com/catsmoker/anime-witcher-patches/commit/8fe3ff23f235b85a0ab4d8adfc414577348bddc4))\n* add configurable Rebranding options (telegram handle, about credit) ([e891a9b](https://github.com/catsmoker/anime-witcher-patches/commit/e891a9b294bf9e4866443a6c299888f48b6ce612))",
+  "created_at": "2026-12-05T18:12:10",
+  "version": "1.5.2",
+  "description": "Consolidated patch set for Anime Witcher 1.5.0: eight selectable patches (seven enabled by default), Start.io banner support, in-app manga reader and rebranding.",
   "apps": [
     {
       "app_name": "Anime Witcher",
@@ -13,28 +13,19 @@
         {
           "name": "AMOLED black theme",
           "description": "Sets the dark theme backgrounds (window, toolbars, cards, dialogs) to pure black (#000000) so OLED and AMOLED screens turn those pixels off and battery is saved. Light appearance is unchanged. Original APK: https://www.animewitcher.com/",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "1.4.9"
+            "1.5.0"
           ]
         },
         {
-          "name": "Android TV",
+          "name": "Android TV support and D-pad navigation",
           "description": "Adds full Android TV / Fire TV support: manifest declarations, TV launcher entry and D-pad remote navigation (focusable content rows, focus out of the top bar, dialog focus). Original APK: https://www.animewitcher.com/",
           "use": false,
           "options": [],
           "compatible_versions": [
-            "1.4.9"
-          ]
-        },
-        {
-          "name": "Android TV: D-pad navigation",
-          "description": "Part of Android TV: makes the app fully navigable with a TV / Fire TV remote (focusable content rows, D-pad focus out of the top bar, dialog focus). Original APK: https://www.animewitcher.com/",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "1.4.9"
+            "1.5.0"
           ]
         },
         {
@@ -43,40 +34,31 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.4.9"
+            "1.5.0"
           ]
         },
         {
-          "name": "Disable ads",
-          "description": "Disables all ad display logic in the app. Original APK: https://www.animewitcher.com/",
+          "name": "Disable original ads",
+          "description": "Stops the stock ad loaders and AppLovin initialization. Does not affect the optional Start.io test banner.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.4.9"
+            "1.5.0"
           ]
         },
         {
           "name": "Play with external player",
-          "description": "Opens episodes in a system intent chooser so the user can pick their favorite video player (VLC, MX Player, etc.). Original APK: https://www.animewitcher.com/",
+          "description": "Opens episodes in a system intent chooser (VLC, MX Player, etc.) and reads manga chapters in a built-in reader instead of requiring the AW Player app. Original APK: https://www.animewitcher.com/",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.4.9"
+            "1.5.0"
           ]
         },
         {
           "name": "Rebranding",
-          "description": "Renames the app to 'Anime Witcher +', changes the package id to app.catsmoker.anime.witcher, badges the icon with a red +, points Telegram links to https://t.me/CATSM0KER and credits the About screen. Original APK: https://www.animewitcher.com/",
+          "description": "Renames the app to Anime Witcher +, changes its package ID, badges the icon, and updates the Telegram links and About credit.",
           "use": true,
-          "options": [],
-          "compatible_versions": [
-            "1.4.9"
-          ]
-        },
-        {
-          "name": "Rebranding: Telegram & About",
-          "description": "Part of Rebranding: points Telegram links to the configured handle (default https://t.me/CATSM0KER) and adds a credit line to the About screen. Original APK: https://www.animewitcher.com/",
-          "use": false,
           "options": [
             {
               "key": "telegramHandle",
@@ -85,19 +67,14 @@
             {
               "key": "aboutCredit",
               "description": "Extra credit line appended to the About screen."
+            },
+            {
+              "key": "keepGoogleSignIn",
+              "description": "Leave the Google card visible. Only useful after this build's signing certificate SHA-1 is registered in the app's Firebase project."
             }
           ],
           "compatible_versions": [
-            "1.4.9"
-          ]
-        },
-        {
-          "name": "Remove AppLovin initialization",
-          "description": "Removes AppLovin SDK initialization from the Application class. Original APK: https://www.animewitcher.com/",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "1.4.9"
+            "1.5.0"
           ]
         },
         {
@@ -106,7 +83,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.4.9"
+            "1.5.0"
+          ]
+        },
+        {
+          "name": "Start.io banner ads",
+          "description": "Adds a Start.io banner below the phone home screen. Banners never appear during playback.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.5.0"
           ]
         }
       ],
@@ -114,10 +100,10 @@
     }
   ],
   "patches_name": "Anime Witcher Patches",
-  "fingerprint": "b23542bfc155c9422754a887140ac595ef50e19ef3345824401e94100ac3e851",
-  "release_notes": "## [1.3.0](https://github.com/catsmoker/anime-witcher-patches/compare/v1.2.0...v1.3.0) (2026-11-06)\n\n### 🐛 Bug Fixes\n\n* correct PNG channel order in icon badge; remove crashing About credit typeface injection [skip ci] ([2cf90b5](https://github.com/catsmoker/anime-witcher-patches/commit/2cf90b5792a868a396633ffa4f25f5a631465aa3))\n* replace AWT/ImageIO icon badging with portable PNG renderer [skip ci] ([99c2d6d](https://github.com/catsmoker/anime-witcher-patches/commit/99c2d6d63eadc90d7dcd8beb7591ec2621208860))\n\n### ✨ New Features\n\n* add AMOLED black theme patch; consolidate TV and rebranding patches ([8fe3ff2](https://github.com/catsmoker/anime-witcher-patches/commit/8fe3ff23f235b85a0ab4d8adfc414577348bddc4))\n* add configurable Rebranding options (telegram handle, about credit) ([e891a9b](https://github.com/catsmoker/anime-witcher-patches/commit/e891a9b294bf9e4866443a6c299888f48b6ce612))\n",
-  "release_tag": "v1.3.0",
-  "release_date": "2026-11-06T12:14:58Z",
+  "fingerprint": "eae248eb0c7aac1fa9c48db8f6361f4f01af7e339e7a843c041173344e3cc16d",
+  "release_notes": "Android TV fix: the D-pad redirect no longer consumes LEFT/RIGHT/UP, which trapped focus on the first top-bar button. DPAD_DOWN still pulls focus towards the content rows.\n\nEight selectable patches for Anime Witcher 1.5.0.",
+  "release_tag": "v1.5.2",
+  "release_date": "2026-12-05T18:12:26Z",
   "isPreRelease": false,
   "stars": 9,
   "avatarUrl": "https://avatars.githubusercontent.com/u/119059457?v=4&s=128",
