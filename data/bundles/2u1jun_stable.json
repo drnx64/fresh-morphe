@@ -2,8 +2,8 @@
   "bundle": "2u1jun",
   "channel": "stable",
   "repo_url": "https://github.com/2u1jun/gemini-microg-patches",
-  "created_at": "2026-11-30T20:42:18Z",
-  "version": "0.4.0",
+  "created_at": "2026-12-04T21:56:12Z",
+  "version": "0.4.2",
   "description": "Gemini microG, Work Profile, and latest UI/media patches for Google 17.76+",
   "apps": [
     {
@@ -63,7 +63,7 @@
       "patches": [
         {
           "name": "Restore Gemini UI Flags (microG)",
-          "description": "Restores official Gemini UI and media features (thinking level selector, locked upsell indicators, Chat/Task toggle, @-mention hint, profile avatar, left drawer layout/Customize/Skills, generated GIF/video rendering, and conversation history fallback) that default off without GMS Phenotype sync.",
+          "description": "Restores official Gemini UI and media features (thinking level selector, locked upsell indicators, Chat/Task toggle, @-mention hint, profile avatar, left drawer layout/Customize/Skills, generated GIF/video rendering, conversation history fallback, and Task-mode thread list merge) that default off without GMS Phenotype sync.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -129,7 +129,7 @@
         },
         {
           "name": "GmsCore Signature and Availability Bypass",
-          "description": "Bypasses Google Play services signature mismatch (SERVICE_INVALID) and availability checks for microG.",
+          "description": "Bypasses Google Play services signature mismatch (SERVICE_INVALID), availability checks, and missing LocationServices.API (via native Android LocationManager fallback) for microG.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -225,10 +225,10 @@
     }
   ],
   "patches_name": "2u1jun",
-  "fingerprint": "68d84aaef55d673843324336b2b9d155f502c649f95b2893e30e3692b5daa827",
-  "release_notes": "# v0.4.0\n\n- **Add support for Google `17.76.14.ve.arm64` (`301838050`) and Gemini `1.0.1009090390` (`353`).**\n  - Updated all version-verified DEX hooks, including the split compliance check method (`Ldvde;->c()Z`) and `CONST_STRING_JUMBO`-safe package string rewrites.\n- **Restore official Gemini UI & media capabilities under microG (`Restore Gemini UI Flags (microG)`):**\n  - Hooks the centralized Mendel flag reader (`Lgbqe;->a`) with a bundled runtime extension (`MendelFlagOverrides`) so flags that default off without GMS Phenotype sync match the official app:\n    - Model picker upsell/lock badges (e.g. locked Carbon on Pro plans) and thinking level selector\n    - Zero-state Chat / Task mode toggle, `@` connector hint, and top-bar profile avatar\n    - Updated left drawer layout (top-right search button, Images, `... More` -> Customize / Videos) and Customize screen (`Discover` / `Connectors` / `Skills`)\n    - Generated GIF & video rendering, playback, sharing, and download capability flags (`45773888` + media-gen flags)\n  - Preserves the NonPinned `ListConversations` fallback in `Laoem;->g` so full conversation history loads without GMS Phenotype server experiment tokens.\n- **Fix generated GIF/video `FileProvider` isolation in cloned Google:**\n  - Rewrites 14 hardcoded DEX references to `com.google.android.apps.search.assistant.surfaces.voice.robin.fileprovider` to match the cloned manifest authority (`com.google.android.googlequicksearchbox.morphe_...`).\n- **Additional resilience & localization fixes:**\n  - Added `Bypass Managed Profile Check (900009)` and `Unlock Update-Required Chats` (adapted from [Johannes7k75/gemini-work-profile-patches](https://github.com/Johannes7k75/gemini-work-profile-patches)).\n  - Added null-safety guard in `ProcessNameSanitizePatch` and Korean localization in `MicrogPermissions`.\n",
-  "release_tag": "v0.4.0",
-  "release_date": "2026-11-30T20:42:18Z",
+  "fingerprint": "906916a90e6836d0fb088b308358b96ab7d5acd275f334392a04712ecb690854",
+  "release_notes": "# v0.4.2\n\n- **Fix Gemini chat send failure when Location permission is granted under microG RE (`GmsCore Signature and Availability Bypass`):**\n  - MicroG RE (`app.revanced.android.gms`) does not implement `GoogleLocationManagerService` (`LocationServices.API`), causing GMS `FusedLocationProviderClient` (`Ldiur;`) calls inside Gemini's `LocationFetcher` (`Lalyn;`) to fail with `ApiException (17: API_UNAVAILABLE)` whenever Location permission is granted and device Location is enabled. That uncaught exception aborted message sending with `\"Something went wrong. Please try again.\"`.\n  - Adds the `LocationFallback` runtime extension bundled in `extensions/location-fallback.bin` and the `GMS_LOCATION_FALLBACK` bytecode hook on all 5 `Ldiur;` methods: location reads (`a`, `b`, `e`) now resolve cleanly via Android's OS-native `LocationManager.getLastKnownLocation` (or `null` when unpermitted/unavailable), and `PendingIntent` update/remove calls (`c`, `d`) return a completed `null` `Task`.\n- **Verification & build tooling:**\n  - Records `GMS_LOCATION_FALLBACK` in `VersionHookRegistry.kt`, `Google_17_76_14.kt`, and `docs/versions/com.google.android.googlequicksearchbox/17.76.14.ve.arm64.json`.\n  - Updates `scripts/compile-patches.sh` and `scripts/kotlin/VerifyMpp.kt` to compile and verify all three runtime DEX extensions (`microg-permissions.bin`, `mendel-flag-overrides.bin`, `location-fallback.bin`).\n",
+  "release_tag": "v0.4.2",
+  "release_date": "2026-12-04T21:56:12Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/172556995?v=4&s=128",

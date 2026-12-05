@@ -48,7 +48,7 @@
         },
         {
           "name": "Dropbox: modern TLS",
-          "description": "Lets the app connect to Dropbox on current Android: TLS 1.2 only, the phone's own certificate store instead of the outdated bundled one, and the phone's default cipher suites. Without it the Dropbox login and sync fail.",
+          "description": "Lets the app connect to Dropbox on current Android: TLS 1.3 or 1.2, the phone's own certificate store instead of the outdated bundled one, and the phone's default cipher suites. Without it the Dropbox login and sync fail.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -115,6 +115,15 @@
           ]
         },
         {
+          "name": "Notification profiles",
+          "description": "Profile-based notifications, native transaction drafts and optional Enable Banking import.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.4.1_classic"
+          ]
+        },
+        {
           "name": "Payee search: any word and no accents",
           "description": "Find payees by any part of their name, ignoring case and accents (zabka finds Żabka). Stored names stay unchanged.",
           "use": true,
@@ -173,11 +182,11 @@
     }
   ],
   "patches_name": "Classic Budget Plus",
-  "fingerprint": "a22874458aa0c16327378d054f36957cc2e216dd1d71a5e61c55b6ed89592d93",
-  "release_notes": "Better account suggestions in a new transaction. **Classic Budget Plus** is the patch bundle. **YNAB Plus** is the name shown under the app icon. Everything else works as in [v1.0.2](https://github.com/ysosrsss/classic-budget-plus-patches/releases/tag/v1.0.2).\n\n## What's fixed\n\n- **Scheduled transactions no longer steer the account.** With the default **Account suggestions** settings, a transaction that a scheduled transaction entered on your phone counted as your own entry. After choosing a payee you had not used on this phone, Plus then suggested the account of your latest entry with any payee, for example the account of a scheduled loan instalment.\n- **Payee history comes first.** Plus now suggests your own latest account for the payee, then the account last used with that payee by anyone, as the original app does. Accounts outside **My accounts** are still skipped.\n- **The account stays when a payee has no history.** The original app clears the account field in that case. Plus keeps the account already in the form.\n- **Default account.** The account of a new transaction also skips transactions entered by scheduled transactions.\n\n**Original** mode in **Plus settings → Account suggestions** works exactly as before. No new settings, the same 15 recommended patches, and your budgets, Dropbox folder and Plus settings stay as they are.\n\n## Install or update\n\nUse your own original `3.4.1_classic` APK (version code `27296`). In Morphe, update your Classic Budget Plus source (or download the MPP below and add it as a local source), apply the recommended patches, including **Install YNAB Plus**, and install over your existing **YNAB Plus** with the same signing key. After installing, **Plus settings** shows **1.0.3** in its header.\n\n[Install with Morphe](https://github.com/ysosrsss/classic-budget-plus-patches#install-with-morphe) · [User guide](https://github.com/ysosrsss/classic-budget-plus-patches/blob/main/docs/USER_GUIDE.md) · [Changelog](https://github.com/ysosrsss/classic-budget-plus-patches/blob/main/CHANGELOG.md)\n\n| File | SHA-256 |\n| --- | --- |\n| Original APK | `d49148b7c9501526c40890599d4ec4b5aad2bf57c0bd949d4649255c17f87772` |\n| `classic-budget-plus-v1.0.3-production.mpp` | `271d118c45d27622a7570d5b8dc32b11ba06ad0c7df154afca4ef6ccfd68b2ce` |\n\n## Verification\n\nThe new suggestion queries were checked against a local copy of a real multi-device budget: the account suggestions that used to point to a scheduled instalment account now match the payee's history. On an Android 14 emulator with a synthetic budget, a scheduled transaction entered on the phone made the previous build suggest its account for the default account, for a known payee and for a payee without history. This build suggests the payee's account and keeps the form account (8 of 8 checks). The previous build fails the same check, so the check does catch the problem.\n\n[Community credits](https://github.com/ysosrsss/classic-budget-plus-patches#community-credits) · [Third-party notices](https://github.com/ysosrsss/classic-budget-plus-patches/blob/main/THIRD_PARTY_NOTICES.md)\n",
-  "release_tag": "v1.0.3",
-  "release_date": "2026-11-28T15:48:19Z",
-  "isPreRelease": false,
+  "fingerprint": "6f4bec1911f7712fb6250384e94de6424cf88d422eda0a83b0e6794d03edb78b",
+  "release_notes": "- **Notifications no rule recognizes.** With the **Notification profiles** patch, a notification from a profiled banking app that no rule reads (for example a refund or a new layout) now waits in **To review** when it shows an amount next to a currency. Tap **Create a rule** to open the learn wizard on that notification; once the rule is saved, the notifications it reads leave the list. Tap **Ignore** to dismiss it, or to always ignore notifications with that title from that app. Adverts, login notices and codes without an amount are not kept. At most 20 such notifications are kept for 7 days, on the phone only.\n\nIn Morphe Manager, enable **Pre-release patches** for Classic Budget Plus and select the optional **Notification profiles** patch. Use the same signing key when updating an installed copy. See [v1.0.4-dev.13](https://github.com/ysosrsss/classic-budget-plus-patches/releases/tag/v1.0.4-dev.13) for the notification profiles introduced in the previous pre-release.\n",
+  "release_tag": "v1.0.4-dev.14",
+  "release_date": "2026-12-04T21:23:34Z",
+  "isPreRelease": true,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/113207399?v=4&s=128",
   "repoDescription": "Classic Budget Plus patches for Morphe",

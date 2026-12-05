@@ -2,9 +2,9 @@
   "bundle": "sbrowserx",
   "channel": "stable",
   "repo_url": "https://github.com/vortexnode/SBrowserX",
-  "created_at": "2026-12-04T00:35:00",
-  "version": "1.4.7",
-  "description": "SBrowserX v1.4.7: One UI 8.5/9 Start Page Folders, Full One UI Color Picker & Long-Press Quick Menu\n\n★ One UI Start Page Folders\nThe SBrowserX Start Page now features full shortcut folders crafted in the style of One UI 8.5/9. Create folders right on the Start Page, move existing sites in or out, reorder them freely, and open folders in a smooth center-expanding glass card with live backdrop blur. All folders, nested sites, colors with opacity, and recent swatches are automatically preserved in local and Google Drive backups.\n\nONE UI COLOR PICKER & LONG-PRESS MENU\n• Full One UI folder color picker: Swatches grid (11x10), 2D Color Spectrum with brightness slider, opacity slider with checkerboard preview, editable Hex, RGB values, 5 recently used colors, and one-tap reset to default glass.\n\n• Long-press any empty space on the Start Page to open a quick glass menu to add a site, create a folder, or jump into Start Page settings even when '+' and '⚙' buttons are hidden.\n\n• Adaptive contrast inside folders automatically adjusts titles, labels, and header icons to stay crisp on any folder background.\n\nREFINED GLASS UI & POLISH\n• Adaptive Light and Dark glass styling across all Start Page popups and folders, crisp One UI vector icons, a clean two-button Save/Cancel bar across all 20 languages, separated Rename and Folder Color actions, and uninterrupted backdrop blur across dialog transitions.\n\n• Closes GitHub issue #10.\n\nFROM ME\nI dedicated this entire release to the Start Page and folders so they feel like a native part of One UI. Thank you for testing builds and opening issues on GitHub!",
+  "created_at": "2026-12-05T04:55:00",
+  "version": "1.5.0",
+  "description": "SBrowserX v1.5.0: Deep Background & Network Optimization, OneGlass Icon by Eatos & Home Long-Press Fix (#43)\n\n★ Background Process & Network Optimization\n• Stripped residual background network requests (sia.internet.apps.samsung.com, QuickAccess background info), telemetry schedulers (SILoggingScheduler), repeated config type-mismatch errors (read_highlights_aloud), and unused Samsung IPC services (Privacy Pass, Bixby App State, Parental Control, Continuity/Handoff) for faster page loading, cleaner startup, and lower background battery usage.\n\nNEW APP ICON BY EATOS (ONEGLASS)\n• Added a third launcher icon option: OneGlass by Eatos, with true semi-transparent glass over your wallpaper.\n• Select it before patching in Morphe Manager under Change package and app name -> App icon -> OneGlass (Eatos).\n\nCLOSED ISSUES\n• #43: Fixed long-press on the Home button to close background tabs and return to the Start Page so it works reliably with any custom package name.",
   "apps": [
     {
       "app_name": "Samsung Browser",
@@ -48,7 +48,7 @@
         },
         {
           "name": "Change package and app name",
-          "description": "Changes the package name, custom permissions, provider authorities, internal content:// URIs, UriMatcher rules, app display name, and launcher icon (SBrowserX X logo or original Samsung Internet icon) so SBrowserX runs cleanly alongside or independently of stock Samsung Internet.",
+          "description": "Changes the package name, custom permissions, provider authorities, internal content:// URIs, UriMatcher rules, app display name, and launcher icon (SBrowserX X logo, original Samsung Internet, or OneGlass by Eatos) so SBrowserX runs cleanly alongside or independently of stock Samsung Internet.",
           "use": true,
           "options": [
             {
@@ -61,7 +61,7 @@
             },
             {
               "key": "app_icon",
-              "description": "Choose between the SBrowserX icon with the X logo (default) or the original Samsung Internet icon."
+              "description": "Choose between the SBrowserX icon with the X logo (default), the original Samsung Internet icon, or the OneGlass icon by Eatos."
             }
           ],
           "compatible_versions": [
@@ -89,6 +89,15 @@
         {
           "name": "External downloader support",
           "description": "Sends file, image, video, and link downloads to your chosen external download manager.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "31.0.2.41"
+          ]
+        },
+        {
+          "name": "Install Web Apps (WebAPK)",
+          "description": "Enables installing any website as a standalone Android app locally without Samsung signature or Samsung servers, with dark/AMOLED launch screen support.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -172,10 +181,10 @@
     }
   ],
   "patches_name": "SBrowserX",
-  "fingerprint": "8b7d4cc5c4e9dabbe882fb320a6ea5f628d7fc5817b545f07993f9b3ffe355be",
-  "release_notes": "## SBrowserX v1.4.7\n\n### English\n- **One UI 8.5/9 Start Page Folders (#10):** Create folders right on the Start Page, move existing sites in or out, reorder them, and open folders in a smooth center-expanding glass card with live backdrop blur.\n- **Full One UI Folder Color Picker:** 11x10 Swatches grid, 2D Color Spectrum with brightness slider, opacity slider with checkerboard preview, editable Hex, RGB values, 5 recently used colors, and one-tap reset to default glass. All folders, colors, and recent swatches are synced in local and Google Drive backups.\n- **Long-Press Start Page Quick Menu:** Long-press any empty space on the Start Page to quickly add a site, create a folder, or jump into Start Page settings even when `+` and `⚙` buttons are hidden.\n- **Refined Glass UI & What's New:** Adaptive Light and Dark glass across all Start Page popups, crisp One UI vector icons, dynamic contrast inside folders, uninterrupted backdrop blur across dialog transitions, and embedded Light/Dark screenshots right inside the What's New dialog.\n\n### Русский\n- **Папки на стартовой в стиле One UI 8.5/9 (#10):** создание папок прямо на стартовой, перенос сайтов внутрь и обратно, сортировка и плавное раскрытие стеклянной карточкой по центру экрана с живым размытием фона.\n- **Полноценная палитра цветов One UI для папок:** сетка образцов 11x10, 2D-спектр с яркостью, ползунок прозрачности, ручной ввод Hex, значения RGB, 5 недавних цветов и сброс на стандартное стекло в одно касание. Все папки, цвета и недавние оттенки автоматически сохраняются в локальных и Google Drive бэкапах.\n- **Долгое нажатие по стартовой странице:** долгий тап по любому свободному месту открывает быстрое стеклянное меню для добавления сайта, создания папки и перехода в настройки даже при скрытых кнопках `+` и `⚙`.\n- **Обновлённый стеклянный интерфейс и «Что нового»:** адаптивная светлая и тёмная тема для всех окон, векторные иконки One UI, динамический контраст внутри папок, непрерывный блюр при переходах и встроенные скриншоты прямо внутри карточек окна «Что нового».\n",
-  "release_tag": "v1.4.7",
-  "release_date": "2026-12-04T09:18:20Z",
+  "fingerprint": "c6d708db8df2f234e890e1db4e99deeef9963e91e1516937e37e1c9f77d8f7e3",
+  "release_notes": "## English\n\n### ★ Deep Background Process & Network Optimization\nI performed a deep cleanup of residual background processes and unnecessary Samsung network requests so the browser launches faster, opens pages more responsively, and uses less battery in the background:\n- **Residual network requests stripped:** completely blocked background connections to `sia.internet.apps.samsung.com` and `QuickAccess#backgroundInfoUrl` that could slow down page loads when using ad blockers or Private DNS.\n- **Background schedulers & error spam removed:** disabled the `SILoggingScheduler` telemetry scheduler and fixed the repeated `read_highlights_aloud` config type-mismatch error spam.\n- **Unused Samsung IPC calls disabled:** cleanly turned off unused background service bindings (`Privacy Pass`, `Bixby App State`, `Parental Control`, `Continuity/Handoff`) that cannot run without Samsung's system signature.\n\n### New Glass App Icon Option\n- Added a third launcher icon choice with a semi-transparent glass look rendered cleanly directly over your wallpaper.\n- You can select the new icon before patching in Morphe Manager under **Change package and app name -> App icon -> Glass**.\n\n### Closed issues\n- **#43:** Fixed long-pressing the Home button to close background tabs and return to the Start Page so it works reliably with any custom package name.\n\n> **Tip:** Keep **Pre-release patches** turned **OFF** for the `SBrowserX` source in Morphe Manager so updates load cleanly from the stable channel.\n\n## Русский\n\n### ★ Глубокая оптимизация фоновых процессов и сети\nЯ провёл глубокую чистку лишних фоновых процессов и остаточных сетевых обращений Samsung, чтобы браузер запускался быстрее, открывал сайты отзывчивее и меньше нагружал батарею в фоне:\n- **Отключены остаточные сетевые запросы:** полностью отрезаны фоновые обращения к `sia.internet.apps.samsung.com` и `QuickAccess#backgroundInfoUrl`, которые могли тормозить загрузку страниц и вызывать таймауты при использовании блокировщиков или Private DNS.\n- **Вырезаны фоновые планировщики и спам:** отключён планировщик телеметрии `SILoggingScheduler` и устранён постоянный спам ошибками конфигурации `read_highlights_aloud`.\n- **Убраны лишние системные IPC-вызовы:** отключены неиспользуемые фоновые обращения к сервисам Samsung (`Privacy Pass`, `Bixby App State`, `Parental Control`, `Continuity/Handoff`), которые не работают без системной подписи и только тратили ресурсы в фоне.\n\n### Новая стеклянная иконка приложения\n- Добавлен третий вариант иконки приложения: полупрозрачная стеклянная иконка, которая аккуратно ложится прямо поверх ваших обоев.\n- Выбрать новую иконку можно перед патчем в Morphe Manager: откройте настройки патча **Change package and app name -> App icon -> Glass**.\n\n### Закрытые issues\n- **#43:** Исправлена работа долгого нажатия по кнопке «Домой» (закрытие фоновых вкладок и возврат на стартовую страницу) при любом пользовательском имени пакета.\n\n> **Совет:** Не включайте тумблер **Pre-release patches** для источника `SBrowserX` в Morphe Manager, так как все релизы выходят в стабильном канале.\n",
+  "release_tag": "v1.5.0",
+  "release_date": "2026-12-05T02:09:43Z",
   "isPreRelease": false,
   "stars": 2,
   "avatarUrl": "https://avatars.githubusercontent.com/u/270004956?v=4&s=128",
