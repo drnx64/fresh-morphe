@@ -2,9 +2,9 @@
   "bundle": "mobile-morphe",
   "channel": "latest",
   "repo_url": "https://github.com/semicoloncolonel/mobile-morphe-patches",
-  "created_at": "2026-11-29T05:21:13",
-  "version": "1.2.1",
-  "description": "## [1.2.1](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.0...v1.2.1) (2026-11-29)\n\n\n### Bug Fixes\n\n* **C-SPAN Now:** skip the cookie consent shown on first launch ([c17a796](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c17a796096bc2156052076919dfd32585cad731b))\n* **CBS News:** collapse the ad slots that leave blank space ([734b42a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/734b42aa6d557869bd2f841bf65012288d41f1f0))\n* **CGTN:** drop it from the issue forms and app counts ([8d97484](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/8d974844b798b4a74cf41bcf305e0f0f460b6c44))\n* **CGTN:** remove the app until its hardening can be bypassed ([90177ea](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/90177ea507c9f74139693a0de413792c067b62df))\n* **CNA:** support 4.5.2 ([c16e66e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/c16e66e5f50883194774407080c33993cae75e33))\n* **The Straits Times:** remove the full-screen ad shown on launch ([f29de1c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/f29de1c37291167d7298c4fb70c9ccf44693c50b))\n* **The Straits Times:** support 11.11.0 ([1c4c47e](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/1c4c47e47c07ee52f0e78864debca63e3d5d34be))",
+  "created_at": "2026-12-05T09:52:21",
+  "version": "1.2.3",
+  "description": "## [1.2.3](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.2.2...v1.2.3) (2026-12-05)\n\n\n### Reverts\n\n* **The New York Times:** remove Unlock premium features from main ([d37828a](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/d37828a75da859dc5e75708579a8e54f073015d3))",
   "apps": [
     {
       "app_name": "Downloadertablet",
@@ -1573,6 +1573,24 @@
           ]
         },
         {
+          "name": "GmsCore support",
+          "description": "Signs in with Google through GmsCore instead of Google Play services.",
+          "use": false,
+          "options": [
+            {
+              "key": "cloneApp",
+              "description": "Installs the patched app beside the stock app. When off, the patched app keeps Bumble's package name, and the stock app has to be uninstalled first."
+            },
+            {
+              "key": "packageName",
+              "description": "Package name to install the patched app under when Clone app is on."
+            }
+          ],
+          "compatible_versions": [
+            "5.495.0"
+          ]
+        },
+        {
           "name": "Hide device identifiers",
           "description": "Hides details about your phone from the app. Choose which ones in the patch options.",
           "use": false,
@@ -1625,6 +1643,95 @@
           "options": [],
           "compatible_versions": [
             "5.495.0"
+          ]
+        }
+      ],
+      "developer": "Bumble Holding Limited"
+    },
+    {
+      "app_name": "Bumble For Friends: Meet IRL",
+      "package": "com.bumblebff.app",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's analytics, ad measurement, and marketing services.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.439.0"
+          ]
+        },
+        {
+          "name": "GmsCore support",
+          "description": "Signs in with Google through GmsCore instead of Google Play services.",
+          "use": false,
+          "options": [
+            {
+              "key": "cloneApp",
+              "description": "Installs the patched app beside the stock app. When off, the patched app keeps Bumble For Friends's package name, and the stock app has to be uninstalled first."
+            },
+            {
+              "key": "packageName",
+              "description": "Package name to install the patched app under when Clone app is on."
+            }
+          ],
+          "compatible_versions": [
+            "5.439.0"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your phone from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "carrier",
+              "description": "Hides your mobile carrier, or reports the name set in Carrier name. Carrier deals, such as League Pass with a phone plan, stop working."
+            },
+            {
+              "key": "carrierName",
+              "description": "The carrier name the app sees when Carrier is on. Pick one from the list or type any name. Blank hides the carrier."
+            },
+            {
+              "key": "reportWifi",
+              "description": "Shows mobile data as Wi-Fi, so Wi-Fi-only downloads and mobile quality limits do not apply. This can use a lot of data."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the phone. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Store detection, smart-home setup, and checkout fraud checks can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops scans for Bluetooth devices and beacons, and hides paired devices. In-store maps, kiosk check-in, smart-home setup, and accessory pairing stop working."
+            },
+            {
+              "key": "cellTowers",
+              "description": "Hides the cell towers your phone sees, which can place you within a few blocks."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background. Store-arrival features and pickup check-in can stop working. RetailMeNot has its own patch for this."
+            }
+          ],
+          "compatible_versions": [
+            "5.439.0"
+          ]
+        },
+        {
+          "name": "Remove ads",
+          "description": "Removes banner, native, and interstitial display ads.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.439.0"
           ]
         }
       ],
@@ -3439,6 +3546,127 @@
         }
       ],
       "developer": "eBay Mobile"
+    },
+    {
+      "app_name": "The Economist - World News",
+      "package": "com.economist.lamarr",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's analytics, audience targeting, and marketing services.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "4.114.0"
+          ]
+        },
+        {
+          "name": "Disable AI",
+          "description": "Turns off the AI article summaries.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "4.114.0"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "4.114.0"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your phone from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "carrier",
+              "description": "Hides your mobile carrier, or reports the name set in Carrier name. Carrier deals, such as League Pass with a phone plan, stop working."
+            },
+            {
+              "key": "carrierName",
+              "description": "The carrier name the app sees when Carrier is on. Pick one from the list or type any name. Blank hides the carrier."
+            },
+            {
+              "key": "reportWifi",
+              "description": "Shows mobile data as Wi-Fi, so Wi-Fi-only downloads and mobile quality limits do not apply. This can use a lot of data."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the phone. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Store detection, smart-home setup, and checkout fraud checks can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops scans for Bluetooth devices and beacons, and hides paired devices. In-store maps, kiosk check-in, smart-home setup, and accessory pairing stop working."
+            },
+            {
+              "key": "cellTowers",
+              "description": "Hides the cell towers your phone sees, which can place you within a few blocks."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background. Store-arrival features and pickup check-in can stop working. RetailMeNot has its own patch for this."
+            }
+          ],
+          "compatible_versions": [
+            "4.114.0"
+          ]
+        },
+        {
+          "name": "Hide prompts and pop-ups",
+          "description": "Hides the prompts and pop-ups you choose in the patch options.",
+          "use": true,
+          "options": [
+            {
+              "key": "updatePrompt",
+              "description": "Stops the sheet that asks you to update the app."
+            },
+            {
+              "key": "marketingPopUps",
+              "description": "Stops in-app marketing messages, but not push notifications or the paywall."
+            }
+          ],
+          "compatible_versions": [
+            "4.114.0"
+          ]
+        },
+        {
+          "name": "Route traffic through a proxy",
+          "description": "Sends the app's network traffic through a proxy you choose, such as Orbot or a VPN service's SOCKS5 server.",
+          "use": false,
+          "options": [
+            {
+              "key": "proxy",
+              "description": "The proxy address, as socks5://host:port or http://host:port. A SOCKS5 proxy that needs a login is written socks5://user:password@host:port; the login is stored in the patched app."
+            }
+          ],
+          "compatible_versions": [
+            "4.114.0"
+          ]
+        },
+        {
+          "name": "Skip ads",
+          "description": "Removes the ads in the feeds, articles, The Weekly edition, and videos.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.114.0"
+          ]
+        }
+      ],
+      "developer": "The Economist Newspaper"
     },
     {
       "app_name": "Settings Home",
@@ -5269,6 +5497,24 @@
           ]
         },
         {
+          "name": "GmsCore support",
+          "description": "Signs in with Google through GmsCore instead of Google Play services.",
+          "use": false,
+          "options": [
+            {
+              "key": "cloneApp",
+              "description": "Installs the patched app beside the stock app. When off, the patched app keeps Medscape's package name, and the stock app has to be uninstalled first."
+            },
+            {
+              "key": "packageName",
+              "description": "Package name to install the patched app under when Clone app is on."
+            }
+          ],
+          "compatible_versions": [
+            "13.5.0.17056396"
+          ]
+        },
+        {
           "name": "Route traffic through a proxy",
           "description": "Sends the app's network traffic through a proxy you choose, such as Orbot or a VPN service's SOCKS5 server.",
           "use": false,
@@ -6427,6 +6673,122 @@
             "12.1.0",
             "11.98.2",
             "11.98.0"
+          ]
+        }
+      ],
+      "developer": "The New York Times Company"
+    },
+    {
+      "app_name": "NYT Games: Wordle & Crossword",
+      "package": "com.nytimes.crossword",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's analytics, ad measurement, and marketing services.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "6.51.0"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "6.51.0"
+          ]
+        },
+        {
+          "name": "GmsCore support",
+          "description": "Signs in with Google through GmsCore instead of Google Play services.",
+          "use": false,
+          "options": [
+            {
+              "key": "cloneApp",
+              "description": "Installs the patched app beside the stock app. When off, the patched app keeps NYT Games's package name, and the stock app has to be uninstalled first."
+            },
+            {
+              "key": "packageName",
+              "description": "Package name to install the patched app under when Clone app is on."
+            }
+          ],
+          "compatible_versions": [
+            "6.51.0"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your phone from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "carrier",
+              "description": "Hides your mobile carrier, or reports the name set in Carrier name. Carrier deals, such as League Pass with a phone plan, stop working."
+            },
+            {
+              "key": "carrierName",
+              "description": "The carrier name the app sees when Carrier is on. Pick one from the list or type any name. Blank hides the carrier."
+            },
+            {
+              "key": "reportWifi",
+              "description": "Shows mobile data as Wi-Fi, so Wi-Fi-only downloads and mobile quality limits do not apply. This can use a lot of data."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the phone. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Store detection, smart-home setup, and checkout fraud checks can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops scans for Bluetooth devices and beacons, and hides paired devices. In-store maps, kiosk check-in, smart-home setup, and accessory pairing stop working."
+            },
+            {
+              "key": "cellTowers",
+              "description": "Hides the cell towers your phone sees, which can place you within a few blocks."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background. Store-arrival features and pickup check-in can stop working. RetailMeNot has its own patch for this."
+            }
+          ],
+          "compatible_versions": [
+            "6.51.0"
+          ]
+        },
+        {
+          "name": "Hide rating prompt",
+          "description": "Stops Google Play's rate-this-app sheet.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.51.0"
+          ]
+        },
+        {
+          "name": "Skip ads",
+          "description": "Removes the banner, sponsor, and full-screen ads.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.51.0"
+          ]
+        },
+        {
+          "name": "Unlock premium features",
+          "description": "Experimental. Forces the local entitlement status to subscribed so puzzle lock states resolve to available. Puzzle content may still be withheld by the server.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.51.0"
           ]
         }
       ],
@@ -9579,6 +9941,117 @@
       "developer": "WarnerMedia Global Digital Services, LLC"
     },
     {
+      "app_name": "Weather by Meteum",
+      "package": "com.weather.weather",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Blocks the tracking you choose in the patch options.",
+          "use": true,
+          "options": [
+            {
+              "key": "analytics",
+              "description": "Stops the app's analytics, ad measurement, and marketing services."
+            },
+            {
+              "key": "dataSale",
+              "description": "Keeps the app opted out of the sale of your data and the use of sensitive data."
+            },
+            {
+              "key": "locationTracking",
+              "description": "Stops the app from giving your location to mParticle, Hightouch, and MoEngage."
+            }
+          ],
+          "compatible_versions": [
+            "16.31.0"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "16.31.0"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your phone from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "carrier",
+              "description": "Hides your mobile carrier, or reports the name set in Carrier name. Carrier deals, such as League Pass with a phone plan, stop working."
+            },
+            {
+              "key": "carrierName",
+              "description": "The carrier name the app sees when Carrier is on. Pick one from the list or type any name. Blank hides the carrier."
+            },
+            {
+              "key": "reportWifi",
+              "description": "Shows mobile data as Wi-Fi, so Wi-Fi-only downloads and mobile quality limits do not apply. This can use a lot of data."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the phone. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Store detection, smart-home setup, and checkout fraud checks can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops scans for Bluetooth devices and beacons, and hides paired devices. In-store maps, kiosk check-in, smart-home setup, and accessory pairing stop working."
+            },
+            {
+              "key": "cellTowers",
+              "description": "Hides the cell towers your phone sees, which can place you within a few blocks."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background. Store-arrival features and pickup check-in can stop working. RetailMeNot has its own patch for this."
+            }
+          ],
+          "compatible_versions": [
+            "16.31.0"
+          ]
+        },
+        {
+          "name": "Hide premium upsells",
+          "description": "Hides the Upgrade tab and the Premium promotions in the forecast feed, the hourly forecast, and the Account page. Premium content stays locked.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "16.31.0"
+          ]
+        },
+        {
+          "name": "Hide rating prompt",
+          "description": "Stops Google Play's rate-this-app sheet.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "16.31.0"
+          ]
+        },
+        {
+          "name": "Unlock premium features",
+          "description": "Experimental. Makes the app treat the user as premium by returning a non-empty subscription list. Locked content may still be withheld by the server.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "16.31.0"
+          ]
+        }
+      ],
+      "developer": "com.weather"
+    },
+    {
       "app_name": "WebMD: Symptom Checker",
       "package": "com.webmd.android",
       "patches": [
@@ -9587,6 +10060,24 @@
           "description": "Stops the app's analytics, attribution, and audience-measurement services.",
           "use": false,
           "options": [],
+          "compatible_versions": [
+            "11.37.1.17194737"
+          ]
+        },
+        {
+          "name": "GmsCore support",
+          "description": "Signs in with Google through GmsCore instead of Google Play services.",
+          "use": false,
+          "options": [
+            {
+              "key": "cloneApp",
+              "description": "Installs the patched app beside the stock app. When off, the patched app keeps WebMD's package name, and the stock app has to be uninstalled first."
+            },
+            {
+              "key": "packageName",
+              "description": "Package name to install the patched app under when Clone app is on."
+            }
+          ],
           "compatible_versions": [
             "11.37.1.17194737"
           ]
@@ -11844,6 +12335,125 @@
       "developer": "NPR"
     },
     {
+      "app_name": "Watch Duty: Wildfire & Floods",
+      "package": "org.watchduty.app",
+      "patches": [
+        {
+          "name": "Block analytics & tracking",
+          "description": "Stops the app's PostHog, Sentry, and Firebase analytics.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2026.11.18"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Stops the Play Store from replacing the patched app with the official version.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2026.11.18"
+          ]
+        },
+        {
+          "name": "Hide device identifiers",
+          "description": "Hides details about your phone from the app. Choose which ones in the patch options.",
+          "use": false,
+          "options": [
+            {
+              "key": "deviceIds",
+              "description": "Gives the app a random Android ID and a zeroed advertising ID. The DRM ID is left alone, so playback works."
+            },
+            {
+              "key": "carrier",
+              "description": "Hides your mobile carrier, or reports the name set in Carrier name. Carrier deals, such as League Pass with a phone plan, stop working."
+            },
+            {
+              "key": "carrierName",
+              "description": "The carrier name the app sees when Carrier is on. Pick one from the list or type any name. Blank hides the carrier."
+            },
+            {
+              "key": "reportWifi",
+              "description": "Shows mobile data as Wi-Fi, so Wi-Fi-only downloads and mobile quality limits do not apply. This can use a lot of data."
+            },
+            {
+              "key": "hideVpn",
+              "description": "Hides an active VPN from the app's checks on the phone. The app's servers can still detect a VPN from your IP address."
+            },
+            {
+              "key": "wifiNetworks",
+              "description": "Hides nearby Wi-Fi networks and the name of yours. Store detection, smart-home setup, and checkout fraud checks can be affected."
+            },
+            {
+              "key": "bluetooth",
+              "description": "Stops scans for Bluetooth devices and beacons, and hides paired devices. In-store maps, kiosk check-in, smart-home setup, and accessory pairing stop working."
+            },
+            {
+              "key": "cellTowers",
+              "description": "Hides the cell towers your phone sees, which can place you within a few blocks."
+            },
+            {
+              "key": "backgroundLocation",
+              "description": "Removes the app's access to your location while it is closed or in the background. Store-arrival features and pickup check-in can stop working. RetailMeNot has its own patch for this."
+            }
+          ],
+          "compatible_versions": [
+            "2026.11.18"
+          ]
+        },
+        {
+          "name": "Hide prompts and pop-ups",
+          "description": "Hides the prompts and pop-ups you choose in the patch options.",
+          "use": true,
+          "options": [
+            {
+              "key": "updatePrompt",
+              "description": "Stops the bar that asks you to update the app."
+            },
+            {
+              "key": "rating",
+              "description": "Stops Google Play's rate-this-app sheet after a payment."
+            },
+            {
+              "key": "donationPopUps",
+              "description": "Stops the Support Us pop-up on the map and the donation banner on wildfire pages. Memberships and the Donate page are not affected."
+            },
+            {
+              "key": "supportMenu",
+              "description": "Removes the Membership and Donate links from the side menu. Members keep the link to their membership."
+            }
+          ],
+          "compatible_versions": [
+            "2026.11.18"
+          ]
+        },
+        {
+          "name": "Unlock local features",
+          "description": "Unlocks features that are decided on the device. Server data is not changed.",
+          "use": true,
+          "options": [
+            {
+              "key": "countyLimit",
+              "description": "Removes the 4-county limit on notifications. The server may still reject extra counties."
+            },
+            {
+              "key": "coordinateBlur",
+              "description": "Shows exact incident coordinates instead of blurring them."
+            },
+            {
+              "key": "membershipFeatures",
+              "description": "Unlocks the buttons for member layers and tools. The data behind them may still be server-gated."
+            }
+          ],
+          "compatible_versions": [
+            "2026.11.18"
+          ]
+        }
+      ],
+      "developer": "Watch Duty"
+    },
+    {
       "app_name": "PlutoTV: Stream Free Movies/TV",
       "package": "tv.pluto.android",
       "patches": [
@@ -12149,10 +12759,10 @@
     }
   ],
   "patches_name": "Mobile Morphe Patches",
-  "fingerprint": "49f11ffe697c4d92890f12e7248f4727fbc50faa6c374e3079cefd8cb2405764",
-  "release_notes": "# [1.3.0-dev.59](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.58...v1.3.0-dev.59) (2026-12-04)\n\n\n### Bug Fixes\n\n* testing DrawNames 1.81.28, JustWatch 26.48.1 ([61ea40c](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/61ea40ca3f7a874fd1fb0797a522eadc256ebeee))\n",
-  "release_tag": "v1.3.0-dev.59",
-  "release_date": "2026-12-04T22:20:44Z",
+  "fingerprint": "4c78c55a0f3a8b5db2bab5ae6bdc3eb1db5b79f3994c5b551c85251e6385d994",
+  "release_notes": "# [1.3.0-dev.71](https://github.com/semicoloncolonel/mobile-morphe-patches/compare/v1.3.0-dev.70...v1.3.0-dev.71) (2026-12-05)\n\n\n### Bug Fixes\n\n* testing The Athletic 13.161.0, White House 47.7.13 ([13bc05f](https://github.com/semicoloncolonel/mobile-morphe-patches/commit/13bc05f1c557a9195c853c31443c4d299af6c24d))\n",
+  "release_tag": "v1.3.0-dev.71",
+  "release_date": "2026-12-05T11:18:05Z",
   "isPreRelease": true,
   "stars": 32,
   "avatarUrl": "https://avatars.githubusercontent.com/u/18729473?v=4&s=128",
