@@ -2,9 +2,9 @@
   "bundle": "kveld-extra-morphe",
   "channel": "stable",
   "repo_url": "https://github.com/kveld-extra-morphe/revanced-patches",
-  "created_at": "2026-12-05T09:32:29+01:00",
-  "version": "1.35.0",
-  "description": "## [1.35.0](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.34.7...v1.35.0) (2026-12-05)\n\n### Bug Fixes\n\n* **stride:** support Stride 1.0.19 ([b55e48f](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/b55e48f658e37f1870fda21ab502c767297944c6))\n\n### New Features\n\n* **stride:** hide the Play Store migration promo ([0fe62a9](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/0fe62a945bad85ebdb31ebf9060100203250726a))\n* **stride:** stop Firebase crash and analytics reporting ([51b42d1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/51b42d19f16a92a560a0e555a4798ac11df97854))\n* **stride:** stop server-sent promo announcements ([e925faf](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/e925faf33b2328c1dce0aef61c36b09d7f5933c6))\n* **stride:** stop the GitHub update check ([c138bb2](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/c138bb28ab491a15fd34a50aeb5c9ce2f5f78fd6))",
+  "created_at": "2026-12-07T01:25:54+01:00",
+  "version": "1.35.1",
+  "description": "## [1.35.1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.35.0...v1.35.1) (2026-12-07)\n\n### Bug Fixes\n\n* **adb:** prefer local USB and Waydroid over wireless targets ([3b931a2](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/3b931a270d7b60f8b979ef964532dbcdbc70b20d))\n* **stride:** support Stride 1.1.1 ([fb3c54f](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/fb3c54f965c6f4cb82ce65b1ab4369a8c418ff98))\n* **twitter:** support 12.48.1-prod.01 ([c81e2b1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/c81e2b1552f2a17be99d4aada91f0b927246615e))\n\n### Code Refactoring\n\n* **capcut:** clarify patch names and descriptions ([822ffaf](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/822ffaf98a7905a08d84f28a4c8ca1dbbece87d4))\n* **ibispaint:** capitalize Prime membership patch ([44004e8](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/44004e8f599ef58c12fff038eee82b31b223b007))\n* **moovit:** rename Google Maps patch ([01c3a60](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/01c3a60ebd75f556aa6febdf8df83c93cba4b753))\n* **nokoprint:** clarify store and printer patch names ([6704009](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/67040094b5c55403eeb0f5567f7c7e358a34839b))\n* **sube:** clarify NFC and Firebase patch names ([2820c52](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/2820c52c3b44bd4aba8811778a659958335a42ae))\n* **twitter:** rename background activity patch ([eaf217c](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/eaf217c066b1b63f5a500ec72b296503d4bd00d5))\n* **xiaomi:** rename non-Xiaomi phone unlock patch ([074c838](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/074c838a1ca72b7f2669310df93b369129ea1e00))",
   "apps": [
     {
       "app_name": "Hevy - Gym Log Workout Tracker",
@@ -98,7 +98,7 @@
         },
         {
           "name": "Bypass Effects Region Restriction",
-          "description": "Fixes effects, transitions, and templates failing to load (ByteDance Shark WAF block) by spoofing device_platform to 'windows' and using a stable per-install device identifier in effect requests.",
+          "description": "Restores effects, transitions, and templates blocked by the region check.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -116,7 +116,7 @@
         },
         {
           "name": "Bypass Signature Check",
-          "description": "Spoofs the official APK signature (SHA-256) for tamper telemetry, drops the server-driven signature blacklist, silences the abnormal-source toast, and disables the Godzilla inject-detect gate so re-signed builds are not blocked.",
+          "description": "Passes CapCut's local signature checks so re-signed builds run.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -124,17 +124,17 @@
           ]
         },
         {
-          "name": "Bypass Unsafe Package Modal",
-          "description": "Stops the blocking security notice: the unsafe-package fallback opens the template portal instead, and any page that would render that notice is redirected to templates.",
-          "use": true,
+          "name": "Disable CapCut Billing",
+          "description": "Makes Play Billing unavailable so CapCut falls back cleanly without Google Play.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "20.3.0"
           ]
         },
         {
-          "name": "Locale Assets Slimmer",
-          "description": "Strips unselected CapCut asset locale bundles (assets/locales/*.json) from the APK. English is always preserved. For res/values-* string tables use the canonical universal Remove Extra Languages patch.",
+          "name": "Remove Extra Language Assets",
+          "description": "Removes unselected CapCut asset locale bundles; English is always kept.",
           "use": false,
           "options": [
             {
@@ -147,8 +147,8 @@
           ]
         },
         {
-          "name": "Native Bloat Slimmer",
-          "description": "Strips non-essential companion native libraries by zeroing bytes in-situ. Always zeroes AppLovin ad crash reporter. WARNING: Stripping speech recognition and synthesis engines (libspeech*.so) disables voice recognition, voiceover captions, and speech-to-text features.",
+          "name": "Remove Unused Native Libraries",
+          "description": "Zeroes unused companion native libraries; disabling speech engines breaks voice features.",
           "use": false,
           "options": [
             {
@@ -156,24 +156,6 @@
               "description": "WARNING: Stripping speech recognition and synthesis engines (libspeechengine.so, libspeechepg.so, libspeechsdk.so) breaks voice effects, text-to-speech, and automatic captions."
             }
           ],
-          "compatible_versions": [
-            "20.3.0"
-          ]
-        },
-        {
-          "name": "Neutralize Play Billing",
-          "description": "Stubs Google Play Billing client calls and disables billing manifest components for graceful degradation on devices without GMS.",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "20.3.0"
-          ]
-        },
-        {
-          "name": "Redirect API to v2 Boot",
-          "description": "Loads effects, feeds and templates where default endpoints are blocked by using official alternate endpoints.",
-          "use": false,
-          "options": [],
           "compatible_versions": [
             "20.3.0"
           ]
@@ -188,8 +170,17 @@
           ]
         },
         {
+          "name": "Skip Unsafe-Package Warning",
+          "description": "Redirects the unsafe-package warning to the template portal instead of blocking the app.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "20.3.0"
+          ]
+        },
+        {
           "name": "Unlock Premium",
-          "description": "Forces CapCut VIP gates to return true (SubscribeImpl, PayVipImpl, UserVipInfo, UserDetailInfo, VipUserServiceImpl, SubscribeCloudImpl) plus central account status flags (BusinessManager). Cloud-gated assets may still fail.",
+          "description": "Unlocks local VIP gates; cloud-gated assets may still fail.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -209,6 +200,15 @@
           "name": "Unlock Ultra HD Export",
           "description": "Forces CapCut Ultra HD / high-resolution export gates to unlocked so 4K export options stay available.",
           "use": true,
+          "options": [],
+          "compatible_versions": [
+            "20.3.0"
+          ]
+        },
+        {
+          "name": "Use Alternate API Endpoints",
+          "description": "Uses official alternate endpoints when the default effects, feed, or template hosts are blocked.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "20.3.0"
@@ -242,6 +242,15 @@
         {
           "name": "Device Privacy Guard",
           "description": "Hides hardware IDs and lets Bluetooth work without location.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.39.0i"
+          ]
+        },
+        {
+          "name": "Enable Features on Non-Xiaomi Phones",
+          "description": "Enables full features on Samsung, Pixel, and other non-Xiaomi phones.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -303,15 +312,6 @@
           ]
         },
         {
-          "name": "Unlock for Other Phones",
-          "description": "Enables full features on Samsung, Pixel, and other non-Xiaomi phones.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "1.39.0i"
-          ]
-        },
-        {
           "name": "Unlock Sound Features",
           "description": "Enables spatial audio and hearing features on all devices.",
           "use": true,
@@ -337,6 +337,15 @@
       "package": "com.nokoprint",
       "patches": [
         {
+          "name": "Allow LAN Printer Connections",
+          "description": "Allows cleartext HTTP for LAN printers and trusts user certificates.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.30.8"
+          ]
+        },
+        {
           "name": "Block Ads",
           "description": "Blocks ad loaders and unlocks ad-free status.",
           "use": true,
@@ -355,8 +364,8 @@
           ]
         },
         {
-          "name": "Printer-Compatible Connections",
-          "description": "Keeps HTTP cleartext for LAN printers and driver downloads and trusts user certificates. Less strict than stock; on by default because some printers need it, disable for maximum strictness.",
+          "name": "Disable Other Store Billing",
+          "description": "Disables billing components for app stores you do not use.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -366,15 +375,6 @@
         {
           "name": "Remove Extra Files",
           "description": "Deletes hidden ad files and trackers to shrink the app.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "5.30.8"
-          ]
-        },
-        {
-          "name": "Remove Extra Stores",
-          "description": "Disables payment components for other app stores you do not use.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -416,17 +416,8 @@
           ]
         },
         {
-          "name": "Bypass SUBE NFC antenna check",
-          "description": "Bypasses the com.nxp.mifare system feature check in SUBE so the app runs on devices whose ROM does not declare NXP Mifare support.",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "2.7.27"
-          ]
-        },
-        {
-          "name": "Cut Firebase Entirely",
-          "description": "Rewrites the Firebase Installations API endpoint (firebaseinstallations.googleapis.com) to 0.0.0.0 in DEX bytecode across all classes, severing background FID registration and installation auth tokens. WARNING: Breaks push notifications (FCM) and cloud messaging.",
+          "name": "Bypass NFC Antenna Check",
+          "description": "Bypasses the NXP Mifare feature check so the app runs without it.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -436,6 +427,15 @@
         {
           "name": "Cut Firebase Manifest",
           "description": "Disables Firebase Cloud Messaging services and instance ID receivers in AndroidManifest.xml. Breaks push notifications and FCM background delivery.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.7.27"
+          ]
+        },
+        {
+          "name": "Disable Firebase Entirely",
+          "description": "Cuts Firebase registration and messaging; breaks push notifications.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -468,7 +468,16 @@
           ]
         },
         {
-          "name": "Fix Google Maps",
+          "name": "Remove Ads",
+          "description": "Hides banner and inline ads and neutralizes ad unit ID lookups.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.206.0.1816"
+          ]
+        },
+        {
+          "name": "Restore Google Maps",
           "description": "Restores Google Maps rendering by spoofing the original package signature to Google Play Services.",
           "use": true,
           "options": [
@@ -481,15 +490,6 @@
               "description": "Always use Google Maps instead of the region default map."
             }
           ],
-          "compatible_versions": [
-            "5.206.0.1816"
-          ]
-        },
-        {
-          "name": "Remove Ads",
-          "description": "Hides banner and inline ads and neutralizes ad unit ID lookups.",
-          "use": true,
-          "options": [],
           "compatible_versions": [
             "5.206.0.1816"
           ]
@@ -529,7 +529,21 @@
       "package": "com.twitter.android",
       "patches": [
         {
-          "name": "Background Slimmer",
+          "name": "Block Telemetry & Trackers",
+          "description": "Blocks tracking services, analytics collection, and advertising identifiers, redirects Braze and Sentry endpoints to 0.0.0.0, and purges Sentry manifest metadata.",
+          "use": true,
+          "options": [
+            {
+              "key": "blockPaymentsTelemetry",
+              "description": "Redirects Plaid, ScribeUp, and financial anti-fraud telemetry endpoints to 0.0.0.0. WARNING: Enabling this disables X Payments and banking verification features."
+            }
+          ],
+          "compatible_versions": [
+            "12.48.1-prod.01"
+          ]
+        },
+        {
+          "name": "Reduce Background Activity",
           "description": "Disables background periodic jobs, home screen widgets, and companion services to reduce resource usage.",
           "use": false,
           "options": [
@@ -547,21 +561,7 @@
             }
           ],
           "compatible_versions": [
-            "12.46.1-prod.01"
-          ]
-        },
-        {
-          "name": "Block Telemetry & Trackers",
-          "description": "Blocks tracking services, analytics collection, and advertising identifiers, redirects Braze and Sentry endpoints to 0.0.0.0, and purges Sentry manifest metadata.",
-          "use": true,
-          "options": [
-            {
-              "key": "blockPaymentsTelemetry",
-              "description": "Redirects Plaid, ScribeUp, and financial anti-fraud telemetry endpoints to 0.0.0.0. WARNING: Enabling this disables X Payments and banking verification features."
-            }
-          ],
-          "compatible_versions": [
-            "12.46.1-prod.01"
+            "12.48.1-prod.01"
           ]
         }
       ],
@@ -577,7 +577,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.0.19-direct"
+            "1.1.1-direct"
           ]
         },
         {
@@ -586,7 +586,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.0.19-direct"
+            "1.1.1-direct"
           ]
         },
         {
@@ -595,7 +595,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.0.19-direct"
+            "1.1.1-direct"
           ]
         },
         {
@@ -604,7 +604,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.0.19-direct"
+            "1.1.1-direct"
           ]
         },
         {
@@ -613,7 +613,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.0.19-direct"
+            "1.1.1-direct"
           ]
         },
         {
@@ -622,7 +622,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "1.0.19-direct"
+            "1.1.1-direct"
           ]
         },
         {
@@ -631,7 +631,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.0.19-direct"
+            "1.1.1-direct"
           ]
         }
       ],
@@ -658,8 +658,8 @@
       "package": "jp.ne.ibis.ibispaintx.app",
       "patches": [
         {
-          "name": "Enable Prime membership",
-          "description": "Enables app features locked behind the subscription paywall.",
+          "name": "Enable Prime Membership",
+          "description": "Enables Prime features locked behind the subscription paywall.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -671,7 +671,7 @@
     }
   ],
   "patches_name": "kveld-extra-morphe",
-  "fingerprint": "b27f57c0017cb74e491ad3717bfc3af9e567870a9874a883f1d5c8b4e04b240e",
+  "fingerprint": "8a51b2324e189843ee721de7335595b91707345b4e47f3278c530744d43ab35d",
   "isArchived": true,
   "bundleImageUrl": ""
 }

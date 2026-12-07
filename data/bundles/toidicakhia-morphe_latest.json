@@ -2,9 +2,9 @@
   "bundle": "toidicakhia-morphe",
   "channel": "latest",
   "repo_url": "https://github.com/toidicakhia/morphe-app-patches",
-  "created_at": "2026-12-04T11:39:06",
-  "version": "1.12.0",
-  "description": "## [1.12.0](https://github.com/toidicakhia/morphe-app-patches/compare/v1.11.0...v1.12.0) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* **locket:** avoid duplicate camera capture after snapshot errors ([#51](https://github.com/toidicakhia/morphe-app-patches/issues/51)) ([a4995b0](https://github.com/toidicakhia/morphe-app-patches/commit/a4995b0b07efdf05aca9732802f797b83d3eba2a))\n* **locket:** cap default camera photo resolution ([#50](https://github.com/toidicakhia/morphe-app-patches/issues/50)) ([958183c](https://github.com/toidicakhia/morphe-app-patches/commit/958183c541b8bd701f902aebb5b96792f9be5ba3))\n* **locket:** keep the camera shutter switch independent of fetched RC ([#53](https://github.com/toidicakhia/morphe-app-patches/issues/53)) ([e79ea1b](https://github.com/toidicakhia/morphe-app-patches/commit/e79ea1b543a6ba440d8b66325d979a3aa6513547))\n* **locket:** keep the Extra menu open after slider save ([#56](https://github.com/toidicakhia/morphe-app-patches/issues/56)) ([bb49b07](https://github.com/toidicakhia/morphe-app-patches/commit/bb49b07a287e928d9e1484463ccc82831b83ad47))\n* **locket:** make photo fallback speed-first and configurable ([#55](https://github.com/toidicakhia/morphe-app-patches/issues/55)) ([891412e](https://github.com/toidicakhia/morphe-app-patches/commit/891412e310f957985df40af18da76df2505ad732))\n* **locket:** skip redundant video crop re-encode ([#54](https://github.com/toidicakhia/morphe-app-patches/issues/54)) ([e1fc8c9](https://github.com/toidicakhia/morphe-app-patches/commit/e1fc8c9598257a6b6e2a52ee846395af5966f3c4))\n* **locket:** stop blocking the JS thread for camera overrides ([#49](https://github.com/toidicakhia/morphe-app-patches/issues/49)) ([91065a3](https://github.com/toidicakhia/morphe-app-patches/commit/91065a3f49234a78c880cf781fe32ae08367d2ef))\n\n### ✨ New Features\n\n* **locket:** add Faster camera shutter patch with fast/full switch ([#48](https://github.com/toidicakhia/morphe-app-patches/issues/48)) ([969d422](https://github.com/toidicakhia/morphe-app-patches/commit/969d422b7076dada3a97a9880bab75706a763296))\n* **locket:** add restart action to Locket Extra ([#58](https://github.com/toidicakhia/morphe-app-patches/issues/58)) ([f479c55](https://github.com/toidicakhia/morphe-app-patches/commit/f479c5508e41af430028243adf637d06b0eb8c60))\n* **locket:** add toggle for all telemetry patch ([#52](https://github.com/toidicakhia/morphe-app-patches/issues/52)) ([56302ef](https://github.com/toidicakhia/morphe-app-patches/commit/56302ef13323e45f3c67e6e9e5e37e329d9890c1))\n* **locket:** default to back camera on startup ([#60](https://github.com/toidicakhia/morphe-app-patches/issues/60)) ([a73a45c](https://github.com/toidicakhia/morphe-app-patches/commit/a73a45c0f8f641ecc1c782dc8210c0088cc5bc58))\n* **locket:** disable History ads ([#57](https://github.com/toidicakhia/morphe-app-patches/issues/57)) ([f71e45e](https://github.com/toidicakhia/morphe-app-patches/commit/f71e45e028df4fcd1f968ee8cba19cf828ae444a))\n* **locket:** record up to 60 seconds with audio ([#59](https://github.com/toidicakhia/morphe-app-patches/issues/59)) ([69819a1](https://github.com/toidicakhia/morphe-app-patches/commit/69819a1ca33a9794f175aef7c5c6eff0ef1d0608))",
+  "created_at": "2026-12-07T12:19:00",
+  "version": "1.13.2",
+  "description": "## [1.13.2](https://github.com/toidicakhia/morphe-app-patches/compare/v1.13.1...v1.13.2) (2026-12-07)\n\n### 🐛 Bug Fixes\n\n* **locket:** stop the camera preview from going black ([37221a9](https://github.com/toidicakhia/morphe-app-patches/commit/37221a90929c30934f2bb77b86d466853ddd7287))",
   "apps": [
     {
       "app_name": "HTTP Sniffer",
@@ -136,6 +136,15 @@
           ]
         },
         {
+          "name": "Bypass Play Integrity for username search",
+          "description": "When App Check is unavailable, resolves username search through Locket's public profile page and fetchUserV2 instead of the gated search callable. Search results still appear on modified builds; adding the friend still uses the normal App Check protected endpoint.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
           "name": "Bypass SSL pinning",
           "description": "Trusts user certificates and disables pinning and hostname checks for TLS inspection.",
           "use": false,
@@ -145,9 +154,45 @@
           ]
         },
         {
+          "name": "Camera zoom picker",
+          "description": "Shows Locket's camera zoom button on every device. Tapping it opens a picker for 0.5x, 1x, 2x, 3x and 5x; pinch-to-zoom still works continuously.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
           "name": "Cap camera photo resolution",
           "description": "Caps Locket's default camera photo output at 1440x1920 instead of the sensor's full resolution. An explicit camera-config resolution still wins.",
           "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
+          "name": "Clamp camera zoom to hardware range",
+          "description": "Clamps every camera zoom request to the active lens's reported minimum and maximum so an out-of-range level cannot freeze the preview.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
+          "name": "Custom font",
+          "description": "Replaces Locket's text with a system font chosen in Locket Extra. Applies after restart.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
+          "name": "Default quick reaction",
+          "description": "Chooses which emoji appears first in the quick-reaction row. Applies after restart.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "1.247.3"
@@ -226,6 +271,15 @@
           ]
         },
         {
+          "name": "Force-silent shutter",
+          "description": "Silences the camera shutter sound, including regions where Android forces the click (for example Japan and Korea).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
           "name": "Ghost mode for Lockets",
           "description": "Stops Locket from reporting that you viewed a friend's Locket. The sender will not see a new view. Applies after restart.",
           "use": true,
@@ -244,6 +298,20 @@
           ]
         },
         {
+          "name": "Gold colour",
+          "description": "Changes the Gold theme accent to another colour from Locket's own palette.",
+          "use": false,
+          "options": [
+            {
+              "key": "goldColor",
+              "description": "Accent colour used by the Gold theme, badge and profile."
+            }
+          ],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
           "name": "Keep Gold badge toggle state local",
           "description": "Stores the Gold badge toggle locally so it works without a subscription.",
           "use": true,
@@ -253,8 +321,62 @@
           ]
         },
         {
+          "name": "Keep deleted Lockets",
+          "description": "Keeps Moments that are already cached in History after they are deleted. Deleted media that was not cached may not load.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
+          "name": "Keep holiday captions",
+          "description": "Keeps holiday and other dated Remote Config captions available outside their date window. Applies after restart.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
+          "name": "Keep reaction animations",
+          "description": "Keeps the emoji rain visible after sending or receiving a reaction when Android's animations are turned off. Applies after restart.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
+          "name": "Keep unsent messages",
+          "description": "Keeps the cached text of a chat message after the sender unsends it. The sender still sees the message removed.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
           "name": "Microphone toggle",
           "description": "Adds a mic button to the top-right of Locket's camera preview. Tap it to record the next video with or without sound.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
+          "name": "Mirror front camera",
+          "description": "Mirrors the front camera preview and photo. Turn off to keep the unmirrored camera. Applies after restart.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
+          "name": "Music caption",
+          "description": "Brings back the Now Playing caption card on Android. Applies after restart.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -298,6 +420,15 @@
           ]
         },
         {
+          "name": "Show email login",
+          "description": "Keeps the email sign-in and sign-up options visible even when Locket's Remote Config selects a phone-only login screen. Applies after restart.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
           "name": "Show usernames in friend lists",
           "description": "Shows a person's username under their name in search results and friend suggestions, so the right account is easier to pick.",
           "use": true,
@@ -308,7 +439,7 @@
         },
         {
           "name": "Skip redundant video crop",
-          "description": "Copies a recorded video that already matches the crop size instead of re-encoding it with Media3 Transformer.",
+          "description": "Copies a video that already matches the crop size instead of re-encoding it, and caps the remaining Media3 transcode so uploads stay under Locket's ~10 MB limit.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -348,6 +479,15 @@
           ]
         },
         {
+          "name": "Unmute video playback",
+          "description": "Plays Locket videos with sound instead of muting them.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
           "name": "Unsend any message",
           "description": "Shows Undo Send for your own chat messages even after Locket's 24-hour window. This is a build-time change, so pausing Locket Extra does not restore the 24-hour limit. Experimental: the server may still refuse older messages.",
           "use": false,
@@ -370,6 +510,20 @@
           "description": "Lets Locket's gallery button pick videos and sends them through the recorded-video crop, preview and upload pipeline.",
           "use": true,
           "options": [],
+          "compatible_versions": [
+            "1.247.3"
+          ]
+        },
+        {
+          "name": "Widget refresh interval",
+          "description": "Changes how often the home-screen widget polls for new Lockets.",
+          "use": false,
+          "options": [
+            {
+              "key": "widgetRefreshMinutes",
+              "description": "How often the widget asks Locket for new Lockets, from 1 to 60 minutes."
+            }
+          ],
           "compatible_versions": [
             "1.247.3"
           ]
@@ -511,10 +665,10 @@
     }
   ],
   "patches_name": "App Patches",
-  "fingerprint": "49aaa9111ef3a099b8ed5b65875391695616beea983b87f668c83396960c7be3",
-  "release_notes": "## [1.12.0](https://github.com/toidicakhia/morphe-app-patches/compare/v1.11.0...v1.12.0) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* **locket:** avoid duplicate camera capture after snapshot errors ([#51](https://github.com/toidicakhia/morphe-app-patches/issues/51)) ([a4995b0](https://github.com/toidicakhia/morphe-app-patches/commit/a4995b0b07efdf05aca9732802f797b83d3eba2a))\n* **locket:** cap default camera photo resolution ([#50](https://github.com/toidicakhia/morphe-app-patches/issues/50)) ([958183c](https://github.com/toidicakhia/morphe-app-patches/commit/958183c541b8bd701f902aebb5b96792f9be5ba3))\n* **locket:** keep the camera shutter switch independent of fetched RC ([#53](https://github.com/toidicakhia/morphe-app-patches/issues/53)) ([e79ea1b](https://github.com/toidicakhia/morphe-app-patches/commit/e79ea1b543a6ba440d8b66325d979a3aa6513547))\n* **locket:** keep the Extra menu open after slider save ([#56](https://github.com/toidicakhia/morphe-app-patches/issues/56)) ([bb49b07](https://github.com/toidicakhia/morphe-app-patches/commit/bb49b07a287e928d9e1484463ccc82831b83ad47))\n* **locket:** make photo fallback speed-first and configurable ([#55](https://github.com/toidicakhia/morphe-app-patches/issues/55)) ([891412e](https://github.com/toidicakhia/morphe-app-patches/commit/891412e310f957985df40af18da76df2505ad732))\n* **locket:** skip redundant video crop re-encode ([#54](https://github.com/toidicakhia/morphe-app-patches/issues/54)) ([e1fc8c9](https://github.com/toidicakhia/morphe-app-patches/commit/e1fc8c9598257a6b6e2a52ee846395af5966f3c4))\n* **locket:** stop blocking the JS thread for camera overrides ([#49](https://github.com/toidicakhia/morphe-app-patches/issues/49)) ([91065a3](https://github.com/toidicakhia/morphe-app-patches/commit/91065a3f49234a78c880cf781fe32ae08367d2ef))\n\n### ✨ New Features\n\n* **locket:** add Faster camera shutter patch with fast/full switch ([#48](https://github.com/toidicakhia/morphe-app-patches/issues/48)) ([969d422](https://github.com/toidicakhia/morphe-app-patches/commit/969d422b7076dada3a97a9880bab75706a763296))\n* **locket:** add restart action to Locket Extra ([#58](https://github.com/toidicakhia/morphe-app-patches/issues/58)) ([f479c55](https://github.com/toidicakhia/morphe-app-patches/commit/f479c5508e41af430028243adf637d06b0eb8c60))\n* **locket:** add toggle for all telemetry patch ([#52](https://github.com/toidicakhia/morphe-app-patches/issues/52)) ([56302ef](https://github.com/toidicakhia/morphe-app-patches/commit/56302ef13323e45f3c67e6e9e5e37e329d9890c1))\n* **locket:** default to back camera on startup ([#60](https://github.com/toidicakhia/morphe-app-patches/issues/60)) ([a73a45c](https://github.com/toidicakhia/morphe-app-patches/commit/a73a45c0f8f641ecc1c782dc8210c0088cc5bc58))\n* **locket:** disable History ads ([#57](https://github.com/toidicakhia/morphe-app-patches/issues/57)) ([f71e45e](https://github.com/toidicakhia/morphe-app-patches/commit/f71e45e028df4fcd1f968ee8cba19cf828ae444a))\n* **locket:** record up to 60 seconds with audio ([#59](https://github.com/toidicakhia/morphe-app-patches/issues/59)) ([69819a1](https://github.com/toidicakhia/morphe-app-patches/commit/69819a1ca33a9794f175aef7c5c6eff0ef1d0608))\n",
-  "release_tag": "v1.12.0",
-  "release_date": "2026-12-04T11:39:51Z",
+  "fingerprint": "c0b4be02bf884779627ec776659cfdce4f064148faa0a488be2843e3fc2a3861",
+  "release_notes": "## [1.13.2](https://github.com/toidicakhia/morphe-app-patches/compare/v1.13.1...v1.13.2) (2026-12-07)\n\n### 🐛 Bug Fixes\n\n* **locket:** stop the camera preview from going black ([37221a9](https://github.com/toidicakhia/morphe-app-patches/commit/37221a90929c30934f2bb77b86d466853ddd7287))\n",
+  "release_tag": "v1.13.2",
+  "release_date": "2026-12-07T12:20:08Z",
   "isPreRelease": false,
   "stars": 10,
   "avatarUrl": "https://avatars.githubusercontent.com/u/108525966?v=4&s=128",
