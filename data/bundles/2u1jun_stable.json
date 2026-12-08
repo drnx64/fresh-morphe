@@ -2,8 +2,8 @@
   "bundle": "2u1jun",
   "channel": "stable",
   "repo_url": "https://github.com/2u1jun/gemini-microg-patches",
-  "created_at": "2026-12-07T07:31:00",
-  "version": "0.4.3",
+  "created_at": "2026-12-07T18:24:42",
+  "version": "0.4.4",
   "description": "Gemini microG, Work Profile, and latest UI/media patches for Google 17.76+",
   "apps": [
     {
@@ -153,7 +153,7 @@
         },
         {
           "name": "MicroG Account Permissions",
-          "description": "Explains microG account permissions before requesting them (Korean, Japanese, English) and respects Not now.",
+          "description": "Explains microG account permissions before requesting them (Korean, Japanese, English), respects Not now, and syncs Android 8+ microG account visibility for multi-account switching.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -225,10 +225,10 @@
     }
   ],
   "patches_name": "2u1jun",
-  "fingerprint": "4b23c2d3fac2365eae68b5d63479ad32b0dcef253ed9223498305fb5f6c0612c",
-  "release_notes": "# v0.4.3\n\n- **Fix Gemini OAuth failure (`RESTRICTED_CLIENT` / error `14`) on microG RE `7.5.0+` (`Google App Manifest Tweaks`):**\n  - MicroG RE `7.5.0` introduced a check in `AuthRequest.app()` that rewrites `app=com.google.android.gms` whenever `appSignature` equals lowercase `38918a453d07199354f8b19af05ec6562ced5788`. Because the Google app (`com.google.android.googlequicksearchbox`) shares that signing key, Google's OAuth endpoint rejected Gemini's scopes (`assistant`, `drive`, `calendar`, etc.) with `Error=RESTRICTED_CLIENT`, causing conversation history, Customize/Connectors, Schedules, and new chat messages to fail with connection error `(14)`.\n  - Writes `app.revanced.android.gms.SPOOFED_PACKAGE_SIGNATURE` as uppercase hex (`38918A453D07199354F8B19AF05EC6562CED5788`) for all supported Google version profiles (`17.54.18`, `17.70.11`, `17.72.17`, `17.76.14`), bypassing the case-sensitive rewrite while preserving identical hex byte parsing and lowercase `client_sig` OAuth requests (`app=com.google.android.googlequicksearchbox`).\n- **Important note for existing microG RE `7.5.0` users:**\n  - MicroG RE caches each app's spoofed package signature in process memory (`PackageSpoofUtils`). After installing the `v0.4.3`-patched Google app over an older install, **force-stop microG RE once (or reboot the device)** so microG reloads the updated manifest metadata immediately.\n",
-  "release_tag": "v0.4.3",
-  "release_date": "2026-12-07T07:33:57Z",
+  "fingerprint": "0d093e053f9a22aad43ccf019721b60cde76b1bd58ebb831826bf9a6848bc92d",
+  "release_notes": "# v0.4.4\n\n- **Fix multi-account switching inside Gemini under microG (`MicroG Account Permissions`):**\n  - On Android 8+, apps signed with a different key than microG (`app.revanced.android.gms`) do not automatically receive `AccountManager` visibility for secondary accounts. While microG's `GmsAuthManagerSvc.getAccounts` listed all accounts in Gemini's OneGoogle switcher UI, `AccountManager.getAccountsByType(\"app.revanced\")` inside `AccountSwitchManager` only saw the first account that had previously received a token. As a result, tapping a secondary account updated only the menu header/avatar while the internal session, subscription tier, unlocked models, and chat identity remained stuck on the original account (`switchPrimaryAccount: Account not found.`).\n  - `MicrogPermissions` now calls microG's `IAuthManagerService.requestGoogleAccountsAccess(packageName)` asynchronously on `MainActivity.onCreate` and `Application.ActivityLifecycleCallbacks.onActivityResumed` (with real clone package name and debounce), granting `VISIBILITY_VISIBLE` for all existing and newly added microG accounts across all supported Google versions (`17.54.18`, `17.70.11`, `17.72.17`, `17.76.14`).\n",
+  "release_tag": "v0.4.4",
+  "release_date": "2026-12-07T18:27:56Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/172556995?v=4&s=128",

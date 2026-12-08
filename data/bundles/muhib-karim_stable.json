@@ -2,9 +2,9 @@
   "bundle": "muhib-karim",
   "channel": "stable",
   "repo_url": "https://github.com/muhib-karim/Rambler-Bangla",
-  "created_at": "2026-12-07T09:30:00",
-  "version": "39.0.1",
-  "description": "Rambler Bangla v39.0.1 — Google Native Horizontal & Vertical Voice Toolbar with 1:1 Rambler+ / Normal Voice Selector Parity & Real-Device Dictation Polish: restores Google's built-in horizontal & vertical draggable Voice Toolbar option (Seamless voice typing) inside the 4-square grid menu by default (normal full-keyboard typing stays completely unaffected when off), fixes VoiceImeUtils.sendLaunchVoiceEventToInputBundle (-10042 -> -10217 with canonical AccessPoint event source marker) via zero-hardcoded dynamic fingerprinting so the floating toolbar strictly mirrors your active Rambler+ or Normal Voice selection, restores the floating toolbar cleanly after dictation in both AL and non-AL widget controllers, prevents spurious mid-sentence punctuation at >512-char chunk split boundaries, and polishes real-device Bangla & Mixed dictation (ব্যাঙলাউ -> বাংলাও, পুরত বাংলা -> পুরোটা বাংলা, Dekha jakh -> দেখা যাক).",
+  "created_at": "2026-12-07T21:18:16",
+  "version": "40.1.0",
+  "description": "Rambler Bangla v40.1.0 — Floating Voice Toolbar & Shrinkable Circular Rambler+ Orb on the 68-Patch Morphe 2.6.0 Flagship Suite: free-drag Horizontal & Vertical Floating Voice Toolbar movable anywhere on screen, shrinkable into a movable Circular Rambler+ Orb with zero-lag single-tap dictation, GTA 5-style hold-and-slide radial selection wheel (all enabled languages + 12 o'clock Expand Toolbar + 6 o'clock Full Keyboard with edge-aware auto-shift), live zero-alloc animated perimeter waveform border across all 16 styles (9 Listening + 7 Processing + 280 ms Commit Sweep), complete suppression of Gboard's bottom dictation popup overlay while floating, and removal of Seamless voice typing replaced by a single clean Voice Toolbar button in the 4-square grid menu (plus all v40.0.0 GboardWu v4.7.0, abotmaker v2.0, PixelBoard v1.4.0, QuickJS v0.18.0 & RBLM v5/RBLR v2 features).",
   "apps": [
     {
       "app_name": "Gboard - the Google Keyboard",
@@ -276,12 +276,31 @@
           ]
         },
         {
+          "name": "Hide Long-Press Accents",
+          "description": "在拉丁字母長按彈窗中隱藏重音字母，保留符號與長按編輯快捷鍵\nHide accented Latin letter variants in long-press popups while keeping symbols and editing shortcuts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.5.4.993608717-release-arm64-v8a"
+          ]
+        },
+        {
           "name": "Incognito Mode Toggle",
           "description": "在 Access Point 工具列新增無痕模式切換按鈕，並可設定無痕模式下是否啟用剪貼簿與語音輸入\nAdd an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.",
           "use": true,
           "options": [],
           "compatible_versions": [
             "18.5.4.993608717-release-arm64-v8a"
+          ]
+        },
+        {
+          "name": "Inline Spell Checker Chips",
+          "description": "Enables Gboard's modern inline spell checker suggestion chips and add-to-dictionary UI across all Android 12+ devices with a live Settings toggle (ported from PixelBoard, GPL-3.0). Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.5.4.993608717-release-arm64-v8a",
+            "18.8.0.1022711984-beta-arm64-v8a"
           ]
         },
         {
@@ -448,7 +467,7 @@
         },
         {
           "name": "Rambler Voice Toolbar",
-          "description": "Enables Google's built-in horizontal & vertical floating Voice Toolbar in the 4-square grid menu with full Rambler+ / Normal Voice selector parity (mirrors your active voice mode icon and launch target, prevents VoiceKeyboardFacilitator from cancelling VOICE -> RAMBLER transitions, and restores the floating toolbar cleanly after dictation), while hiding the permanent 'Hold and drag to customize' banner so all toolbar icons fit on one screen (verified on 18.5.4; compatible with newer Gboard builds).",
+          "description": "Adds a movable Floating Voice Toolbar & Shrinkable Circular Rambler+ Orb (drag anywhere on screen, Horizontal or Vertical pill layout, animated perimeter waveform border reacting live to voice RMS & processing states, GTA 5-style hold-and-slide radial selection wheel for languages, expand/full keyboard, and zero bottom popup overlay), replaces Seamless voice typing, and compacts the legacy 4-square grid menu (verified on 18.5.4; compatible with newer Gboard builds).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -486,6 +505,15 @@
           ]
         },
         {
+          "name": "Second Toolbar Row",
+          "description": "新增常駐的第二排 Gboard 工具列按鈕，打字出現候選字時也不會消失\nKeep a persistent second row of Gboard toolbar buttons visible even while typing.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.5.4.993608717-release-arm64-v8a"
+          ]
+        },
+        {
           "name": "Settings Homepage Override",
           "description": "允許切換新版或舊版 Gboard 設定頁面\nAllow switching between the new and legacy Gboard settings pages.",
           "use": true,
@@ -513,6 +541,15 @@
           ]
         },
         {
+          "name": "Snippets & Scripts",
+          "description": "透過工具列懸浮面板輸入常用文字片段或執行 JavaScript 腳本\nInsert saved text snippets or run JavaScript scripts from the toolbar floating panel.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.5.4.993608717-release-arm64-v8a"
+          ]
+        },
+        {
           "name": "Swipe Down to Dismiss Keyboard",
           "description": "從建議列或工具列向下滑動以關閉鍵盤。\nSwipe down from the suggestions or toolbar to close the keyboard.",
           "use": true,
@@ -522,12 +559,13 @@
           ]
         },
         {
-          "name": "Swipeable Custom Top Row",
-          "description": "滑動鍵盤第一排，在原生列與可自訂文字/JavaScript 列之間切換\nSwipe the keyboard top row to switch between the stock row and a customizable text/JavaScript row.",
+          "name": "TalkBack Features Menu Fix",
+          "description": "Fixes TalkBack accessibility focus and window-state announcements when opening Gboard's 4-square features menu (AccessPointsPanel) by setting a pane title and moving accessibility focus to the first actionable tool button (ported from PixelBoard, GPL-3.0). Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "18.5.4.993608717-release-arm64-v8a"
+            "18.5.4.993608717-release-arm64-v8a",
+            "18.8.0.1022711984-beta-arm64-v8a"
           ]
         },
         {
@@ -546,6 +584,26 @@
           "options": [],
           "compatible_versions": [
             "18.5.4.993608717-release-arm64-v8a"
+          ]
+        },
+        {
+          "name": "Unlimited Translate",
+          "description": "Removes character limits from Gboard's built-in Google Translate input box and query handler, and automatically splits oversized queries (including multi-byte Bangla/UTF-8 text) into URL-safe chunks at paragraph/sentence/word boundaries with a live Settings toggle (ported from PixelBoard, GPL-3.0). Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.5.4.993608717-release-arm64-v8a",
+            "18.8.0.1022711984-beta-arm64-v8a"
+          ]
+        },
+        {
+          "name": "Unlimited Undo History",
+          "description": "Removes Gboard's chunk-count and 65,536-character Undo stack eviction caps with a live Settings toggle so long typing/dictation sessions stay undoable (ported from PixelBoard, GPL-3.0). Verified on Gboard 18.5.4 (current GboardWu target); newer versions are best-effort and unverified.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.5.4.993608717-release-arm64-v8a",
+            "18.8.0.1022711984-beta-arm64-v8a"
           ]
         },
         {
@@ -598,10 +656,10 @@
     }
   ],
   "patches_name": "Rambler Bangla",
-  "fingerprint": "333c86f6fbc170fbee3463a3a5b5fa925bdb5ed13623eb933aeafed8eae4dc42",
-  "release_notes": "## Rambler Bangla v39.0.0 — Zero-Lag Hot Path, 57% Lower ML Heap RAM, Next-Gen GPU Models (`RBLM v5` / `RBLR v2` / Viterbi CRFs) & Hub Settings Search\n\nA major architectural, performance, and ML quality release built to Google-grade standards: **100% pure-Java offline ML with zero native `.so` bloat**, **57% lower retained ML heap RAM**, zero-lag keystroke & 240 Hz touch hot paths, next-generation Colab GPU models, live instant Settings Search, and 12,800+ multi-tier verification checks.\n\n### Highlights\n- **57% Smaller Retained Offline ML Heap (`33.40 MB → 14.43 MB`, `>350k GC objects → ~45 flat arrays`):** Re-engineered all 7 pure-Java offline ML & lexicon engines with flat primitive arrays (`CompactAsciiWordSet`, `CompactUtf8Map`, `CompactUtf8ValueSet`, streaming UTF-8 delta lexicon loader, flat CSR `CompactIntListIndex`), and purged 156 KB of dead duplicate tables & 110 spam/typo entries from the English lexicon.\n- **Zero-Lag Keystroke & 240 Hz Touch Hot Path:** Replaced per-keystroke SharedPreferences/JSON reloads with immutable copy-on-write snapshots, cut plain-typing `InputConnection` Binder IPC to `<= 1` call with debounced coalescing, eliminated per-touch allocations (`SparseIntArray` + density-keyed `ViewConfiguration`), added a 64-entry multi-class `FlagHandles` reflection cache with generation-guarded listener invalidation, and replaced hardcoded Gboard 18.5.4 hidden-flag symbols with dynamic structural bytecode resolution (119/119 `RamblerDynamicConfig` fields verified).\n- **Next-Gen Colab GPU Offline Models & Linguistic Precision:**\n  - **`RBLM v5` Context LM:** Expanded BanglaBERT-calibrated zero-FP confusables **29×** (`4 → 116` pairs) alongside `32,768` vocab, `160K` bigrams, `64K` skip-bigrams, `112.6K` trigrams, and `1,809` merges, with inflected lexical protection (`-তম`, `-বার`, `-জন`), corpse-context `শব` guard, and split `পরে/পড়ে` vs `পারে/পাড়ে` groups.\n  - **`RBLR v2` Loanword Repair:** Expanded **10.5×** (`1,564 → 16,412` verified zero-FP repair pairs across `3,583` canonical targets, 100% idempotent).\n  - **`RBPN v2` True 4-State PyTorch Linear-Chain Viterbi CRF:** `COMMA` recall `+73%` relative (`14.7% → 25.4%`), `QMARK` recall `+59%` relative (`26.2% → 41.7%`), `DARI` `F1=88.1%`, 5-word lexical context, BOS/EOS transitions, wider 12-word wh-interrogative window, and direct-question terminal resolution.\n  - **`RBCS v2` Leak-Free Joint Linear-Chain Code-Switch CRF:** `99.73%` honest held-out dev accuracy, `0.024%` pure-EN FP, plus sentence-level vocative/possessive & `-ier`/`-iest`/`-ied`/`-ies` guards (`300/300` pure-English `0.00% FP` on V40).\n  - **Expanded Bangla ITN, Germanic Hard-G G2P & 40 Bangla Academy Spellings:** 4 zero-FP ITN passes (decimals, percentages, Bengali dates, clock times), 31/31 Germanic hard-G words, 40 Bangla Academy unifications, and 19 repaired normalizer phrase rules.\n- **Live Instant Settings Search & Modular Pipeline:** Added instant real-time Settings Search with scroll-position preservation inside the **Rambler Enhancements** hub, and extracted `RamblerRegexSafety`, `RamblerRulesStore`, and `RamblerDictationHistoryStore` (`-989` lines from `RamblerTextPipeline`, 100% ABI preserved).\n\n### Verification\n- `2,285/2,285` multi-module JUnit/Robolectric tests PASS (`901` Rambler/calculator/patches + `1,384` full Gboard extension suite), `0` Android Lint issues across all 3 modules, `45/45` smali ABI descriptors & `119/119` dynamic fields verified against `.rve` DEX\n- `46/46` production dictation benchmark gates PASS across `6,726` cases (`V37` 12/12 + `V38` 14/14 + `V39` 10/10 + new 3,000-case real noisy Bangladeshi ASR `V40` 10/10, `0.00%` pure-English FP, `6,726/6,726` NFC/well-formed/idempotent)\n- `200/200` Python unit tests + CI & URL allowlist selftests PASS (`0`-byte diff on `tests/dictation/bangla_eval.jsonl`)\n- Real Gboard `18.5.4` APK: `62/62` Morphe patches, `9` DEX, `27,168` classes (`0` dupes), 16 KiB aligned, maintainer-signed (`679cfdec...`)\n",
-  "release_tag": "v39.0.0",
-  "release_date": "2026-12-07T07:33:54Z",
+  "fingerprint": "93be84826aa0b5a7ff925d7565836bc58ac97809fee7c042254ced0fb0a4d222",
+  "release_notes": "## Rambler Bangla `v40.1.0` — Movable Floating Voice Toolbar & Shrinkable Circular Rambler+ Orb\n\nBuilt on **Morphe 2.6.0** (`68` patches) for official Gboard **`18.5.4.993608717-release-arm64-v8a`**.\n\n### Highlights\n- **Single Clean `Voice Toolbar` Button (Seamless Voice Typing Removed):** Replaces Gboard's `\"Seamless voice typing\"` mode with one clean, pinnable **`Voice Toolbar`** button in Gboard's 4-square grid menu, plus an automatic CE-unlock-gated `v40.1.0` upgrade migration and backup-import hardening so upgrading `v40.0.0` users automatically lose Seamless voice typing.\n- **Zero Bottom Dictation Popup (`[ X | wave | ✓ ]`) While Floating:** Dynamically guards `DefaultRamblerUiManager` (`Lfln.g()`) while floating mode is active so Gboard's bottom dictation bar never covers your app's input field (while normal full-keyboard Rambler+ dictation stays 100% untouched).\n- **Free-Drag Horizontal & Vertical Floating Voice Toolbar:** Hosted directly inside Gboard's `SoftInputWindow` (zero overlay permissions, zero app jump, explicit `Gravity.TOP | Gravity.LEFT` RTL alignment). Drag anywhere on screen at 120 fps, flip live between **Vertical** and **Horizontal**, and use custom vector **Rambler+ Mic**, **Backspace** (hold-repeat), **Enter/Send**, **Full Keyboard**, **Language** (tap-cycle / long-press radial wheel), **Orientation Flip**, and **Shrink to Orb**.\n- **Shrinkable Circular Rambler+ Orb & GTA 5-Style Radial Wheel:** Shrink the toolbar into a movable `58dp` circular Rambler+ mic orb (`0 ms` single-tap dictation toggle, active-language micro-badge). **Press & hold (`220 ms`)** blooms a **GTA 5-style radial selection wheel** with edge-aware inward auto-shift, deliberate-drag neutral guard, `CLOCK_TICK` haptics, fixed **12 o'clock Expand Toolbar**, **6 o'clock Full Keyboard**, and dynamic symmetric sectors for all enabled Gboard languages.\n- **Zero-Alloc Animated Perimeter Waveform Border (All 16 Styles + 280 ms Commit Sweep):** Animates directly around the Horizontal/Vertical pill or Circular Orb border using whichever of the **9 Listening styles**, **7 Processing styles**, custom colors, glow, and `reduceMotion` settings you selected in Rambler Enhancements — driven by live speech RMS across Android 10–16 (`API 26–36`) with zero per-frame heap allocations.\n\n### Install\n- **Direct APK (Recommended):** Install `RamblerBangla-v40.1.0-gboard-18.5.4-arm64-v8a.apk` side-by-side (`com.aidev2024.ramblerbangla`), signed with persistent maintainer certificate `679cfdec...` and 16 KiB aligned. Verify integrity against `SHA256SUMS.txt`.\n- **Self-Patch via Morphe Manager / CLI:** Use `patches-40.1.0.mpp` (or `patches-bundle.json`) with official Gboard `18.5.4.993608717-release-arm64-v8a`.\n",
+  "release_tag": "v40.1.0",
+  "release_date": "2026-12-07T21:18:16Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/62206502?v=4&s=128",

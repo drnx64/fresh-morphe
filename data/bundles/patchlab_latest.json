@@ -2,9 +2,9 @@
   "bundle": "patchlab",
   "channel": "latest",
   "repo_url": "https://github.com/stivencop414-bot/PatchLab",
-  "created_at": "2026-12-07T04:02:21",
-  "version": "0.18.0",
-  "description": "## [0.18.0](https://github.com/stivencop-lab/PatchLab/compare/v0.17.0...v0.18.0) (2026-12-07)\n\n### ✨ New Features\n\n* **obsidian:** add Drive/OneDrive folder explorer & creator, GitHub repo picker, recursive subfolder sync & Settings UI ([d3696f1](https://github.com/stivencop-lab/PatchLab/commit/d3696f1c7a0daadb764d6e99730f58277b59c451))\n* **obsidian:** add native OAuth2 PKCE + GitHub Device Flow browser sign-in, bridge hooks & runtime tests ([5defdc0](https://github.com/stivencop-lab/PatchLab/commit/5defdc0572233c978010f11b1767b8c2d47f5eb0))",
+  "created_at": "2026-12-08T02:34:23",
+  "version": "0.24.0",
+  "description": "## [0.24.0](https://github.com/stivencop-lab/PatchLab/compare/v0.23.0...v0.24.0) (2026-12-08)\n\n### ✨ New Features\n\n* **music:** real between-songs AI DJ mixing, draggable DJ pill, unified PatchLab hub & full Premium/Upgrade removal ([#36](https://github.com/stivencop-lab/PatchLab/issues/36)) ([4dc07e1](https://github.com/stivencop-lab/PatchLab/commit/4dc07e15b69dbc2ed6e69c92720daba880111116))",
   "apps": [
     {
       "app_name": "TV Colombia Play - TDT En vivo",
@@ -109,6 +109,162 @@
         }
       ],
       "developer": "Caracol Televisión S.A."
+    },
+    {
+      "app_name": "YouTube Music",
+      "package": "com.google.android.apps.youtube.music",
+      "patches": [
+        {
+          "name": "AI DJ - Signature Experience",
+          "description": "Integrates PatchLab AI DJ (Gemini 3.8 Flash TTS, Charon voice, Style Instructions V4.1 slot, BYOK encrypted in Android Keystore, asynchronous prefetch, LRU cache, smooth cosine music ducking without pausing playback, native player quick button, and full Settings panel). Independent and optional; disabled at runtime until configured by the user.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "AI DJ MediaSession bridge",
+          "description": "Adds a passive, toggleable MediaSession metadata, playback-state, and AudioFocus ducking bridge in PatchLab Music settings to prepare YouTube Music for Stage 2 AI DJ integration. Disabled by default in settings; makes zero network calls.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Allow screenshots and screen recording",
+          "description": "Routes SurfaceView.setSecure(true) through PatchLab Music settings so screenshots and screen recordings work on non-DRM surfaces. Hardware Widevine L1 restrictions remain enforced by Android.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Change package name",
+          "description": "Installs patched YouTube Music side-by-side under a distinct package name, updating manifest permissions, content provider authorities, hardcoded FileProvider authorities/fallbacks, and the Primes lifecycle allowlist. Signing in requires the \"GmsCore support\" patch and MicroG-RE.",
+          "use": true,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "The package name of the patched YouTube Music app. Must differ from com.google.android.apps.youtube.music."
+            }
+          ],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Disable DRC audio compression",
+          "description": "Overrides isDrcEnabled in PlaybackAgnosticUserPreferences to disable Dynamic Range Compression (DRC) and preserve original audio dynamic range. Toggleable in PatchLab Music settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Disable analytics and telemetry",
+          "description": "Prevents YouTube Music from enabling Firebase Analytics collection and SIM country reporting, disables LogSamplerImpl coordinated sampling, strips Advertising ID permissions from AndroidManifest.xml, and removes tracking query parameters (si, pp, feature, utm_*) from shared links.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Disable audio ducking pause",
+          "description": "Prevents transient notification audio focus events from pausing YouTube Music playback by overriding the willPauseWhenDucked flag on both Media3 and AudioAttributesCompat AudioFocusRequest builders.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Enable audio/video switch and exclusive audio",
+          "description": "Enables switching between Song (audio) and Music Video without Premium paywalls (including on free accounts where YouTube omits linked video counterparts), unlocks exclusive audio-only playback, and prevents audio-only restriction aborts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "GmsCore support",
+          "description": "Lets YouTube Music use MicroG-RE (GmsCore, package `app.revanced.android.gms`) instead of Google Play services so non-root installs work and can sign in with a Google account. Required for standard/Shizuku installs; MicroG-RE must be installed (https://github.com/MorpheApp/MicroG-RE/releases/latest).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Hide ads and promotional UI",
+          "description": "Blocks in-stream audio and video ads, ad triggers and break slots, ad overlays, fullscreen promotional interstitials, MusicMealbar upsells, and sponsored Litho components with runtime toggles in PatchLab Music Settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Optimize memory and image cache",
+          "description": "Scales YouTube Music's Glide memory cache and bitmap pool screen budgets (0.5x default) and halves the hardcoded 30 MB / 5 MB Glide bitmap pool ceiling to reduce RAM (PSS/RSS) footprint without affecting audio quality.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Optimize network and QUIC",
+          "description": "Removes ad and telemetry domains (googleadservices.com, doubleclick.net, csi.gstatic.com) from Cronet QUIC preconnect hints, disables background NetworkQualityEstimator RTT polling, and adds a PatchLab toggle to disable QUIC on congested or UDP-throttled networks without affecting HTTP/2.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Optimize startup, CPU, and battery",
+          "description": "Skips launching the high-priority Primes native-crash sidecar thread at startup and disables non-essential AppMeasurement, Phenotype background broadcast, and Primes Lifeboat background components in AndroidManifest.xml to reduce wakeups, scheduled jobs, and CPU overhead.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "PatchLab Music settings",
+          "description": "Adds an in-app PatchLab Music settings menu inside YouTube Music Settings to control RAM/cache optimization, startup/battery tuning, privacy, network/QUIC, ad UI hiding, audio, and AI DJ bridge.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Remove background playback restrictions",
+          "description": "Enables background audio playback when switching apps or turning off the screen, including for restricted and kids tracks, toggleable from PatchLab Music Settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        },
+        {
+          "name": "Stability and startup fixes",
+          "description": "Fixes ContentProvider null-map ConcurrentMap.putAll crashes on startup (critical with MicroG-RE) and prevents Litho layout state-update loop crashes.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.47.53"
+          ]
+        }
+      ],
+      "developer": "Google LLC"
     },
     {
       "app_name": "YouTube",
@@ -931,10 +1087,10 @@
     }
   ],
   "patches_name": "PatchLab",
-  "fingerprint": "5da880a41c31ffbfa17c8f912d5a610b7d4c70e86ee8c02b6503d9c2c92a60e6",
-  "release_notes": "## [0.18.0](https://github.com/stivencop-lab/PatchLab/compare/v0.17.0...v0.18.0) (2026-12-07)\n\n### ✨ New Features\n\n* **obsidian:** add Drive/OneDrive folder explorer & creator, GitHub repo picker, recursive subfolder sync & Settings UI ([d3696f1](https://github.com/stivencop-lab/PatchLab/commit/d3696f1c7a0daadb764d6e99730f58277b59c451))\n* **obsidian:** add native OAuth2 PKCE + GitHub Device Flow browser sign-in, bridge hooks & runtime tests ([5defdc0](https://github.com/stivencop-lab/PatchLab/commit/5defdc0572233c978010f11b1767b8c2d47f5eb0))\n",
-  "release_tag": "v0.18.0",
-  "release_date": "2026-12-07T04:03:16Z",
+  "fingerprint": "3bb2b1e615c246fca65ab9f8cb5f0856ff1b1a15f6c8764ac72993b3d8e1ffd7",
+  "release_notes": "## [0.24.0](https://github.com/stivencop-lab/PatchLab/compare/v0.23.0...v0.24.0) (2026-12-08)\n\n### ✨ New Features\n\n* **music:** real between-songs AI DJ mixing, draggable DJ pill, unified PatchLab hub & full Premium/Upgrade removal ([#36](https://github.com/stivencop-lab/PatchLab/issues/36)) ([4dc07e1](https://github.com/stivencop-lab/PatchLab/commit/4dc07e15b69dbc2ed6e69c92720daba880111116))\n",
+  "release_tag": "v0.24.0",
+  "release_date": "2026-12-08T02:35:05Z",
   "isPreRelease": false,
   "stars": 2,
   "avatarUrl": "https://avatars.githubusercontent.com/u/316012607?v=4&s=128",

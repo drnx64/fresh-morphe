@@ -2,9 +2,9 @@
   "bundle": "synliquify",
   "channel": "stable",
   "repo_url": "https://github.com/SYNLiquify/spotify-432hz-patches",
-  "created_at": "2026-12-07T08:01:51Z",
-  "version": "1.0.1",
-  "description": "Spotify 432 Hz playback patch for 9.1.86.2432",
+  "created_at": "2026-12-07T21:47:14Z",
+  "version": "1.0.4",
+  "description": "Spotify 432 Hz playback patch for 9.2.8.2978, 9.2.6.2785, 9.2.4.2644 and 9.1.86.2432",
   "apps": [
     {
       "app_name": "Spotify: Music and Podcasts",
@@ -12,11 +12,14 @@
       "patches": [
         {
           "name": "Play at 432 Hz",
-          "description": "Detunes playback to A4 = 432 Hz (about -32 cents) by setting the pitch of Spotify's playback track. Tempo and speed are not changed.",
+          "description": "Detunes playback to A4 = 432 Hz (about -32 cents) without changing tempo. Spotify's own AAudio stream is retuned through a native hook that ships in this patch: at runtime it locates Spotify's audio engine, patches its dlsym slot and intercepts the AAudio stream, so no fixed offsets, class names or library paths are baked in. Adds a small 432 / 440 toggle to the now-playing screen that retunes the playing stream immediately and remembers the choice across restarts. Requires Android 17 (API 37) or later on an arm64 device.",
           "use": false,
           "options": [],
           "compatible_versions": [
-            "9.1.86.2432"
+            "9.1.86.2432",
+            "9.2.4.2644",
+            "9.2.6.2785",
+            "9.2.8.2978"
           ]
         }
       ],
@@ -24,9 +27,16 @@
     }
   ],
   "patches_name": "Spotify 432 Hz patches",
-  "fingerprint": "7c5d7823d1e1fb60593ad34f232e731723f11f9d8dbadd710453895bf7c74d14",
-  "release_notes": "Play at 432 Hz for Spotify 9.1.86.2432.\n\nChanges:\n- The pitch is applied in AudioDriver.createAudioTrack() (previously the fingerprint could match checkUnderrun()).\n- The helper now logs to logcat under the tag Spotify432Hz: \"hook fired: pitch applied ...\" plus renderer=AudioDriver(Java AudioTrack), sUsingOboe=<bool>.\n\nCheck with: adb logcat -s Spotify432Hz",
-  "release_tag": "v1.0.1",
-  "release_date": "2026-12-07T08:01:51Z",
-  "isPreRelease": false
+  "fingerprint": "0eb367d3b8645b7e20d34c06194bde2d9f6f7518389c1f70becd07c5126b3535",
+  "release_notes": "Spotify 9.1.86.2432, A4 = 432 Hz, plus an in-player switch.\n\n## What's new in 1.0.4\n- The player screen has an `A4 432` / `A4 440` button (top-left, under the status bar).\n- Tapping it retunes the stream that is playing immediately — no pause, no restart.\n- The choice is remembered: the marker file `Android/data/com.spotify.music/files/a4_440` is created for 440 Hz and deleted for 432 Hz, so the app starts in the last used mode.\n\n## Install\n1. Uninstall the Play Store Spotify (or install this over a previous 432 Hz build with `adb install -r`).\n2. Install `Spotify-432Hz-patched-9.1.86.2432-hook.apk`.\n3. Open Spotify, play something; `adb logcat -s AAudio432` should show `stream reports pitch=0.9818182 speed=1.000`.\n\n## Files\n- `Spotify-432Hz-patched-9.1.86.2432-hook.apk` — ready-to-install APK (arm64-v8a).\n- `patches-1.0.4.mpp` — Morphe patch bundle (needs the native `.so` step to play 432 Hz).\n- `patches-bundle.json`, `patches-list.json` — Morphe Manager metadata.\n- `UPDATING.md` — how to rebuild when Spotify updates.\n\nDo not install a Play Store update over this build: it replaces the APK and removes the hook.",
+  "release_tag": "v1.0.4",
+  "release_date": "2026-12-07T21:47:14Z",
+  "isPreRelease": false,
+  "stars": 0,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/107451608?v=4&s=128",
+  "repoDescription": "Morphe patches for Spotify: play at 432 Hz",
+  "isArchived": false,
+  "isFork": false,
+  "forkParent": "",
+  "bundleImageUrl": ""
 }

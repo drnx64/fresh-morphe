@@ -2,9 +2,9 @@
   "bundle": "razorrzr0",
   "channel": "dev",
   "repo_url": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches",
-  "created_at": "2026-11-28T17:13:34",
-  "version": "1.6.1",
-  "description": "## [1.6.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.6.0...v1.6.1) (2026-11-28)\n\n### 🐛 Bug Fixes\n\n* GTA: SA: Add extra map props: patching no longer fails with \"needs internet\" on Morphe Manager 2.7+ ([a9375f2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/a9375f2e9d1c5bc2749ac49f2c693232b0c2c6c9))",
+  "created_at": "2026-12-07T16:15:31",
+  "version": "1.7.0",
+  "description": "## [1.7.0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.6.1...v1.7.0) (2026-12-07)\n\n### ✨ New Features\n\n* GTA: SA classic 2.11: CLEO script support ([5bc3795](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/5bc3795d64754ed2c0114417b2de0ff7def72a67))\n* GTA: SA classic 2.11: limit adjuster, distant lights, PS2 graphics and timecyc, map props ([946e7e0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/946e7e038db9d23700595d6c3515e30bf80c1fbd))\n* GTA: SA classic 2.11: mod loader and performance patches ([15d9c28](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/15d9c28978ce7c5f006b2244ba1dde091c070f4f))\n\n### 🔧 Improvements\n\n* GTA: SA classic 2.11: lock-free render queue and no redundant eglMakeCurrent (benchmark 41.7 to 68.8 FPS); frame rate tweaks split into PerfBoost; mods take setting changes while the game runs ([6d929c2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/6d929c20f123eaf15a673a9e3b2c9d8fcea62ef4))\n\n### 🐛 Bug Fixes\n\n* GTA: CTW: patched split installs no longer fail with \"Failed to extract native libraries\" ([d07de6e](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/d07de6ef16184891adb3dd83695b811328e05589))\n* GTA: SA classic 2.11: no more stutter when turning the camera with map mods (Raise game limits raises the loaded-model list from 1500 to 20000); benchmark no longer stops at the start ([46bb31d](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/46bb31db4cb08b1ed47d6437bee68c30a2547a00))\n* GTA: SA: Add extra map props: downloads work on Morphe Manager 2.10+ ([788b759](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/788b759d26fc48d10983e9f175a3607a0bd50807))",
   "apps": [
     {
       "app_name": "GTA: Chinatown Wars",
@@ -35,6 +35,157 @@
           "options": [],
           "compatible_versions": [
             "4.4.243"
+          ]
+        }
+      ],
+      "developer": "Rockstar Games"
+    },
+    {
+      "app_name": "Grand Theft Auto: San Andreas",
+      "package": "com.rockstargames.gtasa",
+      "patches": [
+        {
+          "name": "Add CLEO script support",
+          "description": "CLEO Android ported to 2.11: runs .csa and .csi scripts from modloader/CLEO/, with the swipe-down CLEO menu. Adds the car spawner and cheats menu scripts.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Add PS2 graphics",
+          "description": "SkyGFX: PS2 shaders, lighting, sun, colour filter and glow. Filter and glow need Effects on High.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Add benchmark mode",
+          "description": "At every start, flies the player from Grove Street to San Fierro and shows average FPS, 1% low and stutters. Results go to PerfOverlay/Benchmark.txt.",
+          "use": false,
+          "options": [
+            {
+              "key": "speed",
+              "description": "Faster tests streaming harder."
+            },
+            {
+              "key": "delay",
+              "description": "Seconds before the flight starts."
+            }
+          ],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Add distant lights",
+          "description": "Project2DFX: lamps and traffic lights visible to the horizon, longer view and draw distance. Costs FPS: the game and render threads are about 20% busier; lower the distances in SALodLights.ini for more FPS.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Add extra map props",
+          "description": "Project Props 4: thousands of props across the map. Downloads 90 MB while patching, so it needs internet. Needs Raise game limits.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Add mod loader",
+          "description": "Mod Loader (port of thelink2012's modloader). Put mods in folders under Android/data/com.rockstargames.gtasa/files/modloader/; manage them in Options, Mod Loader.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Raise CPU clocks for late frames",
+          "description": "Asks Android (13+) to raise CPU clocks when frames run late.",
+          "use": true,
+          "options": [
+            {
+              "key": "targetFps",
+              "description": "The frame rate to hold."
+            }
+          ],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Raise game limits",
+          "description": "Open Limit Adjuster: raises the game's pools to PC \"unlimited\" sizes, so big map and vehicle mods don't crash.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Show performance overlay",
+          "description": "RTSS-style overlay: FPS, frame time, lows, graph, CPU, RAM, battery, temperature. Edit PerfOverlay.ini to change it.",
+          "use": false,
+          "options": [
+            {
+              "key": "position",
+              "description": "The corner of the screen the overlay sits in."
+            },
+            {
+              "key": "scale",
+              "description": "Size of the overlay's text."
+            },
+            {
+              "key": "graph",
+              "description": "A bar per frame, so stutters show as spikes."
+            },
+            {
+              "key": "system",
+              "description": "Off shows only FPS, frame time and lows."
+            }
+          ],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Speed up rendering",
+          "description": "Lock-free render queue and no redundant eglMakeCurrent. Benchmark: 41.7 to 68.8 FPS average.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Unlock 60 FPS",
+          "description": "Stops the game from locking itself to 30 FPS after a few minutes under 50 FPS.",
+          "use": true,
+          "options": [
+            {
+              "key": "frameLimiter",
+              "description": "Off: up to 60 FPS. On: 30 FPS. The game decides: as unpatched."
+            }
+          ],
+          "compatible_versions": [
+            "2.11.311"
+          ]
+        },
+        {
+          "name": "Use PS2 weather colours",
+          "description": "PS2 1.03 time cycle (sky, light, fog, water colours) and seabed. Made for Add PS2 graphics.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.11.311"
           ]
         }
       ],
@@ -139,11 +290,11 @@
     }
   ],
   "patches_name": "GTA SA DE Mods (RAZORRZR0)",
-  "fingerprint": "fc4fd6eac3158bf7a0e5598f63056e1f38a5abe298cd62fd02b21697c7beeedd",
-  "release_notes": "## [1.6.1-dev.1](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.6.0...v1.6.1-dev.1) (2026-11-28)\n\n### 🐛 Bug Fixes\n\n* GTA: SA: Add extra map props: patching no longer fails with \"needs internet\" on Morphe Manager 2.7+ ([a9375f2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/a9375f2e9d1c5bc2749ac49f2c693232b0c2c6c9))\n",
-  "release_tag": "v1.6.1-dev.1",
-  "release_date": "2026-11-28T16:53:36Z",
-  "isPreRelease": true,
+  "fingerprint": "bdd23c2a8835d129d63eb2f1708b47fa6d302db20fd826f681f162b461149220",
+  "release_notes": "## [1.7.0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/compare/v1.6.1...v1.7.0) (2026-12-07)\n\n### ✨ New Features\n\n* GTA: SA classic 2.11: CLEO script support ([5bc3795](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/5bc3795d64754ed2c0114417b2de0ff7def72a67))\n* GTA: SA classic 2.11: limit adjuster, distant lights, PS2 graphics and timecyc, map props ([946e7e0](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/946e7e038db9d23700595d6c3515e30bf80c1fbd))\n* GTA: SA classic 2.11: mod loader and performance patches ([15d9c28](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/15d9c28978ce7c5f006b2244ba1dde091c070f4f))\n\n### 🔧 Improvements\n\n* GTA: SA classic 2.11: lock-free render queue and no redundant eglMakeCurrent (benchmark 41.7 to 68.8 FPS); frame rate tweaks split into PerfBoost; mods take setting changes while the game runs ([6d929c2](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/6d929c20f123eaf15a673a9e3b2c9d8fcea62ef4))\n\n### 🐛 Bug Fixes\n\n* GTA: CTW: patched split installs no longer fail with \"Failed to extract native libraries\" ([d07de6e](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/d07de6ef16184891adb3dd83695b811328e05589))\n* GTA: SA classic 2.11: no more stutter when turning the camera with map mods (Raise game limits raises the loaded-model list from 1500 to 20000); benchmark no longer stops at the start ([46bb31d](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/46bb31db4cb08b1ed47d6437bee68c30a2547a00))\n* GTA: SA: Add extra map props: downloads work on Morphe Manager 2.10+ ([788b759](https://github.com/RAZORRZR0/gtasa-de-morphe-patches/commit/788b759d26fc48d10983e9f175a3607a0bd50807))\n",
+  "release_tag": "v1.7.0",
+  "release_date": "2026-12-07T16:16:24Z",
+  "isPreRelease": false,
   "stars": 9,
   "avatarUrl": "https://avatars.githubusercontent.com/u/47498396?v=4&s=128",
   "repoDescription": "Morphe patches: AML mod loader and PC mod ports for GTA: San Andreas - Definitive Edition (Android)",

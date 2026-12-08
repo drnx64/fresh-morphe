@@ -2,9 +2,9 @@
   "bundle": "drwolfen",
   "channel": "stable",
   "repo_url": "https://github.com/drwolfen/morphe-patches-auto",
-  "created_at": "2026-12-07T10:16:52Z",
-  "version": "0.529.0",
-  "description": "# 0.529.0\n\nEnable Super for com.duolingo v6.106.7 (auto-generated).",
+  "created_at": "2026-12-07T23:11:38Z",
+  "version": "0.532.0",
+  "description": "# 0.532.0\n\nEnable Pro for nl.flitsmeister v15.2.0 (auto-generated).",
   "apps": [
     {
       "app_name": "BlurWall: blur wallpaper",
@@ -603,8 +603,62 @@
           ]
         },
         {
+          "name": "RePairip license bypass",
+          "description": "No-ops LicenseClient.checkLicense and makes SignatureCheck.verifySignatureMatches accept the repacked certificate.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "15.2.0"
+          ]
+        },
+        {
+          "name": "Restore application init",
+          "description": "Rebuilds FlitsmeisterApplication.onCreate startup that PairIP virtualisation left empty: Hilt configuration manager, Parse SDK, default Firebase app and Rive native runtime.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "15.2.0"
+          ]
+        },
+        {
+          "name": "Restore native MapLibre library",
+          "description": "Replaces the PairIP-instrumented libmaplibre.so (unresolved PLT stubs into libpairipcore) with a clean arm64 ELF, fixing the immediate crash right after launch.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "15.2.0"
+          ]
+        },
+        {
+          "name": "Skip Firebase init",
+          "description": "Skips FirebaseInitProvider.onCreate, whose virtualised BouncyCastle bootstrap throws when the PairIP VM is inert.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "15.2.0"
+          ]
+        },
+        {
+          "name": "Skip androidx startup initialisers",
+          "description": "Skips androidx.startup.InitializationProvider.onCreate so virtualised library initialisers (Firebase, WorkManager) cannot abort process start.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "15.2.0"
+          ]
+        },
+        {
           "name": "Skip event validation race",
           "description": "Bypasses Insider AnalyticsEvent regex validation so events created before configure() do not crash.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "15.2.0"
+          ]
+        },
+        {
+          "name": "Stub Crashlytics reporter",
+          "description": "Makes pf8.a() build an empty crash reporter instead of throwing when FirebaseApp is missing; b/c/d/e logging calls become no-ops.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -632,10 +686,10 @@
     }
   ],
   "patches_name": "drwolfen",
-  "fingerprint": "15a24e696958967ccb5e5a56864664f26c9b26707433a2e3a9c7debc58825a8f",
-  "release_notes": "Enable Super for `com.duolingo` 6.106.7.",
-  "release_tag": "v0.529.0",
-  "release_date": "2026-12-07T10:16:52Z",
+  "fingerprint": "063e18110e6e94ddf80195327ce6d62947b47bc83a9fa713fe60f54a44389423",
+  "release_notes": "Enable Pro for `nl.flitsmeister` 15.2.0.\n\n### What's new\n* **Restore native MapLibre library** — the PairIP-instrumented `libmaplibre.so` crashed at its own PLT stub (`SIGSEGV @ 0xc143b0`) inside `System.loadLibrary`, so Android 17 closed the app right after launch. The patch swaps it for a clean arm64 ELF of the same fork, restoring map rendering.\n\nTested on Pixel 10 Pro XL (Android 17): survives onboarding and login straight to the live map.",
+  "release_tag": "v0.532.0",
+  "release_date": "2026-12-07T23:11:38Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/64464932?v=4&s=128",

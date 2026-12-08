@@ -1,0 +1,784 @@
+{
+  "bundle": "ginarena-patch-2",
+  "channel": "latest",
+  "repo_url": "https://github.com/ginDoki19/GinArena-patch",
+  "created_at": "2026-12-05T00:53:47",
+  "version": "2.18.0",
+  "description": "## [2.18.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.17.0...v2.18.0) (2026-12-05)\n\n### 🐛 Bug Fixes\n\n* **1dm:** no-op the three patches that broke a second run ([1d14730](https://github.com/ginDoki19/GinArena-patch/commit/1d1473063d7776b094381e442578e776182e3b57))\n* blank PlayZ's token registration too, so its dex half stands alone ([2dcf040](https://github.com/ginDoki19/GinArena-patch/commit/2dcf0408c71ab1003fb76fab188ace717fe0e459))\n* **cricz:** stop the category list hook being planted twice ([9bfab4c](https://github.com/ginDoki19/GinArena-patch/commit/9bfab4c6a41acbdbd5c78c1e0c8502b5403e9290))\n* make every patch a no-op when it has already been applied ([03f70dc](https://github.com/ginDoki19/GinArena-patch/commit/03f70dc4a410b417dbbf495588f1f543dfebe6d8))\n* make every patch idempotent across all apps ([3ae3b39](https://github.com/ginDoki19/GinArena-patch/commit/3ae3b39edbd614d2e3b0493b0bc0eb1acb2c67a0))\n* **mxplayer:** make every card idempotent on its own output ([1b549e6](https://github.com/ginDoki19/GinArena-patch/commit/1b549e66121518d8644b0a6e9cea6617ab502af0))\n* **mxplayer:** stop calling document() from bytecode patches ([8858a47](https://github.com/ginDoki19/GinArena-patch/commit/8858a47e0a2a0b31eb8e73fe50ff8a389f4922e0))\n* **playz:** decide liveness on the pressed row, not just the redraw ([f48c653](https://github.com/ginDoki19/GinArena-patch/commit/f48c6537aa8699974f0497341e261e04846f4134))\n* **playz:** don't hardcode ProApplication->S, it changed type in 2.5 ([01b6f39](https://github.com/ginDoki19/GinArena-patch/commit/01b6f39d5621b0bcca57519ff306065868d79b77))\n* **playz:** kill the marquee at its real source, and turn pinning on ([46c2d94](https://github.com/ginDoki19/GinArena-patch/commit/46c2d944622ff2364b8fd925076c80fea3ebf3e2))\n* **playz:** make every re-apply refusal say what went wrong ([439a1e7](https://github.com/ginDoki19/GinArena-patch/commit/439a1e75f7aab397ba9d1df2c8bed41720d86282))\n* **playz:** redraw the category screen that owns the pressed row, not the last one seen ([d10fdbb](https://github.com/ginDoki19/GinArena-patch/commit/d10fdbb2f3cc620f3ba8f9e21aaf8f137f0275a8))\n* **playz:** resolve the Context before the frame reuses those registers ([5ef382b](https://github.com/ginDoki19/GinArena-patch/commit/5ef382bf028d80556475636586f54a2ae204f64f))\n* **playz:** stop the idempotency guard from skipping the anti-tamper patch ([c129b1e](https://github.com/ginDoki19/GinArena-patch/commit/c129b1e2f3fd12caa4a46465a44446a538775075))\n* **playz:** the pin profile still named 2.3.1's classes ([984d3a3](https://github.com/ginDoki19/GinArena-patch/commit/984d3a343fd577fe3f177e53ce7002faf3e7b61d))\n* regenerate README for the renamed patches ([81df82f](https://github.com/ginDoki19/GinArena-patch/commit/81df82f1668f7976e971d97a2eb07431e5bbe8b9))\n\n### ✨ New Features\n\n* mark the six TV apps as TV form factor, so the README says so ([7ae83c3](https://github.com/ginDoki19/GinArena-patch/commit/7ae83c329e1cddd4ed9ba924172f25a76420bd0c))\n* normalise patch names across the six TV apps ([9e3fb75](https://github.com/ginDoki19/GinArena-patch/commit/9e3fb75d8da7090e93b37b6a2c3806984ed137c7))\n* pin categories on by default for every TV app, and doc fixes ([61ee7bf](https://github.com/ginDoki19/GinArena-patch/commit/61ee7bf238e2a045702d8c13b9e9c637f50cb9f7))\n* **playz:** support PlayZ 2.5 (build 9) and drop 2.3.1 ([e7b0a9d](https://github.com/ginDoki19/GinArena-patch/commit/e7b0a9d68a9b0c06cf40257e059cb0baa3a95919))\n* remove PlayZ and CrexiFy push, and Playfy's promo marquee ([2f0dae8](https://github.com/ginDoki19/GinArena-patch/commit/2f0dae847f1de19e7ad8c9462e90e01d06064408))",
+  "apps": [
+    {
+      "app_name": "WPS Office-PDF, Word, Sheet",
+      "package": "cn.wps.moffice_eng",
+      "patches": [
+        {
+          "name": "Google sign-in via MicroG RE",
+          "description": "Makes Google sign-in work on a re-signed WPS by signing in as the original app. Needs MicroG RE installed with a Google account added. WPS account login is unaffected.",
+          "use": false,
+          "options": [
+            {
+              "key": "spoofOriginalIdentity",
+              "description": "Tells MicroG the app's original name and signature, which is what makes Google accept the sign-in."
+            },
+            {
+              "key": "routeGoogleServices",
+              "description": "Points WPS's Play services calls at MicroG instead of Google."
+            },
+            {
+              "key": "forceGmsAvailability",
+              "description": "MicroG fails Google's signature check, so this answers the availability check with yes."
+            },
+            {
+              "key": "routePush",
+              "description": "Sends push notifications through MicroG so they keep arriving."
+            },
+            {
+              "key": "addMicrogQueries",
+              "description": "Makes both Play services packages visible on Android 11+, so sign-in can reach MicroG. Stock WPS declares neither, so leaving this on changes nothing else."
+            }
+          ],
+          "compatible_versions": [
+            "26.11.1"
+          ]
+        },
+        {
+          "name": "Unlock premium features",
+          "description": "Opens the paid tools - PDF, export, editing, fonts and templates - by answering the app's payment checks. Every part has its own switch, so you choose what is unlocked. Sign in first: signed out, WPS reports no membership at all.",
+          "use": true,
+          "options": [
+            {
+              "key": "bypassPrivilegeInterceptor",
+              "description": "Answers every premium check with \"yes\". This is the switch that actually unlocks the app - the options below it only tidy up what it produces."
+            },
+            {
+              "key": "unlockPremiumIdentity",
+              "description": "Shows your account as Premium, so upgrade banners and price cards go away."
+            },
+            {
+              "key": "unlockMemberLevel",
+              "description": "Tells the app you have a Pro membership, which opens the menu entries locked behind it."
+            },
+            {
+              "key": "unlockPrivilegeChecks",
+              "description": "Answers \"do I own this?\" with yes, so premium fonts, templates and PDF tools open."
+            },
+            {
+              "key": "removeAds",
+              "description": "Tells the app you are ad-free, so banner and full-screen ads are never requested."
+            },
+            {
+              "key": "hideOwnedPrivilegeDialog",
+              "description": "Stops the popup that says you are already a WPS Premium user."
+            },
+            {
+              "key": "bypassAsyncPrivilegeChecks",
+              "description": "Removes the storage and export-limit upsell banner shown above the tool pages. It overrides a single banner processor and answers its callback with \"do not show\", which is a path the stock code already uses. It does NOT touch the privilege/coroutine path. Verified working on device: banner gone, no hang."
+            },
+            {
+              "key": "denyAiPrivileges",
+              "description": "Answers every AI request as not owned. Use it only if an AI tool keeps loading forever."
+            },
+            {
+              "key": "reportAdGateOffline",
+              "description": "Tells the app ads are off before it contacts the server, so those requests never start."
+            },
+            {
+              "key": "passSignatureCheck",
+              "description": "Only analytics reads this. It does not affect premium, ads or sign-in."
+            }
+          ],
+          "compatible_versions": [
+            "26.11.1"
+          ]
+        }
+      ],
+      "developer": "WPS SOFTWARE PTE. LTD."
+    },
+    {
+      "app_name": "AdGuard for Android 4.16.0 alpha",
+      "package": "com.adguard.android",
+      "patches": [
+        {
+          "name": "Unlock AdGuard Premium",
+          "description": "Opens the paid features and removes the license prompts. The app then reports a lifetime family license, so no purchase screen appears.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.16.1"
+          ]
+        }
+      ],
+      "developer": "com.adguard"
+    },
+    {
+      "app_name": "AdGuard Mini: Ad Blocker & DNS",
+      "package": "com.adguard.android.contentblocker",
+      "patches": [
+        {
+          "name": "Disable AdGuard Mini analytics",
+          "description": "Forces the crash-reporting and telemetry settings off at the storage layer and neuters the Sentry client, init provider and NDK entry points. Optional — the unlock patch works fine without it.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.1.1"
+          ]
+        },
+        {
+          "name": "Unlock AdGuard Mini Premium",
+          "description": "Unlocks the paid features by forging the locally-built license models into a valid lifetime Premium subscription. No purchase screens, no upsell, no license-expiration notifications. Filtering, DNS protection and billing are left untouched.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.1.1"
+          ]
+        }
+      ],
+      "developer": "AdGuard Software Limited"
+    },
+    {
+      "app_name": "Decompile App : Apktool & Jadx",
+      "package": "com.apktools.app.decompile",
+      "patches": [
+        {
+          "name": "Unlock premium",
+          "description": "Unlocks local premium tools and cleans up VIP labels.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.12.0"
+          ]
+        }
+      ],
+      "developer": "DecompileApk"
+    },
+    {
+      "app_name": "CrexiFy TV",
+      "package": "com.crexify.tv",
+      "patches": [
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.5"
+          ]
+        },
+        {
+          "name": "Improve Android TV playback controls",
+          "description": "Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.5"
+          ]
+        },
+        {
+          "name": "Pin favourite categories to the top",
+          "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.5"
+          ]
+        },
+        {
+          "name": "Remove ads & restrictions",
+          "description": "Suppresses configured startup/banner ads, push notifications, the Telegram prompt and message ticker.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.5"
+          ]
+        }
+      ],
+      "developer": "com.crexify"
+    },
+    {
+      "app_name": "Sportsnet (Android TV)",
+      "package": "com.cricfytv.sports",
+      "patches": [
+        {
+          "name": "Fix search keyboard focus",
+          "description": "Opens search on Android TV and helps keep the keyboard connected during category searches on TV and phones. Clears TV search on navigation or close.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.5"
+          ]
+        },
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.5"
+          ]
+        },
+        {
+          "name": "Improve Android TV playback controls",
+          "description": "On Android TV, prefers the seekbar when controls open and helps retain focus when live-source tabs auto-focus. Seeking depends on the stream.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.5"
+          ]
+        },
+        {
+          "name": "Pin favourite categories to the top",
+          "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.5"
+          ]
+        },
+        {
+          "name": "Remove ads & restrictions",
+          "description": "Stops background bandwidth sharing, removes ads, and hides the player app logo on 7.5.",
+          "use": true,
+          "options": [
+            {
+              "key": "hidePromoMarquee",
+              "description": "Hides the scrolling announcement/redirect marquee bar on Home and Player screens."
+            },
+            {
+              "key": "bypassUpdateGate",
+              "description": "Skips optional and forced update prompts on Splash startup."
+            },
+            {
+              "key": "blockPromoPushNotifications",
+              "description": "Blocks promotional push notifications and skips the notification permission prompt."
+            },
+            {
+              "key": "bypassEnvironmentChecks",
+              "description": "Allows running inside work profiles, app cloners, or alongside HTTP debugging tools."
+            },
+            {
+              "key": "stripNativeBloat",
+              "description": "Deletes Unity ad framework libraries nothing can reach, to save about 2 MB. Safe to leave off; not needed for ad removal."
+            }
+          ],
+          "compatible_versions": [
+            "7.5"
+          ]
+        }
+      ],
+      "developer": "com.cricfytv"
+    },
+    {
+      "app_name": "Quick Rename: File Renamer",
+      "package": "com.krepelstudio.quickrename",
+      "patches": [
+        {
+          "name": "Neutralize Quick Rename Pairip license check",
+          "description": "No-ops the Pairip Play licence check and kills every exit path (paywall/error doors, System.exit action, 30-scheduled shutdown) so the re-signed build boots and runs. Mirrors the audited community PairIP bypass.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.3"
+          ]
+        },
+        {
+          "name": "Unlock Quick Rename Pro",
+          "description": "Forces the DataStore-backed Pro entitlement flow (pro_owned || reviewer_pro) to always resolve true, unlocking Smart Rename and every Pro-gated feature without touching the billing stack.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.3"
+          ]
+        }
+      ],
+      "developer": "Krepel Studio"
+    },
+    {
+      "app_name": "SK Tech TV",
+      "package": "com.live.sktechtv",
+      "patches": [
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Controls stay hidden when a stream opens or the player switches to fullscreen. Still reachable by remote. Experimental: works, but untested on a device.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8"
+          ]
+        },
+        {
+          "name": "Improve Android TV playback controls",
+          "description": "Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8"
+          ]
+        },
+        {
+          "name": "Pin favourite categories to the top",
+          "description": "Long-press a category to pin it above the rest; long-press a pinned one to reorder it. The order survives restarts and reloads. Experimental, and it needs the bundled playfy extension. Off by default.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8"
+          ]
+        },
+        {
+          "name": "Remove ads & restrictions",
+          "description": "Removes ads, tracking, and forced updates, and keeps channels working after patching.",
+          "use": true,
+          "options": [
+            {
+              "key": "removePushNotifications",
+              "description": "Disables PushService and Firebase Cloud Messaging, skips Android 13+ notification permission prompts, and removes notification permissions and receivers."
+            },
+            {
+              "key": "bypassUpdateGate",
+              "description": "Skips forced update screens. With this on the app never updates itself — re-patch a newer stock version to update."
+            },
+            {
+              "key": "bypassEnvironmentChecks",
+              "description": "Bypasses root and sniffer-app lockouts. Only turn this on if the app refuses to run on your device."
+            },
+            {
+              "key": "stripNativeAndTelemetryBloat",
+              "description": "Deletes unused libraries and tracking components to save space. Not needed for ad removal."
+            },
+            {
+              "key": "disableWebActivity",
+              "description": "Closes the in-app web view so ads cannot open landing pages. Pages that legitimately use it, like score pages, will close too."
+            },
+            {
+              "key": "marqueeOn",
+              "description": "Puts your own text in the player's scrolling message strip where the app's own promo would be. Nothing is shown when this is off."
+            },
+            {
+              "key": "marqueeText",
+              "description": "The text for the marquee above. Ignored unless that option is on."
+            }
+          ],
+          "compatible_versions": [
+            "2.8"
+          ]
+        }
+      ],
+      "developer": "com.live"
+    },
+    {
+      "app_name": "MX Player",
+      "package": "com.mxtech.videoplayer.ad",
+      "patches": [
+        {
+          "name": "Clean Me page",
+          "description": "Removes Status Saver, Legal, and Help from the Me page.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.4.1",
+            "3.4.3"
+          ]
+        },
+        {
+          "name": "Custom codec",
+          "description": "Bundles an MX Player custom codec; official v3.1.0_r1 codecs are verified.",
+          "use": false,
+          "options": [
+            {
+              "key": "codecFilePath",
+              "description": "Choose an MX Player v3.1.0 AIO ZIP, official ARMv7 or ARM64 ZIP, or a codec library. For an official single-ABI codec on a dual-ABI APK, the matching official companion is downloaded and verified during patching. An internet connection may be needed."
+            },
+            {
+              "key": "allowUnverifiedCodec",
+              "description": "Allow an unrecognized codec only when it covers every input APK architecture. Its authenticity and decoding capabilities are not verified; use at your own risk. Automatic companion downloads work only for recognized official codecs."
+            }
+          ],
+          "compatible_versions": [
+            "3.4.1",
+            "3.4.3"
+          ]
+        },
+        {
+          "name": "Remove ads & bloat",
+          "description": "Removes ads and online extras like Live TV, Tube, Shorts, and Games for a clean local player.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.4.1",
+            "3.4.3"
+          ]
+        },
+        {
+          "name": "Remove bottom navigation bar",
+          "description": "Removes the bottom navigation bar and moves Me to the top-right corner.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.4.1",
+            "3.4.3"
+          ]
+        }
+      ],
+      "developer": "Amazon Mobile LLC"
+    },
+    {
+      "app_name": "Playfy TV",
+      "package": "com.playfy.tv",
+      "patches": [
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.7"
+          ]
+        },
+        {
+          "name": "Improve Android TV playback controls",
+          "description": "On Android TV, prefers the seekbar over play/pause when controls open. Seeking depends on the stream.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.7"
+          ]
+        },
+        {
+          "name": "Pin favourite categories to the top",
+          "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.7"
+          ]
+        },
+        {
+          "name": "Remove ads & restrictions",
+          "description": "Removes ads and tracking, and hides the player app logo.",
+          "use": true,
+          "options": [
+            {
+              "key": "removePushNotifications",
+              "description": "Disables FCM push notifications and the notification permission prompt."
+            },
+            {
+              "key": "bypassUpdateGate",
+              "description": "Skips forced update screens. With this on the app never updates itself — re-patch a newer stock version to update."
+            },
+            {
+              "key": "bypassEnvironmentChecks",
+              "description": "Bypasses the sniffer-app lockout. Only turn this on if the app refuses to run on your device."
+            },
+            {
+              "key": "stripNativeAndTelemetryBloat",
+              "description": "Deletes unused libraries and tracking components to save space. Not needed for ad removal."
+            }
+          ],
+          "compatible_versions": [
+            "1.7"
+          ]
+        }
+      ],
+      "developer": "com.playfy"
+    },
+    {
+      "app_name": "Playz",
+      "package": "com.playz.tv",
+      "patches": [
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5"
+          ]
+        },
+        {
+          "name": "Improve Android TV playback controls",
+          "description": "Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5"
+          ]
+        },
+        {
+          "name": "Pin favourite categories to the top",
+          "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5"
+          ]
+        },
+        {
+          "name": "Remove ads & restrictions",
+          "description": "Removes ads, promo popups and push notifications, and keeps channels working after patching.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5"
+          ]
+        }
+      ],
+      "developer": "com.playz"
+    },
+    {
+      "app_name": "CricZ TV",
+      "package": "com.pro.cricztv",
+      "patches": [
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.3"
+          ]
+        },
+        {
+          "name": "Improve Android TV playback controls",
+          "description": "Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.3"
+          ]
+        },
+        {
+          "name": "Pin favourite categories to the top",
+          "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.3"
+          ]
+        },
+        {
+          "name": "Remove ads & restrictions",
+          "description": "Removes ads, promo popups, and tracking, and keeps channels working after patching.",
+          "use": true,
+          "options": [
+            {
+              "key": "hidePromoMarquee",
+              "description": "Hides the scrolling promo announcement card on the Events and Player screens."
+            },
+            {
+              "key": "removePushNotifications",
+              "description": "Disables PushService and Firebase Cloud Messaging, skips Android 13+ notification permission prompts, and removes notification permissions and receivers."
+            },
+            {
+              "key": "bypassUpdateGate",
+              "description": "Skips forced and optional update lockouts on Splash startup and Player exit."
+            },
+            {
+              "key": "bypassEnvironmentChecks",
+              "description": "Bypasses root and sniffer-app lockouts. Only turn this on if the app refuses to run on your device."
+            },
+            {
+              "key": "stripNativeAndTelemetryBloat",
+              "description": "Deletes unused libraries and tracking components to save space. Not needed for ad removal."
+            }
+          ],
+          "compatible_versions": [
+            "7.3"
+          ]
+        }
+      ],
+      "developer": "com.pro"
+    },
+    {
+      "app_name": "PDF Reader & Editor: Xodo",
+      "package": "com.xodo.pdf.reader",
+      "patches": [
+        {
+          "name": "Spoof Xodo APK signature",
+          "description": "Hooks PackageManager so every signature query observes Xodo's original certificate (bytecode-only replica of the mod's ApkSignatureKillerEx, no dex additions). Optional — the Pro unlock works without it on 11.4.0.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "11.4.0"
+          ]
+        },
+        {
+          "name": "Unlock Xodo PDF Pro",
+          "description": "Forces XodoProStatus.isPro() to always return true, exactly like the audited 11.4.0 mod, and neuters the hidden self-signature check that would otherwise natively crash the re-signed app seconds after launch. Pro feature gates unlock; signing, billing and every other component stay stock.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.4.0"
+          ]
+        }
+      ],
+      "developer": "Apryse Software Inc."
+    },
+    {
+      "app_name": "1DM: Browser & Video Download",
+      "package": "idm.internet.download.manager",
+      "patches": [
+        {
+          "name": "AdBlocker turbo & userscript bundle",
+          "description": "Updates the built-in ad blocker automatically in seconds instead of minutes, and can add a shortlink bypass userscript.",
+          "use": true,
+          "options": [
+            {
+              "key": "adblockerMode",
+              "description": "Cloud downloads ready-made filters in seconds (recommended). Local Turbo builds them on your device, faster than stock. Stock leaves 1DM unchanged."
+            },
+            {
+              "key": "bundleBypassShortlinks",
+              "description": "Installs and auto-updates a mobile shortlink bypass userscript. Keeps your on/off choice, and never returns if you delete it."
+            }
+          ],
+          "compatible_versions": [
+            "20.0"
+          ]
+        },
+        {
+          "name": "Browser setup prompts only once",
+          "description": "Shows the one-time browser setup prompts only once, even if you close the browser early.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "20.0"
+          ]
+        },
+        {
+          "name": "Optimize cold start and battery",
+          "description": "Makes the app open faster, use less battery in the background, and stay in Recents when you press Back.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "20.0"
+          ]
+        },
+        {
+          "name": "Preset browser settings",
+          "description": "Sets Brave as the default search engine on fresh installs. You can change it anytime in 1DM.",
+          "use": false,
+          "options": [
+            {
+              "key": "searchEngine",
+              "description": "Fresh-install fallback for normal and incognito browsing. Saved or imported choices are not overwritten."
+            },
+            {
+              "key": "searchSuggestions",
+              "description": "Fresh-install fallback for normal and incognito browsing. Match uses the selected provider when 1DM supports it, otherwise None."
+            },
+            {
+              "key": "reverseImageSearch",
+              "description": "Fresh-install fallback for normal and incognito browsing. Brave and DuckDuckGo are not supported by 1DM for reverse image search."
+            }
+          ],
+          "compatible_versions": [
+            "20.0"
+          ]
+        },
+        {
+          "name": "Remove ads and promotions",
+          "description": "Removes banner and popup ads, upgrade offers, and sponsored shortcuts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "20.0"
+          ]
+        }
+      ],
+      "developer": "Vicky Bonick"
+    },
+    {
+      "app_name": "Daylio Journal - Mood Tracker",
+      "package": "net.daylio",
+      "patches": [
+        {
+          "name": "Enable premium",
+          "description": "Unlocks Daylio's local premium state. Account- or server-dependent features (restore purchase, cloud entitlements) still behave as they do on a free account; this is not a purchase.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.72.0"
+          ]
+        },
+        {
+          "name": "Google Drive backup via MicroG RE",
+          "description": "Makes the Google Drive backup sign-in work on a re-signed Daylio by signing in as the original app, and stops the \"won't run without Google Play services\" dialog. Needs MicroG RE installed with a Google account added. Daylio's local journal and every other feature are unaffected.",
+          "use": false,
+          "options": [
+            {
+              "key": "spoofOriginalIdentity",
+              "description": "Tells MicroG Daylio's original package name and signing-certificate SHA-1, which is what makes Google accept the sign-in on a re-signed APK."
+            },
+            {
+              "key": "routeGoogleServices",
+              "description": "Points Daylio's Play services sign-in and account lookups at MicroG."
+            },
+            {
+              "key": "addMicrogQueries",
+              "description": "Makes both Play services packages visible on Android 11+. Stock Daylio declares neither, so this changes nothing else."
+            }
+          ],
+          "compatible_versions": [
+            "1.72.0"
+          ]
+        },
+        {
+          "name": "Remove promos & partner ads",
+          "description": "Removes Daylio's built-in advertising: the BetterHelp partner offer, the cross-promotion cards for the developer's other apps, and the \"More Great Apps\" row that opens a screen of their app catalogue. Daylio has no ad network; the journal, statistics and backups are untouched.",
+          "use": true,
+          "options": [
+            {
+              "key": "hidePartnerAds",
+              "description": "Removes the BetterHelp icon from the main screen's top bar and disables the partner offer screen behind it. Daylio's own screens are not affected."
+            },
+            {
+              "key": "hideAppPromos",
+              "description": "Removes the cross-promotion cards for Daylio's own apps (My Diary, Better Weight, Nutrilio) from the More screen and the main screen, and hides the \"More Great Apps\" row that opens a screen of four of their app cards."
+            }
+          ],
+          "compatible_versions": [
+            "1.72.0"
+          ]
+        },
+        {
+          "name": "Remove tracking & marketing",
+          "description": "Daylio ships no ad SDK - this build has none to block. It does ship Firebase Analytics, Tag Manager, Crashlytics and the advertising-ID permissions; this turns those off. Every part is switchable.",
+          "use": true,
+          "options": [
+            {
+              "key": "disableAnalytics",
+              "description": "Stops Firebase Analytics and Google Tag Manager from collecting or sending anything. The app keeps working; its analytics calls become no-ops."
+            },
+            {
+              "key": "disableCrashlytics",
+              "description": "Stops Firebase Crashlytics from uploading crash reports."
+            },
+            {
+              "key": "removeAdvertisingPermissions",
+              "description": "Removes the AD_ID, ad-services and install-referrer permissions, so the app cannot read your advertising ID or the install attribution that came with it."
+            },
+            {
+              "key": "removeSpecialOffers",
+              "description": "Removes the three receivers that schedule Daylio's discount / special-offer notifications. Off by default because it changes something you can see: you stop being notified when a discount is running."
+            }
+          ],
+          "compatible_versions": [
+            "1.72.0"
+          ]
+        }
+      ],
+      "developer": "Habitics"
+    }
+  ],
+  "patches_name": "GinArena Patch",
+  "fingerprint": "8147412aa94d8fbb72c9135cb51e7778b1f1dcc972f3cdfd6cc3343dec3357af",
+  "release_notes": "## [2.19.0-dev.4](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0-dev.3...v2.19.0-dev.4) (2026-12-07)\n\n### 🐛 Bug Fixes\n\n* **playz:** close search on back and navigation ([da8d890](https://github.com/ginDoki19/GinArena-patch/commit/da8d8900476831125a0aec8ac3ec4ffaa33455d0))\n",
+  "release_tag": "v2.19.0-dev.4",
+  "release_date": "2026-12-07T21:54:13Z",
+  "isPreRelease": true,
+  "stars": 29,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/249589406?v=4&s=128",
+  "repoDescription": "Clean, ad-free Morphe patches for popular Android apps.",
+  "isArchived": false,
+  "isFork": false,
+  "forkParent": "",
+  "bundleImageUrl": "https://github.com/ginDoki19/GinArena-patch/raw/HEAD/patches-bundle.png"
+}
