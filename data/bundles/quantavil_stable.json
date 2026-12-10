@@ -1,137 +1,251 @@
 {
   "bundle": "quantavil",
   "channel": "stable",
-  "repo_url": "https://github.com/quantavil/edge-morphe-patches",
-  "created_at": "2026-09-14T14:51:02Z",
-  "version": "1.36.1",
-  "description": "## [1.36.1](https://github.com/quantavil/edge-morphe-patches/compare/v1.36.0...v1.36.1) (2026-09-14)\n\n\n### Bug Fixes\n\n* **notifications:** invoke callback in requestDeviceToken to prevent LifetimeAssert crash on Canary ([5776a26](https://github.com/quantavil/edge-morphe-patches/commit/5776a269accf13b0a98e5681d580960f517109f3))",
+  "repo_url": "https://github.com/quantavil/shopping-morphe-patches",
+  "created_at": "2026-12-09T12:41:48Z",
+  "version": "1.11.0",
+  "description": "## [1.11.0](https://github.com/quantavil/shopping-morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-09)\n\n### 🐛 Bug Fixes\n\n* re-sync Amazon active filters when opening Filters after PDP back ([cf20fbc](https://github.com/quantavil/shopping-morphe-patches/commit/cf20fbc0a2f7ead3ae7845b19b2c31d61eb6514e))\n\n### ✨ New Features\n\n* remember and auto-apply search filters for Amazon India ([8a00cf4](https://github.com/quantavil/shopping-morphe-patches/commit/8a00cf454c128f920da96459cbb823e5b4028a37))\n* remember and auto-apply search filters for Meesho ([44c19dd](https://github.com/quantavil/shopping-morphe-patches/commit/44c19dd74f630045ccb1c301669fbe576d2ee9ff))\n* remember and auto-apply search filters for Myntra and Flipkart ([a1a259a](https://github.com/quantavil/shopping-morphe-patches/commit/a1a259aa55ff2fb1c574bc533cf5b2f5a730c491))\n* show active-filter indicator dot on Amazon FAB ([a6cead8](https://github.com/quantavil/shopping-morphe-patches/commit/a6cead89885a52bc30eb9a4d03edc4c705cd84f6))",
   "apps": [
     {
-      "app_name": "Microsoft Edge",
-      "package": "com.microsoft.emmx",
+      "app_name": "Flipkart Online Shopping App",
+      "package": "com.flipkart.android",
       "patches": [
         {
-          "name": "Change package name",
-          "description": "Changes the application package name in AndroidManifest.xml (e.g. for media display whitelist compatibility or cloning).",
+          "name": "Block analytics and tracking",
+          "description": "Removes ad-ID, AdServices and install-referrer permissions, disables AdMob start-up and measurement components, and turns Firebase Analytics, Crashlytics, Performance, AppsFlyer, Facebook App Events, and Amazon APS/Nexus metrics into no-ops. Shopping, login, payments, push notifications and the stores' own sponsored listings are not touched.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.16"
+          ]
+        },
+        {
+          "name": "Install alongside original",
+          "description": "Installs the patched app under its own package name and app name, so the original app stays installed. Push notifications and some sign-in options may not work in the separate copy. Disable it to replace the original app instead.",
           "use": false,
           "options": [
             {
-              "key": "packageName",
-              "description": "New package name for Microsoft Edge (defaults to <originalPackage>.morphe if not specified)"
+              "key": "packageSuffix",
+              "description": "Appended to the original package name, e.g. com.meesho.supply.morphe. Every copy installed on a device needs a different suffix."
+            },
+            {
+              "key": "appName",
+              "description": "Name shown under the launcher icon. \"Default\" keeps the original name (or adds \" Morphe\" if \"Add \\\"Morphe\\\" to app name\" is enabled)."
+            },
+            {
+              "key": "addMorpheToName",
+              "description": "Appends \" Morphe\" to the launcher name when App name is \"Default\" so the sideloaded icon is easy to tell apart from the original."
             }
           ],
           "compatible_versions": [
-            "152.0.4191.65"
+            "9.16"
           ]
         },
         {
-          "name": "Copilot feature toggle",
-          "description": "Disables all Copilot and Bing Chat feature flags by forcing boolean feature evaluation methods to return false.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "152.0.4191.65"
-          ]
-        },
-        {
-          "name": "Disable Play Store updates",
-          "description": "Disables Play Store updates by setting the version code to the maximum allowed. This patch does not work if the app is installed by mounting and may cause unexpected issues with some apps.",
+          "name": "Sort by number of ratings",
+          "description": "Adds Sort (off / most / top / best rated), 4★+, Hide ads, a 'Ranked' list, and Price History lookup to Flipkart listings and product pages.",
           "use": false,
           "options": [],
           "compatible_versions": [
-            "152.0.4191.65"
-          ]
-        },
-        {
-          "name": "Disable news notifications",
-          "description": "Disables Bing news and weather push notifications by short-circuiting device push token registration and notification dispatch services.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "152.0.4191.65"
-          ]
-        },
-        {
-          "name": "Telemetry elimination",
-          "description": "Eliminates Microsoft Edge telemetry and tracking by redirecting data collection endpoints (OneCollector, AppCenter, Adjust) to localhost and short-circuiting OneDS and Adjust tracking methods.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "152.0.4191.65"
+            "9.16"
           ]
         }
       ],
-      "developer": "Microsoft Corporation"
+      "developer": "Flipkart"
     },
     {
-      "app_name": "Microsoft Edge Canary",
-      "package": "com.microsoft.emmx.canary",
+      "app_name": "Meesho: Online Shopping App",
+      "package": "com.meesho.supply",
       "patches": [
         {
-          "name": "Change package name",
-          "description": "Changes the application package name in AndroidManifest.xml (e.g. for media display whitelist compatibility or cloning).",
+          "name": "Block analytics and tracking",
+          "description": "Removes ad-ID, AdServices and install-referrer permissions, disables AdMob start-up and measurement components, and turns Firebase Analytics, Crashlytics, Performance, AppsFlyer, Facebook App Events, and Amazon APS/Nexus metrics into no-ops. Shopping, login, payments, push notifications and the stores' own sponsored listings are not touched.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "30.3"
+          ]
+        },
+        {
+          "name": "Install alongside original",
+          "description": "Installs the patched app under its own package name and app name, so the original app stays installed. Push notifications and some sign-in options may not work in the separate copy. Disable it to replace the original app instead.",
           "use": false,
           "options": [
             {
-              "key": "packageName",
-              "description": "New package name for Microsoft Edge (defaults to <originalPackage>.morphe if not specified)"
+              "key": "packageSuffix",
+              "description": "Appended to the original package name, e.g. com.meesho.supply.morphe. Every copy installed on a device needs a different suffix."
+            },
+            {
+              "key": "appName",
+              "description": "Name shown under the launcher icon. \"Default\" keeps the original name (or adds \" Morphe\" if \"Add \\\"Morphe\\\" to app name\" is enabled)."
+            },
+            {
+              "key": "addMorpheToName",
+              "description": "Appends \" Morphe\" to the launcher name when App name is \"Default\" so the sideloaded icon is easy to tell apart from the original."
             }
           ],
           "compatible_versions": [
-            "155.0.4269.0"
+            "30.3"
           ]
         },
         {
-          "name": "Copilot feature toggle",
-          "description": "Disables all Copilot and Bing Chat feature flags by forcing boolean feature evaluation methods to return false.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "155.0.4269.0"
-          ]
-        },
-        {
-          "name": "Disable Play Store updates",
-          "description": "Disables Play Store updates by setting the version code to the maximum allowed. This patch does not work if the app is installed by mounting and may cause unexpected issues with some apps.",
+          "name": "Sort by number of ratings",
+          "description": "Adds Sort (off / most / top / best rated), 4★+, Hide ads, a 'Ranked' list, and Price History lookup to Meesho listings and product pages.",
           "use": false,
           "options": [],
           "compatible_versions": [
-            "155.0.4269.0"
-          ]
-        },
-        {
-          "name": "Disable news notifications",
-          "description": "Disables Bing news and weather push notifications by short-circuiting device push token registration and notification dispatch services.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "155.0.4269.0"
-          ]
-        },
-        {
-          "name": "Telemetry elimination",
-          "description": "Eliminates Microsoft Edge telemetry and tracking by redirecting data collection endpoints (OneCollector, AppCenter, Adjust) to localhost and short-circuiting OneDS and Adjust tracking methods.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "155.0.4269.0"
+            "30.3"
           ]
         }
       ],
-      "developer": "Microsoft Corporation"
+      "developer": "Meesho"
+    },
+    {
+      "app_name": "Myntra - Fashion Shopping App",
+      "package": "com.myntra.android",
+      "patches": [
+        {
+          "name": "Block analytics and tracking",
+          "description": "Removes ad-ID, AdServices and install-referrer permissions, disables AdMob start-up and measurement components, and turns Firebase Analytics, Crashlytics, Performance, AppsFlyer, Facebook App Events, and Amazon APS/Nexus metrics into no-ops. Shopping, login, payments, push notifications and the stores' own sponsored listings are not touched.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "4.2611.16"
+          ]
+        },
+        {
+          "name": "Install alongside original",
+          "description": "Installs the patched app under its own package name and app name, so the original app stays installed. Push notifications and some sign-in options may not work in the separate copy. Disable it to replace the original app instead.",
+          "use": false,
+          "options": [
+            {
+              "key": "packageSuffix",
+              "description": "Appended to the original package name, e.g. com.meesho.supply.morphe. Every copy installed on a device needs a different suffix."
+            },
+            {
+              "key": "appName",
+              "description": "Name shown under the launcher icon. \"Default\" keeps the original name (or adds \" Morphe\" if \"Add \\\"Morphe\\\" to app name\" is enabled)."
+            },
+            {
+              "key": "addMorpheToName",
+              "description": "Appends \" Morphe\" to the launcher name when App name is \"Default\" so the sideloaded icon is easy to tell apart from the original."
+            }
+          ],
+          "compatible_versions": [
+            "4.2611.16"
+          ]
+        },
+        {
+          "name": "Sort by number of ratings",
+          "description": "Adds Sort (off / most / top / best rated), 4★+, Hide ads, a 'Ranked' list, and Price History lookup to Myntra listings and product pages.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "4.2611.16"
+          ]
+        }
+      ],
+      "developer": "Myntra"
+    },
+    {
+      "app_name": "Amazon India",
+      "package": "in.amazon.mshop.android.shopping",
+      "patches": [
+        {
+          "name": "Block analytics and tracking",
+          "description": "Removes ad-ID, AdServices and install-referrer permissions, disables AdMob start-up and measurement components, and turns Firebase Analytics, Crashlytics, Performance, AppsFlyer, Facebook App Events, and Amazon APS/Nexus metrics into no-ops. Shopping, login, payments, push notifications and the stores' own sponsored listings are not touched.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "32.20.2.300"
+          ]
+        },
+        {
+          "name": "Install alongside original",
+          "description": "Installs the patched app under its own package name and app name, so the original app stays installed. Push notifications and some sign-in options may not work in the separate copy. Disable it to replace the original app instead.",
+          "use": false,
+          "options": [
+            {
+              "key": "packageSuffix",
+              "description": "Appended to the original package name, e.g. com.meesho.supply.morphe. Every copy installed on a device needs a different suffix."
+            },
+            {
+              "key": "appName",
+              "description": "Name shown under the launcher icon. \"Default\" keeps the original name (or adds \" Morphe\" if \"Add \\\"Morphe\\\" to app name\" is enabled)."
+            },
+            {
+              "key": "addMorpheToName",
+              "description": "Appends \" Morphe\" to the launcher name when App name is \"Default\" so the sideloaded icon is easy to tell apart from the original."
+            }
+          ],
+          "compatible_versions": [
+            "32.20.2.300"
+          ]
+        },
+        {
+          "name": "Sort by number of ratings",
+          "description": "Adds Sort (off / most / top / best rated), 4★+, Hide ads, a 'Ranked' list, and Price History lookup to Amazon India search and product pages.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "32.20.2.300"
+          ]
+        }
+      ],
+      "developer": "in.amazon"
+    },
+    {
+      "app_name": "Price History: Track and save!",
+      "package": "in.pricehistory.app",
+      "patches": [
+        {
+          "name": "Block analytics and tracking",
+          "description": "Removes ad-ID, AdServices and install-referrer permissions, disables AdMob start-up and measurement components, and turns Firebase Analytics, Crashlytics, Performance, AppsFlyer, Facebook App Events, and Amazon APS/Nexus metrics into no-ops. Shopping, login, payments, push notifications and the stores' own sponsored listings are not touched.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "20.4.0"
+          ]
+        },
+        {
+          "name": "Bypass Play license check",
+          "description": "Stops the Google Play license check that blocks the app with \"Something went wrong\" when it is installed outside the Play Store. Without this patch the patched app cannot be used.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "20.4.0"
+          ]
+        },
+        {
+          "name": "Install alongside original",
+          "description": "Installs the patched app under its own package name and app name, so the original app stays installed. Push notifications and some sign-in options may not work in the separate copy. Disable it to replace the original app instead.",
+          "use": false,
+          "options": [
+            {
+              "key": "packageSuffix",
+              "description": "Appended to the original package name, e.g. com.meesho.supply.morphe. Every copy installed on a device needs a different suffix."
+            },
+            {
+              "key": "appName",
+              "description": "Name shown under the launcher icon. \"Default\" keeps the original name (or adds \" Morphe\" if \"Add \\\"Morphe\\\" to app name\" is enabled)."
+            },
+            {
+              "key": "addMorpheToName",
+              "description": "Appends \" Morphe\" to the launcher name when App name is \"Default\" so the sideloaded icon is easy to tell apart from the original."
+            }
+          ],
+          "compatible_versions": [
+            "20.4.0"
+          ]
+        }
+      ],
+      "developer": "Price History"
     }
   ],
-  "patches_name": "Edge Morphe Patches",
-  "fingerprint": "bdc7113b54aba2b6e1ac11dede31f8d60187aaeab3a457de579f424956022270",
-  "release_notes": "## [1.36.1](https://github.com/quantavil/edge-morphe-patches/compare/v1.36.0...v1.36.1) (2026-09-14)\n\n\n### Bug Fixes\n\n* **notifications:** invoke callback in requestDeviceToken to prevent LifetimeAssert crash on Canary ([5776a26](https://github.com/quantavil/edge-morphe-patches/commit/5776a269accf13b0a98e5681d580960f517109f3))\n\n\n\n",
-  "release_tag": "v1.36.1",
-  "release_date": "2026-09-14T14:51:02Z",
-  "isPreRelease": false,
-  "stars": 52,
-  "avatarUrl": "https://avatars.githubusercontent.com/u/120050022?v=4&s=128",
-  "repoDescription": "Custom Morphe patches for Microsoft Edge on Android.",
-  "isArchived": false,
-  "isFork": false,
-  "forkParent": "",
-  "bundleImageUrl": ""
+  "patches_name": "Shopping Morphe Patches",
+  "fingerprint": "a1890b0666d7e32975bd96e19a647bfcb380306e4fc6b16bc0a719d452890393",
+  "release_notes": "## [1.11.0](https://github.com/quantavil/shopping-morphe-patches/compare/v1.10.0...v1.11.0) (2026-12-09)\n\n### 🐛 Bug Fixes\n\n* re-sync Amazon active filters when opening Filters after PDP back ([cf20fbc](https://github.com/quantavil/shopping-morphe-patches/commit/cf20fbc0a2f7ead3ae7845b19b2c31d61eb6514e))\n\n### ✨ New Features\n\n* remember and auto-apply search filters for Amazon India ([8a00cf4](https://github.com/quantavil/shopping-morphe-patches/commit/8a00cf454c128f920da96459cbb823e5b4028a37))\n* remember and auto-apply search filters for Meesho ([44c19dd](https://github.com/quantavil/shopping-morphe-patches/commit/44c19dd74f630045ccb1c301669fbe576d2ee9ff))\n* remember and auto-apply search filters for Myntra and Flipkart ([a1a259a](https://github.com/quantavil/shopping-morphe-patches/commit/a1a259aa55ff2fb1c574bc533cf5b2f5a730c491))\n* show active-filter indicator dot on Amazon FAB ([a6cead8](https://github.com/quantavil/shopping-morphe-patches/commit/a6cead89885a52bc30eb9a4d03edc4c705cd84f6))\n\n",
+  "release_tag": "v1.11.0",
+  "release_date": "2026-12-09T12:41:48Z",
+  "isPreRelease": false
 }

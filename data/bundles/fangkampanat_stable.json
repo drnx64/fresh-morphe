@@ -2,9 +2,9 @@
   "bundle": "fangkampanat",
   "channel": "stable",
   "repo_url": "https://github.com/fangkampanat/google-maps-automotive-patches",
-  "created_at": "2026-11-29T08:28:36",
-  "version": "0.2.1",
-  "description": "Runs the Android Automotive build of Google Maps (26.10.120003.E) on BYD DiLink 3 head units (Android 10) with MicroG-RE 7.3.0: sign-in, map, search, navigation and voice (with the head unit's text-to-speech voice when Google's online voice has none), Home and Work in the icons under the search box, a small Maps window during guidance when another app covers Maps, display size, language, driver side and day/night color settings, 3D buildings in the map layers, the main map's colors and layers on the cluster map where Maps shows one, the car's battery for EV routing (on by default on DiLink 3 cars with BYD's energy tables) and the battery to arrive with at charging stops and at the destination, the battery on arrival as Maps' icon or a number inside a battery, the car's speed and battery on the map, the battery percentage and energy model for Google Maps on your phone (on by default; a switch turns it off), Send to car from phone Maps with a car name you choose, an in-app problem report that is sent only after you review it, a daily check for a newer release, and a safe mode with feature switches. The app is named \"Maps\" unless you set another name in the App name option. BYD battery, Battery icon, Send to car, the BYD location flicker fix, BYD GPS interval, BYD motion sensors, BYD navigation volume, 3D buildings, Navigation speech, Home and Work shortcuts, Floating Maps window and Search card starts collapsed (off by default) are separate patches. Requires Morphe Desktop 2.2.0 or newer.",
+  "created_at": "2026-12-09T06:52:16",
+  "version": "0.2.2",
+  "description": "Runs the Android Automotive build of Google Maps (26.10.120003.E) on BYD DiLink 3 head units (Android 10) with MicroG-RE 7.3.0: sign-in, map, search, navigation and voice (with the head unit's text-to-speech voice when Google's online voice has none), Home and Work in the icons under the search box, a small Maps window during guidance when another app covers Maps, display size, language, driver side and day/night color settings, 3D buildings in the map layers, Maps' speed limit sign also without guidance where Google's map data has a limit, the main map's colors and layers on the cluster map where Maps shows one, the car's battery for EV routing (on by default on DiLink 3 cars with BYD's energy tables) and the battery to arrive with at charging stops and at the destination and whether Maps adds charging stops by itself, the battery on arrival as Maps' icon or a number inside a battery, the car's speed and battery on the map, the battery percentage and energy model for Google Maps on your phone (on by default; a switch turns it off), Send to car from phone Maps with a car name you choose, an arrow that doesn't jump back and stays normal in tunnels, a choice of the Google account Maps uses, an in-app problem report that is sent only after you review it, a daily check for a newer release, and a safe mode with feature switches. The app is named \"Maps\" unless you set another name in the App name option. BYD battery, Battery icon, Send to car, Google account switch, the BYD location flicker fix, BYD GPS interval, BYD motion sensors, Smooth arrow, Tunnel arrow, Tunnel rhythm, Position priority, Location in the background, BYD navigation volume, 3D buildings, Speed limits, Navigation speech, Home and Work shortcuts, Floating Maps window and Search card starts collapsed (off by default) are separate patches. Requires Morphe Desktop 2.2.0 or newer.",
   "apps": [
     {
       "app_name": "Google Maps",
@@ -33,7 +33,7 @@
         },
         {
           "name": "BYD battery (EV)",
-          "description": "Feeds the BYD battery into Maps' EV routing (battery on arrival, chargers). On by default on DiLink 3 cars with BYD's energy tables, unless the car's own data is too far from the table; off on DiLink 5. A Settings row turns it on or off and sets the battery to arrive with at charging stops and at the destination. By default Maps also sends the battery percentage and this car's energy model to your Google account, so Google Maps on your phone can show the battery; a switch there turns that off.",
+          "description": "Feeds the BYD battery into Maps' EV routing (battery on arrival, chargers). On by default on DiLink 3 cars with BYD's energy tables, unless the car's own data is too far from the table; off on DiLink 5. A Settings row turns it on or off and sets the battery to arrive with at charging stops and at the destination, and whether Maps adds charging stops by itself. By default Maps also sends the battery percentage and this car's energy model to your Google account, so Google Maps on your phone can show the battery; a switch there turns that off.",
           "use": true,
           "options": [],
           "compatible_versions": []
@@ -47,7 +47,7 @@
         },
         {
           "name": "BYD motion sensors",
-          "description": "On BYD DiLink 3 cars with the Dolphin's motion sensors, Maps' dead reckoning between GPS fixes uses the car's gyroscope and accelerometer, and with BYD battery on, the car's speed. Tested on a Dolphin only.",
+          "description": "On BYD DiLink 3 cars with the Dolphin's or the Seal's motion sensors, Maps' dead reckoning between GPS fixes uses the car's gyroscope and accelerometer, and with BYD battery on, the car's speed. Tested on a Dolphin and a Seal.",
           "use": true,
           "options": [],
           "compatible_versions": []
@@ -86,6 +86,13 @@
           "compatible_versions": []
         },
         {
+          "name": "Google account switch",
+          "description": "Choose which Google account in MicroG-RE Maps uses, in a Google account row in Settings. Another app signed with your key, or adb, can switch it with the broadcast app.morphe.mapsautomotive.SWITCH_ACCOUNT sent to Maps' package.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
           "name": "Home and Work shortcuts",
           "description": "Turns the third and fourth icons under the search box into Home and Work, but keeps a charging or gas station icon there. Tap Home or Work to start the route to the place saved in your Google account.",
           "use": true,
@@ -93,8 +100,22 @@
           "compatible_versions": []
         },
         {
+          "name": "Location in the background",
+          "description": "On Android 10, keeps Maps' GPS working while another app covers Maps during guidance or with Maps in a launcher's frame, with a notification. A switch in the Position and arrow row in Settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
           "name": "Navigation speech",
           "description": "Lets Maps use the head unit's text-to-speech voice for spoken directions when Google's online voice has none ready, so you hear street names instead of short canned prompts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Position priority",
+          "description": "Starts Maps' position and guidance threads at a higher CPU priority, so the arrow doesn't fall behind while another app keeps the head unit busy. A switch in the Position and arrow row in Settings.",
           "use": true,
           "options": [],
           "compatible_versions": []
@@ -112,16 +133,44 @@
           "use": true,
           "options": [],
           "compatible_versions": []
+        },
+        {
+          "name": "Smooth arrow",
+          "description": "Stops the arrow from jumping back while driving or stopping: it aims at where the car is now, not where a late position put it. A switch in the Position and arrow row in Settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Speed limits",
+          "description": "Shows Maps' own speed limit sign also without guidance, on every road where Google's map data has a limit. Google turns it on for this app only in some countries.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Tunnel arrow",
+          "description": "In tunnels, keeps the arrow normal (no grey arrow, no \"Searching for GPS\") for up to 3 minutes while Maps gets the car's speed from BYD motion sensors. A switch in the Position and arrow row in Settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Tunnel rhythm",
+          "description": "Without GPS (tunnels), Maps places the arrow about every second instead of every 1.5-2 s. A switch in the Position and arrow row in Settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
         }
       ],
       "developer": "Google LLC"
     }
   ],
   "patches_name": "Maps Automotive Patches",
-  "fingerprint": "bfabe7cd36005326c58c5a34816580900db3534041a9965ac9634ff62c6a2db0",
-  "release_notes": "### New\n\n- **Battery icon**, on by default: The battery on arrival and at chargers shows as a number inside a battery, green, yellow or red by level. The map also shows the car's speed and battery. To go back to Maps' own icon, open Maps' Settings > Battery icon.\n- **BYD motion sensors**, on by default: On cars with the same sensors as the Dolphin, Maps uses the car's gyro, accelerometer and speed to place the arrow between GPS fixes. Based on #17 by @paalkr.\n- **Search card starts collapsed**, off by default (choose it in Morphe Desktop): The search card opens with only the search box. #16 by @paalkr.\n- **Send to car**: If a launcher shows Maps in a frame, a sent trip opens in that frame. #18 by @paalkr.\n- **MicroG-RE reminder**: The reminder Maps can't fix by itself has a \"Don't show again\" button. A new row in Maps' Settings turns it back on. #20 by @FlorinBucpapaj.\n\n### BYD battery\n\n- Charging stops: BYD's charging curves now go to Maps the way Maps reads them. Before, Maps used the slowest rate for the start of a charge and the fastest for the end. Cars whose BYD table has no fast-charging curve get the Dolphin's 100 kW curve, so Maps no longer plans those stops at 11 kW.\n- Long trips: On a long open-road route, the battery on arrival starts from what this car used on earlier long drives at the speed Maps expects. After 30 km it follows what the car uses on this route. It errs a little low rather than high.\n- DiLink 5: With BYD battery switched on, Maps planned about twice the battery the car used on the motorway (#21). This version changes the part that most likely caused it. It is not tested on a DiLink 5 yet, so a problem report after a drive helps.\n- The BYD battery screen lists whole guided trips, with stops and restarts joined, and colors the battery card's values by level.\n\n### Also\n\n- On BYD, the MicroG-RE warning and the Send to car status point to **Do it now** instead of an ADB command.\n\nNeeds Morphe Desktop 2.2.0 or newer.\n\nTested on a BYD Dolphin (DiLink 3.0, Android 10) with Google Maps (Android Automotive) 26.10.120003.E and MicroG-RE 7.3.0. Other BYD models are untested, and BYD battery does not support plug-in hybrids (DM-i).\n\nSetup: [README](https://github.com/fangkampanat/google-maps-automotive-patches#install).\n\n`patches-0.2.1.mpp` SHA-256: `4e91aba438345cb3cd3cdc4866c15db22b58aed3c8b69b2a0341059ad1a6e9f5`\n",
-  "release_tag": "v0.2.1",
-  "release_date": "2026-11-29T08:55:51Z",
+  "fingerprint": "72d1943d3b5902299c17742966d5266840ef424cea9d33b1f85a7efc20bfbef2",
+  "release_notes": "### New\n\n- **Position and arrow**, on by default: The arrow no longer jumps back while you drive or stop. In tunnels it stays normal for up to 3 minutes and moves about every second. On a busy head unit Maps works out the car's position first, and on Android 10 GPS keeps working while another app covers Maps during guidance. Each is a switch in one Settings row. #25, #26, #27, #28 and #30 by @paalkr.\n- **Google account**: A Settings row chooses which Google account in MicroG-RE Maps uses. #29 by @paalkr.\n- **Speed limits**, on by default: Maps' speed limit sign also shows without guidance, on roads where Google's map data has a limit (none on Thai roads so far).\n- **BYD motion sensors** now also work with the Seal's sensors. #24 by @paalkr.\n- **Floating window**: On BYD it now hides within about half a second of shifting to R. If the window doesn't show on Android 12 or newer, turn on \"Use picture-in-picture\" in the same row. Maps then shrinks into a small window when you leave it during guidance, and on BYD that window closes in P, R and N. Based on #19 by @FlorinBucpapaj.\n- **MicroG-RE warning**: If your MicroG-RE version is known to break Maps, Maps tells you once and names the version to use. For example, with MicroG-RE 7.5.0 Maps can't load the map or routes while you are signed in.\n\n### BYD battery\n\n- Charging stops: The BYD battery row has a new choice, \"Maps adds them\" or \"Don't add\".\n- Long trips: The first battery-on-arrival figure on a long route is closer to what you arrive with. It now learns from earlier long routes where Maps expected about the same use per km.\n- Cars on BYD's table `81_1` (for example model 128): Maps read part of the table in the wrong units, so it expected too little use at speed and showed too much battery on arrival. This version fixes that, and these cars start learning their model again. The model can now go up to 3 times the table (was 2).\n- If the head unit refuses the battery readings (seen on some DiLink 5.0 and 5.1 units), BYD battery starts off and the dialog says why.\n\n### Also\n\n- Android 9 Geely (ECARX) head units: Maps no longer crashes at start with the Android 9 patch.\n\nNeeds Morphe Desktop 2.2.0 or newer.\n\nTested on a BYD Dolphin (DiLink 3.0, Android 10) with Google Maps (Android Automotive) 26.10.120003.E and MicroG-RE 7.6.0-dev.1. The Seal's motion sensors were tested by a Seal owner. Other BYD models are untested, and BYD battery does not support plug-in hybrids (DM-i).\n\nSetup: [README](https://github.com/fangkampanat/google-maps-automotive-patches#install).\n\n`patches-0.2.2.mpp` SHA-256: `c904371bb9dd5d7c9b0424a20e0121ec249a1b9b8bc7d67bea81982065c93aff`\n",
+  "release_tag": "v0.2.2",
+  "release_date": "2026-12-09T07:15:19Z",
   "isPreRelease": false,
   "stars": 29,
   "avatarUrl": "https://avatars.githubusercontent.com/u/11970624?v=4&s=128",

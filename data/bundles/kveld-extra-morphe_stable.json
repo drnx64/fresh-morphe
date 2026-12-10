@@ -2,9 +2,9 @@
   "bundle": "kveld-extra-morphe",
   "channel": "stable",
   "repo_url": "https://github.com/kveld-extra-morphe/revanced-patches",
-  "created_at": "2026-12-07T01:25:54+01:00",
-  "version": "1.35.1",
-  "description": "## [1.35.1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.35.0...v1.35.1) (2026-12-07)\n\n### Bug Fixes\n\n* **adb:** prefer local USB and Waydroid over wireless targets ([3b931a2](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/3b931a270d7b60f8b979ef964532dbcdbc70b20d))\n* **stride:** support Stride 1.1.1 ([fb3c54f](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/fb3c54f965c6f4cb82ce65b1ab4369a8c418ff98))\n* **twitter:** support 12.48.1-prod.01 ([c81e2b1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/c81e2b1552f2a17be99d4aada91f0b927246615e))\n\n### Code Refactoring\n\n* **capcut:** clarify patch names and descriptions ([822ffaf](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/822ffaf98a7905a08d84f28a4c8ca1dbbece87d4))\n* **ibispaint:** capitalize Prime membership patch ([44004e8](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/44004e8f599ef58c12fff038eee82b31b223b007))\n* **moovit:** rename Google Maps patch ([01c3a60](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/01c3a60ebd75f556aa6febdf8df83c93cba4b753))\n* **nokoprint:** clarify store and printer patch names ([6704009](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/67040094b5c55403eeb0f5567f7c7e358a34839b))\n* **sube:** clarify NFC and Firebase patch names ([2820c52](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/2820c52c3b44bd4aba8811778a659958335a42ae))\n* **twitter:** rename background activity patch ([eaf217c](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/eaf217c066b1b63f5a500ec72b296503d4bd00d5))\n* **xiaomi:** rename non-Xiaomi phone unlock patch ([074c838](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/074c838a1ca72b7f2669310df93b369129ea1e00))",
+  "created_at": "2026-12-09T00:32:13+01:00",
+  "version": "1.36.1",
+  "description": "## [1.36.1](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/compare/v1.36.0...v1.36.1) (2026-12-08)\n\n### Bug Fixes\n\n* **capcut:** bump supported version to 20.5.0 ([17fc208](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/17fc2083530116e06161ead072f39443c6289b9a))\n* **capcut:** restore watermark and Ultra HD gates on the 20.5.0 build ([f95c279](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/f95c279d4ae678d32eea1508eb3ae15980725d5e))\n* **capcut:** support CapCut 20.5.0 ([1fef5f2](https://git.kvkdns.org/kveld9/kveld-extra-morphe-patches/commit/1fef5f21f5ebe7ba904991144b68631a55564fa6))",
   "apps": [
     {
       "app_name": "Hevy - Gym Log Workout Tracker",
@@ -64,7 +64,7 @@
         },
         {
           "name": "Block Crash & Diagnostics",
-          "description": "Neutralizes crash-dump uploaders, Lacrima detector broadcasts, debug diagnostics, carrier preload trackers, and lead-ads entrypoints.",
+          "description": "Neutralizes crash reporting, process exit-reason diagnostics, crash-loop receivers, debug diagnostics, carrier preload trackers, and lead-ads entrypoints.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -76,6 +76,85 @@
           "description": "Neutralizes Facebook Analytics2, DataTransport, FDID/PhoneId providers, and strips AD_ID permissions.",
           "use": true,
           "options": [],
+          "compatible_versions": [
+            "456.0.0.53.78"
+          ]
+        },
+        {
+          "name": "Hide App Rating Prompt",
+          "description": "Hides the in-app rating dialog prompt.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "456.0.0.53.78"
+          ]
+        },
+        {
+          "name": "Strip Unused Permissions",
+          "description": "Removes unnecessary and user-selected permissions from Instagram.",
+          "use": true,
+          "options": [
+            {
+              "key": "stripCaptureDetection",
+              "description": "Removes screenshot and screen-recording detection permissions."
+            },
+            {
+              "key": "stripOemSignals",
+              "description": "Removes third-party OEM launcher badge, smart-capture, and lock-screen affordance permissions."
+            },
+            {
+              "key": "stripLocation",
+              "description": "Removes precise location access permission."
+            },
+            {
+              "key": "stripContacts",
+              "description": "Removes permissions used to read your device contacts and local user profile."
+            },
+            {
+              "key": "stripPhoneState",
+              "description": "Removes carrier, phone number, and legacy call-log verification permissions."
+            },
+            {
+              "key": "stripCamera",
+              "description": "WARNING: Removes camera access. Breaks taking photos or videos, Stories and Reels camera capture, video calls, and QR code scanning."
+            },
+            {
+              "key": "stripMicrophone",
+              "description": "WARNING: Removes microphone access. Breaks voice messages, audio recording in Stories and Reels, and voice or video calls."
+            },
+            {
+              "key": "stripMediaAccess",
+              "description": "WARNING: Removes storage and media library permissions. Breaks picking photos or videos from your gallery, saving media, and reading photo locations."
+            },
+            {
+              "key": "stripNotifications",
+              "description": "WARNING: Removes notification permission. Breaks push notifications, direct message alerts, and incoming call alerts on Android 13 and newer."
+            },
+            {
+              "key": "stripAccounts",
+              "description": "WARNING: Removes system account and credential permissions. May break Google account discovery, saved passkey prompts, and system sign-in integration."
+            },
+            {
+              "key": "stripNearbyDevices",
+              "description": "WARNING: Removes Bluetooth, local Wi-Fi, local network, and NFC permissions. Breaks Bluetooth headset audio in calls, smart-glasses pairing, and NFC security key verification."
+            },
+            {
+              "key": "stripCalendar",
+              "description": "WARNING: Removes calendar write access. Breaks adding event or scheduled live reminders to your calendar."
+            },
+            {
+              "key": "stripBiometric",
+              "description": "WARNING: Removes fingerprint and biometric permissions. Breaks biometric lock, payment confirmation, and encrypted backup unlock prompts."
+            },
+            {
+              "key": "stripCallsAndScreenSharing",
+              "description": "WARNING: Removes direct calling, full-screen call alert, and screen-sharing permissions. Breaks direct calls from business profiles, full-screen call rings, and sharing your screen."
+            },
+            {
+              "key": "stripBilling",
+              "description": "WARNING: Removes Google Play Billing permission. Breaks in-app purchases, creator subscriptions, and verified badges."
+            }
+          ],
           "compatible_versions": [
             "456.0.0.53.78"
           ]
@@ -93,7 +172,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -102,7 +181,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -111,7 +190,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -120,7 +199,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -129,7 +208,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -143,7 +222,7 @@
             }
           ],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -157,7 +236,7 @@
             }
           ],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -166,7 +245,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -175,7 +254,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -184,7 +263,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -193,7 +272,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -202,7 +281,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -211,7 +290,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         },
         {
@@ -220,7 +299,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.3.0"
+            "20.5.0"
           ]
         }
       ],
@@ -312,6 +391,36 @@
           ]
         },
         {
+          "name": "Strip Optional Permissions",
+          "description": "Removes optional Xiaomi Earbuds permissions you select, disabling the related capability when stripped.",
+          "use": false,
+          "options": [
+            {
+              "key": "stripAccounts",
+              "description": "WARNING: Removes android.permission.AUTHENTICATE_ACCOUNTS, android.permission.GET_ACCOUNTS, android.permission.MANAGE_ACCOUNTS, and android.permission.USE_CREDENTIALS, breaking Xiaomi account sign-in and account-bound cloud features."
+            },
+            {
+              "key": "stripExternalStorage",
+              "description": "WARNING: Removes android.permission.READ_EXTERNAL_STORAGE and android.permission.WRITE_EXTERNAL_STORAGE, breaking importing or exporting firmware, logs and recordings to shared storage."
+            },
+            {
+              "key": "stripNotifications",
+              "description": "WARNING: Removes android.permission.POST_NOTIFICATIONS, disabling connection and account notifications."
+            },
+            {
+              "key": "stripOverlay",
+              "description": "WARNING: Removes android.permission.SYSTEM_ALERT_WINDOW, breaking floating overlay features such as voice translation."
+            },
+            {
+              "key": "stripSecureSettings",
+              "description": "WARNING: Removes android.permission.WRITE_SECURE_SETTINGS, which may break system settings adjustments if the permission was granted through ADB."
+            }
+          ],
+          "compatible_versions": [
+            "1.39.0i"
+          ]
+        },
+        {
           "name": "Unlock Sound Features",
           "description": "Enables spatial audio and hearing features on all devices.",
           "use": true,
@@ -398,6 +507,28 @@
           "compatible_versions": [
             "5.30.8"
           ]
+        },
+        {
+          "name": "Strip Unused Permissions",
+          "description": "Removes vendor device-management and ad permission declarations the app never uses.",
+          "use": true,
+          "options": [
+            {
+              "key": "stripVendorSignals",
+              "description": "Removes Huawei/Honor device-management, fold-screen, UDID and ad-service permission declarations that only matter on those devices."
+            },
+            {
+              "key": "stripNotifications",
+              "description": "WARNING: Removes android.permission.POST_NOTIFICATIONS, so print-job and foreground-service notifications stop being displayed on Android 13+."
+            },
+            {
+              "key": "stripLocation",
+              "description": "WARNING: Removes android.permission.ACCESS_FINE_LOCATION, which Wi-Fi printer discovery may require on Android versions that gate network-name access behind location."
+            }
+          ],
+          "compatible_versions": [
+            "5.30.8"
+          ]
         }
       ],
       "developer": "NokoPrint LLC"
@@ -443,6 +574,32 @@
           ]
         },
         {
+          "name": "Strip Optional Permissions",
+          "description": "Removes optional SUBE permissions you select, disabling the matching feature when stripped.",
+          "use": false,
+          "options": [
+            {
+              "key": "stripCamera",
+              "description": "WARNING: Removes the camera permission; QR and barcode scanning (DNI QR reading, code scanning) stop working."
+            },
+            {
+              "key": "stripLocation",
+              "description": "WARNING: Removes location permissions; the branch map and nearby-location search stop working."
+            },
+            {
+              "key": "stripNotifications",
+              "description": "WARNING: Removes the notification permission; trip status and service notifications stop being displayed."
+            },
+            {
+              "key": "stripBiometrics",
+              "description": "WARNING: Removes biometric permissions; fingerprint or face unlock may stop working."
+            }
+          ],
+          "compatible_versions": [
+            "2.7.27"
+          ]
+        },
+        {
           "name": "SUBE Telemetry Manifest Purge",
           "description": "Strips advertising permissions, disables measurement services, providers, and install receivers, and injects opt-out metadata flags in AndroidManifest.xml.",
           "use": false,
@@ -477,6 +634,15 @@
           ]
         },
         {
+          "name": "Remove Rate Us Prompts",
+          "description": "Suppresses the in-app rating prompt and its store redirect.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.206.0.1816"
+          ]
+        },
+        {
           "name": "Restore Google Maps",
           "description": "Restores Google Maps rendering by spoofing the original package signature to Google Play Services.",
           "use": true,
@@ -488,6 +654,52 @@
             {
               "key": "forceGoogleMaps",
               "description": "Always use Google Maps instead of the region default map."
+            }
+          ],
+          "compatible_versions": [
+            "5.206.0.1816"
+          ]
+        },
+        {
+          "name": "Strip Optional Permissions",
+          "description": "Removes optional Moovit permissions you select, disabling the matching feature when stripped.",
+          "use": false,
+          "options": [
+            {
+              "key": "stripLocation",
+              "description": "WARNING: Removes location permissions; nearby stops, live navigation, offline map positioning and location search stop working."
+            },
+            {
+              "key": "stripCamera",
+              "description": "WARNING: Removes the camera permission; photo capture and photo attachments stop working."
+            },
+            {
+              "key": "stripStorage",
+              "description": "WARNING: Removes legacy storage permissions; file import/export and offline map storage may fail on older Android versions."
+            },
+            {
+              "key": "stripAccounts",
+              "description": "WARNING: Removes account permissions; Google account sign-in and account sync may stop working."
+            },
+            {
+              "key": "stripNearby",
+              "description": "WARNING: Removes Bluetooth and NFC permissions; ticket validation, beacon detection and NFC ticketing stop working."
+            },
+            {
+              "key": "stripNotifications",
+              "description": "WARNING: Removes the notification permission; service alerts and push notifications stop being displayed."
+            },
+            {
+              "key": "stripOverlay",
+              "description": "WARNING: Removes overlay access; floating widgets and draw-over-other-apps behavior stop working."
+            },
+            {
+              "key": "stripActivityRecognition",
+              "description": "WARNING: Removes activity recognition; walking and step detection may stop working."
+            },
+            {
+              "key": "stripBilling",
+              "description": "WARNING: Removes Play billing; ticket purchases and subscriptions stop working."
             }
           ],
           "compatible_versions": [
@@ -563,6 +775,60 @@
           "compatible_versions": [
             "12.48.1-prod.01"
           ]
+        },
+        {
+          "name": "Strip Unused Permissions",
+          "description": "Removes optional, tracking-adjacent, and user-selected permissions from AndroidManifest.xml.",
+          "use": true,
+          "options": [
+            {
+              "key": "stripCaptureDetection",
+              "description": "Removes DETECT_SCREEN_CAPTURE permission so X cannot register screenshot detection callbacks."
+            },
+            {
+              "key": "stripOemAttribution",
+              "description": "Removes Oppo and Samsung launcher badge read and write permissions."
+            },
+            {
+              "key": "stripLocation",
+              "description": "Removes ACCESS_COARSE_LOCATION permission from AndroidManifest.xml."
+            },
+            {
+              "key": "stripPhoneState",
+              "description": "Removes READ_PHONE_STATE permission from AndroidManifest.xml."
+            },
+            {
+              "key": "stripCameraMic",
+              "description": "WARNING: Removes camera, microphone, and camera/microphone foreground service permissions. Breaks taking photos or videos, recording voice posts, Spaces/audio calls, and live broadcasts."
+            },
+            {
+              "key": "stripMediaAccess",
+              "description": "WARNING: Removes external storage and media read permissions. Breaks attaching, picking, or saving photos and videos from device storage."
+            },
+            {
+              "key": "stripCalendar",
+              "description": "WARNING: Removes calendar read and write permissions. Breaks adding Spaces or event reminders to the system calendar."
+            },
+            {
+              "key": "stripNotifications",
+              "description": "WARNING: Removes standard and promoted notification permissions. Breaks all push notifications and promoted notification updates from X."
+            },
+            {
+              "key": "stripBiometric",
+              "description": "WARNING: Removes biometric and fingerprint permissions. Breaks biometric app lock and fingerprint or passkey authentication prompts."
+            },
+            {
+              "key": "stripOverlayAndScreen",
+              "description": "WARNING: Removes overlay, lock-screen display, full-screen intent, and media projection foreground service permissions. Breaks floating overlays, incoming call/Space lock-screen or full-screen prompts, and screen sharing."
+            },
+            {
+              "key": "stripBluetooth",
+              "description": "WARNING: Removes legacy BLUETOOTH permission. Breaks Bluetooth headset audio routing during Spaces and calls on Android 11 and older."
+            }
+          ],
+          "compatible_versions": [
+            "12.48.1-prod.01"
+          ]
         }
       ],
       "developer": "X Corp."
@@ -626,6 +892,24 @@
           ]
         },
         {
+          "name": "Strip Optional Permissions",
+          "description": "Removes optional Stride permissions you select, disabling the floating island overlay or wallpaper setting when stripped.",
+          "use": false,
+          "options": [
+            {
+              "key": "stripOverlay",
+              "description": "WARNING: Removes android.permission.SYSTEM_ALERT_WINDOW, breaking the floating island overlay and any draw-over-other-apps behavior."
+            },
+            {
+              "key": "stripWallpaper",
+              "description": "WARNING: Removes android.permission.SET_WALLPAPER, breaking setting the home-screen wallpaper from the liquid glass widget customizer."
+            }
+          ],
+          "compatible_versions": [
+            "1.1.1-direct"
+          ]
+        },
+        {
           "name": "Unlock Pro",
           "description": "Unlocks Stride Pro themes, retro skin, streak freeze, island overlay, and custom challenge goals locally.",
           "use": true,
@@ -641,6 +925,40 @@
       "app_name": "SD Maid 2/SE - System Cleaner",
       "package": "eu.darken.sdmse",
       "patches": [
+        {
+          "name": "Strip Optional Permissions",
+          "description": "Removes optional SD Maid SE permissions you select, disabling the matching feature when stripped.",
+          "use": false,
+          "options": [
+            {
+              "key": "stripNotifications",
+              "description": "WARNING: Removes the notification permission; scheduled-cleaning results and low-storage warnings stop being displayed."
+            },
+            {
+              "key": "stripUsageStats",
+              "description": "WARNING: Removes the usage-access declaration; app usage filters and usage-based analysis stop working."
+            },
+            {
+              "key": "stripSecureSettings",
+              "description": "WARNING: Removes the secure-settings permission; automation actions that change system settings through Shizuku or ADB stop working."
+            },
+            {
+              "key": "stripShizuku",
+              "description": "WARNING: Removes the Shizuku permission; privileged operations that run through Shizuku stop working."
+            },
+            {
+              "key": "stripPorter",
+              "description": "WARNING: Removes the Porter permission; the Porter-based setup integration stops working."
+            },
+            {
+              "key": "stripDeletePackages",
+              "description": "WARNING: Removes the package-deletion request permission; uninstalling apps from App Control stops working."
+            }
+          ],
+          "compatible_versions": [
+            "2.2.3-rc0"
+          ]
+        },
         {
           "name": "Unlock Pro",
           "description": "Unlocks SD Maid SE Pro features.",
@@ -671,7 +989,7 @@
     }
   ],
   "patches_name": "kveld-extra-morphe",
-  "fingerprint": "8a51b2324e189843ee721de7335595b91707345b4e47f3278c530744d43ab35d",
+  "fingerprint": "de4a3638ed4654e9ec0da3b7882581838ba521aa6581658860952a5f1a7d6213",
   "isArchived": true,
   "bundleImageUrl": ""
 }

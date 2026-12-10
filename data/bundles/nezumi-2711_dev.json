@@ -2,9 +2,9 @@
   "bundle": "nezumi-2711",
   "channel": "dev",
   "repo_url": "https://github.com/Nezumi-2711/morphe-patches",
-  "created_at": "2026-12-07T07:21:35",
-  "version": "1.11.0-dev.1",
-  "description": "## [1.11.0-dev.1](https://github.com/Nezumi-2711/morphe-patches/compare/v1.10.0...v1.11.0-dev.1) (2026-12-07)\n\n### ✨ New Features\n\n* **Zalo:** Rename Drive backup via microG to Replace Google services via microG ([9e9692f](https://github.com/Nezumi-2711/morphe-patches/commit/9e9692f570092afef8c6eb7fcfd8f481eed9b1c7)), closes [#81](https://github.com/Nezumi-2711/morphe-patches/issues/81)\n\n### 🔧 Improvements\n\n* **Zalo:** Highlight recalled message label in accent color ([5d74051](https://github.com/Nezumi-2711/morphe-patches/commit/5d740514fd6766dea4fda7be571a6a9a604d3ad9)), closes [#78](https://github.com/Nezumi-2711/morphe-patches/issues/78)\n\n### 🐛 Bug Fixes\n\n* **zalo:** backfill Chat File Keeper files missed while it was broken ([5c6b17e](https://github.com/Nezumi-2711/morphe-patches/commit/5c6b17ea0d1c63b1eb67663f7eb863412b5a1b6e)), closes [#80](https://github.com/Nezumi-2711/morphe-patches/issues/80)\n* **zalo:** show Chat File Keeper hook errors and backfill progress in status ([4391f6d](https://github.com/Nezumi-2711/morphe-patches/commit/4391f6dd135d481f211bab9107bd6d2f0b388ef8)), closes [#80](https://github.com/Nezumi-2711/morphe-patches/issues/80)\n* **Zalo:** Show Google Maps through microG ([cf07fe6](https://github.com/Nezumi-2711/morphe-patches/commit/cf07fe6f36e925bb8f32ffc5eb26b65c7ebde020)), closes [#81](https://github.com/Nezumi-2711/morphe-patches/issues/81)\n* **Zalo:** Show recall label on rich message and web content rows ([84c0faa](https://github.com/Nezumi-2711/morphe-patches/commit/84c0faaed1ef1be85043da03d9f1a5f6a4bcef10))\n* **zalo:** start the recording progress popup minimized ([5f329a2](https://github.com/Nezumi-2711/morphe-patches/commit/5f329a2b3c68495d7eb3f6e9b98d485755b9a789)), closes [#77](https://github.com/Nezumi-2711/morphe-patches/issues/77)\n* **zalo:** stop Android 10 from rejecting Chat File Keeper's bridge ([79c2bcc](https://github.com/Nezumi-2711/morphe-patches/commit/79c2bcc5124ce38c6c1a2108e74663eabec937c0)), closes [#80](https://github.com/Nezumi-2711/morphe-patches/issues/80)",
+  "created_at": "2026-12-09T13:45:26",
+  "version": "1.11.0-dev.3",
+  "description": "## [1.11.0-dev.3](https://github.com/Nezumi-2711/morphe-patches/compare/v1.11.0-dev.2...v1.11.0-dev.3) (2026-12-09)\n\n### ✨ New Features\n\n* **Zalo:** add notification keyword filter patch ([0cdd276](https://github.com/Nezumi-2711/morphe-patches/commit/0cdd27673aa3759483461f0ac8cc62a4656c1a54))\n\n### 🐛 Bug Fixes\n\n* **Zalo:** rename bug log breadcrumb for custom app icon and name ([fe1084c](https://github.com/Nezumi-2711/morphe-patches/commit/fe1084cdd636e96454e28bcc1646d8e53a5071bf))\n* **Zalo:** restore launcher icon when no alias is enabled ([e227c34](https://github.com/Nezumi-2711/morphe-patches/commit/e227c3401736447c849adf1310a2d80373241696))",
   "apps": [
     {
       "app_name": "Zalo",
@@ -13,6 +13,15 @@
         {
           "name": "AMOLED dark theme",
           "description": "Use true-black backgrounds in Zalo's dark mode, with slightly lifted popups, sheets and chat bubbles, and a dimmed call screen that can be made true black in Nezumi's Settings.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "26.11.01"
+          ]
+        },
+        {
+          "name": "Backup frequency",
+          "description": "Adds an auto-backup frequency option to Nezumi Settings (every 1, 2, 6 or 12 hours) for chat and media backups. Zalo's own interval is used when it is shorter.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -101,8 +110,8 @@
           ]
         },
         {
-          "name": "Custom app icon",
-          "description": "Adds launcher icon presets (Original, Nature, Glitch, Pixel, and an optional Custom icon from your own images) that can be switched in Nezumi's Settings. The splash screen and Zalo notifications follow the selected icon. When a Custom icon is supplied, App info shows it regardless of the selected preset.",
+          "name": "Custom app icon and name",
+          "description": "Adds launcher icon presets (Original, Nature, Glitch, Pixel, and an optional Custom icon from your own images) that can be switched in Nezumi's Settings. The splash screen and Zalo notifications follow the selected icon. When a Custom icon is supplied, App info shows it regardless of the selected preset. An optional alternate app name can be switched there too; when one is supplied, App info, notifications and the share sheet always show it. Text inside Zalo is not changed.",
           "use": false,
           "options": [
             {
@@ -124,6 +133,10 @@
             {
               "key": "customBackgroundColor",
               "description": "Solid adaptive icon background. Set this or the background image, not both."
+            },
+            {
+              "key": "alternateAppName",
+              "description": "Optional second launcher name (up to 30 characters), switchable in Nezumi's Settings. When set, App info, notifications and the share sheet always show it."
             }
           ],
           "compatible_versions": [
@@ -302,6 +315,15 @@
           ]
         },
         {
+          "name": "Notification keyword filter",
+          "description": "Hides notifications whose content contains one of your keywords. Messages that mention you are still notified. Keywords are set in Nezumi Settings.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "26.11.01"
+          ]
+        },
+        {
           "name": "Open links in external browser",
           "description": "Applies Zalo's \"Mở bằng trình duyệt web\" choice (Settings > Privacy > Chọn cách mở link) to all links, including link-preview video cards, feed and comment links, group board/My Cloud links and scanned QR links. Zalo's own links (zalo.me) still open in Zalo. You must select \"Mở bằng trình duyệt web\" in that setting; with the default \"Mở bằng Zalo\" nothing changes.",
           "use": true,
@@ -378,10 +400,10 @@
     }
   ],
   "patches_name": "Nezumi Patches",
-  "fingerprint": "d19680d2a04e8d9c1f3df1247a942ba2749595cbfc06c04aa1a2224d5a7dd34a",
-  "release_notes": "## [1.11.0-dev.1](https://github.com/Nezumi-2711/morphe-patches/compare/v1.10.0...v1.11.0-dev.1) (2026-12-07)\n\n### ✨ New Features\n\n* **Zalo:** Rename Drive backup via microG to Replace Google services via microG ([9e9692f](https://github.com/Nezumi-2711/morphe-patches/commit/9e9692f570092afef8c6eb7fcfd8f481eed9b1c7)), closes [#81](https://github.com/Nezumi-2711/morphe-patches/issues/81)\n\n### 🔧 Improvements\n\n* **Zalo:** Highlight recalled message label in accent color ([5d74051](https://github.com/Nezumi-2711/morphe-patches/commit/5d740514fd6766dea4fda7be571a6a9a604d3ad9)), closes [#78](https://github.com/Nezumi-2711/morphe-patches/issues/78)\n\n### 🐛 Bug Fixes\n\n* **zalo:** backfill Chat File Keeper files missed while it was broken ([5c6b17e](https://github.com/Nezumi-2711/morphe-patches/commit/5c6b17ea0d1c63b1eb67663f7eb863412b5a1b6e)), closes [#80](https://github.com/Nezumi-2711/morphe-patches/issues/80)\n* **zalo:** show Chat File Keeper hook errors and backfill progress in status ([4391f6d](https://github.com/Nezumi-2711/morphe-patches/commit/4391f6dd135d481f211bab9107bd6d2f0b388ef8)), closes [#80](https://github.com/Nezumi-2711/morphe-patches/issues/80)\n* **Zalo:** Show Google Maps through microG ([cf07fe6](https://github.com/Nezumi-2711/morphe-patches/commit/cf07fe6f36e925bb8f32ffc5eb26b65c7ebde020)), closes [#81](https://github.com/Nezumi-2711/morphe-patches/issues/81)\n* **Zalo:** Show recall label on rich message and web content rows ([84c0faa](https://github.com/Nezumi-2711/morphe-patches/commit/84c0faaed1ef1be85043da03d9f1a5f6a4bcef10))\n* **zalo:** start the recording progress popup minimized ([5f329a2](https://github.com/Nezumi-2711/morphe-patches/commit/5f329a2b3c68495d7eb3f6e9b98d485755b9a789)), closes [#77](https://github.com/Nezumi-2711/morphe-patches/issues/77)\n* **zalo:** stop Android 10 from rejecting Chat File Keeper's bridge ([79c2bcc](https://github.com/Nezumi-2711/morphe-patches/commit/79c2bcc5124ce38c6c1a2108e74663eabec937c0)), closes [#80](https://github.com/Nezumi-2711/morphe-patches/issues/80)\n",
-  "release_tag": "v1.11.0-dev.1",
-  "release_date": "2026-12-07T07:22:48Z",
+  "fingerprint": "41f2347498be86e81d275f7ab9f5e92f59193b14b6fa4a344cdf082154a987fa",
+  "release_notes": "## [1.11.0-dev.3](https://github.com/Nezumi-2711/morphe-patches/compare/v1.11.0-dev.2...v1.11.0-dev.3) (2026-12-09)\n\n### ✨ New Features\n\n* **Zalo:** add notification keyword filter patch ([0cdd276](https://github.com/Nezumi-2711/morphe-patches/commit/0cdd27673aa3759483461f0ac8cc62a4656c1a54))\n\n### 🐛 Bug Fixes\n\n* **Zalo:** rename bug log breadcrumb for custom app icon and name ([fe1084c](https://github.com/Nezumi-2711/morphe-patches/commit/fe1084cdd636e96454e28bcc1646d8e53a5071bf))\n* **Zalo:** restore launcher icon when no alias is enabled ([e227c34](https://github.com/Nezumi-2711/morphe-patches/commit/e227c3401736447c849adf1310a2d80373241696))\n",
+  "release_tag": "v1.11.0-dev.3",
+  "release_date": "2026-12-09T13:46:32Z",
   "isPreRelease": true,
   "stars": 5,
   "avatarUrl": "https://avatars.githubusercontent.com/u/123229563?v=4&s=128",

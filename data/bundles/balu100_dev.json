@@ -1,0 +1,73 @@
+{
+  "bundle": "balu100",
+  "channel": "dev",
+  "repo_url": "https://github.com/balu100/GoogleDialerEnableCallRecording",
+  "created_at": "2026-12-08T18:37:18",
+  "version": "1.2.0",
+  "description": "### Google Phone 248 support\n\n- Added **Clone Google Phone and enable call recording (248 test)** for Google Phone `248.0.1022333004` (version code `20264708`). It creates the separate `com.google.android.dialer.morphe` app and applies the manual Record button and clone fixes in one step.\n- The previous Google Phone 241 patches are included. In Morphe, update the existing GitHub source and select the patch for your APK version.\n\n> [!CAUTION]\n> **Two-sided call recording currently fails on my POCO X8 Pro Max.** On HyperOS `OS4.0.7.0.XPLEUXM`, Android denies the renamed clone access to the direct `VOICE_CALL` stream (`missing perms for source 4`), even when it is the default phone app. [Android documentation](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource#VOICE_CALL)\n\nThe 248 clone uses the app's built-in recorder. The published bundle was applied successfully to the original 241 and 248 APKs in Morphe Desktop. The 248 recording limitation comes from the earlier phone test.",
+  "apps": [
+    {
+      "app_name": "Phone by Google",
+      "package": "com.google.android.dialer",
+      "patches": [
+        {
+          "name": "Clone Google Phone and enable call recording (248 test)",
+          "description": "Build a separate Google Phone clone with the manual Record button and clone crash fixes. Direct call audio still requires system permission.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "248.0.1022333004"
+          ]
+        },
+        {
+          "name": "Enable call recording",
+          "description": "Enable the existing manual recording availability gate. Requires a working privileged call-audio backend.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "241.0.991235506"
+          ]
+        },
+        {
+          "name": "Handle rejected DroidGuard connection",
+          "description": "Report a rejected DroidGuard broker connection as DEVELOPER_ERROR instead of crashing a renamed clone. Device testing required.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "241.0.991235506"
+          ]
+        }
+      ],
+      "developer": "Google LLC"
+    },
+    {
+      "app_name": "Google Phone (Morphe clone)",
+      "package": "com.google.android.dialer.morphe",
+      "patches": [
+        {
+          "name": "Handle rejected DroidGuard connection",
+          "description": "Report a rejected DroidGuard broker connection as DEVELOPER_ERROR instead of crashing a renamed clone. Device testing required.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "241.0.991235506"
+          ]
+        }
+      ],
+      "developer": "com.google"
+    }
+  ],
+  "patches_name": "Google Phone call recording patches",
+  "fingerprint": "0da225db46735ed1f8e43798c16f0fff544d975ce0259f4d7461b33c20cc2631",
+  "release_notes": "### Google Phone 248 support\n\n- Added **Clone Google Phone and enable call recording (248 test)** for Google Phone `248.0.1022333004` (version code `20264708`). It creates the separate `com.google.android.dialer.morphe` app and applies the manual Record button and clone fixes in one step.\n- The previous Google Phone 241 patches are included. In Morphe, update the existing GitHub source and select the patch for your APK version.\n\n> [!CAUTION]\n> **Two-sided call recording currently fails on my POCO X8 Pro Max.** On HyperOS `OS4.0.7.0.XPLEUXM`, Android denies the renamed clone access to the direct `VOICE_CALL` stream (`missing perms for source 4`), even when it is the default phone app. [Android documentation](https://developer.android.com/reference/android/media/MediaRecorder.AudioSource#VOICE_CALL)\n\nThe 248 clone uses the app's built-in recorder. The published bundle was applied successfully to the original 241 and 248 APKs in Morphe Desktop. The 248 recording limitation comes from the earlier phone test.\r\n",
+  "release_tag": "v1.2.0",
+  "release_date": "2026-12-08T18:40:10Z",
+  "isPreRelease": false,
+  "stars": 5,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/5224983?v=4&s=128",
+  "repoDescription": "Morphe patch for Google Phone's built-in manual call recording, with obfuscation-resistant fingerprints and bytecode validation.",
+  "isArchived": false,
+  "isFork": false,
+  "forkParent": "",
+  "bundleImageUrl": ""
+}

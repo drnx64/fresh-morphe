@@ -2,9 +2,9 @@
   "bundle": "forsigh",
   "channel": "latest",
   "repo_url": "https://github.com/Forsigh/waze-patches",
-  "created_at": "2026-12-06T23:20:41",
-  "version": "0.30.74.1",
-  "description": "Waze 5.28.4.900 (recommended) and 5.29.0.0 (experimental) in one bundle. Hotfix: the audio-partner rows stand down on 5.29 instead of producing a build whose car screen fails verification.",
+  "created_at": "2026-12-09T17:33:00",
+  "version": "0.30.76",
+  "description": "Build for Waze 5.29.5.0, 5.29.0.0 and 5.28.4.900. Adds 5.29.5.0: the settings text factory moved to ui/ab/b and the tree hook now finds it by shape. Panel in Waze's own settings, camera icons through the marker pipeline, per-surface FPS, compass keys, atomic skin writes.",
   "apps": [
     {
       "app_name": "Waze Navigation & Live Traffic",
@@ -16,18 +16,19 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
         },
         {
           "name": "Alert distances",
-          "description": "How early alerts sound, plus a speed-bump switch and per-alert distances. Pick a level; Standard changes nothing.",
-          "use": false,
+          "description": "How early alerts sound, plus a speed-bump switch and per-alert distances. On 5.29 they can be changed inside Waze (Settings > Forsigh Patches > Alert distances); the nearest alert gets the banner, except a priority type (police by default), so early alerts do not block each other, and the banner names the other alert; new reports arrive sooner (checked every 30 s instead of 2 min). The options here are the starting values. On 5.28 the options are applied as they are; Standard changes nothing.",
+          "use": true,
           "options": [
             {
               "key": "level",
-              "description": "Moderate warns about 1.5x earlier, Heavier about 2.5x. Standard writes Waze's own numbers back, i.e. changes nothing."
+              "description": "Starting level, changeable inside Waze on 5.29. Moderate warns about 1.5x earlier, Heavier about 2.5x. Standard keeps Waze's own numbers."
             },
             {
               "key": "bumps",
@@ -72,9 +73,14 @@
             {
               "key": "cameras",
               "description": "0 = keep the preset. In most countries Waze uses this one distance for every camera type; set it if camera alerts do not move."
+            },
+            {
+              "key": "zones",
+              "description": "5.29 only. 0 = keep the preset. Where Waze announces a zone instead of a camera (France and similar countries), how far ahead the zone is announced. Waze's own is about 600 m."
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -90,27 +96,19 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
         },
         {
           "name": "Any audio app as a Waze audio partner",
-          "description": "Adds a music app of your choice to Waze's audio player, even though it does not ship Waze's SDK. It only needs a media browser service, like Android Auto. Default: BitChord.",
+          "description": "Lets you add any music app to Waze's audio player from inside Waze: an \"Add app\" tile in the player opens a list of the media apps on your phone. The app only needs a media browser service, like Android Auto.",
           "use": false,
-          "options": [
-            {
-              "key": "audioApp",
-              "description": "Package of the app Waze should offer. It must expose a media browser service, the same one Android Auto uses (BitChord, myspoti and other media clients do)."
-            },
-            {
-              "key": "audioAppName",
-              "description": "Name Waze shows for that app."
-            }
-          ],
+          "options": [],
           "compatible_versions": [
-            "5.29.0.0",
-            "5.28.4.900"
+            "5.29.5.0",
+            "5.29.0.0"
           ]
         },
         {
@@ -124,13 +122,14 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
         },
         {
           "name": "Bigger alert pins",
-          "description": "Grows the alert pins on the map, phone and car screen alike.",
+          "description": "Grows the alert pins on the map, phone and car screen alike, and the Speed cameras map icons with them.",
           "use": false,
           "options": [
             {
@@ -139,6 +138,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -149,6 +149,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -176,6 +177,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -200,6 +202,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -210,6 +213,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -233,6 +237,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -243,6 +248,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -253,18 +259,19 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
         },
         {
           "name": "Extra map info",
-          "description": "Compass always shown and toll price on routes.",
+          "description": "Compass always shown on the phone map and toll price on routes.",
           "use": false,
           "options": [
             {
               "key": "compass",
-              "description": "Keeps the compass on the map. Stock: only while turning."
+              "description": "Keeps the compass on the phone map (Waze has no compass on Android Auto). Stock: hidden."
             },
             {
               "key": "tolls",
@@ -272,6 +279,18 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
+            "5.29.0.0",
+            "5.28.4.900"
+          ]
+        },
+        {
+          "name": "Forsigh Waze Settings",
+          "description": "Adds a Forsigh Patches entry to Waze's Settings, below Voice & sound, with switches for the patch behaviours that can be changed without re-patching.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -282,6 +301,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -297,6 +317,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -316,6 +337,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -326,6 +348,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -345,6 +368,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -355,6 +379,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -365,6 +390,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -375,6 +401,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0"
           ]
         },
@@ -384,6 +411,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -394,6 +422,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -409,6 +438,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -419,6 +449,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -434,6 +465,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -449,16 +481,18 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
         },
         {
           "name": "Show FPS counter",
-          "description": "Shows the frame-rate counter.",
+          "description": "Shows the map's frame rate, phone and Android Auto map, in a small box at the top middle of the phone screen. Switch in Settings > Forsigh Patches.",
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -469,6 +503,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -479,8 +514,19 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
+          ]
+        },
+        {
+          "name": "Speed cameras",
+          "description": "Radarbot's fixed cameras, about a kilometre ahead, as a card on the phone and as an Android Auto alert: type, your speed against the limit, position precision and distance. Cameras Waze does not show itself get a limit-sign icon on the map, phone and car alike. Country databases are fetched at runtime and refreshed weekly; the switch and the units live in Forsigh Patches.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.29.0.0"
           ]
         },
         {
@@ -506,6 +552,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -529,6 +576,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -536,7 +584,7 @@
         {
           "name": "Theme",
           "description": "Picks the map theme for day and night.",
-          "use": false,
+          "use": true,
           "options": [
             {
               "key": "dayTheme",
@@ -548,6 +596,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -558,6 +607,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -577,6 +627,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -592,6 +643,7 @@
             }
           ],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -602,6 +654,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "5.29.5.0",
             "5.29.0.0",
             "5.28.4.900"
           ]
@@ -611,10 +664,10 @@
     }
   ],
   "patches_name": "Forsigh Waze Patches",
-  "fingerprint": "5531e59720770c49d7cbe611f53913eac883012a0f77d332146900c5e5c41304",
-  "release_notes": "## Hotfix: the audio-partner rows no longer break 5.29 builds\n\nOn Waze 5.29 those two rows wrote 5.28 partner shapes into the obfuscated `aw`/`av` model. The verifier rejected `com.waze.sdk.aw.h(Context, boolean)` - the method `car_lib` loads for the car screen - so the app died with a `VerifyError` before the navigation screen could honour its night mode. That is what arrived as \"dark theme in AA\" (#35) and as a dark-mode toggle that does nothing.\n\n- Both audio-partner rows stand down on 5.29 instead of patching: they log the stand-down and change nothing, so the build starts and every other row behaves.\n- 5.28.4.900 builds are untouched - the guard only fires when the obfuscated 5.29 model exists.\n- The real 5.29 registration lives on the dev line (0.30.75). It changes the entry class, the method and the register set, so it is not backportable as a small fix.\n\nVerified on Waze 5.29.0.0: bundle applies (11 rows), app boots, crash buffer clean, dark mode Off -> 249.9 and On -> 38.3 mean map brightness, `verify-dex-branches.py` reports 0 broken branch targets across 462,990 methods.\n",
-  "release_tag": "v0.30.74.1",
-  "release_date": "2026-12-06T23:12:13Z",
+  "fingerprint": "1cedaf233642157b6c0bf6af766ffff1a810ac86e5491ca431576b40366b5ed0",
+  "release_notes": "Stable release. Adds **Waze 5.29.5.0** (versionCode 1030759) to the bundle; nothing changes for the\nbuilds already covered.\n\n## Waze 5.29.5.0\n\nEvery row that ships for the 5.29 line applies to this build - 40 of 41. `Car alerts as notifications`\nstays on 5.28.4.900 as it always has; that is the gate, not rot.\n\nThe one thing that moved: Waze's settings text factory. `Lcom/waze/ui/x/bh;.d(String)` is gone, and the\nsame `static (String) -> n` now lives in `Lcom/waze/ui/ab/b;.d(String)`. The settings-tree hook tries both\nshapes and takes the one that matches, so the next release that re-letters the factory is found instead of\nreported missing.\n\n## Versions\n\nThe version list is now `5.29.5.0`, `5.29.0.0`, `5.28.4.900`. Rows that need the 5.29 partner model\ndeclare both 5.29 builds and are still skipped on 5.28.\n\n## Verified on 5.29.5.0\n\n- 13 default rows applied, 0 failures; all 28 opt-in rows applied one at a time, 0 failures.\n- `verify-dex-branches`: 463,820 methods, 0 broken branch targets.\n- `verify-dex-frames`: 50 out-of-frame references, identical to the stock APK's own count.\n- Patched build installs and boots; the `Forsigh Patches` row opens the panel; a Night map pick of\n  AMOLED renders 93.7% pure black after restart; 0 crashes, 0 ANRs.\n- Regressions: 5.29.0.0 - 13 applied / 0 failed; 5.28.4.900 - 12 applied / 3 skipped for the 5.29-only\n  rows / 0 failed.\n",
+  "release_tag": "v0.30.76",
+  "release_date": "2026-12-09T17:36:37Z",
   "isPreRelease": false,
   "stars": 14,
   "avatarUrl": "https://avatars.githubusercontent.com/u/35919784?v=4&s=128",

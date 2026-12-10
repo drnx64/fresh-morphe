@@ -2,9 +2,9 @@
   "bundle": "fyfixcom",
   "channel": "latest",
   "repo_url": "https://github.com/fyfixCOM/fifix",
-  "created_at": "2026-12-07T21:35:32",
-  "version": "0.1.15",
-  "description": "### 🐛 Bug Fixes\n\n* **Discord - Expand message bar crash (`valueUnpacker`):** Fixed `com.facebook.jni.CppException: TypeError: Cannot read property 'bind' of undefined` on touch events when Expand message bar is enabled by wrapping `fifixExpandMax` and `fifixExpandTiming` `__initData.code` strings in parentheses so Reanimated's `valueUnpacker` evaluates them as function expressions instead of declarations returning `undefined`, added null guards for keyboard/window/inset reads, and narrowed `timing.__closure.Easing` to `{ linear }` ([#11](https://github.com/fyfixCOM/fifix/issues/11))\n* **Discord - Android 15+ background keep-alive clock jumps:** Fixed `bgKeepAlive` `4h/24h` `dataSync` safety budget miscounting elapsed duration across wall-clock jumps by measuring live session and in-session window elapsed time via monotonic `performance.now()` while preserving UTC `Date.now()` persistence in `fifix-bg-budget.json` across reboots, and re-anchoring without clearing `usedMs` on backward jumps when monotonic time is unavailable\n* **Discord - Flux/Store listener isolation & Quest logging:** Fixed two remaining direct Flux registrations (`debugLog` interceptor and `screenshare` listener) bypassing `fifixFlux()`, wrapped five React `Store.addChangeListener` hooks with a shared `safeStoreListen()` guard, logged response error codes when Quest auto-enroll hits HTTP `403`, and added `Retry-After` header support in `questRetryAfter()`\n* **Discord - Translation build validation:** Fixed `scripts/build.py` `check_languages()` not catching empty strings, leaked ` || ` separators, missing CLDR plural categories, or untranslated plural keys before release, and added per-locale English-identical count reporting\n",
+  "created_at": "2026-12-09T20:01:37",
+  "version": "0.1.20",
+  "description": "### ✨ New Features\n\n* **Discord - Share media as file (`shareMediaAsFile`):** Added a Voice & Media switch so the full-screen media viewer's Share action sends the media file itself instead of only a CDN link ([#15](https://github.com/fyfixCOM/fifix/pull/15))\n* **Discord - Send original quality (`originalQuality`):** Added a Sending switch to upload JPEG, PNG, GIF, and WebP photos byte for byte, convert HEIC at quality 0.95, and skip video transcoding under your upload limit while still compressing oversized uploads to fit ([#16](https://github.com/fyfixCOM/fifix/pull/16))\n\n### 🐛 Bug Fixes\n\n* **Discord - Save attachments & Browse server emojis (`saveMediaAssets`):** Fixed downloads ending in \"Saved link to clipboard\" or failing silently on multi-attachment saves in Discord 355.10 by passing `0` instead of a file name string to `downloadMediaAsset` ([#14](https://github.com/fyfixCOM/fifix/pull/14))\n\n### 🔧 Improvements\n\n* **Discord - Build & verification tooling:** Fixed `port_check.py` `selectModules` parity scanning, updated `hermes_vm.sh` ICU download to Launchpad with SHA verification, fixed Windows classpath handling in `verify_apk.sh`, refreshed `module-map.md`, and fixed `/*__FEATURES__*/{}` in boot and benchmark scripts ([#17](https://github.com/fyfixCOM/fifix/pull/17))\n",
   "apps": [
     {
       "app_name": "Discord - Talk, Play, Hang Out",
@@ -76,6 +76,15 @@
         {
           "name": "Anonymous file names",
           "description": "Files you send get a random name instead of the one on your phone. Based on Anonymous File Names by k1ng_op.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Auto-close server folders",
+          "description": "Automatically closes other server folders when you open one, or collapses all folders on startup.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -486,6 +495,15 @@
           ]
         },
         {
+          "name": "Disable chat swipe gestures",
+          "description": "Stops accidental swipe-to-reply and swipe-for-member-list gestures in chat.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Disable crash reporting",
           "description": "Stops crash reports, screenshots and system logs from being sent to Sentry. Always on once patched.",
           "use": true,
@@ -497,6 +515,15 @@
         {
           "name": "Disable install attribution",
           "description": "Stops AppsFlyer from tracking how you installed the app. Some invite links that open before install may not work.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Disable media mosaic grid",
+          "description": "Client-only: Shows multiple photos and videos one per row instead of cropping them into a mosaic grid.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -711,6 +738,15 @@
           ]
         },
         {
+          "name": "Ghost read (no read receipts)",
+          "description": "Client-only: Blocks automatic mark-as-read receipts across servers or DMs with manual bypass and auto-ack on send.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Hide Nitro and Shop upsells",
           "description": "Hides pop-up Nitro prompts, Shop banners, Super Reaction sheets and emoji search upsells.",
           "use": true,
@@ -747,6 +783,15 @@
           ]
         },
         {
+          "name": "Hide message reactions",
+          "description": "Hides all reactions or Nitro Super Reactions locally in chat on this phone.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Hide profile cosmetics",
           "description": "Hide avatar decorations, profile effects, nameplates, and server clan tags across chat and profiles.",
           "use": true,
@@ -766,7 +811,7 @@
         },
         {
           "name": "Hide typing indicator",
-          "description": "Others won't see when you're typing. You still see when they are.",
+          "description": "Others won't see when you're typing, with server/DM scope and an optional channel, server, or user allowlist.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -918,6 +963,15 @@
           ]
         },
         {
+          "name": "Local channel notes",
+          "description": "Save private offline notes per channel, thread, or DM directly from the channel hold menu and Fifix settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Local keyword highlights",
           "description": "Highlights messages matching custom keywords or phrases locally in chat and notifies you without needing an @mention.",
           "use": true,
@@ -927,8 +981,35 @@
           ]
         },
         {
+          "name": "Local last seen tracker",
+          "description": "Client-only: Passively records locally when users were last seen sending messages, typing, in voice, or online.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Local message bookmarks",
           "description": "Client-only: Save unlimited messages on this phone from any message menu, search them and jump back later with no Nitro required.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Local reading anchor",
+          "description": "Pin one offline resume-reading message per channel from the message hold menu and jump back anytime.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Local user nicknames",
+          "description": "Client-only: Give any user your own nickname in chat and replies. Stored offline and visible only on this phone.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -974,6 +1055,15 @@
         {
           "name": "Message links list",
           "description": "Adds an option to a message's menu that lists every link in it so you can open or copy them.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Mute keywords & long messages",
+          "description": "Client-only: Collapse or hide chat messages matching your words, regex patterns, or a length limit on this phone.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1359,6 +1449,15 @@
           ]
         },
         {
+          "name": "Send original quality",
+          "description": "Photos and videos you send upload as they are, not as Discord's smaller, compressed copy. HEIC photos still become JPEG. Videos over your limit still shrink to fit; pair with Compress big files for oversized photos.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Send silent messages",
           "description": "Sends messages silently without push notifications (@silent), with a quick toggle option.",
           "use": true,
@@ -1379,6 +1478,15 @@
         {
           "name": "Server member & online count",
           "description": "Displays live online and total member counts in server menus and headers using GuildMemberCountStore.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Share media as file",
+          "description": "Client-only: Share in the full-screen viewer sends the picture or video itself, not its link. Turns on Discord's own file sharing, which Discord is still testing. Only on this phone.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1530,6 +1638,15 @@
           ]
         },
         {
+          "name": "Suspicious link shield",
+          "description": "Warns before opening punycode, direct-IP, @-redirect, lookalike, or blocked-domain links and flags them in chat.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Tap mentions to open profiles",
           "description": "Tap an @mention in the message bar to see who it is. Based on ClickableMentions by mwittrien.",
           "use": true,
@@ -1640,6 +1757,15 @@
         {
           "name": "Unlock soundboard sounds",
           "description": "Client-only: Unlocks cross-server soundboard buttons & previews with local audio download/send fallback when Nitro is required.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Unread & mentions inbox",
+          "description": "Searchable inbox of all unread channels, mentions, and DMs with 1-tap jump and mark-read.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1759,10 +1885,10 @@
     }
   ],
   "patches_name": "fyfixCOM",
-  "fingerprint": "1da075ffd75053ec435e8426802b72abba1755fb19bbe6eac6578745c2700920",
-  "release_notes": "## [0.1.8](https://github.com/fyfixCOM/fifix/compare/v0.1.7...v0.1.8) (2026-12-03)\n\n### 🐛 Bug Fixes\n\n* **Discord:** Fixed remaining 352.17 module IDs in the dispatcher to match Discord 355.10\n",
-  "release_tag": "v0.1.8",
-  "release_date": "2026-12-04T01:54:11Z",
+  "fingerprint": "3492019b36d1fed2ebb0145e3730fe0f32f3137820b5a23efce320530989f2c5",
+  "release_notes": "## [0.1.20](https://github.com/fyfixCOM/fifix/compare/v0.1.19...v0.1.20) (2026-12-09)\n\n### ✨ New Features\n\n* **Discord - Share media as file (`shareMediaAsFile`):** Added a Voice & Media switch so the full-screen media viewer's Share action sends the media file itself instead of only a CDN link ([#15](https://github.com/fyfixCOM/fifix/pull/15))\n* **Discord - Send original quality (`originalQuality`):** Added a Sending switch to upload JPEG, PNG, GIF, and WebP photos byte for byte, convert HEIC at quality 0.95, and skip video transcoding under your upload limit while still compressing oversized uploads to fit ([#16](https://github.com/fyfixCOM/fifix/pull/16))\n\n### 🐛 Bug Fixes\n\n* **Discord - Save attachments & Browse server emojis (`saveMediaAssets`):** Fixed downloads ending in \"Saved link to clipboard\" or failing silently on multi-attachment saves in Discord 355.10 by passing `0` instead of a file name string to `downloadMediaAsset` ([#14](https://github.com/fyfixCOM/fifix/pull/14))\n\n### 🔧 Improvements\n\n* **Discord - Build & verification tooling:** Fixed `port_check.py` `selectModules` parity scanning, updated `hermes_vm.sh` ICU download to Launchpad with SHA verification, fixed Windows classpath handling in `verify_apk.sh`, refreshed `module-map.md`, and fixed `/*__FEATURES__*/{}` in boot and benchmark scripts ([#17](https://github.com/fyfixCOM/fifix/pull/17))\n",
+  "release_tag": "v0.1.20",
+  "release_date": "2026-12-09T20:05:55Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/321883447?v=4&s=128",

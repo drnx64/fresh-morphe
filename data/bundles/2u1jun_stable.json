@@ -2,8 +2,8 @@
   "bundle": "2u1jun",
   "channel": "stable",
   "repo_url": "https://github.com/2u1jun/gemini-microg-patches",
-  "created_at": "2026-12-07T18:24:42",
-  "version": "0.4.4",
+  "created_at": "2026-12-09T10:36:30",
+  "version": "0.4.5",
   "description": "Gemini microG, Work Profile, and latest UI/media patches for Google 17.76+",
   "apps": [
     {
@@ -129,7 +129,7 @@
         },
         {
           "name": "GmsCore Signature and Availability Bypass",
-          "description": "Bypasses Google Play services signature mismatch (SERVICE_INVALID), availability checks, and missing LocationServices.API (via native Android LocationManager fallback) for microG.",
+          "description": "Bypasses Google Play services signature mismatch (SERVICE_INVALID), availability checks, missing LocationServices.API (via native Android LocationManager fallback), and stock Drive GET_METADATA signature rejection (via hybrid stock Drive / microG Drive picker).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -141,7 +141,7 @@
         },
         {
           "name": "Google App Manifest Tweaks",
-          "description": "Updates app display name to 'Google (Morphe)', sets microG spoof metadata (compatible with microG RE 7.5.0+), grants microG package visibility, removes split restrictions, and disables crash receiver conflicts.",
+          "description": "Updates app display name to 'Google (Morphe)', sets microG spoof metadata (compatible with microG RE 7.5.0+), registers hybrid DriveFilePickerActivity, grants microG & Google Drive package visibility, removes split restrictions, and disables crash receiver conflicts.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -225,10 +225,10 @@
     }
   ],
   "patches_name": "2u1jun",
-  "fingerprint": "0d093e053f9a22aad43ccf019721b60cde76b1bd58ebb831826bf9a6848bc92d",
-  "release_notes": "# v0.4.4\n\n- **Fix multi-account switching inside Gemini under microG (`MicroG Account Permissions`):**\n  - On Android 8+, apps signed with a different key than microG (`app.revanced.android.gms`) do not automatically receive `AccountManager` visibility for secondary accounts. While microG's `GmsAuthManagerSvc.getAccounts` listed all accounts in Gemini's OneGoogle switcher UI, `AccountManager.getAccountsByType(\"app.revanced\")` inside `AccountSwitchManager` only saw the first account that had previously received a token. As a result, tapping a secondary account updated only the menu header/avatar while the internal session, subscription tier, unlocked models, and chat identity remained stuck on the original account (`switchPrimaryAccount: Account not found.`).\n  - `MicrogPermissions` now calls microG's `IAuthManagerService.requestGoogleAccountsAccess(packageName)` asynchronously on `MainActivity.onCreate` and `Application.ActivityLifecycleCallbacks.onActivityResumed` (with real clone package name and debounce), granting `VISIBILITY_VISIBLE` for all existing and newly added microG accounts across all supported Google versions (`17.54.18`, `17.70.11`, `17.72.17`, `17.76.14`).\n",
-  "release_tag": "v0.4.4",
-  "release_date": "2026-12-07T18:27:56Z",
+  "fingerprint": "3df79398a99a31d2a82acbe833d6b891cefe0b0e1e884f6f56fd55d0b9af9433",
+  "release_notes": "# v0.4.5\n\n- **Hybrid Google Drive file picker (`GmsCore Signature and Availability Bypass`, `Google App Manifest Tweaks`):**\n  - Stock Google Drive's `GetMetadataActivity` (`com.google.android.apps.docs.GET_METADATA`) rejects non-Google-signed callers via `GoogleSignatureVerifier`, causing the `+` → **Drive** button in cloned Gemini to silently return `RESULT_CANCELED`.\n  - Redirects Gemini's `GET_METADATA` picker intent to an in-app hybrid activity (`app.geminipatch.extension.DriveFilePickerActivity`) bundled in `extensions/location-fallback.bin`, and adds `com.google.android.apps.docs` to `<queries>`:\n    - **Stock Google Drive bridge (default when Drive is installed):** Launches stock Google Drive's public `ACTION_GET_CONTENT` picker directly without intermediate UI, then resolves the chosen URI via official Google Drive REST API v3 (using the active microG account token, with Google Workspace export extension fallback and size/MIME/MD5 disambiguation) to return Gemini's exact `GET_METADATA` extras (`ResourceId`, `ResourceKey`, `Title`, `MimeType`, `Url`, `IsOwnedByMe`, and multi-select `*List` extras).\n    - **Built-in microG Drive picker fallback:** Automatically opens when stock Google Drive is not installed, folder selection is requested, or the active microG account is not signed into stock Google Drive (per-account preference remembered, with a one-tap **Drive app** switch in the header).\n    - Includes scrollable **Recent**, **My Drive**, **Shared with me**, and **Starred** tabs, search, folder browsing, shortcut resolution, and localized UI strings for 20 major languages (`DrivePickerStrings`) plus OS locale date/size formatting.\n- Verified on Android User 0 with Google `17.76.14.ve.arm64` + microG RE `7.5.0`.\n",
+  "release_tag": "v0.4.5",
+  "release_date": "2026-12-09T10:40:27Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/172556995?v=4&s=128",

@@ -2,9 +2,9 @@
   "bundle": "gboard",
   "channel": "latest",
   "repo_url": "https://github.com/junksidetm/Gboard-patches",
-  "created_at": "2026-12-03T18:20:00",
-  "version": "4.6.2",
-  "description": "### ✨ Gboard Patches v4.6.2 — Morphe Patcher 2.8.0 Trailing Label Fix (Clipboard Enhancements & Add Symbols)\n\nFixes the `IndexOutOfBoundsException: Index 0 out of bounds for length 0` failure in Morphe Patcher `2.8.0` when applying **Clipboard Enhancements** (and Add Symbols delegates) on Gboard `18.5.4.993608717-release-arm64-v8a`.\n\n#### 🐛 Bug Fixes:\n* **Clipboard Loader & Prune Delegates:** Added a trailing `nop` instruction after `:jasondev_continue` in `GboardClipboardLoaderPatch.kt` (`Lfpn;->call()Ljava/lang/Object;`) and `GboardClipboardPrunePatch.kt` so Morphe Patcher's `addCompiledInstructions` resolves branch targets cleanly without an empty trailing instruction list.\n* **Add Symbols Delegates:** Added trailing `nop` after `:jasondev_continue` across all delegate blocks in `GboardZhuyinCustomSymbolsEmoticonStatePatch.kt` and `GboardZhuyinCustomSymbolsRecyclerPatch.kt`.\n* **Regression Test:** Added a contract test in `GboardClipboardTargetSourceContractTest.kt` guarding against trailing `:jasondev_continue` labels without a following `nop`.\n\n#### 🎨 Included from v4.6.1:\n* **Expressive Keyboard (Beta):** Marked as Beta across patch registry, catalog, and settings UI with fixed keycap padding, transparent placeholder guard, and header/candidate contrast.",
+  "created_at": "2026-12-08T20:45:00",
+  "version": "4.7.0",
+  "description": "### ✨ Gboard Patches v4.7.0 — Upstream Sync + Expressive Keyboard (Beta) & Fork Suite\n\nSynchronizes upstream `v4.6.0` and `v4.7.0` updates alongside all custom fork enhancements.\n\n#### ✨ Upstream v4.6.0 & v4.7.0 Features:\n* **Hide Long-Press Accents:** Hide accented Latin letter variants in letter long-press popups while keeping symbols, editing shortcuts, and non-Latin keyboards intact, with kept-letter lists and 10 language presets.\n* **Second Toolbar Row:** Persistent second row of Gboard toolbar buttons with layout controls (alignment, icon size 50%–150%, row height 0%–150% via Material 3 Expressive sliders) and first-open action refresh fixes.\n* **Snippets & Scripts:** Toolbar floating panel replacing top-row swipe, with grouped actions, persistent QuickJS storage, interactive examples, and host API docs.\n* **Clipboard Columns & Language Models:** Custom 1–10 column option for Clipboard Enhancements, language model reference guide, and Rambler voice typing battery drain fixes.\n* **Morphe Patcher 2.8.0 Compatibility:** Trailing `nop` fixes for Clipboard Enhancements and Custom Symbols.\n\n#### 🎨 Custom Fork Suite:\n* **Expressive Keyboard (Beta):** Material 3 Expressive styles, Liquid Glass AGSL refraction, shapes, animations, sounds, haptics, and JS mods.\n* **Custom Emoji Font (.ttf):** In-app `.ttf` emoji font importer with `CustomFallbackBuilder` fallback chain.\n* **English US & India Rambler + Advanced Voice Typing:** Universal locale support and battery-safe persistent Rambler activation.\n* **AI Writing Tools & Cursor Trackpad:** Persistent toolbar/suggestion flags and permanent cursor trackpad mode.",
   "apps": [
     {
       "app_name": "Gboard - the Google Keyboard",
@@ -236,6 +236,15 @@
           ]
         },
         {
+          "name": "Hide Long-Press Accents",
+          "description": "Hide accented Latin letter variants in long-press popups while keeping symbols and editing shortcuts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.5.4.993608717-release-arm64-v8a"
+          ]
+        },
+        {
           "name": "Incognito Mode Toggle",
           "description": "Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.",
           "use": true,
@@ -326,6 +335,15 @@
           ]
         },
         {
+          "name": "Second Toolbar Row",
+          "description": "Keep a persistent second row of Gboard toolbar buttons visible even while typing.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "18.5.4.993608717-release-arm64-v8a"
+          ]
+        },
+        {
           "name": "Settings Homepage Override",
           "description": "Allow switching between the new and legacy Gboard settings pages.",
           "use": true,
@@ -353,8 +371,8 @@
           ]
         },
         {
-          "name": "Swipe Down to Dismiss Keyboard",
-          "description": "Swipe down from the suggestions or toolbar to close the keyboard.",
+          "name": "Snippets & Scripts",
+          "description": "Insert saved text snippets or run JavaScript scripts from the toolbar floating panel.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -362,8 +380,8 @@
           ]
         },
         {
-          "name": "Swipeable Custom Top Row",
-          "description": "Swipe the keyboard top row to switch between the stock row and a customizable text/JavaScript row.",
+          "name": "Swipe Down to Dismiss Keyboard",
+          "description": "Swipe down from the suggestions or toolbar to close the keyboard.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -411,10 +429,10 @@
     }
   ],
   "patches_name": "Gboard Patches",
-  "fingerprint": "3490cf0775403ae70c03a331cafa9f7045e8c13bf85a9fc3d98efb734c2be586",
-  "release_notes": "### ✨ Gboard Patches v4.6.2 — Morphe Patcher 2.8.0 Trailing Label Fix (Clipboard Enhancements & Add Symbols)\n\nFixes the `IndexOutOfBoundsException: Index 0 out of bounds for length 0` failure in Morphe Patcher `2.8.0` when applying **Clipboard Enhancements** (and Add Symbols delegates) on Gboard `18.5.4.993608717-release-arm64-v8a`.\n\n#### 🐛 Bug Fixes:\n* **Clipboard Loader & Prune Delegates:** Added a trailing `nop` instruction after `:jasondev_continue` in `GboardClipboardLoaderPatch.kt` (`Lfpn;->call()Ljava/lang/Object;`) and `GboardClipboardPrunePatch.kt` so Morphe Patcher's `addCompiledInstructions` resolves branch targets cleanly without an empty trailing instruction list.\n* **Add Symbols Delegates:** Added trailing `nop` after `:jasondev_continue` across all delegate blocks in `GboardZhuyinCustomSymbolsEmoticonStatePatch.kt` and `GboardZhuyinCustomSymbolsRecyclerPatch.kt`.\n* **Regression Test:** Added a contract test in `GboardClipboardTargetSourceContractTest.kt` guarding against trailing `:jasondev_continue` labels without a following `nop`.\n\n#### 🎨 Included from v4.6.1:\n* **Expressive Keyboard (Beta):** Marked as Beta across patch registry, catalog, and settings UI with fixed keycap padding, transparent placeholder guard, and header/candidate contrast.\n",
-  "release_tag": "v4.6.2",
-  "release_date": "2026-12-03T12:53:12Z",
+  "fingerprint": "e19ea59be1ea67e12e8728ca20a118f5b749d4897b5e2bf8a7c0def44a56a070",
+  "release_notes": "### ✨ Gboard Patches v4.7.0 — Upstream Sync + Expressive Keyboard (Beta) & Fork Suite\n\nSynchronizes upstream `v4.6.0` and `v4.7.0` updates alongside all custom fork enhancements.\n\n#### ✨ Upstream v4.6.0 & v4.7.0 Features:\n* **Hide Long-Press Accents:** Hide accented Latin letter variants in letter long-press popups while keeping symbols, editing shortcuts, and non-Latin keyboards intact, with kept-letter lists and 10 language presets.\n* **Second Toolbar Row:** Persistent second row of Gboard toolbar buttons with layout controls (alignment, icon size 50%–150%, row height 0%–150% via Material 3 Expressive sliders) and first-open action refresh fixes.\n* **Snippets & Scripts:** Toolbar floating panel replacing top-row swipe, with grouped actions, persistent QuickJS storage, interactive examples, and host API docs.\n* **Clipboard Columns & Language Models:** Custom 1–10 column option for Clipboard Enhancements, language model reference guide, and Rambler voice typing battery drain fixes.\n* **Morphe Patcher 2.8.0 Compatibility:** Trailing `nop` fixes for Clipboard Enhancements and Custom Symbols.\n\n#### 🎨 Custom Fork Suite:\n* **Expressive Keyboard (Beta):** Material 3 Expressive styles, Liquid Glass AGSL refraction, shapes, animations, sounds, haptics, and JS mods.\n* **Custom Emoji Font (.ttf):** In-app `.ttf` emoji font importer with `CustomFallbackBuilder` fallback chain.\n* **English US & India Rambler + Advanced Voice Typing:** Universal locale support and battery-safe persistent Rambler activation.\n* **AI Writing Tools & Cursor Trackpad:** Persistent toolbar/suggestion flags and permanent cursor trackpad mode.\n",
+  "release_tag": "v4.7.0",
+  "release_date": "2026-12-08T15:30:17Z",
   "isPreRelease": false,
   "stars": 3,
   "avatarUrl": "https://avatars.githubusercontent.com/u/331540275?v=4&s=128",

@@ -2,9 +2,9 @@
   "bundle": "gomelbelarus",
   "channel": "stable",
   "repo_url": "https://github.com/gomelbelarus/plusmessenger-morphe-patches",
-  "created_at": "2026-12-07T20:37:01",
-  "version": "2.6.0",
-  "description": "## [2.6.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.5.0...v2.6.0) (2026-12-07)\n\n### ✨ New Features\n\n* mark Plus Messenger 13.4.4.0 as a stable (non-experimental) target ([362c63b](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/362c63b433e824cf75f165fdfdc0aeb7331ee9d7))\n\n### 🐛 Bug Fixes\n\n* clean Ln0a branding strings in patch 09, update README/PATCHES to v2.5.0, commit PATCHES.md on release ([cdcb3d2](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/cdcb3d258c1a9479b2fe83de544aaf6389c2d5b1))\n* forward button inactive — canForward methods w()/w5() must be forced to true in 13.4.4.0 ([d786e2f](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/d786e2fa43cd86a0f42da9712f34c08ec4ec1745))",
+  "created_at": "2026-12-09T13:11:10",
+  "version": "2.7.0",
+  "description": "## [2.7.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.6.3...v2.7.0) (2026-12-09)\n\n### ✨ New Features\n\n* adapt patches to Plus Messenger 13.4.6.0 ([b7b308c](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/b7b308c65787f02c637911c57d05098b5567c1c1))",
   "apps": [
     {
       "app_name": "Plus Messenger",
@@ -16,7 +16,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
@@ -25,124 +25,97 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
-          "name": "03 Anti-disappearing media",
-          "description": "Сохраняет секретные медиа (фото/видео с таймером) в устройстве после просмотра: callback уничтожения при закрытии проигрывателя пропускается для секретных сообщений.",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "13.4.4.0"
-          ]
-        },
-        {
-          "name": "04 Anti-screenshot",
-          "description": "Разрешает скриншоты и запись экрана (убирает FLAG_SECURE 0x2000: Window.addFlags/setFlags, LayoutParams.flags, setSystemUiVisibility) и прекращает отправку уведомлений об снимке автору сообщения.",
+          "name": "03 Anti-screenshot",
+          "description": "Разрешает скриншоты и запись экрана (убирает FLAG_SECURE 0x2000: Window.addFlags/setFlags, LayoutParams.flags, setSecure) и прекращает отправку уведомлений об снимке автору сообщения.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
-          "name": "05 App name Telegram",
+          "name": "04 App name Telegram",
           "description": "Меняет имя приложения с «Plus» / «Plus Messenger» на «Telegram»: AppName и ShortAppName из res/values/strings.xml.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
-          "name": "06 Bypass channel restrictions",
-          "description": "Отключает ограничения каналов и чатов: restriction_reason пусто, sensitive-поля всегда доступны, окно запрета открытия чата не показывается, проверка открытия всегда успешна.",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "13.4.4.0"
-          ]
-        },
-        {
-          "name": "07 Bypass content restrictions",
-          "description": "Убирает ограничения запрета пересылки (no-forwards): предикаты isChatNoForwards, isUserNoForwards, MessageObject.v5/w и прямые чтения Message.noforwards фиксируются в false.",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "13.4.4.0"
-          ]
-        },
-        {
-          "name": "08 Clean AndroidManifest",
+          "name": "05 Clean AndroidManifest",
           "description": "Удаляет рекламные разрешения (AD_ID, ACCESS_ADSERVICES_*), библиотеку android.ext.adservices и заменяет API-ключ Google в манифесте. Автор: Айфона нет (4PDA).",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
-          "name": "09 Clean resources",
+          "name": "06 Clean resources",
           "description": "Удаляет папки kotlin, com, fabric, META-INF, okhttp3, org, assets/dexopt, служебные файлы в корне APK (*.properties, *.proto, version.txt, builddef.lst, DebugProbesKt.bin и т.д.), конфигурацию рекламных сервисов gma_ad_services_config (res/XrZ.xml) и лишние бинарные файлы локализаций из assets (остаются ru и en). Также очищает строки брендинга: ссылку поддержки на t.me/DroidModded, строку ссылки канала Ln0a.r() (убирает https://t.me/plusmsgr, оставляет ChannelLink), подсказку цвета в редакторе темы на синий FF2196F3 и отключает домашнюю рекламу тем Plus. Автор: Айфона нет (4PDA).",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
-          "name": "10 Compress graphics",
+          "name": "07 Compress graphics",
           "description": "Сжимает APK: удаляет дубликаты графики (drawable/mipmap) в ldpi/mdpi/hdpi/xhdpi/xxxhdpi и оставляет только xxhdpi (если xxhdpi нет — один ближайший вариант). Автор: Айфона нет (4PDA).",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
-          "name": "11 Remove VideoAds",
+          "name": "08 Remove VideoAds",
           "description": "Комментирует вызовы VideoAds.load() и VideoAds.show() — видео-реклама не загружается и не показывается.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
-          "name": "12 Remove ads",
+          "name": "09 Remove ads",
           "description": "Отключает загрузку промо-данных: getPromoData (Lco8.W) переписывается в return-void, спонсорские сообщения не запрашиваются.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
-          "name": "13 Replace resources",
+          "name": "10 Replace resources",
           "description": "Заменяет ресурсы файлами из Resources.zip: иконки (mipmap-*), drawable, colors.xml, assets/localization_ru.bin и assets/audience_network.dex. Автор: Айфона нет (4PDA).",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
-          "name": "14 Ukrainian to Russian language",
+          "name": "11 Ukrainian to Russian language",
           "description": "При выбранном украинском языке загружает русский словарь: localization_uk.bin заменяется на localization_ru.bin в mgk.a(Locale).",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         },
         {
-          "name": "15 Premium (local)",
+          "name": "12 Premium (local)",
           "description": "Локальный премиум: поле TLRPC$User.premium фиксируется в true, локальный флаг блокировки премиум (premiumLocked) никогда не записывается — аккаунт считается премиумом без подключения к реальным премиум-сервисам.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "13.4.4.0"
+            "13.4.6.0"
           ]
         }
       ],
@@ -150,10 +123,10 @@
     }
   ],
   "patches_name": "Plus Messenger Patches",
-  "fingerprint": "4b03f92334629ba0f2f76df16e5946aba24c9e89fc26b60efbe265968f5d0fd4",
-  "release_notes": "## [2.6.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.5.0...v2.6.0) (2026-12-07)\n\n### ✨ New Features\n\n* mark Plus Messenger 13.4.4.0 as a stable (non-experimental) target ([362c63b](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/362c63b433e824cf75f165fdfdc0aeb7331ee9d7))\n\n### 🐛 Bug Fixes\n\n* clean Ln0a branding strings in patch 09, update README/PATCHES to v2.5.0, commit PATCHES.md on release ([cdcb3d2](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/cdcb3d258c1a9479b2fe83de544aaf6389c2d5b1))\n* forward button inactive — canForward methods w()/w5() must be forced to true in 13.4.4.0 ([d786e2f](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/d786e2fa43cd86a0f42da9712f34c08ec4ec1745))\n",
-  "release_tag": "v2.6.0",
-  "release_date": "2026-12-07T20:37:35Z",
+  "fingerprint": "874bb0ad9f75caf8248177d041aa28734df198eeeb113f6315f352226d0595f8",
+  "release_notes": "## [2.7.0](https://github.com/gomelbelarus/plusmessenger-morphe-patches/compare/v2.6.3...v2.7.0) (2026-12-09)\n\n### ✨ New Features\n\n* adapt patches to Plus Messenger 13.4.6.0 ([b7b308c](https://github.com/gomelbelarus/plusmessenger-morphe-patches/commit/b7b308c65787f02c637911c57d05098b5567c1c1))\n",
+  "release_tag": "v2.7.0",
+  "release_date": "2026-12-09T13:11:44Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/114251957?v=4&s=128",

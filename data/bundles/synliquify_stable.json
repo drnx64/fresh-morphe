@@ -2,22 +2,46 @@
   "bundle": "synliquify",
   "channel": "stable",
   "repo_url": "https://github.com/SYNLiquify/spotify-432hz-patches",
-  "created_at": "2026-12-07T21:47:14Z",
-  "version": "1.0.4",
-  "description": "Spotify 432 Hz playback patch for 9.2.8.2978, 9.2.6.2785, 9.2.4.2644 and 9.1.86.2432",
+  "created_at": "2026-12-08T06:36:06Z",
+  "version": "1.0.5",
+  "description": "Morphe patches for Spotify: 432 Hz playback, and ignoring repeat commands from car head units, for 9.2.8.2978, 9.2.6.2785, 9.2.4.2659 and 9.2.4.2644",
   "apps": [
     {
       "app_name": "Spotify: Music and Podcasts",
       "package": "com.spotify.music",
       "patches": [
         {
-          "name": "Play at 432 Hz",
-          "description": "Detunes playback to A4 = 432 Hz (about -32 cents) without changing tempo. Spotify's own AAudio stream is retuned through a native hook that ships in this patch: at runtime it locates Spotify's audio engine, patches its dlsym slot and intercepts the AAudio stream, so no fixed offsets, class names or library paths are baked in. Adds a small 432 / 440 toggle to the now-playing screen that retunes the playing stream immediately and remembers the choice across restarts. Requires Android 17 (API 37) or later on an arm64 device.",
+          "name": "Ignore car repeat",
+          "description": "Stops car head units from switching repeat on. Some cars (Ford SYNC and similar) send an AVRCP repeat command when playback starts and keep repeating it, so a song played from search loops forever and the loop button in the player cannot turn it off. This patch ignores repeat changes that arrive from external controllers — the car, Bluetooth remotes, the lock screen — while the loop button inside Spotify still works as before. Useful when you want a search result and its suggestions to keep playing in the car instead of repeating one song.",
           "use": false,
           "options": [],
           "compatible_versions": [
-            "9.1.86.2432",
             "9.2.4.2644",
+            "9.2.4.2659",
+            "9.2.6.2785",
+            "9.2.8.2978"
+          ]
+        },
+        {
+          "name": "Ignore car repeat (log)",
+          "description": "Ignore car repeat, plus a log line for every repeat command that arrives from an external controller (car head unit, Bluetooth remote, lock screen). Use this one instead of Ignore car repeat when you want to capture `adb logcat -s Spotify432Hz` in the car: each command is logged as OFF, ONE, ALL or unknown mode and then ignored, exactly like the non-logging patch. The in-app loop button keeps working.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.2.4.2644",
+            "9.2.4.2659",
+            "9.2.6.2785",
+            "9.2.8.2978"
+          ]
+        },
+        {
+          "name": "Play at 432 Hz",
+          "description": "A speciality patch that can be used along side other community patches, Detunes playback to A4 = 432 Hz (about -32 cents) without changing tempo. Spotify's own AAudio stream is retuned through a native hook that ships in this patch: at runtime it locates Spotify's audio engine, patches its dlsym slot and intercepts the AAudio stream, so no fixed offsets, class names or library paths are baked in. Adds a small 432 / 440 toggle to the now-playing screen that retunes the playing stream immediately and remembers the choice across restarts. Requires Android 17 (API 37) or later on an arm64 device.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.2.4.2644",
+            "9.2.4.2659",
             "9.2.6.2785",
             "9.2.8.2978"
           ]
@@ -27,10 +51,10 @@
     }
   ],
   "patches_name": "Spotify 432 Hz patches",
-  "fingerprint": "0eb367d3b8645b7e20d34c06194bde2d9f6f7518389c1f70becd07c5126b3535",
-  "release_notes": "Spotify 9.1.86.2432, A4 = 432 Hz, plus an in-player switch.\n\n## What's new in 1.0.4\n- The player screen has an `A4 432` / `A4 440` button (top-left, under the status bar).\n- Tapping it retunes the stream that is playing immediately — no pause, no restart.\n- The choice is remembered: the marker file `Android/data/com.spotify.music/files/a4_440` is created for 440 Hz and deleted for 432 Hz, so the app starts in the last used mode.\n\n## Install\n1. Uninstall the Play Store Spotify (or install this over a previous 432 Hz build with `adb install -r`).\n2. Install `Spotify-432Hz-patched-9.1.86.2432-hook.apk`.\n3. Open Spotify, play something; `adb logcat -s AAudio432` should show `stream reports pitch=0.9818182 speed=1.000`.\n\n## Files\n- `Spotify-432Hz-patched-9.1.86.2432-hook.apk` — ready-to-install APK (arm64-v8a).\n- `patches-1.0.4.mpp` — Morphe patch bundle (needs the native `.so` step to play 432 Hz).\n- `patches-bundle.json`, `patches-list.json` — Morphe Manager metadata.\n- `UPDATING.md` — how to rebuild when Spotify updates.\n\nDo not install a Play Store update over this build: it replaces the APK and removes the hook.",
-  "release_tag": "v1.0.4",
-  "release_date": "2026-12-07T21:47:14Z",
+  "fingerprint": "6c081bc0fa95549e578392897125bb6d050314adba7038e9615e3cec0423d5b5",
+  "release_notes": "# v1.0.5 — car repeat fix + a logging build\n\n## Patches in `patches-1.0.5.mpp`\n\n| Patch | What it does |\n| --- | --- |\n| **Play at 432 Hz** | Detunes playback to A4 = 432 Hz without changing tempo, with a 432/440 chip on the now-playing screen. arm64 + Android 17 (API 37) only. |\n| **Ignore car repeat** | Stops car head units from switching repeat on. Ford SYNC and similar send an AVRCP repeat command when playback starts and keep re-sending it, so a song started from search loops forever and the in-app loop button cannot turn it off. Repeat changes from external controllers (car, Bluetooth remotes, lock screen) are dropped; the loop button inside Spotify still works. |\n| **Ignore car repeat (log)** | Same behaviour, plus one log line per incoming command. Pick this **instead of** `Ignore car repeat` when you need to diagnose a car that still loops. |\n\nSupported Spotify: **9.2.8.2978**, **9.2.6.2785**, **9.2.4.2659**, **9.2.4.2644**.\n\n## Capturing the car log\n\n```bash\nadb logcat -c\nadb logcat -s Spotify432Hz\n```\n\nThen start a song in the car and let it play to the end. Every repeat command the car sends is\nlogged before it is dropped:\n\n```\nSpotify432Hz: car repeat: ONE (ignored)\n```\n\n`OFF`, `ONE`, `ALL` and `unknown mode` are the four messages. If a loop happens with **no**\n`car repeat:` line at the moment it starts repeating, the car is not sending a repeat command\nthrough the media session and the fix needs a second hook — report that with the log.\n\n## Verified\n\n- All three patches apply in one Morphe pass to each supported version (`OK:` for every patch,\n  fingerprint validation on, so the media-session callback must match exactly one method).\n- The media-session callback `onSetRepeatMode(I)V` in the patched 9.2.8.2978 build starts with\n  the log block and `return-void`; the other supported builds patch the same method.\n- Signed 9.2.8.2978 build installs and launches on a Pixel 10 Pro XL (Android 17), registering\n  its media session with no crash.\n- Not verified: a real AVRCP repeat command from a car head unit. That is the Fiesta test.\n\n## Install\n\nImport `patches-1.0.5.mpp` in Morphe Manager, select the patches you want, patch your own\nSpotify APK (9.2.8.2978, 9.2.6.2785, 9.2.4.2659 or 9.2.4.2644) and install. The first install\nneeds a one-time uninstall of the Play Store build because the signing key differs.\n",
+  "release_tag": "v1.0.5",
+  "release_date": "2026-12-08T06:36:06Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/107451608?v=4&s=128",

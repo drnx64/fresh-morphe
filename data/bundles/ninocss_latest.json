@@ -2,20 +2,56 @@
   "bundle": "ninocss",
   "channel": "latest",
   "repo_url": "https://github.com/ninocss/MaterialTidal",
-  "created_at": "2026-12-04T16:51:06",
-  "version": "0.4.0",
-  "description": "### Added\n- **TIDAL `v2.222.0` target support:**\n  - Updated patch compatibility targets across all MaterialTidal patches to **TIDAL `v2.222.0`** (`com.aspiro.tidal`).\n- **Dual-preset Material 3 Expressive Homepage redesign (`ExpressiveHomePatch`, `ExpressiveHomeBridge`, `MaterialYouColorEngine`):**\n  - Added selectable **Expressive** *(PixelPlayer-inspired, default)* and **Clean M3** *(Rhythm/Metrolist-inspired)* Homepage style presets plus granular controls (`homeStylePreset`, `homeHeaderStyle`, `homeAmbientGlow`, `homeArtistShape`) in both Morphe options and `Settings → MaterialTidal → Home` (54 total patch options).\n  - Added localized time-of-day header greetings (`Good morning` / `Guten Morgen`, etc.), circular/squircle tonal AppBar action pills with subtle borders, seamless unscrolled-to-scrolled TopAppBar surface transitions, and a vertical Monet **Ambient Top Glow** wash (automatically disabled in AMOLED pure black).\n  - Added morphing Vibe chips (`12dp`/`16dp` squircle → `24dp` stadium pill with outline), subtle Shortcut card borders, Filled Tonal Pill `\"View all\"` section buttons, `primaryContainer`/tonal Quick-Play FABs with contrast-matched play icons, Hero Mix card dimensions (`248×332dp` Expressive / `236×324dp` Clean) with `26dp`/`22dp` corners, Monet-tinted `VerticalListCard` surfaces (replacing hardcoded `Color.Black`), and configurable Artist artwork shapes (`Organic` pebble, `Squircle`, `Circle + Monet ring`, `Plain circle`).\n- **Liquid chromatic cover transitions (`CoverLiquidTransitionRenderer`, `ExpressivePlayerView`):**\n  - Added an AGSL `RuntimeShader` liquid chromatic glass wave sweep transition between outgoing and incoming album covers on Android 13+ (API 33+), with directional skip awareness (`Next` / `Previous`) and a Canvas clip + gradient ribbon fallback on API 32.\n- **Expressive morphing mini-player cover shapes (`ExpressiveCoverShapes`, `ExpressiveMiniPlayerView`):**\n  - Added a Material 3 Expressive standby shape library (`Squircle`, `4-Clover`, `6-Cookie`, `Puffy Diamond`, `8-Cookie`, `Soft Burst`, and resting `Circle` when paused) with zero-allocation Catmull-Rom cubic Bezier morphing.\n\n### Improved\n- **Interactive mini-player expansion & UI polish (`ExpressiveMiniPlayerExpandOverlayView`, `ExpressivePlayerView`, `ExpressivePlayQueueController`, `ExpressiveAlbumHeaderController`, `ExpressivePlaylistController`, `PatchSettingsBottomSheet`):**\n  - Refined interactive mini-player-to-full-player expansion transitions, album/playlist/queue controller styling, Monet color engine harmonization, and in-app `Settings → MaterialTidal` options.",
+  "created_at": "2026-12-08T08:59:36",
+  "version": "0.5.0",
+  "description": "### Added\n- **Material 3 Expressive homescreen widgets (`ExpressiveWidgetPatch`):**\n  - Upgrades TIDAL's two built-in widgets into Material 3 Expressive scalable widgets (**`TIDAL · M3 Pill`** and **`TIDAL · M3 Expressive Card`**) and adds two new scalable Material You widgets (**`TIDAL · M3 Cover Art`** and **`TIDAL · M3 Split Pill`**) with rounded cover art, Monet / cover-adaptive colors, and Play/Pause/Next/Prev/Favorite controls.\n  - Configurable via `widgetColorStyle`, `widgetCornerStyle`, and `widgetShowFavorite` in Morphe options and `Settings → MaterialTidal`.\n- **Dynamic smart caching (`DynamicCachePatch`):**\n  - Introduces memory-aware Stale-While-Revalidate (SWR) caching and RAM LRUs for Dynamic Pages, Playlists, Collection, and Search, instant root tab preservation, unified cover-palette caching, Coil image cache tuning, and persistent lyrics disk caching (`SyllableLyricsDiskCache`) with automatic mutation invalidation and `ComponentCallbacks2` memory trimming.\n  - Configurable via `cacheProfile` (`conservative`, `balanced`, `aggressive`), `cachePagesAndPlaylists`, `cacheTabPreservation`, `cacheCoverPalettes`, `cacheImageTuning`, and `cacheLyricsDisk`.\n- **Expanded media pages & home polish:**\n  - Added `ExpressiveMyPlaylistsController`, `ExpressiveCollectionChrome`, `ExpressiveSubpageStyler`, `ExpressiveHomeTopBlurDrawAdapter`, `ExpressiveComposeCoverDrawAdapter`, `ExpressiveCoverPlaybackBus`, and `ExpressiveCoverShapeViews`.\n\n### Improved\n- **Expressive UI, Monet theming & settings (`ExpressiveHomePatch`, `ExpressiveMediaPagesPatch`, `ExpressivePlayerPatch`, `MaterialYouColorEngine`, `PatchSettingsBottomSheet`):**\n  - Refined Home, Media Pages, Collection Grid, Dynamic Pages, My Tracks, Playlist, Search, Bottom Sheets, Menus, Blur Kit, and `Settings → MaterialTidal` options.\n- **Documentation & verification:**\n  - Updated `README.md`, `docs/PATCHES.md`, `docs/BUILDING_AND_RELEASING.md`, and `.github/workflows/release.yml` for TIDAL `v2.222.0` (recommended) / `v2.220.1` and all 17 patches.\n  - Added unit tests (`VerifyDynamicCache`, `VerifyExpressiveWidget`, `VerifyPatchSettings`).",
   "apps": [
     {
       "app_name": "TIDAL Music: HiFi sound",
       "package": "com.aspiro.tidal",
       "patches": [
         {
+          "name": "Dynamic smart caching",
+          "description": "Introduces memory-aware Stale-While-Revalidate (SWR) caching for Dynamic Pages, Playlists, Collection, and Search, instant root tab preservation, unified cover-palette caching, Coil image cache tuning, and persistent lyrics disk caching with automatic mutation invalidation.",
+          "use": true,
+          "options": [
+            {
+              "key": "cacheProfile",
+              "description": "Controls RAM & disk cache limits and TTL aggressiveness dynamically scaled to your device memory class (also adjustable live in Settings → MaterialTidal)."
+            },
+            {
+              "key": "cachePagesAndPlaylists",
+              "description": "Caches Dynamic Pages, Playlists, Collection lists, and Search results with background refresh and instant mutation invalidation."
+            },
+            {
+              "key": "cacheTabPreservation",
+              "description": "Preserves Home, Search/Explore, and Collection fragments across tab switches for zero-delay navigation and retained scroll state."
+            },
+            {
+              "key": "cacheCoverPalettes",
+              "description": "Caches cover-derived adaptive Material You palettes in RAM & disk so revisited playlists, albums, and artists apply colors on frame 1."
+            },
+            {
+              "key": "cacheImageTuning",
+              "description": "Skips redundant HTTP header revalidation for immutable artwork URLs and tunes decoder parallelism."
+            },
+            {
+              "key": "cacheLyricsDisk",
+              "description": "Persists fetched syllable-synced karaoke lyrics on disk across app restarts."
+            }
+          ],
+          "compatible_versions": [
+            "2.222.0",
+            "2.220.1"
+          ]
+        },
+        {
           "name": "In-app patch settings",
           "description": "Adds a 'MaterialTidal' menu inside TIDAL's main Settings screen so you can toggle and customize installed MaterialTidal patches live without re-patching, with quick controls, organized sub-pages, and per-page or full reset.",
           "use": true,
           "options": [],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -42,6 +78,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -68,6 +105,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -94,6 +132,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -124,6 +163,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -170,6 +210,30 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
+            "2.220.1"
+          ]
+        },
+        {
+          "name": "M3 homescreen widgets",
+          "description": "Upgrades TIDAL's homescreen widgets to Material 3 Expressive with rounded pills, cover art, dynamic Monet colors, Play/Pause/Next/Prev/Favorite controls, and adds scalable Cover Art and Split-Pill widgets.",
+          "use": true,
+          "options": [
+            {
+              "key": "widgetColorStyle",
+              "description": "Controls how homescreen widgets blend cover artwork colors with Material You Monet tones (also adjustable live in Settings → MaterialTidal)."
+            },
+            {
+              "key": "widgetCornerStyle",
+              "description": "Chooses between full stadium pills / 28dp squircles or 20dp rounded corners."
+            },
+            {
+              "key": "widgetShowFavorite",
+              "description": "Displays the Favorite toggle button on wide and expanded homescreen widgets."
+            }
+          ],
+          "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -196,6 +260,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -222,6 +287,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -244,6 +310,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -274,6 +341,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -300,6 +368,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -322,6 +391,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -340,6 +410,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -354,6 +425,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         },
@@ -380,6 +452,7 @@
             }
           ],
           "compatible_versions": [
+            "2.222.0",
             "2.220.1"
           ]
         }
@@ -388,10 +461,10 @@
     }
   ],
   "patches_name": "MaterialTidal Patches",
-  "fingerprint": "a95a49244629650c69e33b4e893cd65c8ce20b0fd5b0abde24fa03ee2f96d085",
-  "release_notes": "### Added\n- **TIDAL `v2.222.0` target support:**\n  - Updated patch compatibility targets across all MaterialTidal patches to **TIDAL `v2.222.0`** (`com.aspiro.tidal`).\n- **Dual-preset Material 3 Expressive Homepage redesign (`ExpressiveHomePatch`, `ExpressiveHomeBridge`, `MaterialYouColorEngine`):**\n  - Added selectable **Expressive** *(PixelPlayer-inspired, default)* and **Clean M3** *(Rhythm/Metrolist-inspired)* Homepage style presets plus granular controls (`homeStylePreset`, `homeHeaderStyle`, `homeAmbientGlow`, `homeArtistShape`) in both Morphe options and `Settings → MaterialTidal → Home` (54 total patch options).\n  - Added localized time-of-day header greetings (`Good morning` / `Guten Morgen`, etc.), circular/squircle tonal AppBar action pills with subtle borders, seamless unscrolled-to-scrolled TopAppBar surface transitions, and a vertical Monet **Ambient Top Glow** wash (automatically disabled in AMOLED pure black).\n  - Added morphing Vibe chips (`12dp`/`16dp` squircle → `24dp` stadium pill with outline), subtle Shortcut card borders, Filled Tonal Pill `\"View all\"` section buttons, `primaryContainer`/tonal Quick-Play FABs with contrast-matched play icons, Hero Mix card dimensions (`248×332dp` Expressive / `236×324dp` Clean) with `26dp`/`22dp` corners, Monet-tinted `VerticalListCard` surfaces (replacing hardcoded `Color.Black`), and configurable Artist artwork shapes (`Organic` pebble, `Squircle`, `Circle + Monet ring`, `Plain circle`).\n- **Liquid chromatic cover transitions (`CoverLiquidTransitionRenderer`, `ExpressivePlayerView`):**\n  - Added an AGSL `RuntimeShader` liquid chromatic glass wave sweep transition between outgoing and incoming album covers on Android 13+ (API 33+), with directional skip awareness (`Next` / `Previous`) and a Canvas clip + gradient ribbon fallback on API 32.\n- **Expressive morphing mini-player cover shapes (`ExpressiveCoverShapes`, `ExpressiveMiniPlayerView`):**\n  - Added a Material 3 Expressive standby shape library (`Squircle`, `4-Clover`, `6-Cookie`, `Puffy Diamond`, `8-Cookie`, `Soft Burst`, and resting `Circle` when paused) with zero-allocation Catmull-Rom cubic Bezier morphing.\n\n### Improved\n- **Interactive mini-player expansion & UI polish (`ExpressiveMiniPlayerExpandOverlayView`, `ExpressivePlayerView`, `ExpressivePlayQueueController`, `ExpressiveAlbumHeaderController`, `ExpressivePlaylistController`, `PatchSettingsBottomSheet`):**\n  - Refined interactive mini-player-to-full-player expansion transitions, album/playlist/queue controller styling, Monet color engine harmonization, and in-app `Settings → MaterialTidal` options.\n\n---\n\n### Compatibility & Installation\n- **Target App:** TIDAL `v2.220.1` (`com.aspiro.tidal`)\n- **Minimum Android:** Android 12L (API 32)+\n- **Morphe Manager Auto-Update Source:** `https://github.com/ninocss/MaterialTidal` ([One-Click Add to Morphe](https://morphe.software/add-source?github=ninocss/MaterialTidal))\n- **Bundle Asset:** `MaterialTidal-patches-0.4.0.mpp`\n- **SHA-256:** `9e93e327b3a925f5919c6f57c04f93227154d2dcdb19535b91f36d24c8c7e493`\n",
-  "release_tag": "v0.4.0",
-  "release_date": "2026-12-04T16:51:06Z",
+  "fingerprint": "6c68213ae54f8928e904e349ef1102d21d6d6734e8485d1d3107f5a4bb3039f2",
+  "release_notes": "### Added\n- **Material 3 Expressive homescreen widgets (`ExpressiveWidgetPatch`):**\n  - Upgrades TIDAL's two built-in widgets into Material 3 Expressive scalable widgets (**`TIDAL · M3 Pill`** and **`TIDAL · M3 Expressive Card`**) and adds two new scalable Material You widgets (**`TIDAL · M3 Cover Art`** and **`TIDAL · M3 Split Pill`**) with rounded cover art, Monet / cover-adaptive colors, and Play/Pause/Next/Prev/Favorite controls.\n  - Configurable via `widgetColorStyle`, `widgetCornerStyle`, and `widgetShowFavorite` in Morphe options and `Settings → MaterialTidal`.\n- **Dynamic smart caching (`DynamicCachePatch`):**\n  - Introduces memory-aware Stale-While-Revalidate (SWR) caching and RAM LRUs for Dynamic Pages, Playlists, Collection, and Search, instant root tab preservation, unified cover-palette caching, Coil image cache tuning, and persistent lyrics disk caching (`SyllableLyricsDiskCache`) with automatic mutation invalidation and `ComponentCallbacks2` memory trimming.\n  - Configurable via `cacheProfile` (`conservative`, `balanced`, `aggressive`), `cachePagesAndPlaylists`, `cacheTabPreservation`, `cacheCoverPalettes`, `cacheImageTuning`, and `cacheLyricsDisk`.\n- **Expanded media pages & home polish:**\n  - Added `ExpressiveMyPlaylistsController`, `ExpressiveCollectionChrome`, `ExpressiveSubpageStyler`, `ExpressiveHomeTopBlurDrawAdapter`, `ExpressiveComposeCoverDrawAdapter`, `ExpressiveCoverPlaybackBus`, and `ExpressiveCoverShapeViews`.\n\n### Improved\n- **Expressive UI, Monet theming & settings (`ExpressiveHomePatch`, `ExpressiveMediaPagesPatch`, `ExpressivePlayerPatch`, `MaterialYouColorEngine`, `PatchSettingsBottomSheet`):**\n  - Refined Home, Media Pages, Collection Grid, Dynamic Pages, My Tracks, Playlist, Search, Bottom Sheets, Menus, Blur Kit, and `Settings → MaterialTidal` options.\n- **Documentation & verification:**\n  - Updated `README.md`, `docs/PATCHES.md`, `docs/BUILDING_AND_RELEASING.md`, and `.github/workflows/release.yml` for TIDAL `v2.222.0` (recommended) / `v2.220.1` and all 17 patches.\n  - Added unit tests (`VerifyDynamicCache`, `VerifyExpressiveWidget`, `VerifyPatchSettings`).\n\n---\n\n### Compatibility & Installation\n- **Target App:** TIDAL `v2.222.0` (recommended) / `v2.220.1` (`com.aspiro.tidal`)\n- **Minimum Android:** Android 12L (API 32)+\n- **Morphe Manager Auto-Update Source:** `https://github.com/ninocss/MaterialTidal` ([One-Click Add to Morphe](https://morphe.software/add-source?github=ninocss/MaterialTidal))\n- **Bundle Asset:** `MaterialTidal-patches-0.5.0.mpp`\n- **SHA-256:** `dc9e5f385ee0aaad0ed577ded8d64bc55eff8709f1fd4f6f56635598bdca1bf0`\n",
+  "release_tag": "v0.5.0",
+  "release_date": "2026-12-08T08:59:36Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/108231535?v=4&s=128",

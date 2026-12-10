@@ -2,9 +2,9 @@
   "bundle": "immich-media",
   "channel": "latest",
   "repo_url": "https://github.com/anoraktrend/immich-media-patches",
-  "created_at": "2026-12-06T06:45:21Z",
-  "version": "2.1.1",
-  "description": "## Videos send\n\nVideo attachments now work in both pickers. The hosts reach video assets through\npipelines that images never touch, and those pipelines were still seeing a WebP\nthumbnail (Discord) or a nonexistent MediaStore row (Tumblr), so every video send\naborted.\n\n- **Discord**: the upload pipeline reads duration/dimensions through\n  `MediaResolver.handleVideoMetadata` and transcodes through `handleVideo`, both on the\n  picker's preview URI. The patch now translates preview URIs to the original at the\n  entry of both.\n- **Tumblr**: video item URIs were built straight onto the MediaStore video collection\n  (`PostGalleryFragment`'s video size and VideoBlock builders, `anc$f`'s adapter),\n  bypassing the hooked `GalleryMedia.d()`. Every `ContentUris.withAppendedId` call in the\n  gallery and posting stacks now goes through a conditional hook: ids issued by the\n  provider resolve to the original asset, everything else keeps stock behaviour.\n\nVerified on device: Discord sends a 33 MB webm as a message (original staged, vp9+opus\nextracted); Tumblr posts a 48 MB mp4.\n\n### Notes\n\n- Attaching a large video takes a few seconds: the original is staged in full before\n  upload. Streaming with range requests is a possible future optimization.\n- Pickers patched with 2.1.0 must be re-patched to pick up the fix; the Immich bridge\n  patch is unchanged.",
+  "created_at": "2026-12-09T06:01:15Z",
+  "version": "2.2.1",
+  "description": "## One fix since v2.2.0\n\nTumblr's upload optimizer probes image dimensions with\n`BitmapFactory.decodeFile` on the `_data` value — now a content URI — so the\nprobe returned nothing and the 2048px resize was skipped: large photos went\nup as raw originals. `csa` sits outside the package scan the decode hook\nuses; it is included explicitly now.\n\nVerified: a 3.9 MB photo posts through the multi-image queue with the probe\ndecoding through the hook. Everything else is unchanged from v2.2.0.",
   "apps": [
     {
       "app_name": "Immich",
