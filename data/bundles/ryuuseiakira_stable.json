@@ -2,18 +2,199 @@
   "bundle": "ryuuseiakira",
   "channel": "stable",
   "repo_url": "https://github.com/RyuuseiAkira/w3s-patches",
-  "created_at": "2026-12-03T02:43:49",
-  "version": "1.2.2",
-  "description": "## [1.2.2](https://github.com/RyuuseiAkira/w3s-patches/compare/v1.2.1...v1.2.2) (2026-12-03)\n\n### 🚀 Updated App Support\n\n* support W3Schools 1.0.11 and fix Bypass forced updates chunk matching ([a172a15](https://github.com/RyuuseiAkira/w3s-patches/commit/a172a15dd60a9ca028147de600bcad8a24f27d6b))",
+  "created_at": "2026-12-10T14:49:41",
+  "version": "1.4.0",
+  "description": "## [1.4.0](https://github.com/RyuuseiAkira/w3s-patches/compare/v1.3.0...v1.4.0) (2026-12-10)\n\n### ✨ New Features\n\n* add Wave 5 live TopBar reactivity, Settings import validation, Code syntax theme, and map/onboarding upgrades ([f49f932](https://github.com/RyuuseiAkira/w3s-patches/commit/f49f9323da2fb8f895b11e26be3a1b25a118c5da))",
   "apps": [
     {
       "app_name": "W3Schools: Learn to Code",
       "package": "com.w3schools.app.prod",
       "patches": [
         {
-          "name": "Bypass forced updates",
-          "description": "Prevents remote minimumClientBuild version lockouts and disables Play in-app review prompts on sideloaded builds.",
+          "name": "AMOLED dark theme",
+          "description": "Replaces dark-mode charcoal surfaces with true #000000 AMOLED black or curated dark palettes (Midnight Navy, Nord, Catppuccin Mocha, Gruvbox Dark) and live-syncs the native status bar color with zero reload.",
+          "use": false,
+          "options": [
+            {
+              "key": "defaultPalette",
+              "description": "Initial dark theme preset when Dark mode is active (can also be switched live in Settings -> Akira patches)."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Akira patches menu",
+          "description": "Adds an \"Akira patches\" menu in Profile -> Settings, matching the app UI, to turn installed runtime patches and sub-options on/off grouped by category, plus Export/Import backup and Debug info.",
           "use": true,
+          "options": [
+            {
+              "key": "startEnabled",
+              "description": "Initial state of the master switch on first launch. Set to false to boot with runtime patches disabled until turned on inside Settings."
+            },
+            {
+              "key": "menuTitle",
+              "description": "Label displayed on the Settings row and modal header (1-32 characters)."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Allow screen rotation",
+          "description": "Removes the portrait orientation lock on MainActivity in AndroidManifest.xml so W3Schools can rotate to landscape and display its responsive side navigation. Applied at APK build time (not runtime-toggleable).",
+          "use": false,
+          "options": [
+            {
+              "key": "rotationMode",
+              "description": "Android screenOrientation value applied to MainActivity."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Bypass forced updates",
+          "description": "Prevents remote minimumClientBuild version lockouts and disables Play in-app review prompts on sideloaded builds. Can be toggled on/off in Settings -> Akira patches.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Clean top bar",
+          "description": "Hides selected stat pills (XP, Streak, and/or Energy) from the top bar and tablet sidebar while keeping remaining pills clickable. Initial defaults can be toggled live in Settings -> Akira patches.",
+          "use": false,
+          "options": [
+            {
+              "key": "hideXp",
+              "description": "Initial default for hiding the XP pill in the top bar (can also be toggled live in Settings -> Akira patches)."
+            },
+            {
+              "key": "hideStreak",
+              "description": "Initial default for hiding the Streak pill in the top bar (can also be toggled live in Settings -> Akira patches)."
+            },
+            {
+              "key": "hideEnergy",
+              "description": "Initial default for hiding the Energy pill in the top bar (can also be toggled live in Settings -> Akira patches)."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Code syntax theme",
+          "description": "Overrides lesson, quiz, exam, and duel code-block highlight.js token colors with 5 developer syntax palettes (Dracula, Tokyo Night, One Dark, Monokai, GitHub Dark) and a live 12px-16px code font-size selector in Settings -> Akira patches.",
+          "use": false,
+          "options": [
+            {
+              "key": "defaultPalette",
+              "description": "Initial code-block syntax theme when Code syntax theme is enabled (can be switched live in Settings -> Akira patches)."
+            },
+            {
+              "key": "defaultFontSize",
+              "description": "Initial font size for lesson and quiz code blocks (can be switched live in Settings -> Akira patches)."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Copy code button",
+          "description": "Adds a one-tap Copy button to lesson and quiz code blocks so snippets copy cleanly on mobile. Can be toggled on/off in Settings -> Akira patches.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Custom font",
+          "description": "Overrides W3Schools' --font-pixel and --font-mono CSS variables so headings, buttons, and code blocks can use Clean Sans, JetBrains Mono, System Monospace, or stock OverPixel. Can be switched live in Settings -> Akira patches.",
+          "use": false,
+          "options": [
+            {
+              "key": "uiFont",
+              "description": "Initial font family for OverPixel headings and buttons (can also be switched live in Settings -> Akira patches)."
+            },
+            {
+              "key": "codeFont",
+              "description": "Initial font family for code blocks and monospace body text (can also be switched live in Settings -> Akira patches)."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Custom text size",
+          "description": "Enables Android's native Capacitor TextZoom plugin (85%, 100%, 115%, 130%, or System font size) with live switching in Settings -> Akira patches. Note: fixed-height pixel buttons may clip at 130%.",
+          "use": false,
+          "options": [
+            {
+              "key": "textScale",
+              "description": "Initial WebView text scale (can also be adjusted live in Settings -> Akira patches)."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Customize navigation bar",
+          "description": "Hides selected competitive and promotional navigation items (Code Clash, Weekly Quests, Leaderboard / League, and Certificates) across the bottom tab bar and tablet side navigation. Initial choices can be toggled live in Settings -> Akira patches.",
+          "use": false,
+          "options": [
+            {
+              "key": "hideClashAndQuests",
+              "description": "Initial default for hiding Code Clash and Weekly Quests tabs (can also be toggled live in Settings -> Akira patches)."
+            },
+            {
+              "key": "hideLeaderboard",
+              "description": "Initial default for hiding Leaderboard / League tabs while preserving Weekly Quests access if Code Clash & Quests stay visible."
+            },
+            {
+              "key": "hideCertificates",
+              "description": "Initial default for hiding the external Certificates link in the tablet/landscape side navigation."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Default start tab",
+          "description": "Redirects authenticated cold app launches to a chosen start tab (Home, Code Duel, Daily Quests, League, Profile, or Advent) instead of always landing on Home. Unauthenticated welcome/login flow is untouched. Can be changed in Settings -> Akira patches.",
+          "use": false,
+          "options": [
+            {
+              "key": "startTab",
+              "description": "Initial tab opened on cold launch when signed in (can also be changed in Settings -> Akira patches)."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Disable Play Store auto-updates",
+          "description": "Sets manifest android:versionCode to Int.MAX_VALUE so Google Play never overwrites patched W3Schools, while returning the genuine versionCode inside the app. Applied at APK build time (not runtime-toggleable).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Disable push notification prompts",
+          "description": "Prevents startup push notification permission prompts, device-token registration, and local streak/energy reminder nags on sideloaded builds. Trade-off: push and local reminders will not be received. Can be toggled on/off in Settings -> Akira patches.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "1.0.11"
@@ -21,16 +202,57 @@
         },
         {
           "name": "Disable tracking and analytics",
-          "description": "Disables Meta AppEvents, AdServices attribution, AAID/InstallReferrer harvesting, and RevenueCat diagnostic telemetry while preserving login and billing.",
+          "description": "Disables Meta AppEvents, AdServices attribution, AAID/InstallReferrer harvesting, RevenueCat diagnostic telemetry, and WebView Google Tag Manager while preserving login and billing. Applied at APK build time (not runtime-toggleable).",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "disableMetaSdk",
+              "description": "Stubs Meta/Facebook AppEvents, AAID/InstallReferrer harvesting, manifest auto-logging flags, and AdServices attribution config."
+            },
+            {
+              "key": "disableRevenueCatTelemetry",
+              "description": "Stubs RevenueCat DiagnosticsTracker and EventsManager telemetry while preserving billing purchases."
+            },
+            {
+              "key": "disableGoogleTagManager",
+              "description": "Blocks WebView Google Tag Manager (googletagmanager.com/gtm.js) initialization in RootLayout."
+            }
+          ],
           "compatible_versions": [
             "1.0.11"
           ]
         },
         {
           "name": "Enable developer tools",
-          "description": "Unlocks the hidden Billing Debug and Developer Console screens in Settings without switching away from production APIs.",
+          "description": "Unlocks the hidden Billing Debug and Developer Console screens in Settings, adds an opt-in Phaser map debug overlay, and enables Android WebView remote debugging (chrome://inspect) without switching away from production APIs. Settings screens can be toggled on/off in Settings -> Akira patches.",
+          "use": false,
+          "options": [
+            {
+              "key": "mapDebugOverlay",
+              "description": "Enable W3Schools' built-in w3s-map-debug Phaser telemetry overlay on the curriculum map (off by default; can be toggled in Settings -> Akira patches)."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Enable pinch-to-zoom",
+          "description": "Enables native WebView zoom support in Capacitor and unlocks the HTML viewport meta tag so lessons, code blocks, and quizzes support two-finger pinch-to-zoom. Can be toggled and scaled live in Settings -> Akira patches.",
+          "use": false,
+          "options": [
+            {
+              "key": "maxZoomScale",
+              "description": "Initial maximum zoom multiplier (3x, 5x, 8x, or 10x). Can also be adjusted live in Settings -> Akira patches."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Fast startup",
+          "description": "Boots immediately from cached app config and refreshes in the background instead of blocking cold startup on network. Trade-off: remote config changes apply on the next launch. Can be toggled on/off in Settings -> Akira patches.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -39,7 +261,7 @@
         },
         {
           "name": "Hide upgrade prompts",
-          "description": "Hides the Explore plans upsell card on the Streak screen and the Go unlimited link in Code Duel.",
+          "description": "Hides the Explore plans upsell card on Streak, Go unlimited in Code Duel, Unlock quests in Daily Quests, and the Billing row in Settings. Can be toggled on/off in Settings -> Akira patches.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -47,8 +269,22 @@
           ]
         },
         {
-          "name": "MicroG-RE support",
-          "description": "Redirects Google Play Services and Credential Manager to MicroG-RE (app.revanced.android.gms) with package and signature spoofing so Google Sign-In works on re-signed builds.",
+          "name": "High refresh rate",
+          "description": "Requests the highest supported Display.Mode matching the current resolution in BridgeActivity.onResume so W3Schools runs at 90Hz/120Hz+ instead of OEM 60Hz throttling. Applied at APK build time (not runtime-toggleable).",
+          "use": false,
+          "options": [
+            {
+              "key": "refreshMode",
+              "description": "Target refresh rate ceiling requested on supported high-refresh-rate displays."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Instant dialogue",
+          "description": "Renders Lynx speech bubbles and lesson intros immediately instead of revealing text character-by-character. Can be toggled on/off in Settings -> Akira patches.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -56,8 +292,63 @@
           ]
         },
         {
-          "name": "Unlimited energy",
-          "description": "Bypasses client-side energy consumption, reports full charges, and shows the unlimited energy UI.",
+          "name": "Keep screen awake",
+          "description": "Adds WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON in BridgeActivity.onResume so the screen stays awake while reading lessons and code examples. Applied at APK build time (not runtime-toggleable).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "MicroG-RE support",
+          "description": "Redirects Google Play Services and Credential Manager to MicroG-RE (or a custom GmsCore vendor group ID) with package and signature spoofing so Google Sign-In works on re-signed builds. Applied at APK build time (not runtime-toggleable).",
+          "use": false,
+          "options": [
+            {
+              "key": "gmsCoreVendorGroupId",
+              "description": "Package prefix of the installed GmsCore / MicroG provider (e.g. app.revanced -> app.revanced.android.gms)."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Mute Code Duel music",
+          "description": "Defaults Code Duel background music to muted when no explicit preference has been saved, while still respecting the in-game audio toggle and preserving your choice across sign-out. Can be toggled on/off in Settings -> Akira patches.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Quiz study helper",
+          "description": "Adds Fill answer and Learn why controls before submitting and unlocks Show answer across all quiz question types when you get stuck. Can be toggled on/off in Settings -> Akira patches.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Reduce motion",
+          "description": "Eliminates CSS transitions and UI animations (while keeping loading spinners), reports prefers-reduced-motion: reduce, and optionally snaps Lynx instantly on the Phaser map instead of slow-walking. Can be toggled live in Settings -> Akira patches.",
+          "use": false,
+          "options": [
+            {
+              "key": "instantMapSnap",
+              "description": "Teleport Lynx straight to the target lesson on the Phaser map instead of walking when Reduce motion is active."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Remember lesson position",
+          "description": "Unlocks W3Schools' built-in last-visited lesson memory for free accounts so Lynx snaps back to where you left off on the map instead of resetting to Lesson 1. Can be toggled on/off in Settings -> Akira patches.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -65,8 +356,49 @@
           ]
         },
         {
+          "name": "Skip completion screens",
+          "description": "Automatically invokes Collect XP on the lesson completion screen and skips both haptic count-up animations so XP, lesson unlocks, and map auto-walk apply immediately. Can be toggled on/off in Settings -> Akira patches.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Skip onboarding tours",
+          "description": "Suppresses spotlight tours on Home and Advent, map chest intro popups, the Code Duel battle intro modal, and the post-lesson League join interstitial. Can be toggled on/off in Settings -> Akira patches.",
+          "use": false,
+          "options": [
+            {
+              "key": "skipLeagueWelcome",
+              "description": "Return directly to /home after finishing a lesson instead of redirecting to /curriculum/league-welcome."
+            }
+          ],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Unlimited energy",
+          "description": "Bypasses client-side energy consumption, reports full charges, and shows the unlimited energy UI. Can be toggled on/off in Settings -> Akira patches.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
+          "name": "Unlock Lynx Advent calendar",
+          "description": "Unlocks the 24-door Lynx Advent Calendar tab year-round, unfreezes missed past doors, unlocks future doors so all 24 activities are playable, and enables w3s-advent-dev-date outside dev builds. Can be toggled on/off in Settings -> Akira patches.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.0.11"
+          ]
+        },
+        {
           "name": "Unlock curriculum map",
-          "description": "Unlocks sequential lessons, checkpoints, and milestones on the curriculum map and removes overview unlock upsell banners.",
+          "description": "Unlocks sequential lessons, checkpoints, and milestones on the curriculum map and removes overview unlock upsell banners. Can be toggled on/off in Settings -> Akira patches.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -78,11 +410,11 @@
     }
   ],
   "patches_name": "W3Schools Patches",
-  "fingerprint": "16316f90e2ea0b641a9064e608a63ad2bc652d5701356419dd6c384811ea14fd",
-  "release_notes": "## [1.3.0-dev.9](https://github.com/RyuuseiAkira/w3s-patches/compare/v1.3.0-dev.8...v1.3.0-dev.9) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* unfreeze missed past doors and unlock future doors in Lynx Advent calendar ([878adbe](https://github.com/RyuuseiAkira/w3s-patches/commit/878adbe69a780ff4e41e0e57e866bba5ee0eaa0e))\n",
-  "release_tag": "v1.3.0-dev.9",
-  "release_date": "2026-12-04T09:55:04Z",
-  "isPreRelease": true,
+  "fingerprint": "ca8e2e09f2b6934b5b5477f94396157402dd447b3998a5b14f01ceab8c86e210",
+  "release_notes": "## [1.4.0](https://github.com/RyuuseiAkira/w3s-patches/compare/v1.3.0...v1.4.0) (2026-12-10)\n\n### ✨ New Features\n\n* add Wave 5 live TopBar reactivity, Settings import validation, Code syntax theme, and map/onboarding upgrades ([f49f932](https://github.com/RyuuseiAkira/w3s-patches/commit/f49f9323da2fb8f895b11e26be3a1b25a118c5da))\n",
+  "release_tag": "v1.4.0",
+  "release_date": "2026-12-10T14:50:04Z",
+  "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/96759633?v=4&s=128",
   "repoDescription": "Morphe patches for W3School Adventure app",

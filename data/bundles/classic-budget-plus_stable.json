@@ -2,9 +2,9 @@
   "bundle": "classic-budget-plus",
   "channel": "stable",
   "repo_url": "https://github.com/ysosrsss/classic-budget-plus-patches",
-  "created_at": "2026-12-06T21:29:57",
-  "version": "1.0.5",
-  "description": "Classic Budget Plus 1.0.5. Fixes deleted entries reappearing on other devices; category management on the phone, faster budget notes, notification improvements.",
+  "created_at": "2026-12-10T16:12:59",
+  "version": "1.0.6",
+  "description": "Classic Budget Plus 1.0.6. App shortcuts, To review knows what is already in YNAB, Enable Banking review improvements; fixes deleted entries coming back and old sync conflicts, works on Android 6.",
   "apps": [
     {
       "app_name": "Market",
@@ -13,6 +13,15 @@
         {
           "name": "Account suggestions and payee rules",
           "description": "In the transaction editor, suggest accounts from your own entries and your own accounts (a shared budget: not your partner's), and apply payee rules (payee is/contains X -> account and/or category). An optional checkbox in Add Transaction opens a rule to confirm after saving.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.4.1_classic"
+          ]
+        },
+        {
+          "name": "App shortcuts",
+          "description": "Long press on the app icon offers New transaction, To review and From bank (the last two with Notification profiles; From bank once a bank is connected). Each opens the budget and the passcode first.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -75,7 +84,7 @@
         },
         {
           "name": "Install on Android 14 and newer",
-          "description": "Android 14 and newer refuse to install apps built for very old Android versions (INSTALL_FAILED_DEPRECATED_SDK_VERSION). This raises the app's target to Android 7 (SDK 24) and makes the two places that would then need runtime permissions safe: the phone ID is optional and payee locations are skipped unless location access is granted.",
+          "description": "Android 14 and newer refuse to install apps built for very old Android versions (INSTALL_FAILED_DEPRECATED_SDK_VERSION). This raises the app's target to Android 7 (SDK 24) and makes the two places that would then need runtime permissions safe: the phone ID is optional and payee locations are skipped unless location access is granted. The licences screen in Settings no longer closes the app (Android 7 and newer refuse its file:// address).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -117,6 +126,15 @@
         {
           "name": "Notification profiles",
           "description": "Profile-based notifications, native transaction drafts and optional Enable Banking import.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.4.1_classic"
+          ]
+        },
+        {
+          "name": "Original app crash fixes",
+          "description": "Fixes two crashes of the original app: the amount keypad of a split transaction when no split line has the focus, and the account list when the budget closes while a screen opens.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -182,11 +200,11 @@
     }
   ],
   "patches_name": "Classic Budget Plus",
-  "fingerprint": "26aee78120aa07b4c955b9ca717d2d751ccc1357000790fd616069968039d611",
-  "release_notes": "Pre-release for testing on the Dev channel.\r\n\r\n- **Payee right in the rule creator.** After **Save rule** in **Learn from a notification**, Plus asks which YNAB payee the name from the notification should become. The name comes already shortened, without the company form, the address and store numbers (for example “MOBILE-TRAFFIC-DATA SP. Z O. O. UL. …” → “MOBILE-TRAFFIC-DATA”). Choose the payee or skip. It is the same assignment as in **Notification profiles → Accounts and payees**, so it also applies to the bank import. Checked on an Android 14 emulator: the next notification opens **Add expense** with the chosen payee.\r\n- **Fix: Enable Banking offered a needless adjustment.** When YNAB already had the card holds and matched the bank's available balance exactly, the balance check still compared with the booked balance and offered **Adjust to the bank** for the amount of the holds. It now shows the balance as matching. The adjustment confirmation is no longer partly in Polish in the English interface.\r\n\r\nIncludes everything in [v1.0.6-dev.3](https://github.com/ysosrsss/classic-budget-plus-patches/releases/tag/v1.0.6-dev.3) (ghost cleanup), dev.2 and dev.1 (Android 6).\r\n",
-  "release_tag": "v1.0.6-dev.4",
-  "release_date": "2026-12-07T14:37:31Z",
-  "isPreRelease": true,
+  "fingerprint": "4598b5e0cff77a64b97fd346b4539067c584b834060914be10c2326b57486860",
+  "release_notes": "Stable release of everything in the v1.0.6 pre-releases (dev.1 to dev.9), plus one fix found in final testing. **Update recommended** if you use the optional **Sync: Koofr, WebDAV and Syncthing folder** patch: it removes deleted transactions that came back on another phone and fixes old sync conflicts that kept the yellow warning on.\n\n### Features\n\n- **App shortcuts.** A long press on the app icon offers **To review**, **From bank** and **New transaction**. Each one opens the budget first (and asks for the passcode, if you use one), then that screen. A shortcut is shown only when you use that feature, as in the menu on the left. New patch **App shortcuts**, on by default.\n- **To review knows what is already in YNAB.** A notification whose payment is already in the budget (same account, same amount, dated from a day before to three days after) no longer waits to be added a second time. An entry imported from the bank closes it by itself; an entry made by hand is suggested with **Already in YNAB?**. The count in the Plus menu also drops right after a bank import.\n- **Recently skipped notifications.** When a notification that looks like a payment is not added to **To review**, Plus keeps why (no matching rule, muted title, or no amount found). See **To review → Tools → Notification diagnostics**.\n- **Enable Banking review** (EU only, preview): bank and YNAB side by side for each transaction, a balance check card per account, **Always a transfer?** rules for payments between your own accounts, remembering the payee from a matched entry, and a deleted import is asked about instead of hidden.\n- **Payee right in the rule creator**, and **To review** shows the YNAB payee that **Add expense** will use.\n- **Settings backup** now also includes payee assignments, notification profiles and account masks.\n- **More sync conflicts can be settled** by choosing one whole version: splits whose parts changed and transfers whose accounts, date or cleared state changed.\n- **One look for the Plus screens**: the same cards, rows and buttons, teal title bars with the app logo, and the same background in the gray dark style.\n\n### Bug Fixes\n\n- **Deleted transactions that came back (\"ghosts\")** with the optional **Sync: Koofr, WebDAV and Syncthing folder** patch in Plus up to 1.0.4. This version accepts such deletions and cleans up the old ones once per budget, including split lines. Nothing is sent to other devices.\n- **Old sync conflicts no longer keep the yellow warning on** once a later sync settled them; a conflict whose transaction was edited again later is shown apart for comparison only.\n- **Android 6.** **Notification profiles**, choosing an app for a new profile, the sync conflict review and the Enable Banking review no longer close with an error on Android 6.0.\n- **Settings → Licenses** no longer closes the app, and two crashes of the original app (the split keypad, the account list opening without a budget) are fixed by the new **Original app crash fixes** patch.\n- **Enable Banking:** no needless adjustment offer when YNAB already has the card holds; after **Always** in **Always a transfer?**, the other lines the rule turns into transfers are no longer ticked, so **Save all ready** still saves the lines you completed by hand.\n- With **Budget amounts from the phone** turned off, the Plus menu no longer shows **Budgeting** (tapping it closed the app). Editing bank match rules no longer loses the shop-name rule.\n\n### Notes\n\nChecked with all patches on: on an Android 14 emulator, the **Always a transfer?** dialog through the bank review, an update in place from 1.0.5 on a copy of a real budget, the app shortcuts, and random UI input (monkey); on an Android 6.0 emulator, a fresh install opening the Plus screens. The pre-releases were also used daily on a real phone with a real budget. The full list per pre-release is in the [changelog](https://github.com/ysosrsss/classic-budget-plus-patches/blob/main/CHANGELOG.md).\n",
+  "release_tag": "v1.0.6",
+  "release_date": "2026-12-10T16:13:04Z",
+  "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/113207399?v=4&s=128",
   "repoDescription": "Classic Budget Plus patches for Morphe",

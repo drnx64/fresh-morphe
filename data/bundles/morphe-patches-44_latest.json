@@ -2,9 +2,9 @@
   "bundle": "morphe-patches-44",
   "channel": "latest",
   "repo_url": "https://github.com/sjshb57/Morphe-Patches",
-  "created_at": "2026-12-10T02:48:31",
-  "version": "1.6.0",
-  "description": "## [1.6.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0...v1.6.0) (2026-12-10)\n\n### ✨ New Features\n\n* **vomic漫:** 新增隐藏个人页广告入口和截图反馈补丁 ([fc0ce58](https://github.com/sjshb57/Morphe-Patches/commit/fc0ce5819e7c4c2f7cb6cc41a8ea0e0525472d2e))\n* 新增 vomic漫 1.3.0 支持 ([f279f92](https://github.com/sjshb57/Morphe-Patches/commit/f279f92b38183ba746cf66ae019483447bcef3c4))\n\n### 🔧 Improvements\n\n* **Neat Reader:** 恢复原有补丁匹配逻辑 ([ee02a7f](https://github.com/sjshb57/Morphe-Patches/commit/ee02a7f5832e3d77a3aa92e1a002b91125085e12))\n* **vomic漫:** 重命名 SDK 清理补丁文件 ([69b0503](https://github.com/sjshb57/Morphe-Patches/commit/69b050371dbead3fb7d6880ff5333b476d613796))\n* 完善 Neat Reader 补丁匹配检查 ([2269664](https://github.com/sjshb57/Morphe-Patches/commit/2269664960aaa07b2a0c4414dc534b18ee410629))",
+  "created_at": "2026-12-12T05:31:02",
+  "version": "1.8.1",
+  "description": "## [1.8.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.0...v1.8.1) (2026-12-12)\n\n### 🔧 Improvements\n\n* 优化'Battery Guru'和'Neat Reader'的类匹配逻辑 ([4e6677f](https://github.com/sjshb57/Morphe-Patches/commit/4e6677ffa3cf2e5e00fcec84d7d4116040ae8cc5))\n* **小米音乐:** 简化补丁寄存器处理 ([5a6fd9b](https://github.com/sjshb57/Morphe-Patches/commit/5a6fd9b27cd5954038cb68429e2141d6c3a6898b))\n* **微博国际版:** 优化补丁方法构建及寄存器处理 ([a521987](https://github.com/sjshb57/Morphe-Patches/commit/a52198721ce09a219c4acb0bcda7af2037a007b2))\n* 统一 Patcher 2.9.0 指令与寄存器 API ([98e1575](https://github.com/sjshb57/Morphe-Patches/commit/98e157581dbfe9dad6bfed3918b56bcccdee6f8a))\n* 统一补丁指令格式并利用新版寄存器适配 ([506ed93](https://github.com/sjshb57/Morphe-Patches/commit/506ed9375e602a05a968e1a164e24d594aa78f57))\n\n### 🐛 Bug Fixes\n\n* 保留指令替换的控制流和调用格式 ([07a0267](https://github.com/sjshb57/Morphe-Patches/commit/07a0267889ab75eb86294e273c4fa4b8ff135b1e))\n* 修复 Patcher API 迁移后的编译与范围调用 ([3264d18](https://github.com/sjshb57/Morphe-Patches/commit/3264d1846623fe87d87f75daf42e5f68a2e2eed4))",
   "apps": [
     {
       "app_name": "Neat Reader - EPUB Reader",
@@ -98,9 +98,14 @@
         },
         {
           "name": "Remove Unused Languages",
-          "description": "Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations.",
+          "description": "Removes translations except the selected languages, keeping default resources.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "keptLocales",
+              "description": "Android language qualifiers to keep, e.g. zh-rCN, en-rUS, ja or b+zh+Hans. Default resources are always kept."
+            }
+          ],
           "compatible_versions": [
             "8.3.5"
           ]
@@ -267,9 +272,14 @@
         },
         {
           "name": "Remove Unused Languages",
-          "description": "Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations.",
+          "description": "Removes translations except the selected languages, keeping default resources.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "keptLocales",
+              "description": "Android language qualifiers to keep, e.g. zh-rCN, en-rUS, ja or b+zh+Hans. Default resources are always kept."
+            }
+          ],
           "compatible_versions": [
             "4.41.1.23-R"
           ]
@@ -364,9 +374,14 @@
         },
         {
           "name": "Remove Unused Languages",
-          "description": "Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations.",
+          "description": "Removes translations except the selected languages, keeping default resources.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "keptLocales",
+              "description": "Android language qualifiers to keep, e.g. zh-rCN, en-rUS, ja or b+zh+Hans. Default resources are always kept."
+            }
+          ],
           "compatible_versions": [
             "2.5.1.3"
           ]
@@ -382,6 +397,108 @@
         }
       ],
       "developer": "Paget96"
+    },
+    {
+      "app_name": "Pixel Studio: pixel art editor",
+      "package": "com.pixelstudio",
+      "patches": [
+        {
+          "name": "Clean APK Files",
+          "description": "Removes selected auxiliary files from the APK root. May affect some features.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.57"
+          ]
+        },
+        {
+          "name": "Clean Manifest",
+          "description": "Removes selected advertising, analytics, billing and unused integration declarations. May affect related features.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.57"
+          ]
+        },
+        {
+          "name": "Disable AppCenter",
+          "description": "Skips AppCenter initialization and event reporting while preserving startup callbacks.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.57"
+          ]
+        },
+        {
+          "name": "Disable IronSource",
+          "description": "Disables selected IronSource calls to prevent errors when opening the About page.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.57"
+          ]
+        },
+        {
+          "name": "Disable Unity Ads",
+          "description": "Uses the unsupported platform implementation instead of initializing the Android ads SDK.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.57"
+          ]
+        },
+        {
+          "name": "Disable Yandex Metrica",
+          "description": "Uses the dummy Metrica implementation instead of the Android SDK.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.57"
+          ]
+        },
+        {
+          "name": "Enable Pro",
+          "description": "Unlocks Pro features.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.57"
+          ]
+        },
+        {
+          "name": "Remove Split Resources",
+          "description": "Removes splits0.xml and split and distribution stamp metadata.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.57"
+          ]
+        },
+        {
+          "name": "Remove Unused Languages",
+          "description": "Removes translations except the selected languages, keeping default resources.",
+          "use": true,
+          "options": [
+            {
+              "key": "keptLocales",
+              "description": "Android language qualifiers to keep, e.g. zh-rCN, en-rUS, ja or b+zh+Hans. Default resources are always kept."
+            }
+          ],
+          "compatible_versions": [
+            "5.57"
+          ]
+        },
+        {
+          "name": "Remove Unused SDKs",
+          "description": "Removes advertising, Firebase and selected analytics SDKs after repairing shared DEX dependencies. May affect related integrations.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.57"
+          ]
+        }
+      ],
+      "developer": "com.pixelstudio"
     },
     {
       "app_name": "Weibo",
@@ -408,6 +525,24 @@
         {
           "name": "Default Home Tab",
           "description": "Opens the Recommendations tab by default when available.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.0.0"
+          ]
+        },
+        {
+          "name": "Disable Feed Ads",
+          "description": "Prevents feed ad insertion and filters existing ad posts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "7.0.0"
+          ]
+        },
+        {
+          "name": "Disable Splash Ads",
+          "description": "Disables splash ads on cold and warm starts.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -578,9 +713,14 @@
         },
         {
           "name": "Remove Unused Languages",
-          "description": "Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations.",
+          "description": "Removes translations except the selected languages, keeping default resources.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "keptLocales",
+              "description": "Android language qualifiers to keep, e.g. zh-rCN, en-rUS, ja or b+zh+Hans. Default resources are always kept."
+            }
+          ],
           "compatible_versions": [
             "7.0.0"
           ]
@@ -693,9 +833,14 @@
         },
         {
           "name": "Remove Unused Languages",
-          "description": "Keeps default resources and selected Simplified and Traditional Chinese translations, removing other translations.",
+          "description": "Removes translations except the selected languages, keeping default resources.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "keptLocales",
+              "description": "Android language qualifiers to keep, e.g. zh-rCN, en-rUS, ja or b+zh+Hans. Default resources are always kept."
+            }
+          ],
           "compatible_versions": [
             "1.3.0"
           ]
@@ -714,9 +859,16 @@
     }
   ],
   "patches_name": "Morphe-Patches",
-  "fingerprint": "642956118d08dc031fcc56d7e68abbe1a01542f72d4c8b6864b517fc303ef72c",
-  "release_notes": "## [1.6.0](https://github.com/sjshb57/Morphe-Patches/compare/v1.5.0...v1.6.0) (2026-12-10)\n\n### ✨ New Features\n\n* **vomic漫:** 新增隐藏个人页广告入口和截图反馈补丁 ([fc0ce58](https://github.com/sjshb57/Morphe-Patches/commit/fc0ce5819e7c4c2f7cb6cc41a8ea0e0525472d2e))\n* 新增 vomic漫 1.3.0 支持 ([f279f92](https://github.com/sjshb57/Morphe-Patches/commit/f279f92b38183ba746cf66ae019483447bcef3c4))\n\n### 🔧 Improvements\n\n* **Neat Reader:** 恢复原有补丁匹配逻辑 ([ee02a7f](https://github.com/sjshb57/Morphe-Patches/commit/ee02a7f5832e3d77a3aa92e1a002b91125085e12))\n* **vomic漫:** 重命名 SDK 清理补丁文件 ([69b0503](https://github.com/sjshb57/Morphe-Patches/commit/69b050371dbead3fb7d6880ff5333b476d613796))\n* 完善 Neat Reader 补丁匹配检查 ([2269664](https://github.com/sjshb57/Morphe-Patches/commit/2269664960aaa07b2a0c4414dc534b18ee410629))\n",
-  "release_tag": "v1.6.0",
-  "release_date": "2026-12-10T02:49:10Z",
-  "isPreRelease": false
+  "fingerprint": "2c7d3bb89afb02d68f5696534107ea18ada9f751c4c34b872505b111ccfc36e7",
+  "release_notes": "## [1.8.1](https://github.com/sjshb57/Morphe-Patches/compare/v1.8.0...v1.8.1) (2026-12-12)\n\n### 🔧 Improvements\n\n* 优化'Battery Guru'和'Neat Reader'的类匹配逻辑 ([4e6677f](https://github.com/sjshb57/Morphe-Patches/commit/4e6677ffa3cf2e5e00fcec84d7d4116040ae8cc5))\n* **小米音乐:** 简化补丁寄存器处理 ([5a6fd9b](https://github.com/sjshb57/Morphe-Patches/commit/5a6fd9b27cd5954038cb68429e2141d6c3a6898b))\n* **微博国际版:** 优化补丁方法构建及寄存器处理 ([a521987](https://github.com/sjshb57/Morphe-Patches/commit/a52198721ce09a219c4acb0bcda7af2037a007b2))\n* 统一 Patcher 2.9.0 指令与寄存器 API ([98e1575](https://github.com/sjshb57/Morphe-Patches/commit/98e157581dbfe9dad6bfed3918b56bcccdee6f8a))\n* 统一补丁指令格式并利用新版寄存器适配 ([506ed93](https://github.com/sjshb57/Morphe-Patches/commit/506ed9375e602a05a968e1a164e24d594aa78f57))\n\n### 🐛 Bug Fixes\n\n* 保留指令替换的控制流和调用格式 ([07a0267](https://github.com/sjshb57/Morphe-Patches/commit/07a0267889ab75eb86294e273c4fa4b8ff135b1e))\n* 修复 Patcher API 迁移后的编译与范围调用 ([3264d18](https://github.com/sjshb57/Morphe-Patches/commit/3264d1846623fe87d87f75daf42e5f68a2e2eed4))\n",
+  "release_tag": "v1.8.1",
+  "release_date": "2026-12-12T05:31:48Z",
+  "isPreRelease": false,
+  "stars": 19,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/98471248?v=4&s=128",
+  "repoDescription": "",
+  "isArchived": false,
+  "isFork": false,
+  "forkParent": "",
+  "bundleImageUrl": ""
 }

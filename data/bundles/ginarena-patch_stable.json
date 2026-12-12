@@ -2,9 +2,9 @@
   "bundle": "ginarena-patch",
   "channel": "stable",
   "repo_url": "https://github.com/sagarkhansau19-svg/GinArena-patch",
-  "created_at": "2026-12-08T14:21:12",
-  "version": "2.19.0",
-  "description": "## [2.19.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0...v2.19.0) (2026-12-08)\n\n### 🐛 Bug Fixes\n\n* **ci:** skip the extension assertion for fctv33 ([d586be6](https://github.com/ginDoki19/GinArena-patch/commit/d586be60ebfb394da60ca9d7094a475be7b7d864))\n* correct AdGuard Mini signing certificate signature in patches-list.json ([e4238de](https://github.com/ginDoki19/GinArena-patch/commit/e4238dedbb1cd2c8502e353fdd4a3834b54b2101))\n* **playz:** close search on back and navigation ([da8d890](https://github.com/ginDoki19/GinArena-patch/commit/da8d8900476831125a0aec8ac3ec4ffaa33455d0))\n* **sktech:** correct ProApplication field ref in section 7b (I -> J) ([ec475cd](https://github.com/ginDoki19/GinArena-patch/commit/ec475cd6dc425c4613d768ea6fdf9a6e4d189cdb))\n\n### ✨ New Features\n\n* **fctv33:** disable the launch-time signature check ([48c3fe2](https://github.com/ginDoki19/GinArena-patch/commit/48c3fe2f8e32c94c6b10fe905c3a101613052f38))\n* **fctv33:** mark as TV form factor and add it to CI validation ([327ef29](https://github.com/ginDoki19/GinArena-patch/commit/327ef29b76060be9c4c3ccddf8b41609fb601db5))\n* **fctv33:** turn the player ad switch off ([973517f](https://github.com/ginDoki19/GinArena-patch/commit/973517fe113828d0f6233515bc31ac3938180a00))",
+  "created_at": "2026-12-11T04:41:27",
+  "version": "2.20.0",
+  "description": "## [2.20.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0...v2.20.0) (2026-12-11)\n\n### ✨ New Features\n\n* **fctv33:** improve phone player controls ([3245298](https://github.com/ginDoki19/GinArena-patch/commit/3245298873cd6177c993ab98c910dafaabd63b9d))\n\n### 🚀 Updated App Support\n\n* **cricz:** support CricZ TV 7.4 ([4a545d5](https://github.com/ginDoki19/GinArena-patch/commit/4a545d58acdec64a1bca094b45d3e0a9d1db8a82))\n* **readme:** refine patch descriptions ([10cc30e](https://github.com/ginDoki19/GinArena-patch/commit/10cc30e65301b3e4cc7ff7afb07a3be5bcde6b7e))",
   "apps": [
     {
       "app_name": "WPS Office-PDF, Word, Sheet",
@@ -12,7 +12,7 @@
       "patches": [
         {
           "name": "Google sign-in via MicroG RE",
-          "description": "Makes Google sign-in work on a re-signed WPS by signing in as the original app. Needs MicroG RE installed with a Google account added. WPS account login is unaffected.",
+          "description": "Enables Google sign-in on re-signed WPS using MicroG RE. A Google account is required.",
           "use": false,
           "options": [
             {
@@ -42,7 +42,7 @@
         },
         {
           "name": "Unlock premium features",
-          "description": "Opens the paid tools - PDF, export, editing, fonts and templates - by answering the app's payment checks. Every part has its own switch, so you choose what is unlocked. Sign in first: signed out, WPS reports no membership at all.",
+          "description": "Unlocks selected local premium tools. Sign in first; options let you choose which tools to enable.",
           "use": true,
           "options": [
             {
@@ -115,7 +115,7 @@
       "patches": [
         {
           "name": "Disable AdGuard Mini analytics",
-          "description": "Forces the crash-reporting and telemetry settings off at the storage layer and neuters the Sentry client, init provider and NDK entry points. Optional — the unlock patch works fine without it.",
+          "description": "Disables crash-reporting and telemetry settings and Sentry entry points. Optional.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -124,7 +124,7 @@
         },
         {
           "name": "Unlock AdGuard Mini Premium",
-          "description": "Unlocks the paid features by forging the locally-built license models into a valid lifetime Premium subscription. No purchase screens, no upsell, no license-expiration notifications. Filtering, DNS protection and billing are left untouched.",
+          "description": "Unlocks local Premium features and suppresses license and upgrade prompts.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -174,7 +174,7 @@
         },
         {
           "name": "Pin favourite categories to the top",
-          "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+          "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -226,7 +226,7 @@
         },
         {
           "name": "Pin favourite categories to the top",
-          "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+          "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -267,12 +267,39 @@
       "developer": "com.cricfytv"
     },
     {
-      "app_name": "fctv33",
+      "app_name": "FCTV33",
       "package": "com.fctv77.app",
       "patches": [
         {
+          "name": "Add fullscreen back button",
+          "description": "Adds a fullscreen back button and hides the embedded back arrow along with the player controls.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.0.324"
+          ]
+        },
+        {
           "name": "Allow patched install",
           "description": "Lets the app open after it has been re-signed. Without this it closes itself on the splash screen.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.0.324"
+          ]
+        },
+        {
+          "name": "Enable player swipe controls",
+          "description": "Swipe vertically on the left for brightness or the right for volume. Live-stream seeking remains disabled.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.0.324"
+          ]
+        },
+        {
+          "name": "Fit or stretch video in fullscreen",
+          "description": "The expansion button switches between fit and stretch without cropping. Stretch may distort the picture.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -297,7 +324,7 @@
       "patches": [
         {
           "name": "Neutralize Quick Rename Pairip license check",
-          "description": "No-ops the Pairip Play licence check and kills every exit path (paywall/error doors, System.exit action, 30-scheduled shutdown) so the re-signed build boots and runs. Mirrors the audited community PairIP bypass.",
+          "description": "Bypasses the local Pairip license check and related shutdown paths on re-signed builds.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -306,7 +333,7 @@
         },
         {
           "name": "Unlock Quick Rename Pro",
-          "description": "Forces the DataStore-backed Pro entitlement flow (pro_owned || reviewer_pro) to always resolve true, unlocking Smart Rename and every Pro-gated feature without touching the billing stack.",
+          "description": "Unlocks local Pro features, including Smart Rename, without changing billing.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -340,7 +367,7 @@
         },
         {
           "name": "Pin favourite categories to the top",
-          "description": "Long-press a category to pin it above the rest; long-press a pinned one to reorder it. The order survives restarts and reloads. Experimental, and it needs the bundled playfy extension. Off by default.",
+          "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -468,7 +495,7 @@
         },
         {
           "name": "Pin favourite categories to the top",
-          "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+          "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -537,7 +564,7 @@
         },
         {
           "name": "Pin favourite categories to the top",
-          "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+          "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -566,7 +593,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.3"
+            "7.4"
           ]
         },
         {
@@ -575,21 +602,21 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.3"
+            "7.4"
           ]
         },
         {
           "name": "Pin favourite categories to the top",
-          "description": "Long-press a category to pin it to the top of the Category list. Long-press a pinned category to reorder it. On Android TV the menu offers Arrange to move several in one go, Move to top, Move left and Move right one place, and Move up and Move down a whole row. On a phone it offers Move left, Move right, Move to top and Unpin, one place at a time. The order you choose is the order you get, and it survives a restart. Nothing moves until you pin something.",
+          "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.3"
+            "7.4"
           ]
         },
         {
           "name": "Remove ads & restrictions",
-          "description": "Removes ads, promo popups, and tracking, and keeps channels working after patching.",
+          "description": "Reduces ads and promo popups and offers optional restriction and debloat controls.",
           "use": true,
           "options": [
             {
@@ -598,7 +625,7 @@
             },
             {
               "key": "removePushNotifications",
-              "description": "Disables PushService and Firebase Cloud Messaging, skips Android 13+ notification permission prompts, and removes notification permissions and receivers."
+              "description": "Disables the app push service and notification delivery, skips Android 13+ notification permission prompts, and removes notification permissions and receivers."
             },
             {
               "key": "bypassUpdateGate",
@@ -610,11 +637,11 @@
             },
             {
               "key": "stripNativeAndTelemetryBloat",
-              "description": "Deletes unused libraries and tracking components to save space. Not needed for ad removal."
+              "description": "Removes selected native libraries and telemetry components. Firebase providers remain for compatibility."
             }
           ],
           "compatible_versions": [
-            "7.3"
+            "7.4"
           ]
         }
       ],
@@ -626,7 +653,7 @@
       "patches": [
         {
           "name": "Spoof Xodo APK signature",
-          "description": "Hooks PackageManager so every signature query observes Xodo's original certificate (bytecode-only replica of the mod's ApkSignatureKillerEx, no dex additions). Optional — the Pro unlock works without it on 11.4.0.",
+          "description": "Makes Xodo signature queries return the original certificate. Optional on version 11.4.0.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -635,7 +662,7 @@
         },
         {
           "name": "Unlock Xodo PDF Pro",
-          "description": "Forces XodoProStatus.isPro() to always return true, exactly like the audited 11.4.0 mod, and neuters the hidden self-signature check that would otherwise natively crash the re-signed app seconds after launch. Pro feature gates unlock; signing, billing and every other component stay stock.",
+          "description": "Unlocks local Pro features and bypasses the self-signature check that can crash re-signed builds.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -725,7 +752,7 @@
       "patches": [
         {
           "name": "Enable premium",
-          "description": "Unlocks Daylio's local premium state. Account- or server-dependent features (restore purchase, cloud entitlements) still behave as they do on a free account; this is not a purchase.",
+          "description": "Unlocks local premium features. Server-dependent purchases and cloud entitlements are unchanged.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -734,7 +761,7 @@
         },
         {
           "name": "Google Drive backup via MicroG RE",
-          "description": "Makes the Google Drive backup sign-in work on a re-signed Daylio by signing in as the original app, and stops the \"won't run without Google Play services\" dialog. Needs MicroG RE installed with a Google account added. Daylio's local journal and every other feature are unaffected.",
+          "description": "Enables Google Drive backup sign-in on re-signed Daylio. Requires MicroG RE with a Google account.",
           "use": false,
           "options": [
             {
@@ -756,7 +783,7 @@
         },
         {
           "name": "Remove promos & partner ads",
-          "description": "Removes Daylio's built-in advertising: the BetterHelp partner offer, the cross-promotion cards for the developer's other apps, and the \"More Great Apps\" row that opens a screen of their app catalogue. Daylio has no ad network; the journal, statistics and backups are untouched.",
+          "description": "Removes the partner offer, cross-promotions and More Great Apps row.",
           "use": true,
           "options": [
             {
@@ -774,7 +801,7 @@
         },
         {
           "name": "Remove tracking & marketing",
-          "description": "Daylio ships no ad SDK - this build has none to block. It does ship Firebase Analytics, Tag Manager, Crashlytics and the advertising-ID permissions; this turns those off. Every part is switchable.",
+          "description": "Disables selected analytics, tracking and crash reporting. Each part is configurable.",
           "use": true,
           "options": [
             {
@@ -803,10 +830,10 @@
     }
   ],
   "patches_name": "GinArena Patch",
-  "fingerprint": "2ee6f2a0bb1d8af564dd9a465e55e036be20c752598f01880e4df9c38f7c0d12",
-  "release_notes": "## [2.19.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.18.0...v2.19.0) (2026-12-08)\r\n\r\n## What's new in v2.19.0\r\n\r\n### ✨ fctv33 support\r\n- Added patches to disable the launch-time signature check and turn off player ads.\r\n- Marked fctv33 as a TV app.\r\n\r\n### 🐛 Fixes\r\n- **PlayZ TV:** Search now clears when navigating away or going back.\r\n- **SK Tech TV:** Corrected a field reference in the clean-experience patch.\r\n- **AdGuard Mini:** Corrected the signing certificate information in the patch list.\r\n\r\n### 🔧 Maintenance\r\n- Simplified CI by removing the streaming-app and 1DM validation workflows.",
-  "release_tag": "v2.19.0",
-  "release_date": "2026-12-08T14:22:16Z",
+  "fingerprint": "e6a09c1fd63bce4d884e6f45be6e243e927ee4a32eb0cb09b86adffbeebb8626",
+  "release_notes": "## What’s new in v2.20.0\r\n\r\n### 📱 FCTV33 player improvements\r\n\r\n- Swipe on the left or right side of the phone player to adjust brightness or volume.\r\n- Switch between **fit** and **stretch** in fullscreen without cropping.\r\n- Use the new fullscreen back button to return to the embedded player.\r\n- The universal APK can now be installed on compatible phones as well as TVs.\r\n\r\n### 📺 CricZ TV 7.4 support\r\n\r\n- Updated compatibility to **CricZ TV 7.4, build 11**.\r\n- Refreshed the ad and restriction patch with five configurable options.\r\n- Root and sniffer check bypass and native/telemetry stripping are **off by default**. Use a fresh stock APK when changing options.\r\n\r\n### 📝 Patch descriptions\r\n\r\n- Made patch cards and README descriptions clearer and more consistent.\r\n- Clarified category pinning and updated the FCTV33 and Xodo wording.\r\n\r\n**Full changelog:** https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0...v2.20.0",
+  "release_tag": "v2.20.0",
+  "release_date": "2026-12-11T04:42:25Z",
   "isPreRelease": false,
   "stars": 31,
   "avatarUrl": "https://avatars.githubusercontent.com/u/249589406?v=4&s=128",

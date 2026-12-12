@@ -2,9 +2,9 @@
   "bundle": "morphe-patches-smtgpm",
   "channel": "dev",
   "repo_url": "https://github.com/smtgpm/morphe-patches-smtgpm",
-  "created_at": "2026-12-06T13:41:31",
-  "version": "1.8.0",
-  "description": "## [1.8.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.7.2...v1.8.0) (2026-12-06)\n\n### ✨ New Features\n\n* **Doctolib:** Availability service can search Doctolib Germany ([b9ad658](https://github.com/smtgpm/morphe-patches-smtgpm/commit/b9ad658b38173c0c661ce761478283151b25c11b))",
+  "created_at": "2026-12-11T09:13:12",
+  "version": "1.10.0",
+  "description": "## [1.10.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.9.0...v1.10.0) (2026-12-11)\n\n### ✨ New Features\n\n* **Le Monde:** Add a button to read subscriber articles on archive.is ([8243b40](https://github.com/smtgpm/morphe-patches-smtgpm/commit/8243b40baf498465be4d95a71c79943461e24d61))\n* **Le Monde:** Add patches to remove ads, tracking and the cookie notice ([b70947e](https://github.com/smtgpm/morphe-patches-smtgpm/commit/b70947ed1cd8cef60ff29249e3ecbb420f0cf64b))\n* **WeatherPro:** Add patches to remove ads, tracking, Go Premium promotions and welcome pages ([5f659b5](https://github.com/smtgpm/morphe-patches-smtgpm/commit/5f659b536c53563de988cec3973ed74e9c6b6792))\n\n### 🐛 Bug Fixes\n\n* **Le Monde:** Rename \"Add archive.is link\" to \"Add link to read full article under paywalls\" ([5a959c6](https://github.com/smtgpm/morphe-patches-smtgpm/commit/5a959c6f774d93cde2448f636073139ddbcd5029))",
   "apps": [
     {
       "app_name": "French Tarot",
@@ -120,17 +120,103 @@
       "developer": "GameDuell"
     },
     {
+      "app_name": "Le Monde, Live News",
+      "package": "com.lemonde.androidapp",
+      "patches": [
+        {
+          "name": "Add link to read full article under paywalls",
+          "description": "Adds a button under the paywall of articles for subscribers that opens the article on archive.is.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.30"
+          ]
+        },
+        {
+          "name": "Disable analytics and tracking",
+          "description": "Turns off Amplitude, AppsFlyer, Piano, Firebase Analytics and Le Monde's own tracking, in the app and in the articles, and hides the advertising ID.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.30"
+          ]
+        },
+        {
+          "name": "Disable cookie notice",
+          "description": "Never shows the cookie and consent notice.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.30"
+          ]
+        },
+        {
+          "name": "Remove ads",
+          "description": "Removes the ads and sponsored content from the home page, the sections and the articles, and the full screen ad at launch.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.30"
+          ]
+        }
+      ],
+      "developer": "Le Monde"
+    },
+    {
+      "app_name": "WeatherPro: Forecast & Radar",
+      "package": "com.mg.android",
+      "patches": [
+        {
+          "name": "Disable analytics and tracking",
+          "description": "Turns off Microsoft Clarity, Firebase Analytics, Crashlytics, Teragence and hides the advertising ID.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.6.14"
+          ]
+        },
+        {
+          "name": "Hide Go Premium promotions",
+          "description": "Removes the Go Premium page at the end of the welcome pages and the promotion cards of the home screen.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.6.14"
+          ]
+        },
+        {
+          "name": "Remove ads",
+          "description": "Removes the banner and the ad cards, and the consent form that comes with them.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.6.14"
+          ]
+        },
+        {
+          "name": "Skip welcome pages",
+          "description": "Skips the \"Welcome to the brand-new WeatherPro app!\" and \"Fresh Interface and Modern Maps\" pages of the first launch.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.6.14"
+          ]
+        }
+      ],
+      "developer": "DTN Germany GmbH"
+    },
+    {
       "app_name": "Doctolib - Your health partner",
       "package": "fr.doctolib.www",
       "patches": [
         {
-          "name": "Availability service",
-          "description": "Automatic alerts when an appointment becomes available: lets the Doctolib alerts companion app (https://github.com/smtgpm/doctolib-alerts) check the practitioners you pick for free slots through Doctolib, in the background, and notify you. Install that app to use it. The checks use your Doctolib session: unknown whether this can affect your account, use at your own risk.",
-          "use": false,
+          "name": "Allow Doctolib assistant",
+          "description": "Lets the Doctolib assistant app (https://github.com/smtgpm/doctolib-alerts) search for appointments and watch for free slots through Doctolib, even while Doctolib is closed, and notify you when one opens up. Does nothing until that app is installed. Its requests use your Doctolib session: unknown whether this can affect your account, use at your own risk.",
+          "use": true,
           "options": [
             {
               "key": "allowedCertificates",
-              "description": "Which apps may use the service, by signing certificate. Keep the default for the Doctolib alerts app from https://github.com/smtgpm/doctolib-alerts/releases. Only if you build that app yourself: the SHA-256 digests (hex, comma separated) of your certificates."
+              "description": "Which apps may use the service, by signing certificate. Keep the default for the Doctolib assistant app from https://github.com/smtgpm/doctolib-alerts/releases. Only if you build that app yourself: the SHA-256 digests (hex, comma separated) of your certificates."
             }
           ],
           "compatible_versions": [
@@ -187,10 +273,10 @@
     }
   ],
   "patches_name": "smtgpm patches",
-  "fingerprint": "97e8095c28db4edd24775de2262890a6cfce28ed4b8422a7f2bd9b0ff6eb3322",
-  "release_notes": "## [1.7.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.7.1...v1.7.2) (2026-12-04)\n\n### 🐛 Bug Fixes\n\n* Warn that the Availability service uses your Doctolib session ([ee191b4](https://github.com/smtgpm/morphe-patches-smtgpm/commit/ee191b47de8d6aadee25fac63c77387de9e1c16f))\n",
-  "release_tag": "v1.7.2",
-  "release_date": "2026-12-04T16:11:54Z",
+  "fingerprint": "a085129087aa24325c4a4072af6fc795a0d7d18e93c8e062ece1bc803824239a",
+  "release_notes": "## [1.10.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.9.0...v1.10.0) (2026-12-11)\n\n### ✨ New Features\n\n* **Le Monde:** Add a button to read subscriber articles on archive.is ([8243b40](https://github.com/smtgpm/morphe-patches-smtgpm/commit/8243b40baf498465be4d95a71c79943461e24d61))\n* **Le Monde:** Add patches to remove ads, tracking and the cookie notice ([b70947e](https://github.com/smtgpm/morphe-patches-smtgpm/commit/b70947ed1cd8cef60ff29249e3ecbb420f0cf64b))\n* **WeatherPro:** Add patches to remove ads, tracking, Go Premium promotions and welcome pages ([5f659b5](https://github.com/smtgpm/morphe-patches-smtgpm/commit/5f659b536c53563de988cec3973ed74e9c6b6792))\n\n### 🐛 Bug Fixes\n\n* **Le Monde:** Rename \"Add archive.is link\" to \"Add link to read full article under paywalls\" ([5a959c6](https://github.com/smtgpm/morphe-patches-smtgpm/commit/5a959c6f774d93cde2448f636073139ddbcd5029))\n",
+  "release_tag": "v1.10.0",
+  "release_date": "2026-12-11T09:13:49Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/16578119?v=4&s=128",

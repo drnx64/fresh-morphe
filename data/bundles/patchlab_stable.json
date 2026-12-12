@@ -2,9 +2,9 @@
   "bundle": "patchlab",
   "channel": "stable",
   "repo_url": "https://github.com/stivencop414-bot/PatchLab",
-  "created_at": "2026-12-10T04:40:38",
-  "version": "0.30.1",
-  "description": "## [0.30.1](https://github.com/stivencop-lab/PatchLab/compare/v0.30.0...v0.30.1) (2026-12-10)\n\n### 🐛 Bug Fixes\n\n* **youtube:** pass the videoId (p1) to DownloadsEngine.show, not the controller (p0) ([2bcf2ba](https://github.com/stivencop-lab/PatchLab/commit/2bcf2bac3ac8114afaafffdc92721b5f10348bd7))",
+  "created_at": "2026-12-11T13:52:07",
+  "version": "0.32.0",
+  "description": "## [0.32.0](https://github.com/stivencop-lab/PatchLab/compare/v0.31.0...v0.32.0) (2026-12-11)\n\n### ✨ New Features\n\n* **music/aidj:** add curated Gemini, ElevenLabs, Deepgram ES/EN, and OpenAI voice pickers + cross-fade toggle in Settings ([3ae4e1f](https://github.com/stivencop-lab/PatchLab/commit/3ae4e1f0eb9cf48425b0dc5b1e7434bc601122f9))\n* **music/aidj:** add ElevenLabs settings, curated voice presets, mood personality engine, and warm Android Neural TTS ([167035f](https://github.com/stivencop-lab/PatchLab/commit/167035fa8c5014e29b96dd90f75876bb86f09dc2))\n* **music/aidj:** clean speech metadata, mood-adaptive scripts, LLM fallback, and artist-interleaved curation ([41da2fb](https://github.com/stivencop-lab/PatchLab/commit/41da2fb69fc324263a20f417d4ae8e920ee9fd18))\n* **music/aidj:** fix missing ducking slider, add mix steering strip, and upgrade live voice/mix preview ([1ed8e87](https://github.com/stivencop-lab/PatchLab/commit/1ed8e87e1082f82594e82d97c8574c0cf703bb16))\n* **music/aidj:** integrate smooth track cross-fades, non-pumping sidechain, and mood-aware cache/fallback in DjOrchestrator ([eb58b36](https://github.com/stivencop-lab/PatchLab/commit/eb58b3669d6b60e109892bad6fdc3c668aad2407))\n* **music/aidj:** rebuild broadcast vocal DSP, musical stingers, and dual-bus dB mixer ([eb4c497](https://github.com/stivencop-lab/PatchLab/commit/eb4c4973f0165bd920ea23b2d3b6760f9d023f08))\n* **music/aidj:** upgrade Gemini dual-protocol TTS, ElevenLabs pcm_24000, OpenAI gpt-4o-mini-tts, and multi-tier fallback ([6bcc7c8](https://github.com/stivencop-lab/PatchLab/commit/6bcc7c81c9d1f474ec3cf168de72e5db97096ead))\n* **youtube:** accelerate DownloadsEngine with parallel segmented Range chunks, concurrent video+audio and pause/resume ([eb7717c](https://github.com/stivencop-lab/PatchLab/commit/eb7717cb46116f422b9653faf2fdd5c83c278549))\n* **youtube:** add interactive Download Manager panel, floating pill and cached PatchLabHttp ([57bbb00](https://github.com/stivencop-lab/PatchLab/commit/57bbb003476333054a59712a24d1208d3daafaba))\n* **youtube:** block all YouTube Premium upsells, dialogs, Settings rows and fullscreen promos ([575420c](https://github.com/stivencop-lab/PatchLab/commit/575420cef38ed4a6c54dd8bfee6b0e39151f74b8))\n\n### 🔧 Improvements\n\n* **youtube:** add lock-free PatchLabPrefs caching and menu controls for Download Manager & PerformanceEngine v2 ([5e5a8b3](https://github.com/stivencop-lab/PatchLab/commit/5e5a8b3999f6ffeb12c433bb8fb87a2b9cf9eacf))\n* **youtube:** deepen PerformanceEngine with Cronet disk cache, telemetry skip, RAM scaling and zero-alloc SmartFeed ([82c789e](https://github.com/stivencop-lab/PatchLab/commit/82c789e7a3659228dfebce336571a12f130d530f))\n\n### 🐛 Bug Fixes\n\n* **youtube:** fix RYD likes visibility, prevent wrapping/clipping, exclude comments and reconcile stale video counts ([b91b243](https://github.com/stivencop-lab/PatchLab/commit/b91b2433aa442f0a2d24148e2c70d60a4ae865bd))",
   "apps": [
     {
       "app_name": "TV Colombia Play - TDT En vivo",
@@ -294,7 +294,7 @@
         },
         {
           "name": "CPU and battery optimization",
-          "description": "Optimizes YouTube startup, rendering overhead, and background wakeups via the centralized PatchLab Performance Engine profiles while preserving notifications and playback stability.",
+          "description": "Adjusts Cronet network thread priority based on the active PatchLab performance profile (Battery Saver / Balanced / Performance) to reduce background CPU wakeups while keeping playback responsive.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -354,7 +354,7 @@
         },
         {
           "name": "Download videos & music",
-          "description": "Adds in-app downloads: the Download button opens a PatchLab quality sheet with every stream YouTube offers for the video — video + audio (MP4), video only (VP9/AV1) and audio only (M4A/Opus) — each with size and codec. Files are saved to Downloads/PatchLab with a live progress notification. Includes a Wi-Fi-only gate and a default-quality preference in PatchLab settings.",
+          "description": "Adds in-app downloads: the Download button opens a native PatchLab quality sheet with muxed video + audio (MP4 H.264/AV1 + AAC, WebM VP9 + Opus up to 4K) and audio-only (M4A/Opus) options with codec and size info. Files save to Download/PatchLab with live progress notifications, Wi-Fi-only gate, and default quality setting.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -420,7 +420,7 @@
         },
         {
           "name": "Hide promos and popups",
-          "description": "Hides bottom promo banners (`Mealbar`), first-run tutorial coach marks (`ClingTutorialView`, `ClingView`), and HATS survey prompts.",
+          "description": "Hides all YouTube Premium upsells, free-trial banners, 'Background play is on' Premium dialogs, YPC offers sheets, Settings Premium/Experimental/Promotions rows, Mealbar banners, tutorial coach marks, and HATS survey prompts.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -431,7 +431,7 @@
         },
         {
           "name": "Memory optimization",
-          "description": "Scales YouTube's Glide image memory cache and bitmap pool budgets according to the active PatchLab performance profile (Balanced default) and handles Android onTrimMemory events to lower RAM usage.",
+          "description": "Scales YouTube's Glide image memory cache and bitmap pool budgets according to the active PatchLab performance profile (Balanced default) and trims PatchLab runtime caches on Android onTrimMemory events.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -442,7 +442,7 @@
         },
         {
           "name": "Network optimization",
-          "description": "Adds configurable QUIC control on YouTube's CronetEngine, strips ad/telemetry QUIC preconnect hints, and monitors connectivity transitions via PatchLab Performance Engine.",
+          "description": "Adds configurable QUIC control on YouTube's CronetEngine, skips ad/telemetry QUIC preconnect hints cleanly without passing empty hosts to Cronet, and monitors connectivity transitions.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -453,7 +453,7 @@
         },
         {
           "name": "PatchLab Advanced Audio Engine",
-          "description": "Integrates native Android 5-to-10 band Equalizer, BassBoost, LoudnessEnhancer normalization with anti-clipping protection, stereo balance, audio profiles, and Bluetooth awareness directly onto YouTube's ExoPlayer AudioSessionId. Performs zero processing when disabled.",
+          "description": "Integrates native Android 5-to-10 band Equalizer, BassBoost, LoudnessEnhancer normalization with anti-clipping protection, live hardware stereo balance, audio profiles, and Bluetooth awareness directly onto YouTube's ExoPlayer AudioTrack/AudioSessionId. Performs zero processing when disabled.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -497,7 +497,7 @@
         },
         {
           "name": "PatchLab settings",
-          "description": "Adds an in-app PatchLab settings menu inside YouTube Settings to toggle SponsorBlock, Shorts hiding, ad blocking, and player/privacy enhancements.",
+          "description": "Adds an in-app PatchLab settings menu inside YouTube Settings to toggle SponsorBlock, Shorts hiding, ad blocking, downloads, RYD, audio, and player/privacy enhancements.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1216,10 +1216,10 @@
     }
   ],
   "patches_name": "PatchLab",
-  "fingerprint": "57d1a0985b57831f16647c176f98ed0ca102cc74838516b238d12399de8c1abd",
-  "release_notes": "## [0.30.1](https://github.com/stivencop-lab/PatchLab/compare/v0.30.0...v0.30.1) (2026-12-10)\n\n### 🐛 Bug Fixes\n\n* **youtube:** pass the videoId (p1) to DownloadsEngine.show, not the controller (p0) ([2bcf2ba](https://github.com/stivencop-lab/PatchLab/commit/2bcf2bac3ac8114afaafffdc92721b5f10348bd7))\n",
-  "release_tag": "v0.30.1",
-  "release_date": "2026-12-10T04:41:38Z",
+  "fingerprint": "5bbc5febc090181f5748a5875b30e0990be5b67fcc1894a7119a9d64523da64e",
+  "release_notes": "## [0.32.0](https://github.com/stivencop-lab/PatchLab/compare/v0.31.0...v0.32.0) (2026-12-11)\n\n### ✨ New Features\n\n* **music/aidj:** add curated Gemini, ElevenLabs, Deepgram ES/EN, and OpenAI voice pickers + cross-fade toggle in Settings ([3ae4e1f](https://github.com/stivencop-lab/PatchLab/commit/3ae4e1f0eb9cf48425b0dc5b1e7434bc601122f9))\n* **music/aidj:** add ElevenLabs settings, curated voice presets, mood personality engine, and warm Android Neural TTS ([167035f](https://github.com/stivencop-lab/PatchLab/commit/167035fa8c5014e29b96dd90f75876bb86f09dc2))\n* **music/aidj:** clean speech metadata, mood-adaptive scripts, LLM fallback, and artist-interleaved curation ([41da2fb](https://github.com/stivencop-lab/PatchLab/commit/41da2fb69fc324263a20f417d4ae8e920ee9fd18))\n* **music/aidj:** fix missing ducking slider, add mix steering strip, and upgrade live voice/mix preview ([1ed8e87](https://github.com/stivencop-lab/PatchLab/commit/1ed8e87e1082f82594e82d97c8574c0cf703bb16))\n* **music/aidj:** integrate smooth track cross-fades, non-pumping sidechain, and mood-aware cache/fallback in DjOrchestrator ([eb58b36](https://github.com/stivencop-lab/PatchLab/commit/eb58b3669d6b60e109892bad6fdc3c668aad2407))\n* **music/aidj:** rebuild broadcast vocal DSP, musical stingers, and dual-bus dB mixer ([eb4c497](https://github.com/stivencop-lab/PatchLab/commit/eb4c4973f0165bd920ea23b2d3b6760f9d023f08))\n* **music/aidj:** upgrade Gemini dual-protocol TTS, ElevenLabs pcm_24000, OpenAI gpt-4o-mini-tts, and multi-tier fallback ([6bcc7c8](https://github.com/stivencop-lab/PatchLab/commit/6bcc7c81c9d1f474ec3cf168de72e5db97096ead))\n* **youtube:** accelerate DownloadsEngine with parallel segmented Range chunks, concurrent video+audio and pause/resume ([eb7717c](https://github.com/stivencop-lab/PatchLab/commit/eb7717cb46116f422b9653faf2fdd5c83c278549))\n* **youtube:** add interactive Download Manager panel, floating pill and cached PatchLabHttp ([57bbb00](https://github.com/stivencop-lab/PatchLab/commit/57bbb003476333054a59712a24d1208d3daafaba))\n* **youtube:** block all YouTube Premium upsells, dialogs, Settings rows and fullscreen promos ([575420c](https://github.com/stivencop-lab/PatchLab/commit/575420cef38ed4a6c54dd8bfee6b0e39151f74b8))\n\n### 🔧 Improvements\n\n* **youtube:** add lock-free PatchLabPrefs caching and menu controls for Download Manager & PerformanceEngine v2 ([5e5a8b3](https://github.com/stivencop-lab/PatchLab/commit/5e5a8b3999f6ffeb12c433bb8fb87a2b9cf9eacf))\n* **youtube:** deepen PerformanceEngine with Cronet disk cache, telemetry skip, RAM scaling and zero-alloc SmartFeed ([82c789e](https://github.com/stivencop-lab/PatchLab/commit/82c789e7a3659228dfebce336571a12f130d530f))\n\n### 🐛 Bug Fixes\n\n* **youtube:** fix RYD likes visibility, prevent wrapping/clipping, exclude comments and reconcile stale video counts ([b91b243](https://github.com/stivencop-lab/PatchLab/commit/b91b2433aa442f0a2d24148e2c70d60a4ae865bd))\n",
+  "release_tag": "v0.32.0",
+  "release_date": "2026-12-11T13:52:57Z",
   "isPreRelease": false,
   "stars": 2,
   "avatarUrl": "https://avatars.githubusercontent.com/u/316012607?v=4&s=128",

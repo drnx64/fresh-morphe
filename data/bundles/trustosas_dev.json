@@ -1,37 +1,78 @@
 {
   "bundle": "trustosas",
   "channel": "dev",
-  "repo_url": "https://github.com/trustosas/trustosas-patches",
-  "created_at": "2026-11-10T14:55:48Z",
-  "version": "1.0.0-dev.4",
-  "description": "## [1.0.0-dev.4](https://github.com/trustosas/trustosas-patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-11-10)\n\n### 🐛 Bug Fixes\n\n* publish trustosas Patches source branding ([2c7219f](https://github.com/trustosas/trustosas-patches/commit/2c7219fd428ee0dd7ba520cd47e621c61385854c))",
+  "repo_url": "https://github.com/trustosas/morphe-patches",
+  "created_at": "2026-12-12T04:14:16Z",
+  "version": "1.1.0-dev.1",
+  "description": "## [1.1.0](https://github.com/trustosas/morphe-patches/compare/v1.0.1...v1.1.0) (2026-12-12)\n\n### ✨ New Features\n\n* **niagara:** open WeatherMaster on weather strip long press ([085f787](https://github.com/trustosas/morphe-patches/commit/085f78704fed19ae807878a456fce02d5780f38d))",
   "apps": [
     {
-      "app_name": "Just (Video) Player",
-      "package": "com.brouken.player",
+      "app_name": "Niagara Launcher ‧ Home Screen",
+      "package": "bitpit.launcher",
       "patches": [
         {
-          "name": "Use title tag instead of filename",
-          "description": "Reads the title from the media's embedded tags instead of forcing the filename, so media session consumers such as scrobblers get the real track title.",
+          "name": "Open WeatherMaster",
+          "description": "Opens WeatherMaster instead of OpenWeather when long-pressing the hourly weather strip. WeatherMaster must be installed.",
+          "use": true,
+          "options": [
+            {
+              "key": "weatherMasterPackage",
+              "description": "Which WeatherMaster build to open."
+            }
+          ],
+          "compatible_versions": [
+            "1.16.41"
+          ]
+        },
+        {
+          "name": "WeatherMaster weather source",
+          "description": "Takes the at-a-glance weather from the patched WeatherMaster app instead of Niagara's own weather service, so no Niagara account is needed. Niagara pulls when the agenda is tapped and whenever WeatherMaster broadcasts new data. Requires the \"WeatherMaster weather broadcast\" patch applied to WeatherMaster.",
           "use": true,
           "options": [],
-          "compatible_versions": []
+          "compatible_versions": [
+            "1.16.41"
+          ]
         }
       ],
-      "developer": "Marcel Dopita"
+      "developer": "Mellowdrop Studio"
+    },
+    {
+      "app_name": "WeatherMaster",
+      "package": "com.pranshulgg.weather_master",
+      "patches": [
+        {
+          "name": "WeatherMaster weather broadcast",
+          "description": "Shares the default location's weather with the patched Niagara Launcher. After every refresh (background updates and in-app) a broadcast tells Niagara there is new data, and Niagara pulls it over an AIDL service. Requires the \"WeatherMaster weather source\" patch applied to Niagara Launcher.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.11.1"
+          ]
+        }
+      ],
+      "developer": "PranshulGG"
+    },
+    {
+      "app_name": "WeatherMaster",
+      "package": "com.pranshulgg.weather_master_app",
+      "patches": [
+        {
+          "name": "WeatherMaster weather broadcast",
+          "description": "Shares the default location's weather with the patched Niagara Launcher. After every refresh (background updates and in-app) a broadcast tells Niagara there is new data, and Niagara pulls it over an AIDL service. Requires the \"WeatherMaster weather source\" patch applied to Niagara Launcher.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.11.1"
+          ]
+        }
+      ],
+      "developer": "com.pranshulgg"
     }
   ],
-  "patches_name": "UserXYZ Patches",
-  "fingerprint": "ddab87dd45a17cf1c79f8ecf3fc01b44a1f58735d3168b7a34e74d564258560a",
-  "release_notes": "## [1.0.0-dev.4](https://github.com/trustosas/trustosas-patches/compare/v1.0.0-dev.3...v1.0.0-dev.4) (2026-11-10)\n\n### 🐛 Bug Fixes\n\n* publish trustosas Patches source branding ([2c7219f](https://github.com/trustosas/trustosas-patches/commit/2c7219fd428ee0dd7ba520cd47e621c61385854c))\n",
-  "release_tag": "v1.0.0-dev.4",
-  "release_date": "2026-11-10T14:55:48Z",
-  "isPreRelease": true,
-  "stars": 0,
-  "avatarUrl": "https://avatars.githubusercontent.com/u/74086441?v=4&s=128",
-  "repoDescription": "",
-  "isArchived": false,
-  "isFork": false,
-  "forkParent": "",
-  "bundleImageUrl": ""
+  "patches_name": "trustosas Patches",
+  "fingerprint": "1a09e31ac14bdd2cbf56b3ef8039f31ade85f553fb0de211ffbb678bcf3f4a69",
+  "release_notes": "## [1.1.0-dev.1](https://github.com/trustosas/morphe-patches/compare/v1.0.1...v1.1.0-dev.1) (2026-12-12)\n\n### ✨ New Features\n\n* **niagara:** open WeatherMaster on weather strip long press ([085f787](https://github.com/trustosas/morphe-patches/commit/085f78704fed19ae807878a456fce02d5780f38d))\n",
+  "release_tag": "v1.1.0-dev.1",
+  "release_date": "2026-12-12T04:14:16Z",
+  "isPreRelease": true
 }
