@@ -2,9 +2,9 @@
   "bundle": "kasimeka",
   "channel": "stable",
   "repo_url": "https://github.com/kasimeka/morphe-patches",
-  "created_at": "2026-12-11T19:27:46Z",
-  "version": "1.2.0",
-  "description": "kasimeka/morphe-patches v1.2.0: skip cloud downloads when a full-quality local copy exists on-device (including Storage Saver undo via filename + capture timestamp matching in local_media and MediaStore).",
+  "created_at": "2026-12-13T07:48:00",
+  "version": "1.2.1",
+  "description": "kasimeka/morphe-patches v1.2.1: fallback to local file modified time (or cloud upload date) and stamp EXIF/MP4/PNG metadata on undated offloaded files so re-uploads keep their original date.",
   "apps": [
     {
       "app_name": "Busuu: Learn & Speak Languages",
@@ -110,8 +110,15 @@
   ],
   "patches_name": "kasimeka's patches",
   "fingerprint": "33f9c4c5a4b3e5dfeff51b06f9be785e494340df5a6fe0ba1f9a55aedf776249",
-  "release_notes": "## What's Changed\n\n- **Skip cloud downloads when a full-quality local copy is on-device (Storage Saver undo + lower network usage):**\n  - `LocalMediaPath.findCandidates` now checks all `local_media` URI/path columns and `synced_folder_media_metadata` by exact `dedup_key`, then falls back to filename + capture timestamp (±2s) matching in `local_media` and Android `MediaStore` (excluding `GooglePhotos_Export` so already-exported copies are never self-copied).\n  - `ItemPipelinePolicy.isFullQualityLocalCopy` verifies file size and decoded image dimensions (rotation-aware via `inJustDecodeBounds`) so full-resolution local originals replace Storage Saver cloud copies instead of downloading compressed copies over the network.\n  - Falls back to cloud download seamlessly whenever no qualifying local original is found.",
-  "release_tag": "v1.2.0",
-  "release_date": "2026-12-11T19:27:46Z",
-  "isPreRelease": false
+  "release_notes": "## What's Changed\n\n- **Preserve dates on undated offloaded files:**\n  - When `capture_timestamp` is missing, `ItemPipelinePolicy.pickDate` falls back to the staged local file's modified time (plausibility-checked: 1990–now+24h), and then to `remote_media.server_creation_timestamp` for cloud-only items.\n  - `MediaDateStamper` writes the fallback date into JPEG EXIF (`DateTimeOriginal` / `DateTime` / `DateTimeDigitized` + `OffsetTimeOriginal` on API 31+, never overwriting existing `DateTimeOriginal`), ISO-BMFF (`mvhd` / `tkhd` / `mdhd`), and PNG (`tEXt Creation Time`) before dedup tagging and `MediaExport.publish`.",
+  "release_tag": "v1.2.1",
+  "release_date": "2026-12-13T07:48:38Z",
+  "isPreRelease": false,
+  "stars": 16,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/109631006?v=4&s=128",
+  "repoDescription": "Morphe patches for Google Photos, and Busuu",
+  "isArchived": false,
+  "isFork": false,
+  "forkParent": "",
+  "bundleImageUrl": ""
 }

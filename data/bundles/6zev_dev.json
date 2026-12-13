@@ -2,14 +2,46 @@
   "bundle": "6zev",
   "channel": "dev",
   "repo_url": "https://github.com/6zev/morphe-patches",
-  "created_at": "2026-11-28T07:57:27",
-  "version": "1.7.15",
-  "description": "## [1.7.15](https://github.com/6zev/morphe-patches/compare/v1.7.14...v1.7.15) (2026-11-28)\n\n### 🐛 Bug Fixes\n\n* **patches:** rethrow the caught exception, not p0, in the heartbeat catchall ([6608a71](https://github.com/6zev/morphe-patches/commit/6608a71c80f74688c41129f32028ede89d37a099))",
+  "created_at": "2026-12-13T07:50:57",
+  "version": "1.8.5",
+  "description": "## [1.8.5](https://github.com/6zev/morphe-patches/compare/v1.8.4...v1.8.5) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **never-stop:** resolve anchors from both builds and stop clobbering live registers ([4960011](https://github.com/6zev/morphe-patches/commit/4960011114f58151114cf54cc852a550b19853ca))",
   "apps": [
     {
       "app_name": "tvQuickActions Pro",
       "package": "dev.vodik7.tvquickactions",
       "patches": [
+        {
+          "name": "Never stop itself",
+          "description": "Keeps the app from stopping its own package. Stop recent apps, Restart app and Force stop app all end in `am force-stop <package>` run over ADB, and the app is in the recents list it works from, so once an ADB connection is up the app stops itself, restarts, and loops every few seconds. The app only skips the foreground app, and only when the matching preference is enabled, so this covers what the preference does not. Custom ADB command actions are covered too, and such a command is logged under the TVQA-GUARD tag before it is dropped.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Unlock native engine",
+          "description": "Patches libd.so so the engine runs on a re-signed APK: the anti-tamper constructor that destroys a global mutex is disabled, and the traps the verification routine plants inside its own code - udf #0 (SIGILL) and stores of the markers 0xdead and 0xdeadbeef (SIGSEGV) - become no-ops, leaving the routine's work intact. Without this the app aborts within a fraction of a second of launch.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.8.0"
+          ]
+        },
+        {
+          "name": "Unlock native engine (3.9)",
+          "description": "Patches the 3.9 libraries so the engine runs on a re-signed APK: the constructors that carry the anti-tamper are turned into no-ops, the calls into its verification routine are removed, and the mutex the routine destroys is left alone so the threads that share it keep running.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.9.0"
+          ]
+        },
+        {
+          "name": "Unlock native engine (any version)",
+          "description": "Finds the constructor table, the PLT stubs and the JNI symbols inside the libraries instead of relying on fixed offsets, then disarms the anti-tamper: the constructors return immediately, the mutex the routine destroys is left alone, the library can no longer be unloaded, and the JNI entry that aborts the runtime returns.",
+          "use": false,
+          "options": [],
+          "compatible_versions": []
+        },
         {
           "name": "Unlock premium",
           "description": "Reports the app as licensed, which unlocks the premium features.",
@@ -22,10 +54,10 @@
     }
   ],
   "patches_name": "tvQuickActions Patches",
-  "fingerprint": "bd9f1fd2c21efb0d200a79dada888214433eeb4c97ba1090458564bebf60a5b8",
-  "release_notes": "## [1.7.10](https://github.com/6zev/morphe-patches/compare/v1.7.9...v1.7.10) (2026-11-27)\n\n### 🐛 Bug Fixes\n\n* **patches:** open the Firebase preference store under the store's own name ([65fb85d](https://github.com/6zev/morphe-patches/commit/65fb85d19d081056b395350550d7e46d050b641c))\n",
-  "release_tag": "v1.7.10",
-  "release_date": "2026-11-27T04:49:48Z",
+  "fingerprint": "aaef16e9eddb62b1d82fde2c8af7b940dcc1f0a7cf4ac84b072930dd666fd925",
+  "release_notes": "## [1.8.5](https://github.com/6zev/morphe-patches/compare/v1.8.4...v1.8.5) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **never-stop:** resolve anchors from both builds and stop clobbering live registers ([4960011](https://github.com/6zev/morphe-patches/commit/4960011114f58151114cf54cc852a550b19853ca))\n",
+  "release_tag": "v1.8.5",
+  "release_date": "2026-12-13T07:51:24Z",
   "isPreRelease": false,
   "stars": 4,
   "avatarUrl": "https://avatars.githubusercontent.com/u/264537056?v=4&s=128",

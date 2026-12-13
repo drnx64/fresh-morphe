@@ -2,10 +2,1410 @@
   "bundle": "k4z3x0r",
   "channel": "latest",
   "repo_url": "https://github.com/k4z3x0r/kazexor-patches",
-  "created_at": "2026-12-12T00:12:38",
-  "version": "1.115.0",
-  "description": "## [1.115.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.114.0...v1.115.0) (2026-12-12)\n\n### ✨ New Features\n\n* **maps:** add Smart GMS Location Router ([#84](https://github.com/k4z3x0r/kazexor-patches/issues/84)), Material 3 AMOLED & Offline Guard ([#85](https://github.com/k4z3x0r/kazexor-patches/issues/85)), and fix Locket CI ([6360bd3](https://github.com/k4z3x0r/kazexor-patches/commit/6360bd3ef86eb28c6225ac503024cf99e5001fd5)), closes [#48896988915](https://github.com/k4z3x0r/kazexor-patches/issues/48896988915) [#48896953160](https://github.com/k4z3x0r/kazexor-patches/issues/48896953160)\n\n### 🐛 Bug Fixes\n\n* **maps,shared-ui:** eliminate gRPC VerifyError, BOOT_COMPLETED ANR, overridePins & harden Aurora ([86198cc](https://github.com/k4z3x0r/kazexor-patches/commit/86198ccde644fd8ea21eb077c40796e475885543)), closes [#84](https://github.com/k4z3x0r/kazexor-patches/issues/84) [#84](https://github.com/k4z3x0r/kazexor-patches/issues/84) [#85](https://github.com/k4z3x0r/kazexor-patches/issues/85)",
+  "created_at": "2026-12-13T08:47:58",
+  "version": "1.136.0",
+  "description": "## [1.136.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.135.1...v1.136.0) (2026-12-13)\n\n### ✨ New Features\n\n* **locket:** unlock all 7 remaining Locket 2.2.3 native Remote Config hidden flags ([cb58aba](https://github.com/k4z3x0r/kazexor-patches/commit/cb58abacbaf459697d624c2195a3f4bb726dcdb3))\n* **zalo:** add 0 MB Google Photos Mod media sync bridge (Pictures/Zalo & Movies/Zalo, SHA-256 deduplicated) ([d415736](https://github.com/k4z3x0r/kazexor-patches/commit/d41573608dc2f0076a96df360893d5d4152adb47))\n* **zalo:** wire 22 Wave-2 verified hidden client flags into ZaloRemoteConfig Lab ([f148b42](https://github.com/k4z3x0r/kazexor-patches/commit/f148b42afd87ec2b4a850fa92f560ab2cab07118))",
   "apps": [
+    {
+      "app_name": "Messenger",
+      "package": "com.facebook.orca",
+      "patches": [
+        {
+          "name": "Accidental call confirmation prompt",
+          "description": "Shows a localized confirmation dialog before starting an audio or video call so accidental taps never ring anyone. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Anti-expiry version code guard",
+          "description": "Raises android:versionCode in AndroidManifest.xml (default 2147483647) to stop Play Store auto-updates while preserving Messenger's real versionCode for its own internal self-reads (AppComponentManager/JobScheduler/ACRA).",
+          "use": false,
+          "options": [
+            {
+              "key": "versionCode",
+              "description": "Positive integer versionCode written into AndroidManifest.xml."
+            }
+          ],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Auto-archive played voice notes",
+          "description": "Automatically saves each voice message you play to Recordings/Messenger via non-root MediaStore (SHA-256 deduplicated). [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Auto-collapse bottom bar on scroll",
+          "description": "Enables Messenger's native scroll-away behavior so the bottom navigation bar smoothly hides as you scroll down your chat list (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Biometric & PIN app lock",
+          "description": "Adds an opt-in non-root BiometricPrompt & device-PIN lock with a fail-closed FLAG_SECURE shield that automatically re-locks after backgrounding (immune to Master Pause). [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Block Meta AI thread initiation",
+          "description": "Stops direct conversations with Meta AI and AI bots from opening via search, links, or the chat list. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Block Meta Audience Network SDK",
+          "description": "Disables Meta Audience Network ad SDK activities in Messenger's manifest so third-party ad activities cannot launch.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Block Meta client analytics telemetry",
+          "description": "Stops Analytics2 upload services/receivers (releasing starter wakelocks cleanly), in-process upload starters, and native XAnalytics flush timers. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Blur behind menus (Android 12+)",
+          "description": "Adds native GPU backdrop blur behind long-press message/chat menus, popup sheets, and dialogs on Android 12+. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Bypass forced passkey login nag",
+          "description": "Skips passkey prompts during sign-in so re-signed builds avoid attestation loops and fall back to password or device approval. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Clean tracking URLs",
+          "description": "Unwraps l.facebook.com / l.messenger.com link shims and strips fbclid, utm_*, igsh, si, and referral tracking parameters before opening clicked links. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Clear unread tab badge counters",
+          "description": "Hides red unread dots and badge counters on bottom navigation tabs and the top Facebook button. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Clone package authority & IPC shim",
+          "description": "Fixes encrypted backup prefs, TAM attachment authority checks, and push dedup provider URIs so renamed/cloned Messenger copies run cleanly. [Always active when applied]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Coexist beside official Meta suite",
+          "description": "Namespaces shared Meta signature permissions in AndroidManifest and DEX so patched Messenger installs cleanly beside Facebook and other Meta apps without breaking component security.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Confirm before quick reaction (Like 👍)",
+          "description": "Shows a confirmation dialog before sending accidental Hot Like / thumbs-up quick reactions in chats. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Custom home header",
+          "description": "Replaces the Messenger wordmark at the top of the chat list with your own custom title and optional centering. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Declutter Friend Request prompts",
+          "description": "Hides inline Friend Request cards inside the main chat list. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Declutter People You May Know cards",
+          "description": "Hides People You May Know suggestion sections at the top and bottom of your inbox. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Declutter Search suggestion rows",
+          "description": "Removes null-state Suggested sections and People You May Know rows inside Messenger Search. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Direct Story media saver",
+          "description": "Adds Messenger's native Save option to the More options menu AND a floating ↓ HD multi-quality Story downloader with live file-size estimation (Original / High / Compact SD / Cover) on photo and video stories. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Direct external Gallery picker bridge",
+          "description": "Routes external Gallery/Photos picker intents directly through Fragment.startActivityForResult so tapping Photos/Gallery always launches cleanly on re-signed builds.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Disable disappearing messages swipe-up",
+          "description": "Prevents accidental upward overscroll gestures inside a chat from toggling disappearing messages mode. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Enable chat heads & split screen",
+          "description": "Unlocks Chat Heads and Android 11+ Native Bubbles (with Bubble keyboard inset fix) and enables full Android multi-window split-screen support in AndroidManifest. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Exact message timestamps (HH:mm:ss & timezone)",
+          "description": "Displays exact sent hour:minute:second (HH:mm:ss) and configurable contact timezone under chat messages, plus exact recall time (HH:mm:ss) on recalled messages and Vault entries. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Expanded full-height peek preview",
+          "description": "Expands the long-press chat preview sheet to 65% of screen height with drag-to-scroll support. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Extended character limit for Notes",
+          "description": "Raises the 60-character limit in Messenger Notes up to 500 characters (configurable live in Messenger Aurora: 60 / 120 / 250 / 500). [Toggle in Settings: Live]",
+          "use": true,
+          "options": [
+            {
+              "key": "noteLimit",
+              "description": "Default character cap for Messenger Notes (60 to 500, adjustable live inside Messenger Aurora)."
+            }
+          ],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Fix videos that won't send (xHE-AAC)",
+          "description": "Transparently re-encodes xHE-AAC audio tracks to AAC-LC using Android MediaCodec so shared and picked videos always send cleanly. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Fluid horizontal chat slide transitions",
+          "description": "Applies smooth iOS-style horizontal slide animations when opening and closing conversations without breaking chat heads or bubbles. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Ghost read-receipt shield",
+          "description": "Prevents Messenger from sending 'Seen' read receipts in both standard and E2EE MSYS chats while preserving manual Mark as read and local unread clearing. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Hide AI unread summaries",
+          "description": "Hides Meta AI 'Summarize N unread messages' floating pills, unread divider summary links, and inbox summary pills. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Hide Create story tile",
+          "description": "Removes the Create story tile at the start of the stories and notes row (588/589 dynamic parameter discovery). [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Hide Facebook buttons & shortcuts",
+          "description": "Hides cross-app Facebook toolbar buttons, Marketplace/FB drawer shortcuts, profile links, and share-to-Facebook buttons. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Hide Instants + button",
+          "description": "Hides the floating Instants/Quicksnap + button on the right edge of your chat list and under chat heads. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Hide chosen chats from list",
+          "description": "Lets you hide selected conversations from the main inbox list and unhide them anytime inside the Messenger Aurora Vault. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Hide growth & notes upsell prompts",
+          "description": "Hides growth promotion cards and repetitive Notes NUX upsell bottom sheets. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Hide stories and notes tray",
+          "description": "Hides the horizontal Stories and Notes tray at the top of the Chats inbox. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Hide strangers in Search",
+          "description": "Removes non-contact strangers and More People suggestions from Messenger Search results. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Icon-only bottom navigation bar",
+          "description": "Removes text labels beneath bottom navigation icons while keeping accessibility descriptions intact. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Incognito Story viewer mode",
+          "description": "Prevents Messenger from reporting Story views back to Meta servers. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Inline message translator",
+          "description": "Surfaces a quick Translate (X0R) action when long-pressing text messages with VI/EN/JA/KO/ZH target selection, local caching, and optional pinned [Translated] badges below bubbles. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Invisible online presence mode",
+          "description": "Hides your online presence across MSYS, DGW PresenceWriteRequest, and MQTT /set_client_settings while keeping other people's green active dots visible. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Keep taps in chat preview",
+          "description": "Prevents accidental taps on the long-press chat preview from opening the chat and sending Seen so you can safely scroll and interact inside the preview. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Launch chat URLs in external browser",
+          "description": "Opens clicked web links in your default external browser instead of Messenger's built-in in-app browser. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Local consent-based call audio recorder",
+          "description": "Records both sides of voice and video calls via WebRTC Java audio threads into WAV files saved under Recordings/Messenger Calls with a floating Record/Stop pill. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Long-press peek thread preview",
+          "description": "Enables Messenger's long-press chat preview so you can peek at messages without marking them read (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Lossless original-quality photo uploader",
+          "description": "Sends photos at maximum Ultra-HD quality (lossless JPEG passthrough + 98% anti-drop encoding for PNG/WebP/HEIC/4K, disabling UIT v1/v2 & Jarvis quality throttling and raising PhotoQuality floor to 4096px). [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Lossless zero-reencode video passthrough",
+          "description": "Keeps original video quality via zero-reencode passthrough (safe 24.5 MB anti-drop ceiling) and forces IS_HD high-bitrate encoding for larger videos so uploads stay crisp without dropping. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Mark as read button in chat",
+          "description": "Adds a floating blue checkmark button in chat: tap to mark the conversation read locally without sending Seen, or long-press to confirm sending a remote Seen receipt while Hide read receipts is active. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Mark chats read locally when opened",
+          "description": "Marks conversations read locally on your phone (clearing bold text and badge counts) whenever Hide read receipts holds back Seen on chat open. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Markdown bold & italic chat composer",
+          "description": "Adds Bold and Italic Unicode formatting actions to the text selection menu inside Messenger's composer. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Material You dynamic theme",
+          "description": "Re-tints Messenger's dark surfaces and Mig DarkColorScheme with your Android 12+ Material You Monet wallpaper palette (graceful tinted palette on API 26-30) with zero hot-path overhead. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "MediaView one-tap HD saver",
+          "description": "Adds a floating HD download button inside Messenger's fullscreen media viewer to save original photos and videos directly to Download/Zaxor/Messenger/ without root. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Messenger 120Hz display refresh lock",
+          "description": "Requests your chosen display refresh rate (60Hz, 90Hz, 120Hz, or Max) for Messenger windows with zero extra DEX hooks. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Messenger Aurora Settings Hub",
+          "description": "Adds the bilingual (Vietnamese/English) 'Messenger X0R' control hub inside Messenger Settings, optional ⚙ X0R quick pill on Chats, launcher dynamic shortcut, and zaxor-messenger://settings deep link with live search, Master Pause, CrashGuard safe mode, Message Log viewer, and JSON backup/restore.",
+          "use": true,
+          "options": [
+            {
+              "key": "defaultLanguage",
+              "description": "Initial language for the Messenger Aurora in-app settings hub (switchable live anytime)."
+            }
+          ],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Messenger MobileConfig & Internal Developer Lab",
+          "description": "Adds a live privacy-guarded MobileConfig / Quick Experiments (QE) in-memory hook bridge, flag scanner, override studio, curated hidden Messenger presets, and structural Internal Developer Activity launcher inside Messenger X0R Hub. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Messenger True Black OLED Surface",
+          "description": "Applies pure #000000 AMOLED backgrounds, status bar, and navigation bar in Dark Mode at the Activity window layer with zero hot-path Context.getColor CPU overhead. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Messenger side-by-side clone package",
+          "description": "Renames Messenger's package name, providers, permissions, shortcuts, and self-targeted intents so a second independent Messenger copy installs cleanly beside stock Messenger. [Opt-in]",
+          "use": false,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "Android applicationId for the cloned Messenger install (must differ from com.facebook.orca)."
+            },
+            {
+              "key": "cloneAppName",
+              "description": "Optional custom launcher label for the cloned install (leave blank to keep default)."
+            }
+          ],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Mini Chat rotation & detach guard",
+          "description": "Clamps floating Chat Head / Mini Chat coordinates inside current screen bounds after portrait-landscape rotation or foldable resize, and automatically clears saved overlay state on window detach. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Multi-select batch message unsend",
+          "description": "Populates the neutral 'Pick more' action in Messenger's Unsend dialog so you can select and unsend multiple own messages in one batch. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Native Android system emoji renderer",
+          "description": "Renders emoji using your phone's native system emoji font instead of Meta's bundled emoji while keeping Messenger's Like thumb intact. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Native floating tab bar",
+          "description": "Enables Messenger's built-in floating pill navigation bar and overlay container using structural M4TabNavigationFragment discovery (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "On-device local read-state sync",
+          "description": "Clears bold unread indicators and unread badge counts locally on your phone when tapping Mark as read without notifying the sender, persisting across restarts and resetting on new messages or Mark as unread. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Open settings from logo & menu",
+          "description": "Lets you long-press the top Chats wordmark or Menu header title to open the Messenger Aurora Control Hub directly. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Phishing & punycode link guard",
+          "description": "Inspects clicked URLs offline after unwrapping link shims and warns before opening Punycode (xn--), Cyrillic homographs, raw IP links, shorteners, or bank/Meta lookalike domains. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Pin inbox search bar permanently",
+          "description": "Keeps the full search bar at the top of your chat list instead of collapsing it into a toolbar icon (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Pin more chats locally",
+          "description": "Raises Messenger's pinned-conversation cap up to 20 chats locally and keeps overflow pinned chats ordered right below server pins (0 hardcoded MobileConfig IDs). [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Preserve classic floating chat heads",
+          "description": "Prevents Messenger from demoting the chat notification channel importance to silent and automatically restores pop-ups unless lowered manually. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Purge Meta AI surfaces & KillSwitches",
+          "description": "Suppresses Meta AI floating FAB, AI/MUSE tabs, toolbar entry, drawer shortcuts, @mention/slash AI suppliers, search hint promos, and dynamic Meta AI MobileConfig flags. [Toggle in Settings: Live / Restart for tabs]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Re-signed Meta trust & family link bridge",
+          "description": "Restores self-certificate identity and push verification on re-signed Messenger builds and enables standard Android fallback launching for Threads and Instagram links.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Recalled message vault (keep all unsent messages)",
+          "description": "Keeps recalled text, photos, videos, voice notes, stickers, files, and links visible in-chat with a crimson [Recalled] badge, restores inbox previews, and archives recalled items into a searchable on-device Vault Studio. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Repair chat-head inline video playback",
+          "description": "Uses TextureView over SurfaceView for videos in chat heads and Groot players to prevent black or stuck video frames (null-safe). [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Secure chat & hide in Recents",
+          "description": "Applies FLAG_SECURE to Messenger activities to blank chat previews in Android Recents and block unauthorized screen capture. Conflict-aware with Allow screenshots. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "See-through floating tab bar",
+          "description": "Applies configurable frosted translucency (30%-85%) to Messenger's floating tab bar fill, hairline border, and shadows while keeping active icons crisp. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Show 40-character recovery code",
+          "description": "Restores the 40-character recovery code row inside end-to-end encrypted Message Storage settings (resolved dynamically from FRSC strings). [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Silent delivery receipt blocker",
+          "description": "Prevents Messenger from publishing /t_dr_batch delivery receipts after draining the batch safely (no queue pile-up). [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Smart auto-reply & quiet mode",
+          "description": "Automatically replies to incoming messages matching your keyword rules or active Quiet Mode schedule via standard Android RemoteInput direct-reply with per-thread cooldown and anti-loop protection. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Stealth typing status blocker",
+          "description": "Prevents others from seeing 'Typing...' in both regular and E2EE MSYS conversations. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Stop MQTT telemetry",
+          "description": "Drops MQTT telemetry topics (/mqtt_health_stats, /fbns_exp_logging, /t_rtc_log) and switches health keepalives to plain pings. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Stop Meta PhoneID sync",
+          "description": "Stops cross-app Meta PhoneID package enumeration and ordered broadcasts between Meta apps. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Strip AI sticker creation tools",
+          "description": "Hides AI-generated sticker tabs and GenAI sticker suggestion rows in the sticker tray. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Strip Messenger inbox sponsor units",
+          "description": "Filters sponsored ad threads (AdContextData) directly out of the Messenger inbox list on Messenger 588/589+. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Strip Stories bottom navigation tab",
+          "description": "Removes the Stories tab from Messenger's bottom navigation bar. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Strip in-thread sponsor promos",
+          "description": "Hides QuickPromotion banners inside open conversations. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Strip inbox promo banners",
+          "description": "Hides QuickPromotion banners in your Messenger thread list. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Strip photo GPS & EXIF before send",
+          "description": "Losslessly strips GPS coordinates, camera make/model, serial number, timestamps, IPTC, and XMP metadata from JPEG photos before sending while preserving image pixels and orientation. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Swipe between bottom tabs",
+          "description": "Wraps Messenger's main tab host so you can swipe left and right cleanly across bottom navigation tabs while respecting horizontal Stories carousels. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Translucent blurred chat bars",
+          "description": "Upgrades the in-chat header and floating composer into live GPU-refractive iOS 27.3 RC Liquid Glass on Android 12+ with multi-layer specular frosted glass fallback on Android 8-11. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Typing indicator in chat list",
+          "description": "Shows 'typing...' directly over a conversation's last message in your inbox list without opening the chat (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Use system or custom font",
+          "description": "Replaces Meta's bundled Optimistic and Roboto typefaces across Messenger's layout, repository, Roboto loader, and composer EditText with your system or custom .ttf/.otf font. [Toggle in Settings: Restart]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "Voice message quick-save button",
+          "description": "Hooks Messenger's message More/context menu params so voice messages expose a direct non-root Save audio action into Music/Messenger. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R 1-tap smart cache cleaner",
+          "description": "Measures Messenger's bloated image/video cache directories and reclaims storage in one tap via a Liquid Glass sheet while 100% preserving login and X0R Recalled Vault. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Auto-mute inline chat videos",
+          "description": "Automatically mutes MediaPlayer volume on inline chat videos so accidental taps never blast audio in public or offices. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Avatar HD zoom & saver",
+          "description": "Lets you view and download full-resolution profile avatars through the Liquid Glass quality downloader with real file-size probing. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Batch chat select & restricted alerts",
+          "description": "Enables bulk chat selection workflows and restores local alerts for conversations in your Restricted list. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Block in-app update nags",
+          "description": "Suppresses Messenger's in-app Play Core update prompts so your patched installation runs without update nags. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Clean copy (Strip invisible trackers & formatting)",
+          "description": "Automatically strips invisible zero-width tracking characters (ZWSP/BOM) and tracking URL parameters when copying text from Messenger. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Clean inbox subtabs & anti-spinner",
+          "description": "Hides cluttered All/Unread/Groups/Channels inbox subtabs and automatically removes Messenger's stuck 'Loading more chats' pagination spinner. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Clipboard image paste bridge",
+          "description": "Adds a one-tap bridge to paste copied images directly from the Android clipboard into your Messenger chat. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Compact inbox row density",
+          "description": "Reduces excess vertical row padding in the chat list so more conversations fit comfortably on screen at once. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Custom app name (Standard or Clone)",
+          "description": "Renames Messenger's home-screen launcher label independently (e.g., Notes, Work Chat, Messenger X0R) even without cloning the package. [Packaging option: static]",
+          "use": false,
+          "options": [
+            {
+              "key": "appLabel",
+              "description": "Custom home-screen display name for Messenger."
+            }
+          ],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Custom chat audio studio",
+          "description": "Plays your custom notification chime or open-chat sound whenever a new message arrives in the active conversation. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Custom double-tap gesture",
+          "description": "Prevents accidental double-tap heart reactions while scrolling chat history or switches double-tap priority to copy/translate. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Custom launcher app icon",
+          "description": "Replaces Messenger's launcher icon with a custom PNG icon path on your device for personalization or home-screen disguise. [Packaging option: static]",
+          "use": false,
+          "options": [
+            {
+              "key": "customIconPath",
+              "description": "Absolute path to a square 192x192+ PNG icon file to replace Messenger's mipmap launcher icons."
+            }
+          ],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Deep telemetry & Wi-Fi scan firewall",
+          "description": "Blocks Messenger from reading nearby Wi-Fi scan results and returns a zeroed, limit-ad-tracking advertising ID. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Disable auto-playing GIFs & animated stickers",
+          "description": "Stops GIFs and animated sticker loops from playing automatically in chats to save battery and reduce distraction. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Disable rich URL link previews",
+          "description": "Prevents generating or fetching rich link preview cards in chats to save mobile data and prevent preview-fetcher IP/metadata leaks. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R E2EE pinned message banner",
+          "description": "Displays a compact floating pinned-message bar at the top of end-to-end encrypted conversations with one-tap view, copy, and unpin. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Encrypted Vault backup (AES-256)",
+          "description": "Exports your Recalled Message Vault into a password-protected PBKDF2 + AES-256-GCM .x0r backup file under Download/Zaxor/Messenger/Backups/. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Ephemeral capture & stealth screenshot",
+          "description": "Unlocks screen capture, unlimited View-Once replay, and automatic X0R Vault archiving on View Once / ephemeral media while suppressing Android 14+ and legacy screenshot detection alerts. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Free landscape rotation",
+          "description": "Unlocks full-sensor landscape rotation on Messenger activities via manifest orientation unlock and safe ActivityLifecycleCallbacks. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Free voice playback speed (0.75x-3.0x)",
+          "description": "Unlocks custom voice note playback speeds from 0.75x up to 3.0x via Android MediaPlayer PlaybackParams with a Liquid Glass speed picker. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Hide Active Now green-dot carousel",
+          "description": "Hides the horizontal Active Now online friends bar while optionally keeping Stories intact. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Hide Broadcast Channel & Community suggestions",
+          "description": "Removes unsolicited Broadcast Channel and Community recommendation cards from inbox and search. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Hide Marketplace inbox banners",
+          "description": "Hides Marketplace commerce folder banners and promotional cards cluttering the main inbox. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Hide Reels & Watch tab badges",
+          "description": "Suppresses Reels and Watch promotional badges and notification dots across navigation tabs and inbox surfaces. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Incognito keyboard (No keyboard learning)",
+          "description": "Sets Android's IME_FLAG_NO_PERSONALIZED_LEARNING on Messenger's chat composer so Gboard and Samsung Keyboard never learn or cache your private chat words. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Independent Messenger font scale",
+          "description": "Customizes text size (85%-130%) exclusively inside Messenger without changing your phone's global font scale. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Inline floating video player",
+          "description": "Plays shared YouTube, TikTok, Instagram Reel, and Facebook Watch links in a floating window over your chat after phishing safety checks pass. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Keep screen awake while reading chats",
+          "description": "Applies FLAG_KEEP_SCREEN_ON while reading long conversations or documents inside Messenger and releases it automatically on exit. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Keyword message shield",
+          "description": "Masks live chat messages matching your custom diacritic-insensitive keyword list to block spoilers or unwanted spam. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Liquid Glass chat quick-dock",
+          "description": "Adds an optional (default OFF) compact floating ✦ X0R Liquid Glass pill for 1-tap access to Notes, Reminders, Quick Macros, Any File Picker, Cache Cleaner, and AES-256 Vault Backup. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Liquid Glass custom accent color studio",
+          "description": "Customizes X0R Liquid Glass borders, glow badges, and controls live using 8 luxury palettes or any custom #RRGGBB hex code. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Live call subtitles & car bridge",
+          "description": "Provides an on-device live subtitle overlay for calls plus Android Auto and MicroG/GmsCore compatibility flags. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Live system diagnostics cockpit (Zero PII)",
+          "description": "Adds a Liquid Glass diagnostics dashboard displaying live applied patch count, heap memory, Vault stats, and 1-tap redacted report copy. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Message action menu editor",
+          "description": "Filters unused long-press message actions by label right out of Messenger's action builder list to keep your menu clean and thumb-friendly. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Message follow-up reminder",
+          "description": "Schedules local follow-up reminder notifications (15m / 1h / 3h / Tomorrow 08:00) via a Liquid Glass sheet so you never forget important messages. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Native camera & longer Story bridge",
+          "description": "Adds a quick native system camera launcher for sharper photos/videos and raises client-side Story video duration ceilings. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Per-chat biometric vault lock",
+          "description": "Locks individual private conversations behind an opaque privacy curtain requiring biometric or device PIN verification before displaying messages. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Per-chat custom wallpaper",
+          "description": "Applies a custom local gallery image as a per-conversation chat wallpaper with an automatic dark readability scrim. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Per-contact private notes",
+          "description": "Saves encrypted-private on-device notes per conversation (phone numbers, addresses, birthdays, orders) via a Liquid Glass notepad sheet. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Pre-send photo anti-fraud watermark",
+          "description": "Stamps a customizable diagonal anti-theft / ID-verification watermark directly onto outgoing photos before send via a Liquid Glass Studio. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Prevent accidental pocket voice recordings",
+          "description": "Guards the composer microphone trigger against brief accidental brushes so you never send 1-second pocket audio clips. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Privacy anti-peep blur mode",
+          "description": "Applies a 1-tap Liquid Glass privacy blur shield over Messenger in public places or screen recordings with a 5-second tap-to-peek toggle. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Quick macros & slash commands",
+          "description": "Expands custom slash triggers (/stk, /dc, /calc 250000*4) inline in the chat composer and adds a Liquid Glass quick-reply snippet sheet. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Quicksnap photo saver & Daily Replay Vault",
+          "description": "Automatically archives every received/viewed Quicksnap photo into a per-day vault (YYYY-MM-DD) so you can replay all photos from today or any past day and export them to Gallery. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Scheduled message dispatch queue",
+          "description": "Queues timed local message dispatches with automatic clipboard staging and high-priority send reminders at your chosen time. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Send any file attachment",
+          "description": "Unlocks Android's system document picker to attach and send arbitrary file formats (.zip, .pdf, .apk, .mp3, .docx) into Messenger chats. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Sensitive data leak guard (CCCD / Card / OTP)",
+          "description": "Detects payment card numbers (Luhn verified), 12-digit Vietnam CCCD IDs, and bank OTP codes offline in the chat composer before sending, with 1-tap redaction. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Silent incoming call shield",
+          "description": "Silences incoming call ringing, vibration, and full-screen interruptions while preserving a quiet call notification. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Stealth hide contact avatars",
+          "description": "Hides contact profile pictures in the inbox and chat headers for public-space privacy or clean screen recordings. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Story freeze at end",
+          "description": "Holds the current Story on screen when its timer completes instead of auto-advancing to the next person, while preserving manual taps and swipes. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Stranger first-send guard",
+          "description": "Guards the first outgoing message to non-friend contacts behind an explicit confirmation step to prevent accidental sends. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Strip Meta ad-attribution parameters",
+          "description": "Removes extended Meta ad-attribution query parameters (mibextid, sfnsn, fb_source, fb_action_ids, __cft__, __tn__, ref) from outbound links. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Thread time-machine jump",
+          "description": "Adds a one-tap jump to the oldest loaded message in the active conversation without endless manual scrolling. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R True OLED black system bars",
+          "description": "Applies pure #000000 status and navigation bars on Messenger windows for seamless AMOLED and Liquid Glass immersion. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Universal view-once composer",
+          "description": "Enables the View-Once ephemeral photo capability across all chats where Messenger normally hides the option. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Unlock Meta One app icons",
+          "description": "Unlocks all 7 built-in Meta One custom launcher icons (Classic Blue, Vaporwave, Fab, Chill, Lovely, Fierce, Dreamy) plus Default, blocks background auto-revert, and adds a live switcher in X0R Settings. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Unlock all hidden & Meta One features",
+          "description": "Unlocks hidden Messenger features and Meta One paywall surfaces (Branded Chat Themes, native Accent Color, per-chat Fonts, Early Access, Quicksnap, Third-Party Chats, Custom Reactions, Status Pog) with quick-launchers in X0R Hub. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R VIP contact presence radar",
+          "description": "Tracks locally chosen VIP contacts and logs their latest observed activity with cooldown-protected alerts. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Vault HTML evidence exporter (Print PDF)",
+          "description": "Exports your Recalled Message Vault into a styled, XSS-safe, print-ready A4 .html evidence dossier under Download/Zaxor/Messenger/Exports/. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        },
+        {
+          "name": "X0R Vault retention & auto-prune policy",
+          "description": "Configures automatic retention hygiene (Forever / 30 days / 90 days) for your local Recalled Message Vault via a Liquid Glass sheet. [Toggle in Settings: Live]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.0.0.61.199"
+          ]
+        }
+      ],
+      "developer": "Meta Platforms, Inc."
+    },
     {
       "app_name": "Google Maps",
       "package": "com.google.android.apps.maps",
@@ -209,13 +1609,13 @@
           ]
         },
         {
-          "name": "Maps X0R Aurora v5.1 Hub & Android 18 Guard",
+          "name": "Maps Aurora Control Hub & Android 18 Guard",
           "description": "[9 Features] • 100% Clean-Room Application Lifecycle Bootstrap (Zero Obfuscated Anchors) • Clean-Room Maps API Identity Bridge (X-Android-Package/X-Android-Cert & Self-Cert Digest) & Play Services Check Guard • Android 15–18 Beta Edge-to-Edge, PendingIntent & Receiver Guard • Aurora X0R v5.1 Spatial Glass Hub (248 Locales / 17 RTL) • Draggable Floating X0R Hub Pill & zaxor-maps://settings Deep Link • 1-Tap Smart Scenarios & Undo • 1-Tap Safe Mode & Crash Flight Recorder • Portable .kxprof & SAF JSON Backup • Opt-In X0R Update Radar & PII-Redacted Diagnostics",
           "use": true,
           "options": [
             {
               "key": "defaultLanguage",
-              "description": "Initial language for the Maps X0R Aurora v5.1 Control Hub (248 locales / 17 RTL switchable live anytime)."
+              "description": "Initial language for the Maps Aurora Aurora v5.1 Control Hub (248 locales / 17 RTL switchable live anytime)."
             }
           ],
           "compatible_versions": [
@@ -223,13 +1623,13 @@
           ]
         },
         {
-          "name": "Maps X0R Custom App Name & Vector Adaptive Icon Studio",
-          "description": "[2 Features] • Split-Safe Custom Launcher Name (Default: Maps X0R) • 6 Original KazeXor Geometric VectorDrawable Adaptive Icons (Obsidian Compass, Emerald Route, Neon Pin, Cyber Radar, Midnight OLED, Classic Light — Opt-in)",
+          "name": "Maps Custom App Name & Vector Adaptive Icon Studio",
+          "description": "[2 Features] • Split-Safe Custom Launcher Name (Default: Maps Aurora) • 6 Original KazeXor Geometric VectorDrawable Adaptive Icons (Obsidian Compass, Emerald Route, Neon Pin, Cyber Radar, Midnight OLED, Classic Light — Opt-in)",
           "use": false,
           "options": [
             {
               "key": "appName",
-              "description": "Split-safe launcher and app-switcher display name for Maps X0R."
+              "description": "Split-safe launcher and app-switcher display name for Maps Aurora."
             },
             {
               "key": "appIcon",
@@ -241,7 +1641,7 @@
           ]
         },
         {
-          "name": "Maps X0R GmsCore / MicroG-RE Compatibility Bridge",
+          "name": "Maps GmsCore / MicroG-RE Compatibility Bridge",
           "description": "[6 Features] • Complete Clean-Room MicroG-RE / Morphe GmsCore Router (Account Type com.google, 60+ Verified Auth/Location/Places/Phenotype/Clearcut Services & Content URIs) • Injects SPOOFED_PACKAGE_NAME, Official Maps SHA-1 SPOOFED_PACKAGE_SIGNATURE & Scoped <queries> • Relaxes GoogleSignatureVerifier, GooglePlayServicesUtilLight & Phenotype FLAG_SYSTEM for Non-Root Sign-In • Supports Original MicroG Signature-Spoofing ROMs (Opt-in)",
           "use": false,
           "options": [
@@ -255,7 +1655,7 @@
           ]
         },
         {
-          "name": "Maps X0R HTTPS Proxy & User CA Certificate Trust",
+          "name": "Maps HTTPS Proxy & User CA Certificate Trust",
           "description": "[1 Feature] • Configures Android network_security_config to Trust User-Installed CA Certificates for Local Debugging or Enterprise Proxies Without Root (Opt-in)",
           "use": false,
           "options": [],
@@ -264,7 +1664,16 @@
           ]
         },
         {
-          "name": "Maps X0R Play Store Auto-Update Version Lock",
+          "name": "Maps Phenotype & Hidden Features Lab",
+          "description": "Adds a live privacy-guarded Phenotype / GServices in-memory hook bridge, flag scanner, override studio, curated 3D/Immersive/Lane/EV hidden feature presets, and structural internal Activity launcher inside Maps X0R Hub. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.49.00.1032234246"
+          ]
+        },
+        {
+          "name": "Maps Play Store Auto-Update Version Lock",
           "description": "[1 Feature] • Sets Manifest android:versionCode to Max Int (or Custom) to Block Unwanted Play Store / Aurora Store Overwrites (Opt-in)",
           "use": false,
           "options": [
@@ -278,13 +1687,13 @@
           ]
         },
         {
-          "name": "Maps X0R Side-by-Side Clone Package",
+          "name": "Maps Side-by-Side Clone Package",
           "description": "[3 Features] • 100% Clean-Room Coexistence Alongside Preinstalled System Google Maps (Essential on Pixel / Android 15–18) • Relocates Package, Authorities, Custom Permissions, Process Names, Activity-Aliases & Android 13–18 DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION • Rewrites Matching Authority String Literals in DEX",
           "use": true,
           "options": [
             {
               "key": "packageName",
-              "description": "Independent package name so Maps X0R installs cleanly beside preinstalled stock Google Maps."
+              "description": "Independent package name so Maps Aurora installs cleanly beside preinstalled stock Google Maps."
             }
           ],
           "compatible_versions": [
@@ -329,7 +1738,7 @@
         },
         {
           "name": "Offline Map Cache Expiry Guard",
-          "description": "Better Offline Maps: recursively refreshes local offline tile/database caches and extends OfflineManifest SQLite expiration timestamps (+10 years) so downloaded areas never expire prematurely.",
+          "description": "Better Offline Maps: lifts max selectable offline download area (12x larger region box, up to ~1.5M km²), recursively refreshes local offline tile/database caches, and extends OfflineManifest SQLite expiration timestamps (+10 years).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -465,7 +1874,7 @@
         },
         {
           "name": "Windshield HUD Mirror Projection & Quick Cockpit Sheet",
-          "description": "Pure-#000000 OLED horizontally mirrored windshield HUD (EMA speed, speed-limit color shift, compass, road grade %, 4 night palettes) + long-press X0R Quick Cockpit Sheet.",
+          "description": "Pure-#000000 OLED horizontally mirrored windshield HUD (EMA speed, speed-limit color shift, compass, road grade %, 4 night palettes) + long-press Quick Cockpit Sheet.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -505,7 +1914,7 @@
           "options": [
             {
               "key": "videoBackupCapMb",
-              "description": "Initial smart video backup limit (adjustable live in Photos X0R without restarting)."
+              "description": "Initial smart video backup limit (adjustable live in Photos Aurora without restarting)."
             }
           ],
           "compatible_versions": [
@@ -564,8 +1973,18 @@
           ]
         },
         {
+          "name": "Custom Photos timeline folder filter",
+          "description": "[3 Features] • Live Device MediaStore Folder Auto-Discovery • Both Blocklist (NOT IN) & Allowlist (IN) Timeline Modes • Clean-Room Finite-State SQLite Lexical Tokenizer Rewriter",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.4.0.1038368332",
+            "8.3.0.1035852144"
+          ]
+        },
+        {
           "name": "Custom app name & launcher icons",
-          "description": "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos X0R) • 6 Clean-Room Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
+          "description": "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos Aurora) • 6 Clean-Room Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
           "use": false,
           "options": [
             {
@@ -574,7 +1993,7 @@
             },
             {
               "key": "iconPreset",
-              "description": "Real clean-room Adaptive Vector Launcher Icon (also switchable live inside Photos X0R)."
+              "description": "Real clean-room Adaptive Vector Launcher Icon (also switchable live inside Photos Aurora)."
             }
           ],
           "compatible_versions": [
@@ -606,16 +2025,6 @@
           ]
         },
         {
-          "name": "Disable Play Store auto-updates",
-          "description": "[Opt-In] • Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos X0R builds",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "8.4.0.1038368332",
-            "8.3.0.1035852144"
-          ]
-        },
-        {
           "name": "Disable grid video autoplay previews",
           "description": "Stops muted video previews from auto-playing while scrolling the main Photos grid to save battery and protect privacy in public.",
           "use": true,
@@ -637,9 +2046,14 @@
         },
         {
           "name": "GmsCore / MicroG-RE support",
-          "description": "[Opt-In] • Routes Google Play Services bindings, permissions, push actions & signature checks through MicroG-RE for non-root installs and preserves active MicroG account across cold restarts",
-          "use": false,
-          "options": [],
+          "description": "[2 Features] • Routes Google Play Services accounts, auth, Phenotype/MDD, push actions & signature checks through MicroG-RE / Morphe GmsCore for non-root sign-in • Preserves active MicroG account across cold restarts & guards Android 16–17 Dynamite certificate crashes",
+          "use": true,
+          "options": [
+            {
+              "key": "microgVariant",
+              "description": "Choose MicroG-RE (app.revanced.android.gms) or Morphe GmsCore (app.morphe.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs."
+            }
+          ],
           "compatible_versions": [
             "8.4.0.1038368332",
             "8.3.0.1035852144"
@@ -707,7 +2121,7 @@
         },
         {
           "name": "Install beside stock Photos (Clone)",
-          "description": "[Opt-In] • Renames package, all provider authorities (Samsung media-sync, Locked Folder, CleanShare), permissions, task affinities & DEX literals for side-by-side install",
+          "description": "[Opt-In] • Renames package, all provider authorities (Samsung media-sync, Locked Folder, CleanShare), permissions, task affinities & DEX literals for side-by-side install (requires GmsCore / MicroG-RE support)",
           "use": false,
           "options": [
             {
@@ -771,13 +2185,13 @@
           ]
         },
         {
-          "name": "Photos X0R settings hub",
-          "description": "[28 Quick Studios] • Aurora X0R v5.1 Spatial Glass Hub (222+ langs/17 RTL, Dual When ON/OFF cards, 1-Tap Smart Scenarios & Undo, Safe Mode, Crash Flight Recorder, Update Radar, .kxprof Backup) • Universal Capture Location Engine (JPEG/MP4/PNG/WebP/GIF) & Real-Time Auto-Geo Upload Interceptor • Hardware Target-MB Video Compressor (MediaCodec + Keep GPS) • Storage Hygiene (3-Zone SHA-256 Duplicates, dHash Blur/Similar, Corrupt Sweeper, Heavy Videos, System Trash) • Privacy Mosaic & CCCD Watermark • RAW .dng Orphan Guard • Photos Wrapped • 4-Corner PDF Doc Scanner • 8x A/B Loupe • Target-KB Compressor & Stitcher • Takeout JSON->EXIF & GPS Home-Leak Auditor • .nomedia Shield & Batch Renamer • Motion & Ultra HDR Lab • Batch EXIF Date Fixer & Film Frames • Local AES-256 .kxv Vault + Decoy PIN • HEIC->JPEG / Mute / .m4a / 4K Frame Grabber • Backup Dry-Run & MicroG Health Monitor",
+          "name": "Photos Aurora Settings Hub",
+          "description": "[28 Quick Studios] • Aurora v5.1 Spatial Glass Hub (222+ langs/17 RTL, Dual When ON/OFF cards, 1-Tap Smart Scenarios & Undo, Safe Mode, Crash Flight Recorder, Update Radar, .kxprof Backup) • Universal Capture Location Engine (JPEG/MP4/PNG/WebP/GIF) & Real-Time Auto-Geo Upload Interceptor • Hardware Target-MB Video Compressor (MediaCodec + Keep GPS) • Storage Hygiene (3-Zone SHA-256 Duplicates, dHash Blur/Similar, Corrupt Sweeper, Heavy Videos, System Trash) • Privacy Mosaic & CCCD Watermark • RAW .dng Orphan Guard • Photos Wrapped • 4-Corner PDF Doc Scanner • 8x A/B Loupe • Target-KB Compressor & Stitcher • Takeout JSON->EXIF & GPS Home-Leak Auditor • .nomedia Shield & Batch Renamer • Motion & Ultra HDR Lab • Batch EXIF Date Fixer & Film Frames • Local AES-256 .kxv Vault + Decoy PIN • HEIC->JPEG / Mute / .m4a / 4K Frame Grabber • Backup Dry-Run & MicroG Health Monitor",
           "use": true,
           "options": [
             {
               "key": "defaultLanguage",
-              "description": "Initial language for the Photos X0R in-app Aurora X0R v5.1 control hub (switchable live anytime)."
+              "description": "Initial language for the Photos Aurora in-app Aurora v5.1 control hub (switchable live anytime)."
             }
           ],
           "compatible_versions": [
@@ -786,8 +2200,8 @@
           ]
         },
         {
-          "name": "Recents thumbnail & capture privacy shield",
-          "description": "Independently blanks Google Photos previews in Android Recents and guards windows with owned FLAG_SECURE protection.",
+          "name": "Photos Phenotype & Dynamic Flag Lab",
+          "description": "Adds a live privacy-guarded Phenotype / GServices / Mendel in-memory hook bridge, flag scanner, override studio, curated Pixel experiment presets, and structural internal Activity launcher inside Photos X0R Hub. [Off by default, toggle live in Aurora X0R]",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -796,8 +2210,28 @@
           ]
         },
         {
-          "name": "Remove telemetry & analytics",
+          "name": "Photos Play Store update shield",
+          "description": "[Opt-In] • Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos Aurora builds",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.4.0.1038368332",
+            "8.3.0.1035852144"
+          ]
+        },
+        {
+          "name": "Photos zero-telemetry privacy shield",
           "description": "[5 Features] • Deregister Clearcut/Primes/Surveys Phenotype • Disable Cronet & Firebase Analytics • Remove AD_ID Permission • Null-Route HaTS Survey Hosts • Neutralize GrowthKit Startup",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.4.0.1038368332",
+            "8.3.0.1035852144"
+          ]
+        },
+        {
+          "name": "Recents thumbnail & capture privacy shield",
+          "description": "Independently blanks Google Photos previews in Android Recents and guards windows with owned FLAG_SECURE protection.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -832,7 +2266,7 @@
           "options": [
             {
               "key": "deviceProfile",
-              "description": "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default, or use Hybrid (4K Unlimited + Pixel 10 AI in 1 app; switchable live in Photos X0R)."
+              "description": "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default, or use Hybrid (4K Unlimited + Pixel 10 AI in 1 app; switchable live in Photos Aurora)."
             }
           ],
           "compatible_versions": [
@@ -853,16 +2287,6 @@
         {
           "name": "Storage hygiene, duplicate & heavy-video cleaner",
           "description": "Full-gallery 3-zone SHA-256 duplicate finder, dHash blur/similar & corrupt sweeper, heavy video finder (>= 100 MB), aging screenshot auto-expire, swipe cleaner, and Android 11+ reversible System Trash.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "8.4.0.1038368332",
-            "8.3.0.1035852144"
-          ]
-        },
-        {
-          "name": "Timeline folder filter",
-          "description": "[3 Features] • Live Device MediaStore Folder Auto-Discovery • Both Blocklist (NOT IN) & Allowlist (IN) Timeline Modes • Clean-Room Finite-State SQLite Lexical Tokenizer Rewriter",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -907,6 +2331,346 @@
       "developer": "Google LLC"
     },
     {
+      "app_name": "Instagram",
+      "package": "com.instagram.android",
+      "patches": [
+        {
+          "name": "Instagram 120Hz Smooth Scroll Refresh Lock",
+          "description": "Locks Instagram activities to the highest supported display refresh mode (90Hz/120Hz/144Hz).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Accidental Like, Follow & Call Guard",
+          "description": "Adds configurable confirmation prompts before accidental Likes, Follows/Unfollows, and DM Audio/Video calls while scrolling. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Audio Clarity 5-Band EQ Studio",
+          "description": "Provides a live 5-band Equalizer and Voice Clarity Loudness Enhancer for Reels and Stories.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Bio, Comment Copy & Inline Translator",
+          "description": "Unlocks clean 1-tap copying for profile Bios, captions, and comments plus quick inline translation support. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Biometric & PBKDF2 PIN Lock",
+          "description": "Locks Instagram behind a local PBKDF2-HMAC-SHA256 PIN prompt when resuming from background.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Clean Share Tracking URLs",
+          "description": "Strips igsh, igshid, utm_*, and fbclid tracking query parameters from shared Instagram links.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Custom Font Scale & Typography Studio",
+          "description": "Allows independent in-app typography scaling (75%–140%) inside Instagram X0R.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Doomscroll Timer & Bedtime Curfew",
+          "description": "Tracks active on-device Instagram minutes and alerts when your session limit or bedtime curfew is reached.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Double-Back Exit Guard",
+          "description": "Requires pressing Back twice within 1.8 seconds to avoid accidentally closing Instagram.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Ear Health Safe Volume Ceiling",
+          "description": "Caps media volume to a configurable safe percentage whenever Instagram resumes.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Ephemeral Screenshot Alert Shield",
+          "description": "Suppresses ephemeral media screenshot notification pings when active. [Toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Ghost DM Read-Receipt Blocker",
+          "description": "Prevents Direct Message threads from sending seen/read watermarks when active. [Toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Ghost Story Viewer Shield",
+          "description": "Suppresses outbound Story seen-receipt pings while keeping Instagram Live broadcasts 100% untouched. [Toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram HD Media, Reels, Story & Avatar Saver",
+          "description": "Adds a clean-room scoped-storage HD downloader for Instagram photos, Reels, Stories, and profile avatars directly into Pictures/InstagramX0R and Movies/InstagramX0R. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Keep Screen Awake on Reels & Stories",
+          "description": "Prevents screen timeout while watching Reels, Stories, or Live broadcasts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Meta AI Surface & Prompt Purge",
+          "description": "Hides Meta AI search prompts, floating AI buttons, and AI assistant clutter inside Instagram. [Toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram MobileConfig & Internal Developer Lab",
+          "description": "Adds a live privacy-guarded MobileConfig / Quick Experiments (QE) in-memory hook bridge, flag scanner, override studio, curated hidden feature presets, and structural Internal Developer Activity launcher inside Instagram X0R Hub. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Mute Heart & UI Haptics",
+          "description": "Silences tactile vibration feedback on likes, double-taps, and UI interactions.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Noisy Disconnect Auto-Pause Shield",
+          "description": "Automatically pauses Reels/Stories playback when headphones or Bluetooth audio disconnect.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram OLED Bedtime Comfort Veil",
+          "description": "Overlays a subtle warm extra-dim filter for comfortable late-night Instagram browsing.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Offline Caption & Hashtag Vault",
+          "description": "Adds an offline KazeXor vault inside the X0R Hub to store and copy reusable captions and hashtag sets.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Per-App HTTP & SOCKS5 Proxy Router",
+          "description": "Routes Instagram JVM network traffic through a user-configured HTTP or SOCKS5 proxy.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Play Store update shield",
+          "description": "Sets android:versionCode to 2147483647 so Google Play Store does not overwrite your patched Instagram.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Recalled DM Vault & View-Once Archive",
+          "description": "Preserves recalled/unsent Direct Messages and View-Once media metadata locally on-device (capped at 500 entries) with 1-tap inspection inside Instagram X0R Hub. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Recents Thumbnail Privacy Shield",
+          "description": "Applies FLAG_SECURE to mask Instagram thumbnails in the Android Recents overview.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Reels Seekbar, Speed (0.5x–2.5x) & Story Freeze",
+          "description": "Adds custom Reels playback speed presets (0.5x–2.5x), scrub seekbar control, and Disable Story Auto-Advance so Stories never skip automatically while reading. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Reels Tab & Distraction Declutter",
+          "description": "Optionally hides the Reels navigation entry for a focused, distraction-free Instagram layout. [Toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Reels Touch Lock & Volume-Key Controls",
+          "description": "Adds accidental touch guard and hardware volume-key control support during Reels playback.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Side-by-Side Clone Package",
+          "description": "Renames package & authorities to com.instagram.android.x0r ('Instagram X0R') so you can install alongside stock Instagram.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Sponsored Feed & Reels Stripper",
+          "description": "Filters sponsored ad injection requests and promo surfaces across Home Feed and Reels. [Toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Stealth DM Typing Blocker",
+          "description": "Suppresses outbound Direct Message typing activity indicators when active. [Toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Suggested Posts & Follow-Button Hider",
+          "description": "Hides 'Suggested for you' feed cards and distracting inline Follow/Subscribe buttons. [Toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Threads Cross-Promo Suppressor",
+          "description": "Hides Threads (Barcelona) cross-promotion badges, cards, and upsells across the feed. [Toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram True Black OLED Surface",
+          "description": "Forces pure #000000 OLED window, status bar, and navigation bar chrome across Instagram.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram X0R Aurora Settings Hub",
+          "description": "Installs the exclusive Aurora X0R v5.1 Settings Hub entry inside Instagram Settings, dynamic launcher shortcut, and opt-in floating X0R pill (default OFF) with Safe Mode, .kxprof backup, and strictly isApplied-gated controls.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram Zero Advertising ID & Telemetry Guard",
+          "description": "Neutralizes Google Advertising ID lookups inside Instagram for enhanced privacy hygiene.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        },
+        {
+          "name": "Instagram custom app name",
+          "description": "Changes Instagram's launcher display name to a custom label.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "458.0.0.58.163"
+          ]
+        }
+      ],
+      "developer": "Instagram"
+    },
+    {
       "app_name": "Locket Widget",
       "package": "com.locket.locket",
       "patches": [
@@ -914,7 +2678,16 @@
           "name": "120Hz Refresh Lock, Start Tab & Mute Haptics",
           "description": "Locks smooth 120Hz display refresh rate, sets your preferred initial startup tab, and optionally silences haptic vibrations.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "refreshRateMode",
+              "description": "Preferred display refresh rate requested for Locket's window."
+            },
+            {
+              "key": "defaultStartTab",
+              "description": "Tab opened on a plain cold launch from the launcher."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
@@ -923,7 +2696,20 @@
           "name": "24/7 Camera Overlays & Unlimited Captions",
           "description": "Unlocks all camera overlays 24/7 with granular category filters, unlimited multi-line caption lengths, and quick caption templates.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "maxLines",
+              "description": "Maximum vertical lines in caption composer (4–30)."
+            },
+            {
+              "key": "maxMultilineChars",
+              "description": "Character limit for multiline text captions (200–5000)."
+            },
+            {
+              "key": "maxSingleLineChars",
+              "description": "Character limit for single-line overlay captions (36–1000)."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
@@ -1055,29 +2841,6 @@
           ]
         },
         {
-          "name": "Custom app name",
-          "description": "[Opt-In] • Changes Locket's home-screen launcher label (e.g. Locket X0R / Locket Gold) without changing package ID",
-          "use": false,
-          "options": [
-            {
-              "key": "appName",
-              "description": "Custom display name shown under the Locket icon on your home screen."
-            }
-          ],
-          "compatible_versions": [
-            "2.2.3"
-          ]
-        },
-        {
-          "name": "Disable Play Store auto-updates",
-          "description": "[Opt-In] • Sets manifest versionCode to Int.MAX_VALUE so Google Play never overwrites patched Locket while returning real versionCode in-app",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "2.2.3"
-          ]
-        },
-        {
           "name": "EXIF & GPS Photo Privacy Scrubber",
           "description": "Automatically strips GPS coordinates and camera model EXIF metadata from outgoing moments before upload.",
           "use": true,
@@ -1151,18 +2914,44 @@
         },
         {
           "name": "Global Custom .ttf/.otf Font Studio",
-          "description": "Applies custom .ttf/.otf fonts and adjustable bold weight cleanly across Locket UI and captions.",
+          "description": "Applies 8 curated fonts or imported .ttf/.otf files, bold weight, and 85%–125% UI text scaling live across Locket Compose 2.2.3+ UI, widgets, and captions.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "defaultFont",
+              "description": "Initial font family (also live-previewable and customizable with .ttf/.otf files in Font Studio)."
+            },
+            {
+              "key": "boldWeight",
+              "description": "Applies bolder weight across the active custom font for higher legibility."
+            },
+            {
+              "key": "fontScalePct",
+              "description": "Scales Jetpack Compose text size across Locket (85–125%; live adjustable in Font Studio)."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
         },
         {
           "name": "Gold Accent Palette, AMOLED & Backdrop Blur",
-          "description": "Customizes Locket Gold 8-color WCAG accents, true-black AMOLED & curated backdrops, frosted backdrop blur, and local self star badge.",
+          "description": "Live Native 2.2.3+ Jetpack Compose & RN theming: 12 WCAG Gold/accent swatches + custom #HEX, true-black AMOLED + 10 curated dark backdrops, 5 card/chat surface styles, Android 12+ backdrop blur, and local self star badge.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "backdropThemePreset",
+              "description": "Live dark surface palette (or any custom #RRGGBB hex) applied across Compose 2.2.3+ & RN screens."
+            },
+            {
+              "key": "backdropSurfaceStyle",
+              "description": "Controls how elevated cards, sheets, pills & chat bubbles blend over your dark backdrop."
+            },
+            {
+              "key": "goldColor",
+              "description": "Live WCAG-safe accent color (12 presets or any custom #RRGGBB hex) for Compose Gold UI, badges, rings & Studio."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
@@ -1189,16 +2978,38 @@
           "name": "High-Clarity Media & 92% JPEG Upload",
           "description": "Upgrades photo resolution, 92% JPEG clarity, 1080p video capture bitrate/duration, and forces clean JPEG encoding.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "imageSizePx",
+              "description": "Square photo resolution uploaded to Locket (1020–2160 px; editable live in Settings)."
+            },
+            {
+              "key": "imageQualityPct",
+              "description": "Compression quality for photo uploads (80–100%)."
+            },
+            {
+              "key": "videoResolutionPx",
+              "description": "Target square video resolution (720–2160p)."
+            },
+            {
+              "key": "maxRecordingSec",
+              "description": "Max duration in seconds (3–10 s on Native 2.2.3+ parser cap; 3–60 s on legacy RN)."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
         },
         {
           "name": "History Emoji Reactions & Custom Quick-React",
-          "description": "Restores history emoji reactions, preserves smooth reaction particle animations, and lets you customize your pinned quick-react emoji bar.",
+          "description": "Restores history emoji reactions, preserves smooth reaction particle animations on Native 2.2.3+ & RN, and lets you customize your pinned quick-react emoji bar.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "quickReactionsEmojis",
+              "description": "1–9 emojis pinned on the Moment quick-reaction bar."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
@@ -1216,7 +3027,16 @@
           "name": "Home Widget Scheduler, Minimal & VIP Slideshow",
           "description": "Configures 1–720m widget sync interval with battery throttle, clean frameless minimal widget mode, and VIP home slideshow frames.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "widgetRefreshMinutes",
+              "description": "Background refresh interval in minutes (0 = manual only, 1–720 min; live editable in Settings)."
+            },
+            {
+              "key": "vipWidgetFrame",
+              "description": "Decorative border painted around your home-screen widget photo."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
@@ -1234,7 +3054,12 @@
           "name": "Interactive 0.5x–5x Zoom Bar & Tap Stops",
           "description": "Keeps the optical zoom pill always visible with hardware-clamped 0.5x–5x tap stops and a smooth interactive zoom picker.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "zoomStops",
+              "description": "Comma-separated optical zoom tap cycle (2–8 stops, 0.5–10)."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
@@ -1268,7 +3093,7 @@
         },
         {
           "name": "Live Remote Config Flag Explorer",
-          "description": "Inspects and experiments with live Firebase Remote Config feature flags directly inside Locket X0R Settings.",
+          "description": "Inspects and experiments with live Firebase Remote Config feature flags directly inside Locket Aurora Settings.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1294,10 +3119,33 @@
           ]
         },
         {
-          "name": "Locket X0R Core & Aurora Hub",
-          "description": "Firebase Release Signature Compatibility + Aurora X0R v5.1 Spatial Glass Hub (222+ languages, Dual When ON/OFF cards, 1-Tap Scenarios & Undo, Safe Mode, Live Hook Health, Crash Flight Recorder & Portable .kxprof Backup).",
+          "name": "Locket Core & Aurora Hub",
+          "description": "Firebase Release Signature Compatibility + Aurora v5.1 Spatial Glass Hub (222+ languages, Dual When ON/OFF cards, 1-Tap Scenarios & Undo, Safe Mode, Live Hook Health, Crash Flight Recorder & Portable .kxprof Backup).",
           "use": true,
           "options": [],
+          "compatible_versions": [
+            "2.2.3"
+          ]
+        },
+        {
+          "name": "Locket Play Store update shield",
+          "description": "[Opt-In] • Sets manifest versionCode to Int.MAX_VALUE so Google Play never overwrites patched Locket while returning real versionCode in-app",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.2.3"
+          ]
+        },
+        {
+          "name": "Locket custom app name",
+          "description": "[Opt-In] • Changes Locket's home-screen launcher label (e.g. Locket Aurora / Locket Gold) without changing package ID",
+          "use": false,
+          "options": [
+            {
+              "key": "appName",
+              "description": "Custom display name shown under the Locket icon on your home screen."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
@@ -1360,7 +3208,16 @@
           "name": "Real-Time GPU Film Filters & Recipe Book",
           "description": "15 real-time GPU iOS/film viewfinder filters, Fujifilm-style Film Recipe Book (8 curated looks + .kxfilm share codes), Pro-Mist glow, Leica frames, and Laplacian Best-Shot sharpness ranker.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "cameraFilterPreset",
+              "description": "Initial GPU film color filter (live switchable from the viewfinder drawer)."
+            },
+            {
+              "key": "cameraFilterIntensityPct",
+              "description": "Strength of the active GPU color filter (20–100%)."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
@@ -1387,7 +3244,20 @@
           "name": "Retro Film Date Stamp & EXIF Signature",
           "description": "Stamps authentic quartz film dates and real EXIF lens/focal-length/ISO camera signatures onto captured moments.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "dateStampStyle",
+              "description": "Retro quartz date imprint format (live switchable in Settings)."
+            },
+            {
+              "key": "dateStampPosition",
+              "description": "Photo corner for the retro date imprint."
+            },
+            {
+              "key": "dateStampColor",
+              "description": "Quartz LED glow color for retro date stamps."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
@@ -1459,7 +3329,16 @@
           "name": "Volume-Key Zoom, Self-Timer & Remote Shutter",
           "description": "Binds hardware volume buttons to optical zoom or capture, adds a 1–60s self-timer, Bluetooth headset remote shutter, and shake gestures.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "volumeKeyAction",
+              "description": "Action mapped to hardware Volume Up/Down while the camera viewfinder is open."
+            },
+            {
+              "key": "selfTimerSec",
+              "description": "Initial camera countdown timer in seconds (0–60 s; toggleable live on the viewfinder)."
+            }
+          ],
           "compatible_versions": [
             "2.2.3"
           ]
@@ -1474,7 +3353,7 @@
           ]
         },
         {
-          "name": "Widget Privacy Blur, Quick Tiles & .zaxor Backup",
+          "name": "Widget Privacy Blur, Quick Tiles & Encrypted Backup",
           "description": "Adds tap-to-shuffle & privacy blur on home widgets, Quick Settings tiles, launcher shortcuts, and encrypted .zaxor backup.",
           "use": true,
           "options": [],
@@ -1592,20 +3471,6 @@
           "description": "Symlink-safe artwork cache cleaner preserving DRM & offline downloads, plus 1-tap Soft Reload for Error 12001.",
           "use": true,
           "options": [],
-          "compatible_versions": [
-            "9.95.0 build 3 74836"
-          ]
-        },
-        {
-          "name": "Aurora X0R v5.1 Settings Hub",
-          "description": "Injects the Aurora X0R v5.1 Spatial Glass Settings Hub (222+ languages, 1-Tap Scenarios, Safe Mode, Hook Health & .kxprof Backup).",
-          "use": true,
-          "options": [
-            {
-              "key": "defaultLanguage",
-              "description": "Initial language for the Netflix X0R in-app settings hub (switchable live anytime)."
-            }
-          ],
           "compatible_versions": [
             "9.95.0 build 3 74836"
           ]
@@ -1793,20 +3658,6 @@
           ]
         },
         {
-          "name": "Custom app name",
-          "description": "[Opt-In] • Changes Netflix's launcher display label (default: Netflix X0R) at patch time",
-          "use": false,
-          "options": [
-            {
-              "key": "appName",
-              "description": "Custom application label shown in the Android launcher."
-            }
-          ],
-          "compatible_versions": [
-            "9.95.0 build 3 74836"
-          ]
-        },
-        {
           "name": "Declutter Home Feed & Anti-Spoiler Blur",
           "description": "Filters noisy Home feed rows (Podcasts, Vertical Clips, Top 10/Coming Soon), deduplicates rows, applies local keyword blacklists, and adds Anti-Spoiler episode blur.",
           "use": true,
@@ -1850,20 +3701,6 @@
           "description": "Silences View, Compose, and Vibrator haptic feedback across the Netflix UI.",
           "use": true,
           "options": [],
-          "compatible_versions": [
-            "9.95.0 build 3 74836"
-          ]
-        },
-        {
-          "name": "Disable Play Store auto-updates",
-          "description": "[Opt-In] • Bumps AndroidManifest versionCode by +10,000,000 so Google Play never silently overwrites your patched Netflix APK",
-          "use": false,
-          "options": [
-            {
-              "key": "versionCodeOffset",
-              "description": "Amount added to AndroidManifest android:versionCode (capped at Int.MAX_VALUE)."
-            }
-          ],
           "compatible_versions": [
             "9.95.0 build 3 74836"
           ]
@@ -2117,6 +3954,57 @@
           ]
         },
         {
+          "name": "Netflix A/B Experiments & Flag Lab",
+          "description": "Adds a Widevine-L1-safe, privacy-guarded FastProperty / A/B test in-memory hook bridge, flag scanner, override studio, curated playback/UI experiment presets, and internal Activity launcher inside Netflix X0R Hub. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.95.0 build 3 74836"
+          ]
+        },
+        {
+          "name": "Netflix Aurora Settings Hub",
+          "description": "Injects the Aurora v5.1 Spatial Glass Settings Hub (222+ languages, 1-Tap Scenarios, Safe Mode, Hook Health & .kxprof Backup).",
+          "use": true,
+          "options": [
+            {
+              "key": "defaultLanguage",
+              "description": "Initial language for the Netflix Aurora in-app settings hub (switchable live anytime)."
+            }
+          ],
+          "compatible_versions": [
+            "9.95.0 build 3 74836"
+          ]
+        },
+        {
+          "name": "Netflix Play Store update shield",
+          "description": "[Opt-In] • Bumps AndroidManifest versionCode by +10,000,000 so Google Play never silently overwrites your patched Netflix APK",
+          "use": false,
+          "options": [
+            {
+              "key": "versionCodeOffset",
+              "description": "Amount added to AndroidManifest android:versionCode (capped at Int.MAX_VALUE)."
+            }
+          ],
+          "compatible_versions": [
+            "9.95.0 build 3 74836"
+          ]
+        },
+        {
+          "name": "Netflix custom app name",
+          "description": "[Opt-In] • Changes Netflix's launcher display label (default: Netflix Aurora) at patch time",
+          "use": false,
+          "options": [
+            {
+              "key": "appName",
+              "description": "Custom application label shown in the Android launcher."
+            }
+          ],
+          "compatible_versions": [
+            "9.95.0 build 3 74836"
+          ]
+        },
+        {
           "name": "Offline Download & Surround Tweaks",
           "description": "Unlocks multi-channel surround audio for offline downloads and keeps download features enabled.",
           "use": true,
@@ -2198,7 +4086,7 @@
           ]
         },
         {
-          "name": "Player X0R Toolbox, A-B Loop & Anki",
+          "name": "Player Studio Toolbox, A-B Loop & Anki",
           "description": "Draggable Spatial Glass in-player toolbox with precision A-B dialogue loop, -3s @ 0.75x quote study lab, Anki .csv export, and Watch Wrapped.",
           "use": true,
           "options": [
@@ -2402,7 +4290,7 @@
           "options": [
             {
               "key": "defaultCatalogLocale",
-              "description": "Locale tag sent on GraphQL/Falkor/manifest requests when 'Unlock catalog languages' is enabled in Netflix X0R."
+              "description": "Locale tag sent on GraphQL/Falkor/manifest requests when 'Unlock catalog languages' is enabled in Netflix Aurora."
             }
           ],
           "compatible_versions": [
@@ -2473,6 +4361,410 @@
       "developer": "Netflix, Inc."
     },
     {
+      "app_name": "Spotify: Music and Podcasts",
+      "package": "com.spotify.music",
+      "patches": [
+        {
+          "name": "120Hz smooth scroll refresh lock",
+          "description": "Requests the highest available display refresh mode (90Hz/120Hz+) on Spotify windows for fluid library scrolling.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Audio Clarity EQ & Loudness Studio",
+          "description": "Provides non-root 5-band Android AudioEffect presets (Bass Boost, Vocal Clarity, Late Night, Acoustic Hi-Fi) and loudness enhancement.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Auto-pause on disconnect & car auto-play shield",
+          "description": "Instantly pauses playback on headphone/Bluetooth disconnect and suppresses unwanted auto-resume immediately after reconnecting.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Block video ad pre-caching",
+          "description": "Disables Spotify's background video ad caching flag to save mobile data and local cache storage (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Clean Spotify tracking share URLs",
+          "description": "Removes tracking parameters (si, utm_*, context) from Spotify links you share or copy.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Custom Spotify app name",
+          "description": "Changes Spotify's launcher display label (e.g. Spotify Aurora) so patched or cloned installs stand out cleanly.",
+          "use": false,
+          "options": [
+            {
+              "key": "appName",
+              "description": "Launcher display name for the patched Spotify app."
+            }
+          ],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Disable Canvas video loops",
+          "description": "Disables Spotify's Canvas background video loops to keep static album art, save battery and cut mobile data usage (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Disable Smart Shuffle defaults & upsells",
+          "description": "Prevents Smart Shuffle from being forced as default on Liked Songs and playlists and suppresses shuffle upsells (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Double-Back exit guard",
+          "description": "Requires pressing Back twice within 2 seconds on the root Spotify screen to prevent accidental exits.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Driving & Desk high-contrast HUD with landscape lock",
+          "description": "Provides a floating big-button high-contrast media HUD with optional landscape orientation lock for car and desk mounts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Ear Health safe volume ceiling & session guard",
+          "description": "Enforces a configurable maximum headphone volume ceiling and notifies you after extended continuous headphone listening.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Enable third-party & MIUI launcher widgets",
+          "description": "Forces media-provider widget access and MIUI dynamic widget flags on to fix blank or unresponsive widgets on custom launchers.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Force internal audio capture policy (DSP / EQ)",
+          "description": "Clamps Spotify's AudioAttributes capture policy to ALLOW_CAPTURE_BY_ALL so RootlessJamesDSP and external EQ apps can process playback non-root.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Hide Create (+) navigation entry",
+          "description": "Turns off Spotify's Create (+) navigation entry flags for a cleaner bottom navigation bar (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Hide Home & Browse brand ads and promo shelves",
+          "description": "Filters ImageBrandAd, VideoBrandAd, BrandAds, PromotionV1/V3, Banner and CTA sections out of Home and Browse using a zero-reflection ProtobufList filter.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Hide Watch Feed, Stories & video carousels",
+          "description": "Removes TikTok-style WatchFeed, VideoCarousel and TopStory shelves from Home and Browse feeds (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Hide audiobooks upsell & podcast hero shelves",
+          "description": "Hides locked audiobook prompt strings and oversized Podcast Hero carousels from the Home feed (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Hide concerts, merch & live-event clutter",
+          "description": "Hides concert campaigns, live-event shelves and merch prompts on Home and artist context menus (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Keep screen awake on Lyrics & enhanced lyrics flags",
+          "description": "Keeps the screen awake while toggled on in Aurora Hub and enables multi-language and car-player lyrics entry flags.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Local Quick-Pins launcher dock",
+          "description": "Adds an on-device Quick-Pins dock inside Aurora Hub to save favorite Spotify playlists, albums or podcasts and launch them in 1 tap.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Mute heart & UI touch haptics",
+          "description": "Turns off Spotify's heart-button haptic vibration flag for quieter tactile operation (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Native Home feed pull-to-refresh",
+          "description": "Turns on Spotify's built-in pull-to-refresh on the Home feed (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Now Playing touch lock & volume-key track skip",
+          "description": "Adds a 1-tap screen touch lock overlay to prevent pocket taps plus long-press Volume Up/Down to skip Next/Previous tracks.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "OLED bedtime comfort veil & extra-dim filter",
+          "description": "Applies a hardware-accelerated warm blue-light tint and extra-dim night overlay on Spotify windows for comfortable bedtime listening.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "On-device listening time stats & bedtime curfew",
+          "description": "Tracks daily and total listening time purely on-device (zero telemetry) and reminds you when listening past your bedtime curfew hour.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Per-app HTTP & SOCKS5 proxy router",
+          "description": "Routes Spotify's JVM network traffic through a user-configured HTTP or SOCKS5 proxy without a system-wide VPN.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Per-device Bluetooth & wired audio volume profiles",
+          "description": "Automatically saves and restores your preferred volume level for each connected Bluetooth device, wired headset or speaker.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Personal track notes & podcast timestamp vault",
+          "description": "Adds a 100% offline on-device vault inside Aurora Hub for track notes, guitar chords and podcast timestamps with JSON clipboard export.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Recents thumbnail privacy shield",
+          "description": "Applies FLAG_SECURE dynamically so the Android Recents switcher hides your active Spotify screen.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Smart Sleep Timer Pro with fade-out & shake extend",
+          "description": "Adds a countdown sleep timer with smooth 20s volume fade-out, automatic volume restoration and accelerometer shake-to-extend (+5 min).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Spotify Aurora Settings Hub",
+          "description": "Installs the in-app Aurora v5.1 Spatial Glass Control Hub, draggable floating Aurora pill, CrashGuard Safe Mode, redacted diagnostics, .kxprof backup, and live isApplied feature registry for Spotify.",
+          "use": true,
+          "options": [
+            {
+              "key": "defaultLanguage",
+              "description": "Initial language for the Spotify Aurora in-app Aurora v5.1 control hub (switchable live anytime)."
+            }
+          ],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Spotify Biometric & PBKDF2 PIN lock",
+          "description": "Protects Spotify and your listening taste profile behind a PBKDF2-HMAC-SHA256 hashed PIN lock with configurable grace timeout.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Spotify Custom Music & Podcast Speed Studio",
+          "description": "Adds live playback speed presets (0.5x–3.0x) with vocal pitch-lock option directly inside Spotify X0R Hub. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Spotify Lyrics Copy & Timed .LRC Exporter",
+          "description": "Adds 1-tap full lyrics copy and timed .lrc file export into Documents/SpotifyX0R directly inside Spotify X0R Hub. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Spotify Remote Config & Flag Explorer",
+          "description": "Adds a live privacy-guarded Remote Config / Properties in-memory hook bridge, flag scanner, override studio, curated client experiment presets, and internal Activity launcher inside Spotify X0R Hub. [Off by default, toggle live in Aurora X0R]",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Spotify clone package",
+          "description": "Installs the patched Spotify beside the stock app under a different package name.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Strip Premium tab & upgrade banners",
+          "description": "Turns off Spotify's Premium bottom-navigation tab and Premium marketing entry flags (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Suppress Spotify in-app promo modals",
+          "description": "Stops Spotify's in-app message platform (upsell/promo popups, banners, bottom sheets) from showing.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Suppress player & context upsell indicators",
+          "description": "Turns off Now Playing promo badges, membership cards, paid-podcast banners and contextual upsell flags (live-toggleable in Aurora Hub).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "True Black OLED Audio Surface",
+          "description": "Replaces Spotify's #121212 dark backgrounds with true black.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Unlock Library 20-pin capacity",
+          "description": "Lets Your Library show and accept more pinned items than Spotify's default limit.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Zero Advertising ID & telemetry hygiene",
+          "description": "Returns a zeroed UUID and limit-ad-tracking=true from AdvertisingIdClient$Info when toggled on in Aurora Hub.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        },
+        {
+          "name": "Zero-wait Esperanto ad slot interceptor",
+          "description": "Answers Spotify's Esperanto GetAds request with an empty response when toggled on in Aurora Hub (experimental opt-in).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.2.8.2987"
+          ]
+        }
+      ],
+      "developer": "Spotify AB"
+    },
+    {
       "app_name": "Zalo",
       "package": "com.zing.zalo",
       "patches": [
@@ -2523,7 +4815,7 @@
         },
         {
           "name": "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
-          "description": "Removes inbox ZInstant ads, timeline sponsored cards, Story/Community/Adtima offline ads, and ZVideo feed advertisements.",
+          "description": "Removes inbox ZInstant ads, timeline sponsored cards, Story/Community/Adtima offline ads, ZVideo ads, rolled-media/reaction promos, mutual-feed surveys, and fixed notification-restriction nag banners.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -2532,7 +4824,7 @@
         },
         {
           "name": "Adaptive Launcher Icon Studio",
-          "description": "[13+ Presets] • 9 Adaptive Icons + Live Disguise Aliases (Notes, Calculator, Calendar & optional Alternate App Name) + Custom Icon Import • Live switching in Aurora v5.0 Hub without re-patching",
+          "description": "[15+ Presets] • 11 Adaptive Icons (incl. Black Classic & Black Inverted) + Live Disguise Aliases (Notes, Calculator, Calendar & optional Alternate App Name) + Custom Icon Import • Live switching in Aurora v5.0 Hub without re-patching",
           "use": true,
           "options": [
             {
@@ -2557,7 +4849,7 @@
             },
             {
               "key": "alternateAppName",
-              "description": "Optional custom disguise launcher name (e.g. \"Work Notes\") switchable live inside X0R Settings without re-patching."
+              "description": "Optional custom disguise launcher name (e.g. \"Work Notes\") switchable live inside Aurora Settings without re-patching."
             }
           ],
           "compatible_versions": [
@@ -2641,20 +4933,6 @@
           "description": "Sets custom global alert sounds and distinct per-contact notification tones so you recognize VIP messages instantly.",
           "use": true,
           "options": [],
-          "compatible_versions": [
-            "26.12.01"
-          ]
-        },
-        {
-          "name": "Custom App Name",
-          "description": "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo X0R) without cloning the package",
-          "use": false,
-          "options": [
-            {
-              "key": "appName",
-              "description": "Custom home-screen display name for Zalo."
-            }
-          ],
           "compatible_versions": [
             "26.12.01"
           ]
@@ -2750,6 +5028,15 @@
               "description": "Package name of your patched Google Photos app. Its provider authority is derived as <package>.contentprovider."
             }
           ],
+          "compatible_versions": [
+            "26.12.01"
+          ]
+        },
+        {
+          "name": "Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)",
+          "description": "Adds 7 opt-in live toggles unlocking 40 verified hidden Zalo client flags: 10s Undo Delete, Floating Date, Realtime Inbox Preview, In-Chat Audio Player, MiniApp PDF, Native View Origin, HTTP/3 (QUIC), Modern CameraX, MediaPipe Face FX, Story Beauty, Friend Cleanup, E2EE Incognito, Clone Group, Account Data Export, Native TTS/STT (incl. E2EE), AI Vision OCR, CallStyle, and JPEG XL/HEIC.",
+          "use": true,
+          "options": [],
           "compatible_versions": [
             "26.12.01"
           ]
@@ -3048,8 +5335,8 @@
           ]
         },
         {
-          "name": "Zalo X0R Core & Aurora Hub",
-          "description": "[11 Features] • ARM64 ELF64 Native Signature Fix • Aurora X0R v5.1 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Smart Scenarios & Undo • 1-Tap Safe Mode • Live Hook Health & Crash Flight Recorder • Opt-In X0R Update Radar • Portable .kxprof Backup • Safe Category-Scoped Cache Sweeper • Chat Media Cache Breakdown • Optional Dev Tools Menu",
+          "name": "Zalo Core & Aurora Hub",
+          "description": "[11 Features] • ARM64 ELF64 Native Signature Fix • Aurora v5.1 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Smart Scenarios & Undo • 1-Tap Safe Mode • Live Hook Health & Crash Flight Recorder • Opt-In Aurora Update Radar • Portable .kxprof Backup • Safe Category-Scoped Cache Sweeper • Chat Media Cache Breakdown • Optional Dev Tools Menu",
           "use": true,
           "options": [
             {
@@ -3062,8 +5349,22 @@
           ]
         },
         {
+          "name": "Zalo custom app name",
+          "description": "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo Aurora) without cloning the package",
+          "use": false,
+          "options": [
+            {
+              "key": "appName",
+              "description": "Custom home-screen display name for Zalo."
+            }
+          ],
+          "compatible_versions": [
+            "26.12.01"
+          ]
+        },
+        {
           "name": "Zero-Telemetry, Background Trackers & QoS Blocker",
-          "description": "Strips Advertising ID & Firebase Crashlytics, silences background telemetry beacons, and blocks Zalo QoS tracking endpoints.",
+          "description": "Strips Advertising ID & Firebase Crashlytics, silences background GPS/WebView/MainTab/Timeline/QoS trackers and ZaloSDK preload wakeups, and blocks Zalo QoS tracking endpoints.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -3075,11 +5376,11 @@
     }
   ],
   "patches_name": "KazeXor Patches",
-  "fingerprint": "239cfa2218b15c065dd5da078d2ed5c7eb0d744e9e2f8ed75215f8661fca7abf",
-  "release_notes": "## [1.115.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.114.0...v1.115.0) (2026-12-12)\n\n### ✨ New Features\n\n* **maps:** add Smart GMS Location Router ([#84](https://github.com/k4z3x0r/kazexor-patches/issues/84)), Material 3 AMOLED & Offline Guard ([#85](https://github.com/k4z3x0r/kazexor-patches/issues/85)), and fix Locket CI ([6360bd3](https://github.com/k4z3x0r/kazexor-patches/commit/6360bd3ef86eb28c6225ac503024cf99e5001fd5)), closes [#48896988915](https://github.com/k4z3x0r/kazexor-patches/issues/48896988915) [#48896953160](https://github.com/k4z3x0r/kazexor-patches/issues/48896953160)\n\n### 🐛 Bug Fixes\n\n* **maps,shared-ui:** eliminate gRPC VerifyError, BOOT_COMPLETED ANR, overridePins & harden Aurora ([86198cc](https://github.com/k4z3x0r/kazexor-patches/commit/86198ccde644fd8ea21eb077c40796e475885543)), closes [#84](https://github.com/k4z3x0r/kazexor-patches/issues/84) [#84](https://github.com/k4z3x0r/kazexor-patches/issues/84) [#85](https://github.com/k4z3x0r/kazexor-patches/issues/85)\n",
-  "release_tag": "v1.115.0",
-  "release_date": "2026-12-12T00:15:20Z",
-  "isPreRelease": false,
+  "fingerprint": "03c8dc9c69bcb116b3f3ba0ca9e991a0a086788ea153acd75b699f0f87c44190",
+  "release_notes": "## [1.137.0-dev.5](https://github.com/k4z3x0r/kazexor-patches/compare/v1.137.0-dev.4...v1.137.0-dev.5) (2026-12-13)\n\n### ✨ New Features\n\n* **ui:** add 1-tap Enable All curated hidden flags button to AuroraFlagLabDialog across all 6 apps ([3708ef0](https://github.com/k4z3x0r/kazexor-patches/commit/3708ef05564f52afce5b282bacdbcde592254c02))\n",
+  "release_tag": "v1.137.0-dev.5",
+  "release_date": "2026-12-13T11:36:35Z",
+  "isPreRelease": true,
   "stars": 11,
   "avatarUrl": "https://avatars.githubusercontent.com/u/103523312?v=4&s=128",
   "repoDescription": "Multi-app Android patches compatible with Morphe — 885 non-root patches & live in-app settings across 10 apps (Messenger, Zalo, Locket, Maps, Instagram, SoundCloud, Netflix, Threads, Chess.com & Spoti",

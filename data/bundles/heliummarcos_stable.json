@@ -1,0 +1,102 @@
+{
+  "bundle": "heliummarcos",
+  "channel": "stable",
+  "repo_url": "https://github.com/HeliumMarcos/L1-Patches",
+  "created_at": "2026-12-13T01:13:34Z",
+  "version": "1.62.0",
+  "description": "### L1 Patches v1.62\n\n- Prime Video Android TV 6.24.15 (experimental) e 6.24.13.\n- Localização em tempo de execução para mid-roll em ARM32 e ARM64.\n- Tela de intervalos de esportes ao vivo opcional na 6.24.15.\n- Force highest quality opcional nas duas versões.",
+  "apps": [
+    {
+      "app_name": "Prime Video",
+      "package": "com.amazon.amazonvideo.livingroom",
+      "patches": [
+        {
+          "name": "Bundle native ad-strip hook",
+          "description": "Packages libpvhook.so into the APK's native lib dir for the in-process ad strip (libignite memcpy/memmove GOT/PLT import hook).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.24.13+v16.0.1.93-allAbis",
+            "6.24.15+v16.0.1.422-allAbis"
+          ]
+        },
+        {
+          "name": "Clone Prime Video",
+          "description": "Renames the package to <original>.mod (and its provider authorities / custom permissions) so the patched app installs side-by-side with a non-removable system Prime Video. Opt-in.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "6.24.13+v16.0.1.93-allAbis",
+            "6.24.15+v16.0.1.422-allAbis"
+          ]
+        },
+        {
+          "name": "Disable auto-updates",
+          "description": "Prevents Google Play Store from automatically replacing the patched APK with the official unpatched version.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.24.13+v16.0.1.93-allAbis",
+            "6.24.15+v16.0.1.422-allAbis"
+          ]
+        },
+        {
+          "name": "Force highest quality",
+          "description": "Reports all queried codecs and resolutions as supported. Experimental: playback can stutter or fail when the device cannot decode the selected stream.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "6.24.13+v16.0.1.93-allAbis",
+            "6.24.15+v16.0.1.422-allAbis"
+          ]
+        },
+        {
+          "name": "Load native ad-strip hook",
+          "description": "Loads libpvhook.so at startup to strip ads in-process: blanks Remote (ad) items in the PRS intraTitlePlaylist and empties getVideoAds ad responses (libignite memcpy/memmove GOT/PLT import hook).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.24.13+v16.0.1.93-allAbis",
+            "6.24.15+v16.0.1.422-allAbis"
+          ]
+        },
+        {
+          "name": "Prime Video extension",
+          "description": "Integrates the Prime Video ATV extension for ad group skipping.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.24.13+v16.0.1.93-allAbis",
+            "6.24.15+v16.0.1.422-allAbis"
+          ]
+        },
+        {
+          "name": "Prime Video live commercial-break slate",
+          "description": "Covers LIVE sports commercial breaks (stitched into the stream, so they can't be removed) with a full-screen \"We'll Be Right Back\" slate and mutes the player until the game returns. Breaks are detected from the switch from 60 to 30 fps that the ads use. Press the D-pad on the slate to pick a style: the Prime Video slate, live scores (fetched from ESPN's public scoreboard), or blank. VOD is not affected. Experimental; turn off at runtime with a `slate_off` marker file.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "6.24.15+v16.0.1.422-allAbis"
+          ]
+        },
+        {
+          "name": "Skip ads",
+          "description": "Multi-layer ad suppression targeting the SSAI schedule, impression reporting, and the Volley network chokepoint.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.24.13+v16.0.1.93-allAbis",
+            "6.24.15+v16.0.1.422-allAbis"
+          ]
+        }
+      ],
+      "developer": "Amazon Mobile LLC"
+    }
+  ],
+  "patches_name": "HeliumMarcos",
+  "fingerprint": "ea8a818522696d848210e57ffbbb786dcd71ba67e4ab3343f1951ed544bbca7d",
+  "release_notes": "## Prime Video para Android TV\n\n- Adiciona suporte experimental à versão **6.24.15+v16.0.1.422-allAbis** e mantém **6.24.13+v16.0.1.93-allAbis**.\n- Atualiza a correção de mid-roll para localizar o alvo em tempo de execução nas arquiteturas **armeabi-v7a** e **arm64-v8a**.\n- Adiciona **Prime Video live commercial-break slate** na 6.24.15. Quando ativado, o patch cobre os intervalos de esportes ao vivo e silencia o player até a partida voltar. O direcional abre os modos painel animado, placares ao vivo e tela preta.\n- Disponibiliza **Force highest quality** nas duas versões, com seleção desativada por padrão.\n\n## Testes\n\nA aplicação dos patches passou no Morphe Desktop com os APKMs originais das duas versões. Na 6.24.15, o teste com todos os oito patches incluiu a tela de intervalos, a opção de qualidade e o clone. O localizador nativo passou nos testes com as duas arquiteturas de cada APK. A reprodução em TV e o comportamento durante um evento ao vivo ainda precisam ser verificados com este bundle.\n\nBaseado em [ajstrick81/morphe-androidtv-patches v1.65.0](https://github.com/ajstrick81/morphe-androidtv-patches/releases/tag/v1.65.0).\r\n",
+  "release_tag": "v1.62.0",
+  "release_date": "2026-12-13T01:13:34Z",
+  "isPreRelease": false
+}
