@@ -2,9 +2,9 @@
   "bundle": "ginarena-patch-2",
   "channel": "latest",
   "repo_url": "https://github.com/ginDoki19/GinArena-patch",
-  "created_at": "2026-12-11T04:41:27",
-  "version": "2.20.0",
-  "description": "## [2.20.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0...v2.20.0) (2026-12-11)\n\n### ✨ New Features\n\n* **fctv33:** improve phone player controls ([3245298](https://github.com/ginDoki19/GinArena-patch/commit/3245298873cd6177c993ab98c910dafaabd63b9d))\n\n### 🚀 Updated App Support\n\n* **cricz:** support CricZ TV 7.4 ([4a545d5](https://github.com/ginDoki19/GinArena-patch/commit/4a545d58acdec64a1bca094b45d3e0a9d1db8a82))\n* **readme:** refine patch descriptions ([10cc30e](https://github.com/ginDoki19/GinArena-patch/commit/10cc30e65301b3e4cc7ff7afb07a3be5bcde6b7e))",
+  "created_at": "2026-12-16T04:11:27",
+  "version": "3.0.0",
+  "description": "## [3.0.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.20.0...v3.0.0) (2026-12-16)\n\n### ⚠ BREAKING CHANGES\n\n* Daylio, Quick Rename and APK Decompiler patches are removed from the bundle.\n\n### 🐛 Bug Fixes\n\n* **mxplayer:** drop Download from Network Stream card description ([eb75193](https://github.com/ginDoki19/GinArena-patch/commit/eb751935c54c59684a134268c3934fdb8dbca0f7))\n* **mxplayer:** offline-safe codec re-patch; credit mpvRx design ([7221a07](https://github.com/ginDoki19/GinArena-patch/commit/7221a07e48e160c4008db3ba247f6410addbd673))\n\n### ✨ New Features\n\n* **adguard:** disable the app update check ([a050387](https://github.com/ginDoki19/GinArena-patch/commit/a050387a21f31f8b871b346c1106b059e192d070))\n* **adguard:** support 4.16.2 phone and Android TV builds ([9917e72](https://github.com/ginDoki19/GinArena-patch/commit/9917e72fe66969bb51bee00fbc6596e30671244c))\n* migrate to Patcher 2.8.2, drop Daylio, Quick Rename, APK Decompiler ([1f34449](https://github.com/ginDoki19/GinArena-patch/commit/1f34449ec1ed36e8f214d2424c243e50dff5b679))\n* **mxplayer:** add Immersive playback patch ([645f0cf](https://github.com/ginDoki19/GinArena-patch/commit/645f0cf2629d3247249945a1bd6958ca7ca3ddd2))\n* **mxplayer:** bring back Network Stream, target MX Player 3.7.1 ([04c1e4e](https://github.com/ginDoki19/GinArena-patch/commit/04c1e4e049d323aba6798ec1f29646d7fb4c9ad6))\n* **mxplayer:** bring back online subtitle entry ([06595a9](https://github.com/ginDoki19/GinArena-patch/commit/06595a91df6adce9409ae693b9087304527349c7))\n* **wps:** support 26.11.2 and fix scan export hang ([0b2b5ce](https://github.com/ginDoki19/GinArena-patch/commit/0b2b5cef3e87aef6a68dbc898e451aad73ecdd13))",
   "apps": [
     {
       "app_name": "WPS Office-PDF, Word, Sheet",
@@ -37,7 +37,7 @@
             }
           ],
           "compatible_versions": [
-            "26.11.1"
+            "26.11.2"
           ]
         },
         {
@@ -74,8 +74,16 @@
               "description": "Removes the storage and export-limit upsell banner shown above the tool pages. It overrides a single banner processor and answers its callback with \"do not show\", which is a path the stock code already uses. It does NOT touch the privilege/coroutine path. Verified working on device: banner gone, no hang."
             },
             {
+              "key": "bypassScanEditorMembershipCallback",
+              "description": "Runs the basic scan-editor membership success callback immediately instead of waiting on the scan entitlement service. Premium effect checks use a separate route covered by the next option."
+            },
+            {
+              "key": "bypassScanPremiumEffectChecks",
+              "description": "Answers scan-editor premium effect entitlement checks directly. This covers Remove Handwriting and other diamond-marked effects, whose checkEx coroutine is separate from the basic save/export membership callback and can remain suspended without a service response."
+            },
+            {
               "key": "denyAiPrivileges",
-              "description": "Answers every AI request as not owned. Use it only if an AI tool keeps loading forever."
+              "description": "Deny AI-like IDs in the synchronous ownership checks. Does not block every AI path or the main interceptor bypass."
             },
             {
               "key": "reportAdGateOffline",
@@ -87,7 +95,7 @@
             }
           ],
           "compatible_versions": [
-            "26.11.1"
+            "26.11.2"
           ]
         }
       ],
@@ -98,12 +106,21 @@
       "package": "com.adguard.android",
       "patches": [
         {
+          "name": "Disable update check",
+          "description": "Stops the app checking for updates, so it never downloads the stock APK over the patched one.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.16.2"
+          ]
+        },
+        {
           "name": "Unlock AdGuard Premium",
           "description": "Opens the paid features and removes the license prompts. The app then reports a lifetime family license, so no purchase screen appears.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "4.16.1"
+            "4.16.2"
           ]
         }
       ],
@@ -133,22 +150,6 @@
         }
       ],
       "developer": "AdGuard Software Limited"
-    },
-    {
-      "app_name": "Decompile App : Apktool & Jadx",
-      "package": "com.apktools.app.decompile",
-      "patches": [
-        {
-          "name": "Unlock premium",
-          "description": "Unlocks local premium tools and cleans up VIP labels.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "4.12.0"
-          ]
-        }
-      ],
-      "developer": "DecompileApk"
     },
     {
       "app_name": "CrexiFy TV",
@@ -319,31 +320,6 @@
       "developer": "com.fctv77"
     },
     {
-      "app_name": "Quick Rename: File Renamer",
-      "package": "com.krepelstudio.quickrename",
-      "patches": [
-        {
-          "name": "Neutralize Quick Rename Pairip license check",
-          "description": "Bypasses the local Pairip license check and related shutdown paths on re-signed builds.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "7.3"
-          ]
-        },
-        {
-          "name": "Unlock Quick Rename Pro",
-          "description": "Unlocks local Pro features, including Smart Rename, without changing billing.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "7.3"
-          ]
-        }
-      ],
-      "developer": "Krepel Studio"
-    },
-    {
       "app_name": "SK Tech TV",
       "package": "com.live.sktechtv",
       "patches": [
@@ -420,13 +396,30 @@
       "package": "com.mxtech.videoplayer.ad",
       "patches": [
         {
-          "name": "Clean Me page",
-          "description": "Removes Status Saver, Legal, and Help from the Me page.",
+          "name": "Bring back network stream",
+          "description": "Restores the offline Network Stream feature: mpvRx-styled Play Link sheet (Cancel / Play + History), optional Me-tab tile, mpvRx-style FAB speed dial, and the chip rename to \"Network Stream\".",
+          "use": true,
+          "options": [
+            {
+              "key": "placeInMeTab",
+              "description": "Adds a Network Stream tile to the Me tab grid. Tapping it opens the Play Link dialog."
+            },
+            {
+              "key": "fabMenu",
+              "description": "The folders FAB opens a speed-dial menu (Open File / Recently Played / Open Link) on every click, styled after mpvRx. Open Link opens the Play Link sheet."
+            }
+          ],
+          "compatible_versions": [
+            "3.7.1"
+          ]
+        },
+        {
+          "name": "Bring back online subtitle",
+          "description": "Brings back both stock online-subtitle entries that MX hides at runtime: the player-menu \"Search\" item and the Subtitle panel's \"Online subtitles\" header link. Both open the built-in OpenSubtitles search for the video being played.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "3.4.1",
-            "3.4.3"
+            "3.7.1"
           ]
         },
         {
@@ -444,8 +437,16 @@
             }
           ],
           "compatible_versions": [
-            "3.4.1",
-            "3.4.3"
+            "3.7.1"
+          ]
+        },
+        {
+          "name": "Immersive playback",
+          "description": "Keeps the notification and navigation bars hidden during playback — a tap only shows the playback controls — with a compact single-line scrolling (marquee) title.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.7.1"
           ]
         },
         {
@@ -454,8 +455,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "3.4.1",
-            "3.4.3"
+            "3.7.1"
           ]
         },
         {
@@ -464,8 +464,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "3.4.1",
-            "3.4.3"
+            "3.7.1"
           ]
         }
       ],
@@ -745,95 +744,13 @@
         }
       ],
       "developer": "Vicky Bonick"
-    },
-    {
-      "app_name": "Daylio Journal - Mood Tracker",
-      "package": "net.daylio",
-      "patches": [
-        {
-          "name": "Enable premium",
-          "description": "Unlocks local premium features. Server-dependent purchases and cloud entitlements are unchanged.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "1.72.0"
-          ]
-        },
-        {
-          "name": "Google Drive backup via MicroG RE",
-          "description": "Enables Google Drive backup sign-in on re-signed Daylio. Requires MicroG RE with a Google account.",
-          "use": false,
-          "options": [
-            {
-              "key": "spoofOriginalIdentity",
-              "description": "Tells MicroG Daylio's original package name and signing-certificate SHA-1, which is what makes Google accept the sign-in on a re-signed APK."
-            },
-            {
-              "key": "routeGoogleServices",
-              "description": "Points Daylio's Play services sign-in and account lookups at MicroG."
-            },
-            {
-              "key": "addMicrogQueries",
-              "description": "Makes both Play services packages visible on Android 11+. Stock Daylio declares neither, so this changes nothing else."
-            }
-          ],
-          "compatible_versions": [
-            "1.72.0"
-          ]
-        },
-        {
-          "name": "Remove promos & partner ads",
-          "description": "Removes the partner offer, cross-promotions and More Great Apps row.",
-          "use": true,
-          "options": [
-            {
-              "key": "hidePartnerAds",
-              "description": "Removes the BetterHelp icon from the main screen's top bar and disables the partner offer screen behind it. Daylio's own screens are not affected."
-            },
-            {
-              "key": "hideAppPromos",
-              "description": "Removes the cross-promotion cards for Daylio's own apps (My Diary, Better Weight, Nutrilio) from the More screen and the main screen, and hides the \"More Great Apps\" row that opens a screen of four of their app cards."
-            }
-          ],
-          "compatible_versions": [
-            "1.72.0"
-          ]
-        },
-        {
-          "name": "Remove tracking & marketing",
-          "description": "Disables selected analytics, tracking and crash reporting. Each part is configurable.",
-          "use": true,
-          "options": [
-            {
-              "key": "disableAnalytics",
-              "description": "Stops Firebase Analytics and Google Tag Manager from collecting or sending anything. The app keeps working; its analytics calls become no-ops."
-            },
-            {
-              "key": "disableCrashlytics",
-              "description": "Stops Firebase Crashlytics from uploading crash reports."
-            },
-            {
-              "key": "removeAdvertisingPermissions",
-              "description": "Removes the AD_ID, ad-services and install-referrer permissions, so the app cannot read your advertising ID or the install attribution that came with it."
-            },
-            {
-              "key": "removeSpecialOffers",
-              "description": "Removes the three receivers that schedule Daylio's discount / special-offer notifications. Off by default because it changes something you can see: you stop being notified when a discount is running."
-            }
-          ],
-          "compatible_versions": [
-            "1.72.0"
-          ]
-        }
-      ],
-      "developer": "Habitics"
     }
   ],
   "patches_name": "GinArena Patch",
-  "fingerprint": "e8cb08adfb115bb17ce2cc5b10d79ba93c86421115d21b19e2b1cde9ea76d2cc",
-  "release_notes": "## What’s new in v2.20.0\r\n\r\n### 📱 FCTV33 player improvements\r\n\r\n- Swipe on the left or right side of the phone player to adjust brightness or volume.\r\n- Switch between **fit** and **stretch** in fullscreen without cropping.\r\n- Use the new fullscreen back button to return to the embedded player.\r\n- The universal APK can now be installed on compatible phones as well as TVs.\r\n\r\n### 📺 CricZ TV 7.4 support\r\n\r\n- Updated compatibility to **CricZ TV 7.4, build 11**.\r\n- Refreshed the ad and restriction patch with five configurable options.\r\n- Root and sniffer check bypass and native/telemetry stripping are **off by default**. Use a fresh stock APK when changing options.\r\n\r\n### 📝 Patch descriptions\r\n\r\n- Made patch cards and README descriptions clearer and more consistent.\r\n- Clarified category pinning and updated the FCTV33 and Xodo wording.\r\n\r\n**Full changelog:** https://github.com/ginDoki19/GinArena-patch/compare/v2.19.0...v2.20.0",
-  "release_tag": "v2.20.0",
-  "release_date": "2026-12-11T04:42:25Z",
+  "fingerprint": "284faadd2d53321e367ac390248333380e960a30d0bc719cf31bda3a5d8ffcc3",
+  "release_notes": "# GinArena Patches v3.0.0\r\n\r\nThe big one. This release moves the whole patch bundle onto the new Morphe Patcher 2.8.2, adds AdGuard support for the Android TV build, and brings a set of MX Player and WPS updates. Everything below landed since v2.20.0.\r\n\r\n## ✨ New features\r\n\r\n### AdGuard: support for 4.16.2 phone and Android TV builds\r\nAdGuard support is retargeted to version 4.16.2. One patch now covers both the phone build (`42422001`) and the Android TV build (`42422002`), so you can patch either APK from the same bundle. Support for 4.16.1 and older is dropped. The phone build is tested on device, and both builds pass the full apply gates.\r\n\r\n### AdGuard: new \"Disable update check\" patch\r\nAdGuard checks its server for newer versions and can download the stock APK right over your patched install. This new patch (on by default) makes the update check answer \"up to date\" every time, before any request is made. No update notification, no update card, and no accidental overwrite. Filter updates run on a different path and keep working as before. Works on both the phone and Android TV builds.\r\n\r\n### MX Player: Network Stream is back, now on 3.7.1\r\nThe Network Stream card returns, retargeted to MX Player 3.7.1.\r\n\r\n### MX Player: online subtitles are back\r\nThe Subtitle panel's \"Online subtitles\" link and the player menu's Search item are visible again. Both open the stock OpenSubtitles flow.\r\n\r\n### MX Player: immersive playback\r\nA new patch for a cleaner player. When you tap the screen, only the controls show. The notification and navigation bars stay hidden, and the title turns into a compact scrolling line. Tested on 3.7.1.\r\n\r\n### WPS Office: support for 26.11.2\r\nWPS support is retargeted to build 1653 (version 26.11.2).\r\n\r\n## 🐛 Bug fixes\r\n\r\n- **WPS:** scan export no longer hangs. The premium checks for scans are complete now, so \"Remove Handwriting\" export stops waiting forever.\r\n- **MX Player:** the codec re-patch is offline-safe now, so it no longer depends on a network connection when applied.\r\n- **MX Player:** removed the \"Download\" wording from the Network Stream card description.\r\n\r\n## ⚠️ Removed patches (breaking change)\r\n\r\nWith the move to the new patcher, these patches are **removed from the bundle**:\r\n\r\n- Daylio premium\r\n- Quick Rename\r\n- APK Decompiler\r\n\r\nThey are not part of v3.0.0. If you still need them, stay on [v2.20.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.20.0).\r\n\r\n## 🔧 Under the hood: migration to Patcher 2.8.2\r\n\r\nThe whole bundle was rebuilt on Morphe Patcher 2.8.2. Every patch was re-derived against the current stock APKs, re-gated with local apply tests, signature checks, and re-apply checks, and the bundle loads clean in Morphe Manager. This is the base all future patches will build on.\r\n\r\n## 📖 Docs\r\n\r\n- New README guide sections for the MX Player subtitle and immersive playback patches.\r\n- New README section for the Network Stream card.\r\n- Credits updated: thanks to [heval99/Heval-Morphe-Patches](https://github.com/heval99/Heval-Morphe-Patches) for the AdGuard disable-update-check idea.\r\n\r\n## 📦 Install\r\n\r\nDownload **`patches-3.0.0.mpp`** from the assets below, load it in Morphe Manager, pick your app, and patch as usual.\r\n\r\n---\r\n\r\nFull changelog: [v2.20.0...v3.0.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.20.0...v3.0.0)",
+  "release_tag": "v3.0.0",
+  "release_date": "2026-12-16T04:12:26Z",
   "isPreRelease": false,
   "stars": 29,
   "avatarUrl": "https://avatars.githubusercontent.com/u/249589406?v=4&s=128",

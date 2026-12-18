@@ -2,20 +2,53 @@
   "bundle": "morphe-patches-43",
   "channel": "latest",
   "repo_url": "https://github.com/nibih/morphe-patches",
-  "created_at": "2026-12-08T00:59:18",
-  "version": "1.2.1",
-  "description": "## [1.2.1](https://github.com/nibih/morphe-patches/compare/v1.2.0...v1.2.1) (2026-12-08)\n\n### 🐛 Bug Fixes\n\n* prepend early returns to preserve try/catch blocks in Braze patches ([d6d73cc](https://github.com/nibih/morphe-patches/commit/d6d73cc74ac38ac528767d940d3029fbb9548e7a))",
+  "created_at": "2026-12-17T04:57:15",
+  "version": "1.13.0",
+  "description": "## [1.13.0](https://github.com/nibih/morphe-patches/compare/v1.12.0...v1.13.0) (2026-12-17)\n\n### ✨ New Features\n\n* redesign MovingLife into Material 3 Body Composition Companion with multi-user isolation, cold-boot 8-electrode segments, tappable Healthy Range explainers, Health Connect batch sync, and Android 16 ergonomics ([457a8c0](https://github.com/nibih/morphe-patches/commit/457a8c0b472b3f995ec05a8c77229aa7140768ac))",
   "apps": [
     {
       "app_name": "Clue: Period & Cycle Tracker",
       "package": "com.clue.android",
       "patches": [
         {
+          "name": "Better widgets",
+          "description": "Adds Clue-styled home-screen widgets (Clue Compact, Clue Dashboard, and Clue Discreet) with live previews and an on-device theme & opacity configurator.",
+          "use": false,
+          "options": [
+            {
+              "key": "widgetTheme",
+              "description": "Default theme for new widgets (can be customized per widget on-device)."
+            }
+          ],
+          "compatible_versions": [
+            "282.0",
+            "281.0",
+            "275.0"
+          ]
+        },
+        {
+          "name": "Custom app name",
+          "description": "Changes Clue's launcher and app name (e.g. to a discreet label like Journal or Notes).",
+          "use": false,
+          "options": [
+            {
+              "key": "appName",
+              "description": "Custom name displayed in the launcher and app list."
+            }
+          ],
+          "compatible_versions": [
+            "282.0",
+            "281.0",
+            "275.0"
+          ]
+        },
+        {
           "name": "Disable trackers and analytics",
-          "description": "Disables Adjust ad attribution and Braze telemetry/outbound tracking requests.",
+          "description": "Disables Adjust, Braze telemetry, Datadog RUM, Firebase Analytics collection, and strips the AD_ID permission.",
           "use": false,
           "options": [],
           "compatible_versions": [
+            "282.0",
             "281.0",
             "275.0"
           ]
@@ -35,6 +68,7 @@
             }
           ],
           "compatible_versions": [
+            "282.0",
             "281.0",
             "275.0"
           ]
@@ -45,6 +79,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "282.0",
             "281.0",
             "275.0"
           ]
@@ -55,19 +90,146 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "282.0",
             "281.0",
             "275.0"
           ]
         }
       ],
       "developer": "Clue Period Tracker by BioWink"
+    },
+    {
+      "app_name": "MovingLife",
+      "package": "com.moving.movinglife",
+      "patches": [
+        {
+          "name": "Accurate body composition",
+          "description": "Upgrades MovingLife 8-electrode & 4-electrode calculations with clinical BMR/TDEE (Katch-McArdle / Mifflin-St Jeor / Cunningham), locale & activity fixes, exact BMI, and optional calibration offset.",
+          "use": true,
+          "options": [
+            {
+              "key": "bmrFormula",
+              "description": "Clinical metabolic rate equation used to replace crude vendor BMR/AMR estimates."
+            },
+            {
+              "key": "activityLevel",
+              "description": "Optional override passed into both the BIA engine and TDEE calculation."
+            },
+            {
+              "key": "regionMode",
+              "description": "Replaces empty or CN-defaulted nationality with your device country code for better population calibration."
+            },
+            {
+              "key": "fourEleModel",
+              "description": "Body fat model for feet-only scales (8-electrode handle scales always preserve full segmental BIA)."
+            },
+            {
+              "key": "fatOffsetPct",
+              "description": "Optional +/- % shift (e.g. -2.0 or +1.5) to calibrate against DEXA/calipers; recalculates segments & lean mass consistently."
+            }
+          ],
+          "compatible_versions": [
+            "5.13.1"
+          ]
+        },
+        {
+          "name": "Better charts",
+          "description": "Adds a 7-day EMA trend line overlay, smooth bezier curves, smart Y-axis auto-scaling, and pinch-to-zoom/drag on MovingLife charts.",
+          "use": true,
+          "options": [
+            {
+              "key": "showTrendLine",
+              "description": "Overlay a smoothed 7-day exponential moving average line to filter out daily water fluctuations."
+            },
+            {
+              "key": "smoothCurves",
+              "description": "Render line charts with smooth horizontal bezier curves."
+            },
+            {
+              "key": "unlockZoom",
+              "description": "Enable pinch zoom, double-tap zoom, drag panning, and automatic Y-axis range scaling."
+            }
+          ],
+          "compatible_versions": [
+            "5.13.1"
+          ]
+        },
+        {
+          "name": "Better plans & body insights",
+          "description": "Adds Smart Plan Coach (dynamic calories, protein, EMA ETA), Metabolic/Bone/Muscle Ages, and Cardiac Index/BSA/FFMI insights to MovingLife Plans & Reports.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.13.1"
+          ]
+        },
+        {
+          "name": "Body Composition Companion UI",
+          "description": "Adds a first-party Material 3 Body Composition Companion (Today, Trends, Body, Goals) with Auto Light/Dark/AMOLED theming, tappable Healthy Range metric explainers, US Navy tape fusion, live settings, and native scale companion bridge.",
+          "use": true,
+          "options": [
+            {
+              "key": "themeStyle",
+              "description": "Default surface theme (can also be switched live anytime from your Profile Avatar menu)."
+            },
+            {
+              "key": "accentColor",
+              "description": "Default brand accent color (can also be switched live anytime from your Profile Avatar menu)."
+            },
+            {
+              "key": "startInLab",
+              "description": "Launch directly into the Body Composition Companion (you can open MovingLife's native view anytime from the Profile Avatar menu)."
+            }
+          ],
+          "compatible_versions": [
+            "5.13.1"
+          ]
+        },
+        {
+          "name": "Disable telemetry & trackers",
+          "description": "Disables Umeng analytics, Tencent Bugly crash reporting, and Facebook auto-initialization in MovingLife.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.13.1"
+          ]
+        },
+        {
+          "name": "Full Health Connect body-comp sync",
+          "description": "Declares and actively syncs Lean Body Mass, Bone Mass, Body Water, and BMR to Android Health Connect whenever MovingLife uploads a weigh-in.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.13.1"
+          ]
+        },
+        {
+          "name": "Skip onboarding & nags",
+          "description": "Skips MovingLife's repetitive guide/onboarding screen when local weigh-in history already exists on the device.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.13.1"
+          ]
+        },
+        {
+          "name": "Weight & trend widgets",
+          "description": "Adds two configurable MovingLife 2.0 home-screen widgets (Full Weight & EMA Trend + Compact 4x1 Bar) with AMOLED/Midnight/Light/Transparent theming, opacity slider, and kg/lb support.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.13.1"
+          ]
+        }
+      ],
+      "developer": "Co-life Technology Co.,Ltd"
     }
   ],
   "patches_name": "Nibih's Morphe Patches",
-  "fingerprint": "04f39b15fd87cfa5b9c77e800ef8fa560c3a3d7ef5a992f9cd02f0226d85801f",
-  "release_notes": "## [1.2.1](https://github.com/nibih/morphe-patches/compare/v1.2.0...v1.2.1) (2026-12-08)\n\n### 🐛 Bug Fixes\n\n* prepend early returns to preserve try/catch blocks in Braze patches ([d6d73cc](https://github.com/nibih/morphe-patches/commit/d6d73cc74ac38ac528767d940d3029fbb9548e7a))\n",
-  "release_tag": "v1.2.1",
-  "release_date": "2026-12-08T00:59:57Z",
+  "fingerprint": "70c6e2ddb51599f570c03fdf71450c40813ce517144eddad6affc16c8f428ca2",
+  "release_notes": "## [1.13.0](https://github.com/nibih/morphe-patches/compare/v1.12.0...v1.13.0) (2026-12-17)\n\n### ✨ New Features\n\n* redesign MovingLife into Material 3 Body Composition Companion with multi-user isolation, cold-boot 8-electrode segments, tappable Healthy Range explainers, Health Connect batch sync, and Android 16 ergonomics ([457a8c0](https://github.com/nibih/morphe-patches/commit/457a8c0b472b3f995ec05a8c77229aa7140768ac))\n",
+  "release_tag": "v1.13.0",
+  "release_date": "2026-12-17T04:57:52Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/42928462?v=4&s=128",

@@ -2,9 +2,9 @@
   "bundle": "sofianeo1",
   "channel": "stable",
   "repo_url": "https://github.com/sofianeO1/euthopiar-patches",
-  "created_at": "2026-12-13T12:31:04Z",
-  "version": "1.27.0",
-  "description": "## [1.27.0](https://github.com/sofianeO1/euthopiar-patches/compare/v1.26.0...v1.27.0) (2026-12-13)\n\n### ✨ New Features\n\n* **pixel-camera:** add Interface size patch ([#14](https://github.com/sofianeO1/euthopiar-patches/issues/14)) ([a271e9e](https://github.com/sofianeO1/euthopiar-patches/commit/a271e9eb873e20754e1fc17b63d20633f112b41d))",
+  "created_at": "2026-12-15T18:40:58",
+  "version": "1.55.0",
+  "description": "## [1.55.0](https://github.com/sofianeO1/euthopiar-patches/compare/v1.54.1...v1.55.0) (2026-12-15)\n\n### ✨ New Features\n\n* **pixel-camera:** develop the HDR+ merged RAW on the Snapdragon ISP ([#62](https://github.com/sofianeO1/euthopiar-patches/issues/62)) ([fccbb1a](https://github.com/sofianeO1/euthopiar-patches/commit/fccbb1ac7f136bd178f914f0de60f1720e970b24))",
   "apps": [
     {
       "app_name": "Google Play Store",
@@ -74,6 +74,42 @@
       "package": "com.google.android.googlecamera",
       "patches": [
         {
+          "name": "AI enhance",
+          "description": "Dopo HDR+ passa la foto a una rete neurale (Real-ESRGAN compatta, BSD-3) sulla GPU, che toglie il rumore residuo e rende più netti i bordi (sulla NPU Hexagon, o GPU/CPU se la NPU non va); poi la mescola con l'originale e sovrascrive la foto. Con lo zoom digitale da 3x in su ricostruisce i dettagli del ritaglio (zoom AI). Allunga l'elaborazione di qualche secondo (l'anello di \"Processing animation\" aspetta anche l'AI). Le foto migliorate perdono Ultra HDR e Motion Photo. Serve l'installazione normale.",
+          "use": true,
+          "options": [
+            {
+              "key": "strength",
+              "description": "Quanto del risultato AI mescolare con la foto di HDR+, da 1 a 100."
+            },
+            {
+              "key": "accelerator",
+              "description": "Dove far girare l'AI. Se l'acceleratore scelto non funziona si passa da solo al successivo (NPU -> GPU -> CPU). La NPU usa le librerie Qualcomm QNN già presenti nel telefono."
+            }
+          ],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "AI frame alignment (Almond)",
+          "description": "Attiva Almond, l'allineamento AI dei fotogrammi di HDR+, con il modello per CPU/GPU invece di quello per la TPU dei Pixel. Aiuta a unire più fotogrammi quando c'è movimento (più dettaglio, meno fantasmi). È l'unica fase AI di Google per le foto che non richiede la TPU. Può allungare l'elaborazione.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Allow OpenCL library",
+          "description": "Dichiara nel manifest la libreria OpenCL del telefono (libOpenCL.so, GPU Adreno), così Android la rende visibile alla fotocamera e HDR+ può usare la GPU: elaborazione delle foto più veloce.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
           "name": "Allow unknown devices",
           "description": "Fa avviare HDR+ anche sui telefoni non Pixel: quando non trova il profilo di tuning del telefono, la libreria usa un profilo generico invece di fermarsi (come nelle build interne ENG di Google). Risolve il crash all'avvio \"Gcam.g() on a null object reference\" / \"Unknown device code\".",
           "use": true,
@@ -97,8 +133,58 @@
           ]
         },
         {
+          "name": "Device white balance",
+          "description": "Usa per le foto HDR+ il bilanciamento del bianco calcolato dal telefono (lo stesso della fotocamera OnePlus) invece di quello del tuning generico, che rende le foto troppo calde/gialle.",
+          "use": true,
+          "options": [
+            {
+              "key": "neutral",
+              "description": "Quanto togliere la dominante calda (giallo-arancio) del bianco del driver, da 0 a 100. Con valori più alti le foto diventano più fredde, come quelle della fotocamera OnePlus."
+            }
+          ],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Exposure diagnostics",
+          "description": "Diagnostica: scrive nel log (tag EuthopiarFrame) i dati di esposizione che HDR+ riceve per ogni fotogramma (tempo di esposizione, guadagni, sensore). Serve a capire perché l'esposizione esce sbagliata.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
           "name": "Fix RAW buffers",
           "description": "La Pixel Camera chiede i fotogrammi RAW del sensore anche come texture GPU, combinazione che il telefono rifiuta (\"Failed to allocate ... format 37\"): HDR+ non riceve fotogrammi e la foto non viene salvata. Questa patch toglie l'uso GPU solo dai buffer RAW.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Force CPU frame merge",
+          "description": "Unisce i fotogrammi di HDR+ sulla CPU. Sui telefoni Qualcomm la fusione su GPU fallisce e HDR+ usa un solo fotogramma, con foto impastate e senza dettagli. Modifica libgcastartup.so (solo arm64): serve l'installazione normale, non montata.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Frame quality crash fix",
+          "description": "Evita il crash a 5x (libsmartcapture_native, thread frame-qual): i fotogrammi con il piano colore vuoto non vengono più passati al modulo Google che valuta i fotogrammi.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "ISP develop",
+          "description": "Sviluppa il RAW fuso da HDR+ sul chip d'immagine Snapdragon (Spectra ISP, servizio offline Qualcomm) con la taratura OnePlus, invece che con lo sviluppo di HDR+. Si accende da SF patches (\"Sviluppo sul chip d'immagine\"); serve il root. Per ora solo foto 1x a piena risoluzione.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -120,8 +206,62 @@
           ]
         },
         {
+          "name": "OnePlus zoom ratio",
+          "description": "Prepara lo \"zoom come OnePlus\": tutte le impostazioni delle richieste di scatto passano da un controllo che, se l'opzione è accesa in SF patches, trasforma il ritaglio dello zoom in zoom ratio (come fa l'app OnePlus), così il driver sceglie l'obiettivo e ritaglia la tele correttamente. Spenta di default: senza l'opzione attiva non cambia niente.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "OpenCL diagnostics",
+          "description": "Diagnostica: all'avvio prova a caricare OpenCL e scrive nel log (tag EuthopiarOpenCL) il motivo esatto se il telefono lo rifiuta. Se il caricamento riesce, la libreria resta disponibile per HDR+.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
           "name": "OpenCL fallback",
           "description": "Carica OpenCL (GPU Adreno) quando la fotocamera lo usa prima di averlo inizializzato, così l'elaborazione può usare la GPU. Se OpenCL non è proprio disponibile, la fotocamera continua senza invece di chiudersi (SIGSEGV a indirizzo 0). Modifica libgcastartup.so (solo arm64). Richiede l'installazione normale, non montata.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Physical camera colors",
+          "description": "HDR+ usa i dati di colore veri dell'obiettivo che scatta (principale, grandangolo o tele) invece di quelli generici della camera logica 0: matrice colore, ordine dei filtri, livelli. Toglie la dominante giallo-verde e il rosso/blu invertito della tele. Si spegne da SF patches.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Processing animation",
+          "description": "Toccando l'anteprima mentre la foto è ancora in elaborazione (HDR+ o AI), apre la foto in stile Google Foto con un luccichio e la scritta \"Elaborazione…\"; quando è pronta compare la versione finale con una dissolvenza. Sostituisce il toast \"Elaborazione in corso\". Richiede l'APK già patchato con le patch Pixel Camera di Akshayykadam.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "SF patches settings",
+          "description": "Aggiunge la schermata \"SF patches\" (icona nel cassetto delle app) per accendere, spegnere e regolare le patch Euthopiar senza ripatchare: AI, forza, acceleratore, zoom AI, bianco, ritaglio della tele, animazione. Si può comandare anche da shell con am start e degli extra (vedi la descrizione nel codice).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Skip ARM GPU import",
+          "description": "Con OpenCL attivo, HDR+ prova a passare i fotogrammi alla GPU con una funzione che esiste solo sulle GPU dei Pixel (clImportMemoryARM) e si chiude (crash in MergeThread). Questa patch la salta: l'unione dei fotogrammi torna sulla CPU, il resto può usare la GPU. Modifica libgcastartup.so (solo arm64).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -140,6 +280,15 @@
         {
           "name": "Skip missing Pixel request keys",
           "description": "Le impostazioni fotocamera riservate ai Pixel che la Pixel Camera invia nelle richieste (stabilizzazione, AWB manuale, modalità speciali...) sugli altri telefoni non esistono: invece di chiudersi con \"Failed to start OneCamera\" (mirino nero) l'app le salta.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Snapdragon session mode",
+          "description": "Permette di aprire la fotocamera nella modalità del driver Snapdragon usata dall'app OnePlus (0x8001, modalità foto), dall'interruttore \"Sessione come OnePlus\" in SF patches. Spento di default.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -172,6 +321,42 @@
       "package": "com.google.android.googlecameraeng",
       "patches": [
         {
+          "name": "AI enhance",
+          "description": "Dopo HDR+ passa la foto a una rete neurale (Real-ESRGAN compatta, BSD-3) sulla GPU, che toglie il rumore residuo e rende più netti i bordi (sulla NPU Hexagon, o GPU/CPU se la NPU non va); poi la mescola con l'originale e sovrascrive la foto. Con lo zoom digitale da 3x in su ricostruisce i dettagli del ritaglio (zoom AI). Allunga l'elaborazione di qualche secondo (l'anello di \"Processing animation\" aspetta anche l'AI). Le foto migliorate perdono Ultra HDR e Motion Photo. Serve l'installazione normale.",
+          "use": true,
+          "options": [
+            {
+              "key": "strength",
+              "description": "Quanto del risultato AI mescolare con la foto di HDR+, da 1 a 100."
+            },
+            {
+              "key": "accelerator",
+              "description": "Dove far girare l'AI. Se l'acceleratore scelto non funziona si passa da solo al successivo (NPU -> GPU -> CPU). La NPU usa le librerie Qualcomm QNN già presenti nel telefono."
+            }
+          ],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "AI frame alignment (Almond)",
+          "description": "Attiva Almond, l'allineamento AI dei fotogrammi di HDR+, con il modello per CPU/GPU invece di quello per la TPU dei Pixel. Aiuta a unire più fotogrammi quando c'è movimento (più dettaglio, meno fantasmi). È l'unica fase AI di Google per le foto che non richiede la TPU. Può allungare l'elaborazione.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Allow OpenCL library",
+          "description": "Dichiara nel manifest la libreria OpenCL del telefono (libOpenCL.so, GPU Adreno), così Android la rende visibile alla fotocamera e HDR+ può usare la GPU: elaborazione delle foto più veloce.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
           "name": "Allow unknown devices",
           "description": "Fa avviare HDR+ anche sui telefoni non Pixel: quando non trova il profilo di tuning del telefono, la libreria usa un profilo generico invece di fermarsi (come nelle build interne ENG di Google). Risolve il crash all'avvio \"Gcam.g() on a null object reference\" / \"Unknown device code\".",
           "use": true,
@@ -195,8 +380,58 @@
           ]
         },
         {
+          "name": "Device white balance",
+          "description": "Usa per le foto HDR+ il bilanciamento del bianco calcolato dal telefono (lo stesso della fotocamera OnePlus) invece di quello del tuning generico, che rende le foto troppo calde/gialle.",
+          "use": true,
+          "options": [
+            {
+              "key": "neutral",
+              "description": "Quanto togliere la dominante calda (giallo-arancio) del bianco del driver, da 0 a 100. Con valori più alti le foto diventano più fredde, come quelle della fotocamera OnePlus."
+            }
+          ],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Exposure diagnostics",
+          "description": "Diagnostica: scrive nel log (tag EuthopiarFrame) i dati di esposizione che HDR+ riceve per ogni fotogramma (tempo di esposizione, guadagni, sensore). Serve a capire perché l'esposizione esce sbagliata.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
           "name": "Fix RAW buffers",
           "description": "La Pixel Camera chiede i fotogrammi RAW del sensore anche come texture GPU, combinazione che il telefono rifiuta (\"Failed to allocate ... format 37\"): HDR+ non riceve fotogrammi e la foto non viene salvata. Questa patch toglie l'uso GPU solo dai buffer RAW.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Force CPU frame merge",
+          "description": "Unisce i fotogrammi di HDR+ sulla CPU. Sui telefoni Qualcomm la fusione su GPU fallisce e HDR+ usa un solo fotogramma, con foto impastate e senza dettagli. Modifica libgcastartup.so (solo arm64): serve l'installazione normale, non montata.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Frame quality crash fix",
+          "description": "Evita il crash a 5x (libsmartcapture_native, thread frame-qual): i fotogrammi con il piano colore vuoto non vengono più passati al modulo Google che valuta i fotogrammi.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "ISP develop",
+          "description": "Sviluppa il RAW fuso da HDR+ sul chip d'immagine Snapdragon (Spectra ISP, servizio offline Qualcomm) con la taratura OnePlus, invece che con lo sviluppo di HDR+. Si accende da SF patches (\"Sviluppo sul chip d'immagine\"); serve il root. Per ora solo foto 1x a piena risoluzione.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -218,8 +453,62 @@
           ]
         },
         {
+          "name": "OnePlus zoom ratio",
+          "description": "Prepara lo \"zoom come OnePlus\": tutte le impostazioni delle richieste di scatto passano da un controllo che, se l'opzione è accesa in SF patches, trasforma il ritaglio dello zoom in zoom ratio (come fa l'app OnePlus), così il driver sceglie l'obiettivo e ritaglia la tele correttamente. Spenta di default: senza l'opzione attiva non cambia niente.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "OpenCL diagnostics",
+          "description": "Diagnostica: all'avvio prova a caricare OpenCL e scrive nel log (tag EuthopiarOpenCL) il motivo esatto se il telefono lo rifiuta. Se il caricamento riesce, la libreria resta disponibile per HDR+.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
           "name": "OpenCL fallback",
           "description": "Carica OpenCL (GPU Adreno) quando la fotocamera lo usa prima di averlo inizializzato, così l'elaborazione può usare la GPU. Se OpenCL non è proprio disponibile, la fotocamera continua senza invece di chiudersi (SIGSEGV a indirizzo 0). Modifica libgcastartup.so (solo arm64). Richiede l'installazione normale, non montata.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Physical camera colors",
+          "description": "HDR+ usa i dati di colore veri dell'obiettivo che scatta (principale, grandangolo o tele) invece di quelli generici della camera logica 0: matrice colore, ordine dei filtri, livelli. Toglie la dominante giallo-verde e il rosso/blu invertito della tele. Si spegne da SF patches.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Processing animation",
+          "description": "Toccando l'anteprima mentre la foto è ancora in elaborazione (HDR+ o AI), apre la foto in stile Google Foto con un luccichio e la scritta \"Elaborazione…\"; quando è pronta compare la versione finale con una dissolvenza. Sostituisce il toast \"Elaborazione in corso\". Richiede l'APK già patchato con le patch Pixel Camera di Akshayykadam.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "SF patches settings",
+          "description": "Aggiunge la schermata \"SF patches\" (icona nel cassetto delle app) per accendere, spegnere e regolare le patch Euthopiar senza ripatchare: AI, forza, acceleratore, zoom AI, bianco, ritaglio della tele, animazione. Si può comandare anche da shell con am start e degli extra (vedi la descrizione nel codice).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Skip ARM GPU import",
+          "description": "Con OpenCL attivo, HDR+ prova a passare i fotogrammi alla GPU con una funzione che esiste solo sulle GPU dei Pixel (clImportMemoryARM) e si chiude (crash in MergeThread). Questa patch la salta: l'unione dei fotogrammi torna sulla CPU, il resto può usare la GPU. Modifica libgcastartup.so (solo arm64).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -238,6 +527,15 @@
         {
           "name": "Skip missing Pixel request keys",
           "description": "Le impostazioni fotocamera riservate ai Pixel che la Pixel Camera invia nelle richieste (stabilizzazione, AWB manuale, modalità speciali...) sugli altri telefoni non esistono: invece di chiudersi con \"Failed to start OneCamera\" (mirino nero) l'app le salta.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1025013078.20"
+          ]
+        },
+        {
+          "name": "Snapdragon session mode",
+          "description": "Permette di aprire la fotocamera nella modalità del driver Snapdragon usata dall'app OnePlus (0x8001, modalità foto), dall'interruttore \"Sessione come OnePlus\" in SF patches. Spento di default.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -429,9 +727,16 @@
     }
   ],
   "patches_name": "Euthopiar Branding Patches",
-  "fingerprint": "fa6168ec449adf442b4142e5b2834a88e7746708ff44c59b2cdcef03c614aa24",
-  "release_notes": "## [1.27.0](https://github.com/sofianeO1/euthopiar-patches/compare/v1.26.0...v1.27.0) (2026-12-13)\n\n### ✨ New Features\n\n* **pixel-camera:** add Interface size patch ([#14](https://github.com/sofianeO1/euthopiar-patches/issues/14)) ([a271e9e](https://github.com/sofianeO1/euthopiar-patches/commit/a271e9eb873e20754e1fc17b63d20633f112b41d))\n",
-  "release_tag": "v1.27.0",
-  "release_date": "2026-12-13T12:31:04Z",
-  "isPreRelease": false
+  "fingerprint": "77a26a6b1e6e1e1b6d0e45f37d8c4bf64b69f90a151e141d79141450eae099ce",
+  "release_notes": "## [1.55.0](https://github.com/sofianeO1/euthopiar-patches/compare/v1.54.1...v1.55.0) (2026-12-15)\n\n### ✨ New Features\n\n* **pixel-camera:** develop the HDR+ merged RAW on the Snapdragon ISP ([#62](https://github.com/sofianeO1/euthopiar-patches/issues/62)) ([fccbb1a](https://github.com/sofianeO1/euthopiar-patches/commit/fccbb1ac7f136bd178f914f0de60f1720e970b24))\n",
+  "release_tag": "v1.55.0",
+  "release_date": "2026-12-15T18:41:44Z",
+  "isPreRelease": false,
+  "stars": 0,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/291371345?v=4&s=128",
+  "repoDescription": "",
+  "isArchived": false,
+  "isFork": false,
+  "forkParent": "",
+  "bundleImageUrl": ""
 }

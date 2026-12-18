@@ -2,14 +2,23 @@
   "bundle": "morphe-patches-movielab",
   "channel": "stable",
   "repo_url": "https://github.com/PerfLite/morphe-patches-MovieLab",
-  "created_at": "2026-11-14T05:50:00",
-  "version": "1.0.0",
-  "description": "Патчи к MovieLab. Вырезание рекламы (прероллы VAST/VMAP в плеере, баннеры на паузе, нативные рекламные блоки), отключение телеметрии (Firebase Analytics, Crashlytics, OneSignal) и патч на клон (установка отдельным приложением).",
+  "created_at": "2026-12-17T06:25:00",
+  "version": "1.1.0",
+  "description": "Патчи к MovieLab и MovieLab TV. Вырезание рекламы (прероллы VAST/VMAP в плеере, баннеры на паузе, нативные рекламные блоки), отключение телеметрии (Firebase Analytics, Crashlytics, OneSignal), отключение автообновления и патч на клон (установка отдельным приложением).",
   "apps": [
     {
       "app_name": "Movielab",
       "package": "com.movielab.mobile",
       "patches": [
+        {
+          "name": "Отключение автообновления",
+          "description": "Отключение проверки и запроса обновлений приложения.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.22-movielab-mobile"
+          ]
+        },
         {
           "name": "Отключение рекламы",
           "description": "Удаление видео-прероллов VAST/VMAP, баннеров на паузе, нативных рекламных блоков и рекламных эндпоинтов.",
@@ -48,15 +57,67 @@
         }
       ],
       "developer": "com.movielab"
+    },
+    {
+      "app_name": "Movielab",
+      "package": "com.movielab.tv",
+      "patches": [
+        {
+          "name": "Отключение автообновления",
+          "description": "Отключение проверки и запроса обновлений приложения.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.15-movielab-tv"
+          ]
+        },
+        {
+          "name": "Отключение рекламы",
+          "description": "Удаление видео-прероллов VAST/VMAP, баннеров на паузе, нативных рекламных блоков и рекламных эндпоинтов.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.0.15-movielab-tv"
+          ]
+        },
+        {
+          "name": "Отключение телеметрии",
+          "description": "Нейтрализация аналитики и отслеживания Firebase Analytics, Crashlytics и OneSignal.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.0.15-movielab-tv"
+          ]
+        },
+        {
+          "name": "Установка отдельным приложением (клон)",
+          "description": "Устанавливает пропатченное приложение рядом с оригиналом под своим именем пакета и названием.",
+          "use": false,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "Имя пакета для клона. Должно быть уникальным среди установленных копий."
+            },
+            {
+              "key": "appName",
+              "description": "Название для клона приложения, чтобы отличать его от оригинала."
+            }
+          ],
+          "compatible_versions": [
+            "2.0.15-movielab-tv"
+          ]
+        }
+      ],
+      "developer": "com.movielab"
     }
   ],
   "patches_name": "MovieLab Patches",
-  "fingerprint": "5285fe76bfb505d13c557046dcb23d9b6a0fc546deb944fcec73cfe670e43ae3",
-  "release_notes": "## Что нового\n- Первый релиз пакета патчей Morphe для MovieLab `2.0.22-movielab-mobile` (пакет `com.movielab.mobile`).\n- **Отключение рекламы**: полное вырезание видео-прероллов VAST/VMAP перед воспроизведением, баннеров на паузе, нативных рекламных блоков каталога и рекламных эндпоинтов.\n- **Отключение телеметрии**: нейтрализация трекинга сессий Firebase Analytics, Firebase Crashlytics и OneSignal.\n- **Установка отдельным приложением (клон)**: опциональный патч для смены имени пакета и названия, позволяющий установить MovieLab рядом с оригиналом.\n- Мгновенный запуск видео без задержек рекламы.\n\n---\n\n**Полный список изменений:** https://github.com/PerfLite/morphe-patches-MovieLab/commits/v1.0.0\n",
-  "release_tag": "v1.0.0",
-  "release_date": "2026-11-14T01:05:38Z",
+  "fingerprint": "c63690930aaf3c753975012f01cec7c9a6f4786fbf0e0eb2a87ee4dd61b795b5",
+  "release_notes": "### Что нового\n- Добавлена поддержка **MovieLab TV** (\\com.movielab.tv\\, версия \\2.0.15-movielab-tv\\) для всех патчей (спасибо @hooddy за идею в #1).\n- Добавлен новый патч **Отключение автообновления** (опциональный, \\default = false\\) — заглушка проверки обновлений (\\/app-version\\).\n- Исправлена сборка под \\morphe-patcher:2.0.0\\.",
+  "release_tag": "v1.1.0",
+  "release_date": "2026-12-17T01:25:16Z",
   "isPreRelease": false,
-  "stars": 1,
+  "stars": 3,
   "avatarUrl": "https://avatars.githubusercontent.com/u/96340456?v=4&s=128",
   "repoDescription": "Патчи Morphe для MovieLab",
   "isArchived": false,

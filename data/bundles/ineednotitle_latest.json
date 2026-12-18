@@ -2,9 +2,9 @@
   "bundle": "ineednotitle",
   "channel": "latest",
   "repo_url": "https://github.com/ineednotitle/Proteus-Patches",
-  "created_at": "2026-11-20T10:30:00",
-  "version": "2.4.0",
-  "description": "## [2.4.0](https://github.com/ineednotitle/Proteus-Patches/compare/v2.3.1...v2.4.0) (2026-11-20)\n\n### ✨ New Features\n\n* **malwarebytes:** unlock the Total-tier rows — identity-theft protection and the VPN (issue #40). The feature-gate sweep now covers every subscription-state getter, and a generic plan-enum sweep replaces the FREE singleton with the top-tier one at class load. Features that the Malwarebytes service provisions per account (identity-theft monitoring, the VPN tunnel, Circle Safety) additionally depend on the account's backend state and cannot be granted client-side.\n* **spotify:** add the \"AMOLED dark theme\" patch (issue #50) — pure-black (#000000) surfaces in place of Spotify's dark grays, including the player bar and the bottom navigation. Resource-only and fail-safe; surfaces the app draws from code colors stay dark gray.\n* **claude:** add \"GmsCore support (MicroG RE)\" (issue #49) — routes Google Play Services through microG RE so Google sign-in and push work on re-signed installs, with the shared signature and install-source spoof patches. Does not bypass Play Integrity; requires a GmsCore app on the device.\n\n### 🐛 Bug Fixes\n\n* **spotify:** rewrite the DEX string constants the clone depends on (issue #51): provider authorities (bare and `content://` forms), custom permission names and the bare package name now follow the \"Change package name\" rename, so the cloned app stops querying the stock app's providers and its IPC keeps working.\n* **mereframe:** name the guarded wrapper in every containment log line (issue #34): the first contained integrity throw per wrapper is logged with the wrapper's class and method, so the patching log identifies every failing wrapper instead of only the first one.\n",
+  "created_at": "2026-12-16T15:14:45",
+  "version": "2.5.0",
+  "description": "## [2.5.0](https://github.com/ineednotitle/Proteus-Patches/compare/v2.4.0...v2.5.0) (2026-12-16)\n\n### 🐛 Bug Fixes\n\n* **malwarebytes:** narrow the plan-enum sweep to stop the startup crash ([3f567d5](https://github.com/ineednotitle/Proteus-Patches/commit/3f567d5d2e6e7388b9cff4e1650d3ebe6381fe32)), closes [#57](https://github.com/ineednotitle/Proteus-Patches/issues/57)\n\n### ✨ New Features\n\n* **instagram:** add reels flirty comment picker ([6b24178](https://github.com/ineednotitle/Proteus-Patches/commit/6b24178c0a2bc7e7ab4159cc392a2f061937c534))",
   "apps": [
     {
       "app_name": "Inure App Manager (Trial)",
@@ -395,6 +395,15 @@
           "name": "Block Sentry telemetry",
           "description": "Disables Sentry crash/error/performance telemetry entirely by neutralizing the configurator that writes the DSN - with no DSN set, Sentry self-disables. Fixes nothing to break: the configurator's return is void and unused. Verified against 1.261023.20.",
           "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.261023.20"
+          ]
+        },
+        {
+          "name": "GmsCore support (MicroG RE)",
+          "description": "Routes Google Play Services through microG RE so Google sign-in and push work on a re-signed install. Applies the shared GmsCore, signature and install-source patches. Does not bypass Play Integrity. Requires microG RE (or another GmsCore) on the device.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "1.261023.20"
@@ -1068,6 +1077,15 @@
           "name": "Reels double-tap seek",
           "description": "Enables double-tap skip/rewind controls in Reels. The controls can be disabled at runtime from the Proteus settings button.",
           "use": true,
+          "options": [],
+          "compatible_versions": [
+            "439.0.0.37.89"
+          ]
+        },
+        {
+          "name": "Reels flirty comment picker",
+          "description": "Adds a quick-picker button in the Reels comment section with multiple flirty comment options tailored to the current reel.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "439.0.0.37.89"
@@ -1781,6 +1799,148 @@
       "developer": "reddit Inc."
     },
     {
+      "app_name": "Spotify: Music and Podcasts",
+      "package": "com.spotify.music",
+      "patches": [
+        {
+          "name": "AMOLED dark theme",
+          "description": "Pure-black AMOLED theme for Spotify: dark surfaces, the player bar and the bottom navigation render as #000000 instead of dark gray. Only compiled resources are rewritten; surfaces the app draws from code colors stay dark gray.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Block popup ads",
+          "description": "Blocks fullscreen promotions (\"Pendragon\" messages) shown when opening the app.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Change package name",
+          "description": "Changes the package name and app name so the patched app can be installed alongside the original Spotify app.",
+          "use": false,
+          "options": [
+            {
+              "key": "spotifyPackageName",
+              "description": "The package name of the patched app. It must differ from the original one."
+            },
+            {
+              "key": "spotifyAppName",
+              "description": "The name shown in the launcher."
+            }
+          ],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Diagnose Spotify client",
+          "description": "Logs signing-certificate queries and integrity-request outcomes without changing them. Does not log authentication tokens or account data. Experimental diagnostic, not a playback fix.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Disable ad breaks",
+          "description": "Disables the ad slots that play ads between songs. Experimental.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Fix third party launchers widgets",
+          "description": "Allows the Spotify widgets to be added to third party launchers.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Hide Premium tab",
+          "description": "Removes the \"Premium\" tab from the bottom navigation bar.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Hide ad sections",
+          "description": "Removes brand ad sections from the home and search page.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Hide ad views",
+          "description": "Hides ad banners, ad labels, ad overlay controls, the ad player and the audio and embedded ad layouts of the now playing view.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Hide context menu upsells",
+          "description": "Removes \"Premium\" entries from the context menus of songs, albums and playlists.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Hide playlist ads",
+          "description": "Removes ads embedded into playlists.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Hide video ads",
+          "description": "Disables the video ad plugin of the now playing view.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Mute audio ads",
+          "description": "Mutes the music stream while an audio ad plays and restores the volume afterwards. Enabling \"Device broadcast status\" in the Spotify settings improves the ad detection.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        },
+        {
+          "name": "Sanitize sharing links",
+          "description": "Removes the tracking parameters (si, utm_source) from shared and copied links.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.94.1929"
+          ]
+        }
+      ],
+      "developer": "Spotify AB"
+    },
+    {
       "app_name": "Strava: Run, Bike, Walk",
       "package": "com.strava",
       "patches": [
@@ -1984,7 +2144,7 @@
       "patches": [
         {
           "name": "Unlock Ultimate",
-          "description": "Unlocks all Malwarebytes Ultimate features via enum singleton and feature gate patches.",
+          "description": "Opens Malwarebytes' in-app paywall gates (feature gates, plan and license enums, entitlement checks) so the Ultimate/Total rows unlock in the UI. Features that require a provisioned Malwarebytes account (identity-theft monitoring, VPN tunnel, Circle Safety) also depend on the service backend and cannot be granted client-side.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -2000,20 +2160,105 @@
       "patches": [
         {
           "name": "Block Firefox telemetry",
-          "description": "IronFox-style hardening: never initializes Glean telemetry, Nimbus experiments, Sentry crash reporting, or Adjust attribution at startup; kills Mozilla-side server traffic during browsing (Firefox Suggest/Merino, sponsored shortcuts/Contile, Pocket feed + sponsored stories, search suggestion streaming incl. private tabs, studies previews); and makes the telemetry toggles in Settings read OFF. Browsing, Sync and add-ons keep working; local-only suggestions untouched.",
+          "description": "IronFox-style hardening: Glean, Nimbus, Sentry and Adjust never start; Mozilla-side suggestion, sponsored and study traffic is cut while browsing; and the telemetry toggles read OFF. Browsing, Sync and add-ons keep working; local-only suggestions stay untouched.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "158.0.2"
+            "158.0.2",
+            "160.0"
+          ]
+        },
+        {
+          "name": "DNS filter",
+          "description": "Routes every lookup through a family-safe DNS-over-HTTPS resolver and pins the Secure DNS setting.",
+          "use": false,
+          "options": [
+            {
+              "key": "firefoxDohUrl",
+              "description": "The https address of the DNS-over-HTTPS resolver the browser must use."
+            },
+            {
+              "key": "firefoxCustomDohUrl",
+              "description": "Optional. Your own https address, for example a NextDNS address (https://dns.nextdns.io/<id>). When filled in it replaces the resolver chosen above; leave it empty to use that one."
+            },
+            {
+              "key": "firefoxDohMode",
+              "description": "Strict never uses the normal DNS, so nothing loads while the resolver is unreachable. Fallback is easier to get around."
+            }
+          ],
+          "compatible_versions": [
+            "158.0.2",
+            "160.0"
+          ]
+        },
+        {
+          "name": "Disable telemetry",
+          "description": "Stops Glean telemetry, usage pings, Adjust attribution, crash uploads and experiment downloads before anything leaves the device.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "158.0.2",
+            "160.0"
+          ]
+        },
+        {
+          "name": "Enable about:config",
+          "description": "Unblocks the about:config configuration page in release builds.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "158.0.2",
+            "160.0"
+          ]
+        },
+        {
+          "name": "Hide promotional prompts",
+          "description": "Removes the default-browser, rating and in-app promotion prompts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "158.0.2",
+            "160.0"
+          ]
+        },
+        {
+          "name": "Hide sponsored content",
+          "description": "Removes sponsored shortcuts, stories and sponsored address-bar suggestions.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "158.0.2",
+            "160.0"
           ]
         },
         {
           "name": "Improve startup performance",
-          "description": "Skips two launch-time routines whose only job is metrics/experiments upkeep: the 4k-line startup-metrics coroutine (pure telemetry writes, ~64 metric writes per launch) and the forced Nimbus experiment fetch right after first render. Less launch I/O = faster, smoother open/close. Browser features unchanged.",
+          "description": "Removes two cold-start chores that only feed metrics and experiments: the startup-metrics coroutine and the forced Nimbus fetch after first paint. Launch does less work; browser features are unchanged.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "158.0.2"
+            "158.0.2",
+            "160.0"
+          ]
+        },
+        {
+          "name": "Keep background tabs loaded",
+          "description": "Experimental: holds background tab processes at background priority so they reload less often, at the cost of extra memory.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "158.0.2",
+            "160.0"
+          ]
+        },
+        {
+          "name": "Unlock secret settings",
+          "description": "Reveals the hidden debug menu and the developer screens it gates.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "158.0.2",
+            "160.0"
           ]
         }
       ],
@@ -2565,11 +2810,11 @@
     }
   ],
   "patches_name": "Proteus Patches",
-  "fingerprint": "8d9af1004e3c4c40734985439ada09d1a6d80dd363349c577a83fae13c3f2dbc",
-  "release_notes": "## Proteus Patches v2.3.1 (pre-release re-cut)\n\nThis re-cut replaces the earlier v2.3.1 asset. It ships the remaining issue work and stays a **pre-release** until the new app patches are verified on-device.\n\n### ✨ New app support\n\n- **Table Notes** (`vivekagarwal.playwithdb`, **20261111**) — *Table Notes: Unlock premium* forces the five entitlement flags and `App.f = mo6.BUSINESS` at the end of `App.<clinit>`, so the PDF / Word / Excel export sheet opens instead of the paywall, publishing and the paid feature set unlock, and the AdMob banner/interstitial slots are skipped. Off by default. ([#29](https://github.com/ineednotitle/Proteus-Patches/issues/29))\n- **Netflix (Android TV)** (`com.netflix.ninja`, **13.0.1 build 25028**; 13.2.x experimental) — clone, CertCheck, household-prompt suppression, network-fingerprint minimisation and the in-process ad remover, ported from [ajstrick81/morphe-androidtv-patches](https://github.com/ajstrick81/morphe-androidtv-patches) (GPL-3.0). Off-by-default entries marked experimental.\n\n### 🐛 Fixes\n\n- **Mereframe** — array-returning wrappers now fail open with the array length their own validation demands (`p`/`a`/`V`/`m` need 3 elements, `T` needs 12) instead of a fixed two-element array, and the catch handler no longer sits inside its own try range (a re-thrown non-integrity `Throwable` used to loop in the handler). This is the \"RAW is safe, but it didn't develop / video is 0:00\" failure mode after the crash fix. ([#34](https://github.com/ineednotitle/Proteus-Patches/issues/34))\n- **Mereframe** — the `Ul.X` paywall funnel is short-circuited so Pro features no longer fall through to the upsell sheet.\n- **Reddit** — comment TreeData is discovered by constructor shape, so **Show deleted posts and comments** applies on both 2026.42.0 builds (`Lc5l0` and `Lm5l0`). ([#35](https://github.com/ineednotitle/Proteus-Patches/issues/35))\n- **Amazon** — Amazon Business compatibility and the screenshot-detection patch from [PR #31](https://github.com/ineednotitle/Proteus-Patches/pull/31) are in the bundle.\n\n### Verification\n\n- Bundle built and verified with the repo's `verify_patch_source.py` / `verify_android_bundle.py`.\n- Table Notes patch applied to the real **20261111** APK; the patched `App.<clinit>` was dumped and ends with the five `sput-boolean` writes and `App.f = mo6.BUSINESS`.\n- Mereframe patches applied to the real **0.8.4 (vc 118)** XAPK; 47 bridge wrappers guarded, the patched `p` handler calls `failOpenLongArrayN(Throwable, 3)` and its try range covers the original body only.\n- On-device runtime verification of the new app patches (Table Notes export, Netflix playback, Mereframe develop) is still pending — hence **pre-release**.\n\n| | |\n|---|---|\n| Asset | `patches-2.3.1.mpp` |\n| SHA-256 | `8329af33d90dfd18555f8058360e71ac2599216dbe705cbd7f3d47f09c34921c` |\n| Size | 10,561,273 bytes |\n| Patches | 229 across 34 apps |\n",
-  "release_tag": "v2.3.1",
-  "release_date": "2026-11-14T15:00:21Z",
-  "isPreRelease": true,
+  "fingerprint": "10990b290a5505dcda0002d77b05a711e4de74f7b5320a8b2d0b0e5fb4550891",
+  "release_notes": "## [2.5.0](https://github.com/ineednotitle/Proteus-Patches/compare/v2.4.0...v2.5.0) (2026-12-16)\n\n### 🐛 Bug Fixes\n\n* **malwarebytes:** narrow the plan-enum sweep to stop the startup crash ([3f567d5](https://github.com/ineednotitle/Proteus-Patches/commit/3f567d5d2e6e7388b9cff4e1650d3ebe6381fe32)), closes [#57](https://github.com/ineednotitle/Proteus-Patches/issues/57)\n\n### ✨ New Features\n\n* **instagram:** add reels flirty comment picker ([6b24178](https://github.com/ineednotitle/Proteus-Patches/commit/6b24178c0a2bc7e7ab4159cc392a2f061937c534))\n",
+  "release_tag": "v2.5.0",
+  "release_date": "2026-12-16T15:15:49Z",
+  "isPreRelease": false,
   "stars": 33,
   "avatarUrl": "https://avatars.githubusercontent.com/u/100122698?v=4&s=128",
   "repoDescription": "Unlock your digital freedom. Free yourself from Big tech Corporations ",

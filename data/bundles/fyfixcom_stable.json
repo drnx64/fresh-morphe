@@ -2,9 +2,9 @@
   "bundle": "fyfixcom",
   "channel": "stable",
   "repo_url": "https://github.com/fyfixCOM/fifix",
-  "created_at": "2026-12-09T20:01:37",
-  "version": "0.1.20",
-  "description": "### ✨ New Features\n\n* **Discord - Share media as file (`shareMediaAsFile`):** Added a Voice & Media switch so the full-screen media viewer's Share action sends the media file itself instead of only a CDN link ([#15](https://github.com/fyfixCOM/fifix/pull/15))\n* **Discord - Send original quality (`originalQuality`):** Added a Sending switch to upload JPEG, PNG, GIF, and WebP photos byte for byte, convert HEIC at quality 0.95, and skip video transcoding under your upload limit while still compressing oversized uploads to fit ([#16](https://github.com/fyfixCOM/fifix/pull/16))\n\n### 🐛 Bug Fixes\n\n* **Discord - Save attachments & Browse server emojis (`saveMediaAssets`):** Fixed downloads ending in \"Saved link to clipboard\" or failing silently on multi-attachment saves in Discord 355.10 by passing `0` instead of a file name string to `downloadMediaAsset` ([#14](https://github.com/fyfixCOM/fifix/pull/14))\n\n### 🔧 Improvements\n\n* **Discord - Build & verification tooling:** Fixed `port_check.py` `selectModules` parity scanning, updated `hermes_vm.sh` ICU download to Launchpad with SHA verification, fixed Windows classpath handling in `verify_apk.sh`, refreshed `module-map.md`, and fixed `/*__FEATURES__*/{}` in boot and benchmark scripts ([#17](https://github.com/fyfixCOM/fifix/pull/17))\n",
+  "created_at": "2026-12-17T21:57:49",
+  "version": "0.1.24",
+  "description": "### ✨ New Features\n\n* **Discord - Server settings viewer:** Added a local viewer and an experimental native settings mode, thanks to @itserenx for the suggestion and Roles testing; native mode simulates client permissions and write blocking is best-effort, so do not edit, save, or delete settings ([#21](https://github.com/fyfixCOM/fifix/issues/21))\n* **Discord - Viewer and media controls:** Added optional image zoom, GIF favorites tags and search, and Hub background choices; Android device testing is still needed\n* **Discord - Translation, bookmarks and diagnostics:** Added translation scope controls, bookmark tags and filters, backup preview, health and performance information, and opt-in previous-process diagnostics which may contain private data\n\n### 🐛 Bug Fixes\n\n* **Discord - Diagnostics:** Fixed deletion racing an in-flight previous-process capture and prevented failed captures from reporting stale results\n* **Discord - Audit and test setup:** Fixed contract audit cache initialization on clean checkouts and APKM resolution in UI setup\n\n### 🔧 Improvements\n\n* **Discord - Testing status:** Real-device behavior remains unverified for several features; session loss after minimizing ([#22](https://github.com/fyfixCOM/fifix/issues/22)) and animated emoji corners ([#23](https://github.com/fyfixCOM/fifix/issues/23)) remain under investigation and are not fixed\n* **Discord - Sensitive media:** Complete cross-view privacy controls are not included; existing settings should not be treated as a full-coverage protection policy\n",
   "apps": [
     {
       "app_name": "Discord - Talk, Play, Hang Out",
@@ -247,6 +247,24 @@
         {
           "name": "Clone emojis and stickers",
           "description": "Client-only: Tap a custom emoji or sticker in chat to add it to one of your servers. Based on ExpressionCloner by Ven.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Codec & voice quality control",
+          "description": "Unlocks Voice Activity everywhere and lets you prefer AV1/HEVC hardware codecs, H.264 compatibility, or higher Go Live bitrates.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Collapse server categories",
+          "description": "Adds Collapse/Expand all categories to server and channel hold menus, with accordion mode and a per-server toggle list.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -747,8 +765,17 @@
           ]
         },
         {
+          "name": "Hide ICYMI tab & feeds",
+          "description": "Hides Discord's 'In Case You Missed It' experiment, home tab, and feed prompts cleanly without breaking React hooks.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Hide Nitro and Shop upsells",
-          "description": "Hides pop-up Nitro prompts, Shop banners, Super Reaction sheets and emoji search upsells.",
+          "description": "Hides pop-up Nitro prompts, Orbs onboarding and wallet cards, coachmarks, Shop banners, Super Reaction sheets and emoji search upsells.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -802,7 +829,7 @@
         },
         {
           "name": "Hide system messages",
-          "description": "Filters noisy join, boost, pin, thread creation, and poll result system notices from chat.",
+          "description": "Filters noisy join, boost, pin, thread creation, poll result, promo prompt, call, and chat cosmetic system notices from chat.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -955,7 +982,7 @@
         },
         {
           "name": "Load full-quality images",
-          "description": "Pictures in chat and full screen load as uploaded, not as Discord's smaller, compressed copy, and profile pictures stay sharp. Based on Uncompressed Discord Images by Knewest and HighResProfileImages by Kawtious.",
+          "description": "Pictures in chat and full screen load as uploaded, not as Discord's smaller, compressed copy, and profile pictures stay sharp, with an optional Wi-Fi-only toggle. Based on Uncompressed Discord Images by Knewest and HighResProfileImages by Kawtious.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1055,6 +1082,24 @@
         {
           "name": "Message links list",
           "description": "Adds an option to a message's menu that lists every link in it so you can open or copy them.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Message request tools",
+          "description": "Adds a quick triage bar and bulk accept/dismiss tools for filtered DM message requests and spam.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Mod View",
+          "description": "Inspect member details, join info, roles, permissions, cached messages, and quick moderation actions from any profile or message menu.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1197,6 +1242,15 @@
           ]
         },
         {
+          "name": "Poll power tools",
+          "description": "Adds instant poll result copy from message hold menus plus quick poll presets in the poll builder.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Prevent voice note cancel",
           "description": "Stops accidental gesture slips or switching apps from cancelling a voice message recording.",
           "use": true,
@@ -1217,6 +1271,15 @@
         {
           "name": "Preview servers without joining",
           "description": "Client-only: Open a server from its ID or invite link and read it without joining. Based on GuildLurk by fshin.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Quick pinned messages",
+          "description": "Opens pinned messages in one tap from any channel or thread hold menu and adds an optional channel header button.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1450,7 +1513,7 @@
         },
         {
           "name": "Send original quality",
-          "description": "Photos and videos you send upload as they are, not as Discord's smaller, compressed copy. HEIC photos still become JPEG. Videos over your limit still shrink to fit; pair with Compress big files for oversized photos.",
+          "description": "Photos and videos you send upload as they are, not as Discord's smaller, compressed copy, with an optional Wi-Fi-only toggle. HEIC photos still become JPEG. Videos over your limit still shrink to fit; pair with Compress big files for oversized photos.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1872,6 +1935,15 @@
           ]
         },
         {
+          "name": "Voice note speed & background play",
+          "description": "Adds playback speed control (1.0x-2.0x) and background playback for voice messages without affecting videos.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Voice volume boost (up to 400%)",
           "description": "Raises per-user and stream voice volume sliders above Discord's 200% cap up to 300%, 400%, or 500%.",
           "use": true,
@@ -1885,10 +1957,10 @@
     }
   ],
   "patches_name": "fyfixCOM",
-  "fingerprint": "2283cac81a11ad194518df13d31ee44c823eb9631af27ad8453048f106e97152",
-  "release_notes": "## [0.1.20](https://github.com/fyfixCOM/fifix/compare/v0.1.19...v0.1.20) (2026-12-09)\n\n### ✨ New Features\n\n* **Discord - Share media as file (`shareMediaAsFile`):** Added a Voice & Media switch so the full-screen media viewer's Share action sends the media file itself instead of only a CDN link ([#15](https://github.com/fyfixCOM/fifix/pull/15))\n* **Discord - Send original quality (`originalQuality`):** Added a Sending switch to upload JPEG, PNG, GIF, and WebP photos byte for byte, convert HEIC at quality 0.95, and skip video transcoding under your upload limit while still compressing oversized uploads to fit ([#16](https://github.com/fyfixCOM/fifix/pull/16))\n\n### 🐛 Bug Fixes\n\n* **Discord - Save attachments & Browse server emojis (`saveMediaAssets`):** Fixed downloads ending in \"Saved link to clipboard\" or failing silently on multi-attachment saves in Discord 355.10 by passing `0` instead of a file name string to `downloadMediaAsset` ([#14](https://github.com/fyfixCOM/fifix/pull/14))\n\n### 🔧 Improvements\n\n* **Discord - Build & verification tooling:** Fixed `port_check.py` `selectModules` parity scanning, updated `hermes_vm.sh` ICU download to Launchpad with SHA verification, fixed Windows classpath handling in `verify_apk.sh`, refreshed `module-map.md`, and fixed `/*__FEATURES__*/{}` in boot and benchmark scripts ([#17](https://github.com/fyfixCOM/fifix/pull/17))\n",
-  "release_tag": "v0.1.20",
-  "release_date": "2026-12-09T20:05:55Z",
+  "fingerprint": "15c7cd03061372c6379aa860f90456c7776f4e41e423e686550a70a82f574f30",
+  "release_notes": "## [0.1.24](https://github.com/fyfixCOM/fifix/compare/v0.1.23...v0.1.24) (2026-12-07)\r\n\r\n### ✨ New Features\r\n\r\n* **Discord - Server settings viewer:** Added a local viewer and an experimental native settings mode, thanks to @itserenx for the suggestion and Roles testing; native mode simulates client permissions and write blocking is best-effort, so do not edit, save, or delete settings ([#21](https://github.com/fyfixCOM/fifix/issues/21))\r\n* **Discord - Viewer and media controls:** Added optional image zoom, GIF favorites tags and search, and Hub background choices.\r\n* **Discord - Translation, bookmarks and diagnostics:** Added translation scope controls, bookmark tags and filters, backup preview, health and performance information, and opt-in previous-process diagnostics which may contain private data\r\n\r\n### 🐛 Bug Fixes\r\n\r\n* **Discord - Diagnostics:** Fixed deletion racing an in-flight previous-process capture and prevented failed captures from reporting stale results\r\n* **Discord - Audit and test setup:** Fixed contract audit cache initialization on clean checkouts and APKM resolution in UI setup\r\n\r\n### 🔧 Improvements\r\n\r\n* **Discord - Testing status:** Real-device behavior remains unverified for several features; session loss after minimizing ([#22](https://github.com/fyfixCOM/fifix/issues/22)) and animated emoji corners ([#23](https://github.com/fyfixCOM/fifix/issues/23)) remain under investigation and are not fixed\r\n* **Discord - Sensitive media:** Complete cross-view privacy controls are not included; existing settings should not be treated as a full-coverage protection policy\r\n",
+  "release_tag": "v0.1.24",
+  "release_date": "2026-12-17T22:00:56Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/321883447?v=4&s=128",

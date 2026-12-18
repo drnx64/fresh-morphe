@@ -1,0 +1,127 @@
+{
+  "bundle": "sts-morphe",
+  "channel": "stable",
+  "repo_url": "https://github.com/S8M1T/sts-morphe-patches",
+  "created_at": "2026-12-17T04:46:46",
+  "version": "1.1.0",
+  "description": "## [1.1.0](https://github.com/S8M1T/sts-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-17)\n\n### ✨ New Features\n\n* Auto-decode PC .autosave files on Android launch ([849675f](https://github.com/S8M1T/sts-morphe-patches/commit/849675f80be488f6c395d11a649cd4ed84ef124c))",
+  "apps": [
+    {
+      "app_name": "Slay the Spire",
+      "package": "com.humble.slaythespire",
+      "patches": [
+        {
+          "name": "Complete offline mode",
+          "description": "Removes Google Play Games, Play Store licensing, and network permissions/components so the game runs 100% offline with zero startup delay.",
+          "use": true,
+          "options": [
+            {
+              "key": "strip-network-permissions",
+              "description": "Strips INTERNET, network/Wi-Fi state, CHECK_LICENSE, and GMS/Play Store manifest queries."
+            }
+          ],
+          "compatible_versions": [
+            "2.6.1"
+          ]
+        },
+        {
+          "name": "Custom save file location",
+          "description": "Redirects saves, preferences, and run history to a user-accessible folder (default: Documents/SlayTheSpire) instead of restricted Android/data storage.",
+          "use": true,
+          "options": [
+            {
+              "key": "save-path",
+              "description": "Relative path under shared storage (e.g. Documents/SlayTheSpire), absolute path starting with '/', 'media' for Android/media/<pkg> (zero extra permissions), or 'internal'."
+            },
+            {
+              "key": "migrate-existing",
+              "description": "Copies existing saves from Android/data/com.humble.SlayTheSpire/files if the custom folder has no saves yet."
+            },
+            {
+              "key": "prompt-on-launch",
+              "description": "Shows the system save folder dialog every launch instead of only when storage permission is missing."
+            },
+            {
+              "key": "decode-pc-saves",
+              "description": "Automatically converts PC Base64/XOR .autosave files to plain JSON on launch so mid-run PC saves resume cleanly."
+            }
+          ],
+          "compatible_versions": [
+            "2.6.1"
+          ]
+        },
+        {
+          "name": "Enable split-screen / multi-window",
+          "description": "Enables android:resizeableActivity in the manifest and stops Dialog.disableMultiWin() from turning off system multi-window.",
+          "use": true,
+          "options": [
+            {
+              "key": "allow-any-orientation",
+              "description": "Changes android:screenOrientation from userLandscape to unspecified so split-screen works in portrait too."
+            }
+          ],
+          "compatible_versions": [
+            "2.6.1"
+          ]
+        },
+        {
+          "name": "Extend text & seed input length",
+          "description": "Raises the 32-character cap on Android text entry dialogs (for longer seeds or save names).",
+          "use": true,
+          "options": [
+            {
+              "key": "max-length",
+              "description": "Maximum characters allowed in the text dialog (1 to 1024)."
+            }
+          ],
+          "compatible_versions": [
+            "2.6.1"
+          ]
+        },
+        {
+          "name": "Forward BetaLog to Logcat",
+          "description": "Routes BetaLogging.BetaLog(tag, message) to android.util.Log.d so Java-side diagnostics appear in adb logcat.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.6.1"
+          ]
+        },
+        {
+          "name": "Offline Daily Climb",
+          "description": "Fixes Daily Climb offline by using the device UTC clock (or an optional spoofed date) instead of querying AWS.",
+          "use": true,
+          "options": [
+            {
+              "key": "always-use-device-time",
+              "description": "Skip the AWS time request and always return current device UTC time."
+            },
+            {
+              "key": "custom-date-utc",
+              "description": "Optional UTC date override (e.g. 2025-01-15) to replay a specific Daily Climb seed. Leave blank for current time."
+            }
+          ],
+          "compatible_versions": [
+            "2.6.1"
+          ]
+        },
+        {
+          "name": "Remove PDALIFE bloat",
+          "description": "Deletes unused PDALIFE native library, asset payloads, and com.android.support mod-menu classes.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.6.1"
+          ]
+        }
+      ],
+      "developer": "com.humble"
+    }
+  ],
+  "patches_name": "StS Patches",
+  "fingerprint": "a8c35285cd2b11a669dbe0c541364a78594ccbcb91f163a35f993eee2659c796",
+  "release_notes": "## [1.1.0](https://github.com/S8M1T/sts-morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-17)\n\n### ✨ New Features\n\n* Auto-decode PC .autosave files on Android launch ([849675f](https://github.com/S8M1T/sts-morphe-patches/commit/849675f80be488f6c395d11a649cd4ed84ef124c))\n",
+  "release_tag": "v1.1.0",
+  "release_date": "2026-12-17T04:47:14Z",
+  "isPreRelease": false
+}

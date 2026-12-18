@@ -2,10 +2,62 @@
   "bundle": "abhijat-dev",
   "channel": "stable",
   "repo_url": "https://github.com/ABHIJAT-DEV/Candy",
-  "created_at": "2026-11-29T16:53:09Z",
-  "version": "1.9.0",
-  "description": "## [1.13.1](https://github.com/ABHIJAT-DEV/Candy/compare/v1.13.0...v1.13.1) (2026-12-06)\n\n### 🐛 Bug Fixes\n\n* **bongcal:** Remove Bengali Calendar patches ([f7a970b](https://github.com/ABHIJAT-DEV/Candy/commit/f7a970b7c02283d7350a63c888b30c811c3663aa))",
+  "created_at": "2026-12-15T23:06:33Z",
+  "version": "1.15.7",
+  "description": "## [1.15.7](https://github.com/ABHIJAT-DEV/Candy/compare/v1.15.6...v1.15.7) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **yourwidget:** inline FloatExpression values into IntegerExpression so ComponentVisibilityOperation works on Android 16 ([f447c69](https://github.com/ABHIJAT-DEV/Candy/commit/f447c6938205ebe63d554d67f3ead4298227d8da))",
   "apps": [
+    {
+      "app_name": "Create My Widget",
+      "package": "com.google.android.apps.yourwidget",
+      "patches": [
+        {
+          "name": "Android 16 support",
+          "description": "Lowers the minimum Android version from 17 (API 37) to 16 (API 36) and makes the Gemini Intelligence system feature optional, so the app installs on Android 16 phones. Runtime calls into API 37-only framework methods, if any, can still crash; this only clears the install gate.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.78.1032634424.8-release"
+          ]
+        },
+        {
+          "name": "Device spoofing",
+          "description": "Reports a Pixel 10 Pro XL identity to Create My Widget and bypasses the Gemini Intelligence system-feature check that finishes the app on non-Pixel phones. Server-side eligibility on llmwidgets.googleapis.com can still reject the device or account.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.78.1032634424.8-release"
+          ]
+        },
+        {
+          "name": "Standalone app",
+          "description": "Adds a home-screen launcher entry for the widget creator, so it opens directly without Pixel Launcher's widget picker. Generating and previewing works standalone; placing the finished widget still goes through your launcher's widget host.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.78.1032634424.8-release"
+          ]
+        },
+        {
+          "name": "microG support",
+          "description": "Routes Google Play Services calls to microG/GmsCore instead of the real Play Services, for phones without Google services. Leave this off if your phone already has Play Services: the real one is more likely to pass Google's account and attestation checks.",
+          "use": false,
+          "options": [
+            {
+              "key": "gmsPackage",
+              "description": "Package name of the installed microG/GmsCore app."
+            },
+            {
+              "key": "spoofedSignature",
+              "description": "Real SHA-1 certificate digest of Create My Widget declared to microG via SPOOFED_PACKAGE_SIGNATURE so Google OAuth2 accepts token requests."
+            }
+          ],
+          "compatible_versions": [
+            "1.78.1032634424.8-release"
+          ]
+        }
+      ],
+      "developer": "com.google"
+    },
     {
       "app_name": "Instagram",
       "package": "com.instagram.android",
@@ -967,10 +1019,10 @@
     }
   ],
   "patches_name": "Candy Patches",
-  "fingerprint": "32869d327e18a9b992c9e8b1ccdc09b6785518ac16d7b404449a4752d793d033",
-  "release_notes": "## [1.9.0](https://github.com/ABHIJAT-DEV/Candy/compare/v1.8.0...v1.9.0) (2026-11-29)\n\n### ✨ New Features\n\n* **Candy Crush Saga:** 'Levels per tap' option on the auto-pass bot ([1622dbb](https://github.com/ABHIJAT-DEV/Candy/commit/1622dbb84beec1a87da1446b431c66f165e77e63))\n* **Candy Crush Saga:** auto-pass batch size is now configurable ([d6cb093](https://github.com/ABHIJAT-DEV/Candy/commit/d6cb0931b5266f4001f2bcafad1c39cd6d0b297a))\n* **Candy Crush Saga:** pass the batch size to the native modifiers ([3c7f802](https://github.com/ABHIJAT-DEV/Candy/commit/3c7f8022098628658f2c1d7474652d081bd3697e))\n* **Candy Crush Saga:** pass the batch size to the native modifiers ([cf92334](https://github.com/ABHIJAT-DEV/Candy/commit/cf92334cd0a8969d7a96ea964169ca093a1c5ad5))\n",
-  "release_tag": "v1.9.0",
-  "release_date": "2026-11-29T16:53:09Z",
+  "fingerprint": "27b5724d3f0fc75cc5f0d7e3fb37edb4c0684364f437009a937b164a021c7ef0",
+  "release_notes": "## [1.15.7](https://github.com/ABHIJAT-DEV/Candy/compare/v1.15.6...v1.15.7) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **yourwidget:** inline FloatExpression values into IntegerExpression so ComponentVisibilityOperation works on Android 16 ([f447c69](https://github.com/ABHIJAT-DEV/Candy/commit/f447c6938205ebe63d554d67f3ead4298227d8da))\n",
+  "release_tag": "v1.15.7",
+  "release_date": "2026-12-15T23:06:33Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/354807047?v=4&s=128",

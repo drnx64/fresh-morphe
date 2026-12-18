@@ -1,0 +1,118 @@
+{
+  "bundle": "maps-ev",
+  "channel": "latest",
+  "repo_url": "https://github.com/BatteryPlug/maps-ev-patches",
+  "created_at": "2026-12-13T01:11:20",
+  "version": "1.0",
+  "description": "Maps EV: battery on arrival, charging stops, preferred network, manual battery, Android Auto (Google Maps 26.44.06.1006895251)",
+  "apps": [
+    {
+      "app_name": "Google Maps",
+      "package": "com.google.android.apps.maps",
+      "patches": [
+        {
+          "name": "Add microG-RE support",
+          "description": "Signs in to your Google account through microG-RE (MicroG-RE or ReVanced GmsCore), keeping the name from Change app name. Not for root installs; for original microG, use Add original microG support.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Allow any travel mode on Android Auto",
+          "description": "26.44.06.1006895251 only. Android Auto no longer refuses navigation for its travel mode: driving routes navigate as driving and two-wheeler routes as two-wheeler, without \"switch to ... directions\".",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Always two-wheeler on Android Auto",
+          "description": "26.44.06.1006895251 only. Android Auto treats two-wheeler (motorcycle) as its supported mode, so destinations searched on the head unit default to two-wheeler routes. Use with \"Allow any travel mode on Android Auto\" so driving routes are still accepted.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Avenger EV battery bridge",
+          "description": "26.44.06.1006895251 only. Receives the Jeep Avenger battery level and energy model from the companion app (broadcast it.jeep.avenger.EV_STATE) and feeds them into Maps' EV routing in manual-battery (VemZero) mode, which is forced on, so Maps shows the battery on arrival and plans charging stops.",
+          "use": true,
+          "options": [
+            {
+              "key": "token",
+              "description": "Private shared secret, at least 16 characters (letters, digits, - _ .). Maps ignores EV_STATE broadcasts whose \"token\" extra differs. Use a random value and set the same in the companion app."
+            },
+            {
+              "key": "forceVemZero",
+              "description": "Old plan (manual-battery mode): force isCarVemZeroModeEnabled on and keep our VEM in the VemZero source. Off by default: the live-VEM mode (GATES.md G1) is used instead."
+            }
+          ],
+          "compatible_versions": [
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Bypass Play Services checks",
+          "description": "Makes Maps' bundled Play services signature and availability checks always pass, so it runs re-signed and with Play services disabled or absent, and lets it load tiles, search and routing by sending Google's own package and certificate in the identity headers the Maps backend checks. Where Play services rejects the re-signed app, Maps degrades instead of crashing. Also skips Google's \"isn't Play Protect certified\" page, and with no Play services at all uses Android's own Cronet so the map still loads.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Change package name",
+          "description": "Installs alongside stock Google Maps under its own package name. On by default, because stock Maps comes built into most phones and cannot be replaced by a patched copy.",
+          "use": true,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "The package name to install under. Must be a valid Android package name. Left at org.ungoogled.android.apps.maps, Add microG-RE support installs under org.ungoogled.android.apps.maps.microg instead and Add original microG support keeps com.google.android.apps.maps."
+            }
+          ],
+          "compatible_versions": [
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Maps EV branding",
+          "description": "Labels the app \"Maps EV\" and badges the Maps icon with a green EV pill.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Native navigation for Gearslip and Android Auto",
+          "description": "Shows this patched Maps app's live native map with app-owned car UI and standard navigation controls that Android Auto and compatible hosts can arrange.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Skip private Android Auto car connection",
+          "description": "26.44.06.1006895251 only. Stops a re-signed Maps from crashing when Android Auto rejects its private car-service call (\"Wrong signature\"). Needed for native navigation on Android Auto.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.44.06.1006895251"
+          ]
+        }
+      ],
+      "developer": "Google LLC"
+    }
+  ],
+  "patches_name": "Maps EV",
+  "fingerprint": "10f389784e1a54944eed33666b21cb9a3c58f5f16124c4565795a2d702a90aa9",
+  "release_notes": "Maps EV patches v1.0 for Google Maps 26.44.06.1006895251.",
+  "release_tag": "v1.0",
+  "release_date": "2026-12-13T01:11:19Z",
+  "isPreRelease": false
+}

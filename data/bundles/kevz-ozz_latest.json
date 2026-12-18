@@ -2,48 +2,57 @@
   "bundle": "kevz-ozz",
   "channel": "latest",
   "repo_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
-  "created_at": "2026-12-10T04:14:04",
-  "version": "0.0.12",
-  "description": "### ✨ New Features\n\n* **Discord - 8 Better UI override patches:** Added **Better message menu** (`betterMessageMenu`), **Better media viewer** (`betterMediaViewer`), **Better chat composer** (`betterComposer`), **Better user profile card** (`betterProfile`), **Better voice control bar** (`betterVoicePanel`), **Better channel menu** (`betterChannelMenu`), **Better server menu** (`betterServerMenu`), and **Better settings quick jump** (`betterSettingsNav`) (`185` total patches, `172` Safe)\n* **Discord - Built-in image editor (`imageEditor`):** Added Telegram-grade native Android image editor (`#19`, thanks `@2kshoka` for the feature request) from the media viewer, composer, and pre-upload attachment flow with EXIF auto-orientation, pinch-to-zoom & pan, aspect-locked crop (`Free` / `1:1` / `4:3` / `16:9`), rotate, flip, pen/highlighter/shapes (`Arrow`, `Box`, `Circle`), real mosaic/soft privacy blur, sticker stamps, styled draggable text overlays, brightness/contrast/saturation/warmth/vignette adjustments, quick filter presets, undo/redo, reset, and 1-tap attach-to-chat (`#11153` / `#8873`)\n* **Discord - Link shortener, Quest badge & composer safety:** Added **Built-in link shortener** (`linkShortener` `/shorten: <url>` + hold-menu shortener via TinyURL / is.gd / v.gd, `#30`, thanks `@FexFIZZ`), **Quest rewards claim badge** (`questRewardsBadge` Hub/Quests claimable counter, `#29`, thanks `@FexFIZZ`), **Confirm before sending stickers** (`stickerConfirm`), **Confirm before joining servers** (`inviteConfirm`), **Disable swipe-to-reply** (`noSwipeToReply`), and **Disable auto-emoji conversion** (`noAutoEmoji`)\n* **Discord - Human-like Quest timing (`quests`):** Added customizable human-like pause cadence (`questsHumanMode`), min/max delay range, break frequency, and randomized heartbeat jitter\n* **Discord - Bettercord Hub navigation & Quick Jump:** Added command-palette **Quick Jump**, tabbed Hub browsing, pinned favorites, health cards, and live `useLanguage()` reactivity across 63 Settings pages\n\n### 🐛 Bug Fixes\n\n* **Discord - Keep media playing (`backgroundMedia`):** Fixed `355.10` R8 class, field, and Media3/ExoPlayer reflection names in `BackgroundMedia.kt` (`#32`, thanks `@HUE-Stern` for the bug report; awaits Android 17 verification)\n* **Discord - AMOLED theme contrast (`amoledPreset`):** Fixed selected channel background contrast against unread channel labels on pitch-black OLED displays (`#25`, thanks `@farizmohd70` for the bug report)\n* **Discord - Voice volume boost (`voiceVolumeBoost`):** Fixed boosting one speaker above `200%` muting other users by clamping `PreloadedUserSettings` sync volumes at `200` and capping WebRTC gain cleanly (`#26`, thanks `@Zolnyx` for the bug report)\n* **Discord - Chat GIF scroll performance (`ScrollPerf.kt`):** Fixed animated GIF and sticker scroll stutters by pausing Fresco drawables during active drags/flings and resuming on idle (`#27`, thanks `@Del235` for the bug report)\n* **Discord - Animation speed & smoothness (`smoothAnimations`):** Fixed Reanimated `TransitionSpecs` timing/spring ghosting artifacts (`#13`, thanks `@NMBlanco` for the bug report; awaits device confirmation)\n* **Discord - Extension & settings reliability:** Fixed edge nullability/crash guards in `Diagnostics.kt`, `MediaCompressor.kt`, `PcmFileInput.kt`, and `PcmTools.kt`, plus missing `useLanguage()` hooks on 63 settings pages\n\n### 🔧 Improvements\n\n* **Discord - Custom Rich Presence Studio & GoLive streaming (`customRPC`, `unlockStreamQuality`):** Upgraded Custom Rich Presence Studio UX and asset URL/CDN normalization (`#18`, thanks `@CreeperboytriGM`, `@ilickft`, and `@keydolt`) and expanded `1080p` / `1440p` / `Source` `60 FPS` and WebRTC stream bitrate hooks (`#31`, thanks `@ha5680162-source`)\n* **Discord - Contributors & bug report credits:** Full credits added in README and changelog for all bug reporters and feature contributors (`#1`–`#32`)\n\n### ⚡ Performance Improvements\n\n* **Discord - Scroll-time Fresco GIF throttling:** Eliminated chat fling frame drops by halting idle/off-rest animated drawable updates while scrolling\n",
+  "created_at": "2026-12-15T01:44:17",
+  "version": "0.0.13",
+  "description": "### ✨ New Features\n\n* **Discord - Force mobile notifications (`forceMobileNotifications`):** Added per-device & this-device notification switches with active online-session suppression, batch device toggles, `1500ms` per-channel flood cooldown, consistent `quietHours` gating, monochrome `ic_notification_24dp` notification icon, local Android `NotificationManager` alerts, explicit strictly-local privacy notice, and automatic export/log redaction (`#35`, thanks `@masterwukong`)\n* **Discord - On-device Gemini Nano, Local AI & AI Companion Studio (`aiReply`, Beta):** Marked the entire AI Companion clearly as **Beta** (`Draft-Only Safe Mode` + `BETA` badge), removed hardcoded model presets in favor of live model auto-detection across AICore Gemini Nano, local Ollama / `llama.cpp` / PocketPal / LM Studio servers, and Cloud BYOK APIs (`/v1beta/models` & `/models`), added Identity & unfinished-draft context awareness (`You → Chat`, offline Context Packet Preview), opt-in 100% local **Learn My Typing Style**, 1-tap Tone Bar (`Natural | Casual | Concise | Funny`) in `Ask AI Anything`, 3 Quick Reply Ideas, Proofread, Cancel AI, per-channel AI bar mute, and **\"Ask AI\"** Features search (`#41`, thanks `@FexFIZZ`)\n* **Discord - Visual Theme Studio & Local SAF Folder Sync (`customThemes`):** Added Android Storage Access Framework (SAF) folder sync for local `.json` themes and `.ttf`/`.otf` fonts plus a live Visual Theme Studio editor with instant mock Discord UI preview, 4 starter presets, WCAG `< 4.5:1` contrast warning, Edit in Theme Studio long-press action, RGB mixer, undo, and JSON export (`#38`, thanks `@RABIDYOTE`)\n* **Discord - Disable Play Store updates (`disablePlayStoreUpdates`):** Added Morphe manifest patch (enabled by default for non-mount installs) setting `android:versionCode=\"2147483647\"` and clearing `versionCodeMajor` so Google Play stops prompting or overwriting stock-package `com.discord` installs without affecting `ClientInfoModule`\n\n### 🐛 Bug Fixes\n\n* **Discord - Collectibles Shop / Orbs resilience & Get Nitro restoration (`hideUpsells`):** Fixed `#16662` (`useAndroidUnsyncedFilter`) array-transform compatibility inside `#16660` (`useFilteredAndSortedProducts`) so Shop product cards (`HeroBlock`, `FeedBlock`, `ShelfBlock`, `ShopCategory`) render without `undefined is not a function`, preserved `Set` returns on `#9327` (`useLoadedGoogleSkuIds`) for Orbs checkout, cleared stuck `isFetchingGoogleSkus` spinners on Play Billing connection errors, added 3-arg `#11305` -> `#6381` mobile price fallback, added `ShopErrorBoundary` + `Nitro Store Unavailable` fallback, and kept **Get Nitro** visible by default with 1-tap restore (`#40`, thanks `@Everettwuzhere`)\n* **Discord - Startup `AppContainer` hook slot isolation:** Fixed `TypeError: Cannot create property 'current' on number '1'` in `useRequestGatewaySocket` by isolating `#16066` `AppContainer` from hook slot `#0` drift and assigning unique component hook tags\n* **Discord - Routes, timezones, segmented bar & settings sync:** Fixed 7 broken Hub/Search navigation routes via `FEATURE_PAGE_ROUTES`, fixed `userTimezones` profile clock rendering when `betterProfile` is bundled with badges off (`#37`, thanks `@FexFIZZ`), added wrapping layout for `>4`-item `bettercordSegmented` controls, and synced draft `useState` hooks across all settings pages\n* **Discord - Strict Morphe patch selection parity:** Fixed leftover hooks and UI entries when Morphe patches are disabled by enforcing exclusive CLI selection filtering across Better UI overrides, Extensions Studio, and Presets\n* **Discord - No-branding Morphe manifest decoding:** Fixed `diagnosticsRestartManifest` and `aiReplyManifest` using `resourcePatch` instead of `rawResourcePatch` so patching without **Custom branding** or **Background media** never hits `SAXParseException`\n* **Discord - Web Quest Runner (`quests`):** Fixed `st.api.post is not a function` with full-export REST discovery + `fetch` fallback, added `PLAY_ON_DESKTOP` & `STREAM_ON_DESKTOP` store hooks with cleanup, `stream_progress_seconds`, `Chrome/146` UA, and login `originWhitelist` (`#44`, thanks `@6ixOnTop`)\n* **Discord - Quest Auto-Logout Safe Mode (`quests`):** Fixed auto-logouts by enabling `questsSafeMode` across upgrades to block `desktop: true` requests on mobile tokens, clamping `video-progress` `leeway = 0`, adding post-enroll reaction pacing, and preloading `#8804` (`#45`, thanks `@pohir88-lang`)\n* **Discord - Notifications, Media Viewer, Custom Mods & Kotlin polish:** Fixed `forceMobileNotifications` muted-server/blocked-user/Quiet Hours filtering (`#6948`/`#5248`/`#11018`) & `DMs & @mentions` scope, preserved Discord CDN auth params in `betterMediaViewer` `Copy clean link`, added `metro.findByStoreName` to `customAddons`, and silenced Kotlin deprecation warnings in `Diagnostics.kt` & `ImageEditorDialog.kt`\n* **Discord - Picture-in-Picture & video background mode (`backgroundMedia`):** Fixed PiP black-screen rendering by switching video view instantiation to `TextureView` and adding a **Picture-in-Picture / Audio only** background video switcher (`#32`, thanks `@HUE-Stern`)\n* **Discord - Nitro Themes switch & saved gradients (`nitroThemes`):** Fixed the **Unlock Nitro themes** switch turning itself off after a restart once a gradient was saved, by storing saved theme data under its own key instead of over the switch, and recovering gradients saved in the old format\n* **Discord - Nitro Themes & 355.10 Perk Gates (`nitroThemes`, `unlockSoundboard`, `freeNitro`, `appIcons`, `unlockStreamQuality`):** Fixed `#10082` perk eligibility routing for Discord `355.10` (`#1395` `PerkConfigType`/object tokens & `#10081` `PremiumPerkGates` functions), hooked `#5534` `isNitroGatedMobileTheme`, forced `#17891` `themeSelector: null` when `\"nitro\"` or unset, captured synced & unsynced local gradient selections, and added `#11260` + `#19230` soundboard unlock hooks (`#47`, thanks `@XXXTofig`)\n* **Discord - Action Sheet Pipelines, Sheet Dismiss Keys & Props (`betterChannelMenu`, `fastDeleteChannels`, `viewRaw`, `hiddenChannels`):** Fixed stacked wrappers on `#10895`, `#12633`, `#15675`, and `#19068` using `sheetInnerPipeline` & `composeAfterHooks` with throw isolation, fixed `ChannelLongPress-<channelId>` dismiss keys (`#48`), cleared leaked `trailing`/`subLabel`/`badge`/`hint` props in `sheetAddRow`, updated delete/profile row variants to `\"danger\"`, and fixed `#18951` `ChannelInfo` forwarding (`#48`, thanks `@FexFIZZ`)\n\n### 🔧 Improvements\n\n* **Discord - Platform & Device Spoofer Presets, REST Headers & Live Re-IDENTIFY (`platformSpoof`):** Added **Galaxy S24** (`SM-S921B`), **Pixel 9 Pro**, **iPhone / iOS 18.3**, and sanitized **Custom JSON** presets (`__proto__`/`constructor` stripped), synced spoofed headers to both Gateway `IDENTIFY` (`#16119`) and REST `X-Super-Properties` (`#1350` + `#20824`), and added **Apply live (drop session)** re-IDENTIFY + updated UI & Morphe account-risk notice (`#46`, thanks `@ilickft`)\n* **Discord - Hide Upsells `357.17` Coachmarks & CI Hook Audit (`hideUpsells`):** Added `#9636.Coachmark` suppression (`hideUpsellsCoachmarks` toggle), 10 `355.10` upsell modules, plus 10 new `357.17` upsell/coachmark modules (`#16103`, `#14051`, `#14065`, `#14067`, `#14093`, `#16631`, `#17590`, `#17591`, `#18224`, `#18225`), replaced removed `ShopNitroUpsellBanner` with `ExpressiveNitroUpsell` (`#11359`), and added Gates #8–#9 in `port_check.py` auditing `70_activate_init` hook exports, `ChannelLongPress` dismiss keys, and extension R8 reflection classes\n* **Discord - `357.17 - Stable` (`357017`) Upgrade, Privacy Blockers & Hook Pipelines:** Upgraded all HBC98, DEX/R8, Media3 (`Lkg/q;` / `Les/x1;` / `Lju/x;`), OkHttp (`Lo90/h;` / `Lk90/*`), Pastel reply, Font/Emoji, Highlight drawer, Handsfree, and Metro bindings from `355.10` to **Discord `357.17 - Stable` (`357017`)**, added 5 new `HbcPrivacy` telemetry blockers (`105` total HBC targets), added 3 `performanceBoost` tracker hooks (`#19515`, `#16749`, `#19840`), consolidated stacked wrappers on `ChatInput`, `UserProfileMutuals`, `ChatViewWrapper`, `GuildTag`, and `MessageActionCreators` into throw-isolated pipelines (`composeAfterHooks` / `composeMethodPipeline`), added **Copy effective JSON** to `PlatformSpoofSettings`, and fixed `hbc.py` stale `.index.pkl` cache detection in `upgrade_port.py`\n\n* **Discord - Streamlined Hub, Tabbed Studios & Quick Tweaks UI:** Redesigned **Bettercord Hub** with a 2-column Studio Cards Grid + collapsible drawers, converted `FeatureFilterBar` to a compact 2-row toolbar (`Beta` filter chip + always-visible Quick Jump / Edit / Active count), refactored **Quest Studio**, **AI Companion Studio**, **Custom Wallpapers**, and **Rich Presence Studio** into clean segmented tabs, added real custom text-input editing + DM/friend pickers to **Local Nicknames**, snippet editing to **Quick Replies**, and in-settings DM/channel picking to **Favorite Channels** (`#18`, `#41`, `#42`)\n* **Discord - Native Image Editor studio overhaul (`imageEditor`):** Redesigned `ImageEditorDialog.kt` top header chrome (wrapping `centerCapsule` cleanly inside `centerWrapper` to prevent button overlap on narrow screens), `dp()`-scaled responsive sizing, dynamic Undo/Redo dimming, double-tap canvas zoom toggle (`1x` / `2.2x`), proper JPEG vs PNG alpha preservation, working vertical/horizontal aspect-locked crop drags, zero-copy overlay undo history with safe bitmap recycling, UI-thread render capture, post-edit upload compression order, and stale temp file cleanup (`#19`, thanks `@2kshoka`)\n* **Discord - Cross-patch stability & correctness fixes:** Fixed `ScrollPerf` Safe Mode flag path, fixed `BackgroundMedia` `\"audio\"`-mode `pipPlayer` timer leak, fixed `MediaCompressor` early audio output format initialization, wired SAF fonts directly to `SystemFont`, scoped `customWallpaper` transparency to active wallpapered channels only, preserved disabled state across `customAddons` SAF sync, and added Kotlin 4-bit `requireLowRegisters` + `requireUnpatched` guards\n* **Discord - Brazilian Portuguese translation overhaul (`pt-BR`):** Integrated `@ViictorNunes`'s native Brazilian Portuguese translation improvements (`1,110` updated localization strings and `2,128` override polishings, `#39`, Co-authored with `@ViictorNunes`)\n* **Discord - User Timezones relative diffs, Region Tabs & Profile badge (`userTimezones`):** Upgraded `TimezonePickerSheet` with region tabs (`Popular` | `UTC` | `Americas` | `Europe` | `Asia/Pacific` | `All`) and close header, added relative offset calculation (`+2h ahead` / `-5h behind` / `Same as you`) across profiles and optional chat badges, resolved `@username` labels, `Pick DM or friend...`, `Clear all`, and standalone `#15872` profile badge support (`#34`, `#37`, thanks `@masterwukong`, `@FexFIZZ`)\n* **Discord - Contributors & Discord upgrade tooling:** Added `@NaenWhite` (`#36`) to README bug-report credits and added cross-platform `scripts/hbc/upgrade_port.py` for future Discord Android target upgrades\n* **Discord - Custom AMOLED accent & Rich Presence controls (`amoledPreset`, `customRPC`):** Added full custom hex/RGB accent tuning for AMOLED themes (`#33`, thanks `@masterwukong`) and elapsed time offset, timer reset, conditional rule badge, time-window/status auto-apply rules, and auto media detection for Custom Rich Presence (`#42`, thanks `@FexFIZZ`)\n* **Discord - Custom Mods sandbox upgrades (`customAddons`):** Added SAF `mods/` folder sync, `// @name/@description/@author/@version` header parsing, in-app `Edit code` sheet action, `patcher.before`, persistent per-mod `storage`, starter templates, minimal `vendetta` wrapper (`metro`/`patcher`/`storage`), and explicit Vencord desktop DOM notice (`#43`, thanks `@FexFIZZ`)\n* **Discord - Contributors & thanks:** Huge thanks to `@masterwukong` (`#33`, `#34`, `#35`), `@NaenWhite` (`#36`), `@FexFIZZ` (`#37`, `#41`, `#42`, `#43`, `#48`), `@RABIDYOTE` (`#38`), `@ViictorNunes` (`#39`), `@Everettwuzhere` (`#40`), `@6ixOnTop` (`#44`), `@pohir88-lang` (`#45`), `@ilickft` (`#46`), `@XXXTofig` (`#47`), `@HUE-Stern` (`#32`), and `@2kshoka` (`#19`) for bug reports, translations, and feature ideas shaping `v0.0.13`\n",
   "apps": [
     {
       "app_name": "Discord - Talk, Play, Hang Out",
       "package": "com.discord",
       "patches": [
         {
+          "name": "AI DM draft reply",
+          "description": "On-device Gemini Nano, local LLM, and BYOK draft-only AI tools for replies, rewrites, chat summaries, and smart settings search.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "357.17 - Stable"
+          ]
+        },
+        {
           "name": "Account & server creation dates",
           "description": "Shows exact creation dates and ages decoded from Discord Snowflakes on user profiles and server menus.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Account switcher",
           "description": "Switch between multiple Discord accounts from the You tab, your profile bar or Settings.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Alert when you're removed",
           "description": "Get a heads-up when a friend unfriends you, or a server kicks or bans you. Based on RemovedConnectionAlerts by iyu46.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Always expand profile bios",
           "description": "Removes line clamping on user profile bios so full About Me text is readable without tapping View Full Bio.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -52,7 +61,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -61,7 +70,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -70,16 +79,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Anonymous file names",
           "description": "Files you send get a random name instead of the one on your phone. Based on Anonymous File Names by k1ng_op.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -88,7 +97,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -97,7 +106,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -106,16 +115,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Banners in Do Not Disturb",
           "description": "New messages still pop up at the top while you're on Do Not Disturb, without a sound.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -124,7 +133,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -133,7 +142,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -142,7 +151,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -151,7 +160,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -160,7 +169,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -169,7 +178,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -178,7 +187,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -187,7 +196,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -196,7 +205,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -205,7 +214,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -214,7 +223,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -223,16 +232,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Built-in image editor",
           "description": "Telegram-style native editor with pinch-to-zoom, crop, rotate, shapes, mosaic blur, stickers, text, warmth/vignette/presets, and pre-upload attach.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -241,7 +250,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -250,7 +259,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -259,7 +268,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -268,25 +277,25 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Call connect & join vibration",
           "description": "Crisp haptic pulse when a voice call connects, disconnects, or when someone joins your empty voice channel.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Chat & channel exporter",
           "description": "Export cached messages from any channel or DM to a clean TXT or HTML transcript directly from the channel hold menu.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -295,7 +304,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -304,7 +313,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -313,7 +322,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -322,16 +331,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Clone emojis and stickers",
           "description": "Tap a custom emoji or sticker in chat to add it to one of your servers. Based on ExpressionCloner by Ven.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -340,7 +349,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -349,7 +358,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -358,7 +367,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -367,7 +376,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -376,7 +385,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -385,7 +394,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -394,7 +403,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -403,16 +412,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Copy Spotify track & cover art",
           "description": "One-tap menu on user profiles to copy the song/artist, track URL, open in Spotify, or download 640px album cover art.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -421,7 +430,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -430,7 +439,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -439,34 +448,34 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Copy profile info & connections",
           "description": "One-tap copy sheet on user profiles for bio, display name, pronouns, status, and linked platform accounts.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Custom & local add-ons",
-          "description": "Experimental (untested on-device, OFF by default): Safe-Mode-guarded loader to import and run local .js add-ons in an isolated sandbox.",
+          "description": "In-app toggle starts OFF: Safe-Mode-guarded loader to import and run local .js add-ons inside Discord's runtime with error isolation.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Custom Rich Presence",
           "description": "Rich Presence Studio: custom Playing/Streaming/Listening/Watching/Competing status with images, 2 clickable buttons, party size, timers, and saved profiles.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -500,34 +509,34 @@
             }
           ],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Custom idle time",
           "description": "Choose how long Discord waits before setting you to Idle, or never. Discord's own time is 10 minutes.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Custom in-app branding",
           "description": "Customize Bettercord's Settings title, Hub wordmark, and optional chat input placeholder live inside Discord.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Custom status presets",
           "description": "Save unlimited Discord custom statuses (emoji, text, expiry, and online/idle/DND presence) and switch in one tap.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -536,7 +545,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -545,7 +554,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -554,7 +563,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -563,16 +572,30 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Direct friend invite links",
           "description": "Create, share, and revoke direct discord.gg friend invite links straight from Bettercord settings.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
+          ]
+        },
+        {
+          "name": "Disable Play Store updates",
+          "description": "Raises AndroidManifest versionCode to 2147483647 so Google Play Store treats stock-package (com.discord) installs as up to date and stops prompting or queuing updates. Keep enabled across future Morphe updates.",
+          "use": true,
+          "options": [
+            {
+              "key": "versionCode",
+              "description": "Android manifest versionCode written into the patched APK (1 to 2147483647). Leaves versionName and Discord's internal build number unchanged."
+            }
+          ],
+          "compatible_versions": [
+            "357.17 - Stable"
           ]
         },
         {
@@ -581,7 +604,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -590,7 +613,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -599,7 +622,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -608,7 +631,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -617,7 +640,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -626,7 +649,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -635,7 +658,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -644,7 +667,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -653,16 +676,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Double-tap to reply",
           "description": "Double-tap a message to reply, or your own to edit it. Triple-tap your own to delete it. Based on Geastures+ by kmmiio99o.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -671,7 +694,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -680,16 +703,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Edit servers locally",
           "description": "Give any server your own name and icon. Only you see them. Based on EditServers by mwittrien.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -698,7 +721,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -707,25 +730,25 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Exact message timestamps",
           "description": "Shows seconds in message timestamps and exact edit times next to edited messages.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Expand the message bar",
           "description": "Adds a button to the top right of the message bar that opens it up tall, so you can see much more of what you're typing.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -734,7 +757,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -743,7 +766,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -752,7 +775,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -761,16 +784,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Fix unknown mentions",
           "description": "@unknown-user mentions are looked up and show the person's name. Based on ValidUser by fshin, o.oer and kmmiio99o.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -779,7 +802,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
+          ]
+        },
+        {
+          "name": "Force mobile notifications",
+          "description": "Forces local Android alerts for chosen accounts and devices while connected, keeping device lists strictly local and private.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "357.17 - Stable"
           ]
         },
         {
@@ -788,25 +820,25 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Full typing usernames",
           "description": "Shows full usernames and exact counts in the typing indicator bar instead of \"Several people are typing...\".",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Full-screen chat in landscape",
           "description": "Chat fills the screen sideways. Swipe from the left for servers and channels.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -815,7 +847,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -824,7 +856,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -833,7 +865,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -842,7 +874,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -851,25 +883,25 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "HypeSquad house",
           "description": "Join or leave a HypeSquad house (Bravery, Brilliance or Balance) from Bettercord settings. Discord limits how often you can change house.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Icon packs",
           "description": "Replace Discord's icons with community icon packs or a custom icon pack link. Works with Themes+ icon packs.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -878,7 +910,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -887,7 +919,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -896,7 +928,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -905,7 +937,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -914,16 +946,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Keep screen awake in calls",
           "description": "Holds Android's native screen wake lock while you are in a voice/video call or stream, and releases it automatically when you leave.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -932,7 +964,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -941,7 +973,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -950,52 +982,52 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Live voice call timer",
           "description": "Shows an always-visible live elapsed call duration timer in voice channels and call headers.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Load full-quality images",
           "description": "Pictures in chat and full screen load as uploaded, not as Discord's smaller, compressed copy, and profile pictures stay sharp. Based on Uncompressed Discord Images by Knewest and HighResProfileImages by Kawtious.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Local friend nicknames",
           "description": "Set private local nicknames for anyone on your device—visible in chat messages and profile menus without changing server nicknames.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Local keyword highlights",
           "description": "Highlights messages matching custom keywords or phrases locally in chat and notifies you without needing an @mention.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Local message bookmarks",
           "description": "Save unlimited messages on this phone from any message menu, search them and jump back later with no Nitro required.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1004,7 +1036,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1013,25 +1045,25 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Message reminders",
           "description": "Schedule local reminders on any message from the hold menu and jump straight back to it when it's due.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Mutual group DMs",
           "description": "Profiles show the group DMs you share with that person.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1040,7 +1072,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1049,16 +1081,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Pause invites",
           "description": "Hold a server's icon to pause its invites until you resume them, to stop a raid. Needs Manage Server.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1067,16 +1099,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Permissions viewer",
           "description": "Hold any server, channel, or user profile to inspect all resolved Discord permissions and role sources.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1085,25 +1117,25 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Personal note badges",
           "description": "Shows a subtle indicator on messages from people you've saved a personal Discord note on, with quick note viewing from hold menus.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Pin DMs to top",
           "description": "Pin favorite direct messages and group DMs to the top of your Direct Messages list.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1112,7 +1144,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1121,16 +1153,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
-          "name": "Platform spoof",
-          "description": "Account risk: Spoofs Gateway identify payload as desktop, web or console instead of mobile. Violates Discord ToS; use at your own risk.",
+          "name": "Platform & device spoof",
+          "description": "Account risk: Spoofs Gateway IDENTIFY and REST X-Super-Properties as Galaxy S24, Pixel, iOS, Desktop, Web, Console or custom JSON. Violates Discord ToS; use at your own risk.",
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1139,16 +1171,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Prevent voice note cancel",
           "description": "Stops accidental gesture slips or switching apps from cancelling a voice message recording.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1157,7 +1189,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1166,16 +1198,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Quest rewards claim badge",
           "description": "Display a live badge counter for ready-to-claim Quest rewards and Orbs on Bettercord Hub without opening the Quests page.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1184,7 +1216,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1193,25 +1225,25 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Quick text macros & timestamps",
           "description": "Expand /shrug, /tableflip, /lenny, dynamic /ts Discord timestamps and your own custom chat macros without touching code blocks.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Quick text transforms",
           "description": "Transform messages or drafts into mock case, letter spoilers, l33tspeak, uppercase, or code blocks.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1220,16 +1252,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Read all button",
           "description": "A button under Direct Messages that marks servers, DMs or both as read.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1238,7 +1270,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1247,7 +1279,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1256,16 +1288,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Reply without pinging",
           "description": "Replies start with the ping off, so nobody gets pinged unless you turn it on.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1274,7 +1306,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1283,16 +1315,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Role info and member viewer",
           "description": "Tap any role on a profile to view its color hex, ID, mention, and cached server members with that role.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1301,7 +1333,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1310,16 +1342,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Scheduled quiet hours",
           "description": "Automatically silences in-app message banners and sounds during a daily schedule without changing your online status.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1328,7 +1360,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1337,7 +1369,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1346,16 +1378,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Send long messages",
           "description": "Type past the character limit. Long messages are sent in parts, split between lines or words. Based on SplitLargeMessages by sunnie.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1364,25 +1396,25 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Server info",
           "description": "Hold a server's icon to see its details, boosts and friends there. Based on ServerInfo by fshin.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Server member & online count",
           "description": "Displays live online and total member counts in server menus and headers using GuildMemberCountStore.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1391,16 +1423,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Show device indicators",
           "description": "Desktop, mobile, web, console or VR icons next to names, colored by status.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1409,7 +1441,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1418,34 +1450,34 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Show me your name",
           "description": "Displays @username next to display names and server nicknames in chat messages.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Show owner and mod tags",
           "description": "Shows an Owner, Admin, Manager or Mod tag next to people's names in chat. Based on StaffTag by mwittrien.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Show timeout duration",
           "description": "A tag next to timed-out people says how long until they can talk again. Based on ShowTimeoutDuration by Ven.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1454,7 +1486,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1463,7 +1495,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1472,7 +1504,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1481,7 +1513,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1490,43 +1522,43 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Startup & memory profiler",
           "description": "Surfaces measured Discord cold-start phase timings, live Hermes JS heap stats, and one-tap cache trimming.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Tap mentions to open profiles",
           "description": "Tap an @mention in the message bar to see who it is. Based on ClickableMentions by mwittrien.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Translate messages",
           "description": "Messages in other languages show in yours. Their text is sent to Google Translate, without your account.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Translate outgoing messages",
           "description": "Translate messages you send via /tr <lang> or auto-translate mode using Google Translate while keeping mentions, emojis, and code intact.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1535,7 +1567,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1544,7 +1576,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1553,7 +1585,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1562,7 +1594,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1571,7 +1603,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1580,7 +1612,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1589,7 +1621,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1598,7 +1630,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1607,7 +1639,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1616,16 +1648,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "User activity notifications",
           "description": "Shows a notice when chosen friends or users change status, start typing or send a message. Based on UserNotif by cywrx and coder.gg.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1634,16 +1666,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "User local timezones",
           "description": "Save a contact's timezone locally and see their current local time right beside their name in chat.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1652,7 +1684,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1661,34 +1693,34 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Voice channel join & leave alerts",
           "description": "Shows an in-app toast when someone joins or leaves your current voice call and keeps a recent activity log.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Voice channel options",
           "description": "Choose the volume, audio output and sounds for voice channels.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
           "name": "Voice channel status editor",
           "description": "View, edit, or clear Voice Channel Status text from mobile voice panels and channel hold menus.",
-          "use": false,
+          "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         },
         {
@@ -1697,7 +1729,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "355.10 - Stable"
+            "357.17 - Stable"
           ]
         }
       ],
@@ -1705,10 +1737,10 @@
     }
   ],
   "patches_name": "Kevz-ozz",
-  "fingerprint": "8f0b4d103a417f3f9f37e2c774d9717c5d38092b6cfc6d57c7748b02c2af1db7",
-  "release_notes": "## [0.0.12](https://github.com/Kevz-ozz/Bettercord-Patches/compare/v0.0.11...v0.0.12) (2026-12-10)\n\n### ✨ New Features\n\n* **Discord - 8 Better UI override patches:** Added **Better message menu** (`betterMessageMenu`), **Better media viewer** (`betterMediaViewer`), **Better chat composer** (`betterComposer`), **Better user profile card** (`betterProfile`), **Better voice control bar** (`betterVoicePanel`), **Better channel menu** (`betterChannelMenu`), **Better server menu** (`betterServerMenu`), and **Better settings quick jump** (`betterSettingsNav`) (`185` total patches, `172` Safe)\n* **Discord - Built-in image editor (`imageEditor`):** Added Telegram-grade native Android image editor (`#19`, thanks `@2kshoka` for the feature request) from the media viewer, composer, and pre-upload attachment flow with EXIF auto-orientation, pinch-to-zoom & pan, aspect-locked crop (`Free` / `1:1` / `4:3` / `16:9`), rotate, flip, pen/highlighter/shapes (`Arrow`, `Box`, `Circle`), real mosaic/soft privacy blur, sticker stamps, styled draggable text overlays, brightness/contrast/saturation/warmth/vignette adjustments, quick filter presets, undo/redo, reset, and 1-tap attach-to-chat (`#11153` / `#8873`)\n* **Discord - Link shortener, Quest badge & composer safety:** Added **Built-in link shortener** (`linkShortener` `/shorten: <url>` + hold-menu shortener via TinyURL / is.gd / v.gd, `#30`, thanks `@FexFIZZ`), **Quest rewards claim badge** (`questRewardsBadge` Hub/Quests claimable counter, `#29`, thanks `@FexFIZZ`), **Confirm before sending stickers** (`stickerConfirm`), **Confirm before joining servers** (`inviteConfirm`), **Disable swipe-to-reply** (`noSwipeToReply`), and **Disable auto-emoji conversion** (`noAutoEmoji`)\n* **Discord - Human-like Quest timing (`quests`):** Added customizable human-like pause cadence (`questsHumanMode`), min/max delay range, break frequency, and randomized heartbeat jitter\n* **Discord - Bettercord Hub navigation & Quick Jump:** Added command-palette **Quick Jump**, tabbed Hub browsing, pinned favorites, health cards, and live `useLanguage()` reactivity across 63 Settings pages\n\n### 🐛 Bug Fixes\n\n* **Discord - Keep media playing (`backgroundMedia`):** Fixed `355.10` R8 class, field, and Media3/ExoPlayer reflection names in `BackgroundMedia.kt` (`#32`, thanks `@HUE-Stern` for the bug report; awaits Android 17 verification)\n* **Discord - AMOLED theme contrast (`amoledPreset`):** Fixed selected channel background contrast against unread channel labels on pitch-black OLED displays (`#25`, thanks `@farizmohd70` for the bug report)\n* **Discord - Voice volume boost (`voiceVolumeBoost`):** Fixed boosting one speaker above `200%` muting other users by clamping `PreloadedUserSettings` sync volumes at `200` and capping WebRTC gain cleanly (`#26`, thanks `@Zolnyx` for the bug report)\n* **Discord - Chat GIF scroll performance (`ScrollPerf.kt`):** Fixed animated GIF and sticker scroll stutters by pausing Fresco drawables during active drags/flings and resuming on idle (`#27`, thanks `@Del235` for the bug report)\n* **Discord - Animation speed & smoothness (`smoothAnimations`):** Fixed Reanimated `TransitionSpecs` timing/spring ghosting artifacts (`#13`, thanks `@NMBlanco` for the bug report; awaits device confirmation)\n* **Discord - Extension & settings reliability:** Fixed edge nullability/crash guards in `Diagnostics.kt`, `MediaCompressor.kt`, `PcmFileInput.kt`, and `PcmTools.kt`, plus missing `useLanguage()` hooks on 63 settings pages\n\n### 🔧 Improvements\n\n* **Discord - Custom Rich Presence Studio & GoLive streaming (`customRPC`, `unlockStreamQuality`):** Upgraded Custom Rich Presence Studio UX and asset URL/CDN normalization (`#18`, thanks `@CreeperboytriGM`, `@ilickft`, and `@keydolt`) and expanded `1080p` / `1440p` / `Source` `60 FPS` and WebRTC stream bitrate hooks (`#31`, thanks `@ha5680162-source`)\n* **Discord - Contributors & bug report credits:** Full credits added in README and changelog for all bug reporters and feature contributors (`#1`–`#32`)\n\n### ⚡ Performance Improvements\n\n* **Discord - Scroll-time Fresco GIF throttling:** Eliminated chat fling frame drops by halting idle/off-rest animated drawable updates while scrolling\n",
-  "release_tag": "v0.0.12",
-  "release_date": "2026-12-10T04:51:59Z",
+  "fingerprint": "17e2b5abd236f63aad414de0272e53ca2fe0ca66335ba49279b935b5d7d000f3",
+  "release_notes": "## [0.0.13](https://github.com/Kevz-ozz/Bettercord-Patches/compare/v0.0.12...v0.0.13) (2026-12-15)\n\n### ✨ New Features\n\n* **Discord - Force mobile notifications (`forceMobileNotifications`):** Added per-device & this-device notification switches with active online-session suppression, batch device toggles, `1500ms` per-channel flood cooldown, consistent `quietHours` gating, monochrome `ic_notification_24dp` notification icon, local Android `NotificationManager` alerts, explicit strictly-local privacy notice, and automatic export/log redaction (`#35`, thanks `@masterwukong`)\n* **Discord - On-device Gemini Nano, Local AI & AI Companion Studio (`aiReply`, Beta):** Marked the entire AI Companion clearly as **Beta** (`Draft-Only Safe Mode` + `BETA` badge), removed hardcoded model presets in favor of live model auto-detection across AICore Gemini Nano, local Ollama / `llama.cpp` / PocketPal / LM Studio servers, and Cloud BYOK APIs (`/v1beta/models` & `/models`), added Identity & unfinished-draft context awareness (`You → Chat`, offline Context Packet Preview), opt-in 100% local **Learn My Typing Style**, 1-tap Tone Bar (`Natural | Casual | Concise | Funny`) in `Ask AI Anything`, 3 Quick Reply Ideas, Proofread, Cancel AI, per-channel AI bar mute, and **\"Ask AI\"** Features search (`#41`, thanks `@FexFIZZ`)\n* **Discord - Visual Theme Studio & Local SAF Folder Sync (`customThemes`):** Added Android Storage Access Framework (SAF) folder sync for local `.json` themes and `.ttf`/`.otf` fonts plus a live Visual Theme Studio editor with instant mock Discord UI preview, 4 starter presets, WCAG `< 4.5:1` contrast warning, Edit in Theme Studio long-press action, RGB mixer, undo, and JSON export (`#38`, thanks `@RABIDYOTE`)\n* **Discord - Disable Play Store updates (`disablePlayStoreUpdates`):** Added Morphe manifest patch (enabled by default for non-mount installs) setting `android:versionCode=\"2147483647\"` and clearing `versionCodeMajor` so Google Play stops prompting or overwriting stock-package `com.discord` installs without affecting `ClientInfoModule`\n\n### 🐛 Bug Fixes\n\n* **Discord - Collectibles Shop / Orbs resilience & Get Nitro restoration (`hideUpsells`):** Fixed `#16662` (`useAndroidUnsyncedFilter`) array-transform compatibility inside `#16660` (`useFilteredAndSortedProducts`) so Shop product cards (`HeroBlock`, `FeedBlock`, `ShelfBlock`, `ShopCategory`) render without `undefined is not a function`, preserved `Set` returns on `#9327` (`useLoadedGoogleSkuIds`) for Orbs checkout, cleared stuck `isFetchingGoogleSkus` spinners on Play Billing connection errors, added 3-arg `#11305` -> `#6381` mobile price fallback, added `ShopErrorBoundary` + `Nitro Store Unavailable` fallback, and kept **Get Nitro** visible by default with 1-tap restore (`#40`, thanks `@Everettwuzhere`)\n* **Discord - Startup `AppContainer` hook slot isolation:** Fixed `TypeError: Cannot create property 'current' on number '1'` in `useRequestGatewaySocket` by isolating `#16066` `AppContainer` from hook slot `#0` drift and assigning unique component hook tags\n* **Discord - Routes, timezones, segmented bar & settings sync:** Fixed 7 broken Hub/Search navigation routes via `FEATURE_PAGE_ROUTES`, fixed `userTimezones` profile clock rendering when `betterProfile` is bundled with badges off (`#37`, thanks `@FexFIZZ`), added wrapping layout for `>4`-item `bettercordSegmented` controls, and synced draft `useState` hooks across all settings pages\n* **Discord - Strict Morphe patch selection parity:** Fixed leftover hooks and UI entries when Morphe patches are disabled by enforcing exclusive CLI selection filtering across Better UI overrides, Extensions Studio, and Presets\n* **Discord - No-branding Morphe manifest decoding:** Fixed `diagnosticsRestartManifest` and `aiReplyManifest` using `resourcePatch` instead of `rawResourcePatch` so patching without **Custom branding** or **Background media** never hits `SAXParseException`\n* **Discord - Web Quest Runner (`quests`):** Fixed `st.api.post is not a function` with full-export REST discovery + `fetch` fallback, added `PLAY_ON_DESKTOP` & `STREAM_ON_DESKTOP` store hooks with cleanup, `stream_progress_seconds`, `Chrome/146` UA, and login `originWhitelist` (`#44`, thanks `@6ixOnTop`)\n* **Discord - Quest Auto-Logout Safe Mode (`quests`):** Fixed auto-logouts by enabling `questsSafeMode` across upgrades to block `desktop: true` requests on mobile tokens, clamping `video-progress` `leeway = 0`, adding post-enroll reaction pacing, and preloading `#8804` (`#45`, thanks `@pohir88-lang`)\n* **Discord - Notifications, Media Viewer, Custom Mods & Kotlin polish:** Fixed `forceMobileNotifications` muted-server/blocked-user/Quiet Hours filtering (`#6948`/`#5248`/`#11018`) & `DMs & @mentions` scope, preserved Discord CDN auth params in `betterMediaViewer` `Copy clean link`, added `metro.findByStoreName` to `customAddons`, and silenced Kotlin deprecation warnings in `Diagnostics.kt` & `ImageEditorDialog.kt`\n* **Discord - Picture-in-Picture & video background mode (`backgroundMedia`):** Fixed PiP black-screen rendering by switching video view instantiation to `TextureView` and adding a **Picture-in-Picture / Audio only** background video switcher (`#32`, thanks `@HUE-Stern`)\n* **Discord - Nitro Themes switch & saved gradients (`nitroThemes`):** Fixed the **Unlock Nitro themes** switch turning itself off after a restart once a gradient was saved, by storing saved theme data under its own key instead of over the switch, and recovering gradients saved in the old format\n* **Discord - Nitro Themes & 355.10 Perk Gates (`nitroThemes`, `unlockSoundboard`, `freeNitro`, `appIcons`, `unlockStreamQuality`):** Fixed `#10082` perk eligibility routing for Discord `355.10` (`#1395` `PerkConfigType`/object tokens & `#10081` `PremiumPerkGates` functions), hooked `#5534` `isNitroGatedMobileTheme`, forced `#17891` `themeSelector: null` when `\"nitro\"` or unset, captured synced & unsynced local gradient selections, and added `#11260` + `#19230` soundboard unlock hooks (`#47`, thanks `@XXXTofig`)\n* **Discord - Action Sheet Pipelines, Sheet Dismiss Keys & Props (`betterChannelMenu`, `fastDeleteChannels`, `viewRaw`, `hiddenChannels`):** Fixed stacked wrappers on `#10895`, `#12633`, `#15675`, and `#19068` using `sheetInnerPipeline` & `composeAfterHooks` with throw isolation, fixed `ChannelLongPress-<channelId>` dismiss keys (`#48`), cleared leaked `trailing`/`subLabel`/`badge`/`hint` props in `sheetAddRow`, updated delete/profile row variants to `\"danger\"`, and fixed `#18951` `ChannelInfo` forwarding (`#48`, thanks `@FexFIZZ`)\n\n### 🔧 Improvements\n\n* **Discord - Platform & Device Spoofer Presets, REST Headers & Live Re-IDENTIFY (`platformSpoof`):** Added **Galaxy S24** (`SM-S921B`), **Pixel 9 Pro**, **iPhone / iOS 18.3**, and sanitized **Custom JSON** presets (`__proto__`/`constructor` stripped), synced spoofed headers to both Gateway `IDENTIFY` (`#16119`) and REST `X-Super-Properties` (`#1350` + `#20824`), and added **Apply live (drop session)** re-IDENTIFY + updated UI & Morphe account-risk notice (`#46`, thanks `@ilickft`)\n* **Discord - Hide Upsells `357.17` Coachmarks & CI Hook Audit (`hideUpsells`):** Added `#9636.Coachmark` suppression (`hideUpsellsCoachmarks` toggle), 10 `355.10` upsell modules, plus 10 new `357.17` upsell/coachmark modules (`#16103`, `#14051`, `#14065`, `#14067`, `#14093`, `#16631`, `#17590`, `#17591`, `#18224`, `#18225`), replaced removed `ShopNitroUpsellBanner` with `ExpressiveNitroUpsell` (`#11359`), and added Gates #8–#9 in `port_check.py` auditing `70_activate_init` hook exports, `ChannelLongPress` dismiss keys, and extension R8 reflection classes\n* **Discord - `357.17 - Stable` (`357017`) Upgrade, Privacy Blockers & Hook Pipelines:** Upgraded all HBC98, DEX/R8, Media3 (`Lkg/q;` / `Les/x1;` / `Lju/x;`), OkHttp (`Lo90/h;` / `Lk90/*`), Pastel reply, Font/Emoji, Highlight drawer, Handsfree, and Metro bindings from `355.10` to **Discord `357.17 - Stable` (`357017`)**, added 5 new `HbcPrivacy` telemetry blockers (`105` total HBC targets), added 3 `performanceBoost` tracker hooks (`#19515`, `#16749`, `#19840`), consolidated stacked wrappers on `ChatInput`, `UserProfileMutuals`, `ChatViewWrapper`, `GuildTag`, and `MessageActionCreators` into throw-isolated pipelines (`composeAfterHooks` / `composeMethodPipeline`), added **Copy effective JSON** to `PlatformSpoofSettings`, and fixed `hbc.py` stale `.index.pkl` cache detection in `upgrade_port.py`\n\n* **Discord - Streamlined Hub, Tabbed Studios & Quick Tweaks UI:** Redesigned **Bettercord Hub** with a 2-column Studio Cards Grid + collapsible drawers, converted `FeatureFilterBar` to a compact 2-row toolbar (`Beta` filter chip + always-visible Quick Jump / Edit / Active count), refactored **Quest Studio**, **AI Companion Studio**, **Custom Wallpapers**, and **Rich Presence Studio** into clean segmented tabs, added real custom text-input editing + DM/friend pickers to **Local Nicknames**, snippet editing to **Quick Replies**, and in-settings DM/channel picking to **Favorite Channels** (`#18`, `#41`, `#42`)\n* **Discord - Native Image Editor studio overhaul (`imageEditor`):** Redesigned `ImageEditorDialog.kt` top header chrome (wrapping `centerCapsule` cleanly inside `centerWrapper` to prevent button overlap on narrow screens), `dp()`-scaled responsive sizing, dynamic Undo/Redo dimming, double-tap canvas zoom toggle (`1x` / `2.2x`), proper JPEG vs PNG alpha preservation, working vertical/horizontal aspect-locked crop drags, zero-copy overlay undo history with safe bitmap recycling, UI-thread render capture, post-edit upload compression order, and stale temp file cleanup (`#19`, thanks `@2kshoka`)\n* **Discord - Cross-patch stability & correctness fixes:** Fixed `ScrollPerf` Safe Mode flag path, fixed `BackgroundMedia` `\"audio\"`-mode `pipPlayer` timer leak, fixed `MediaCompressor` early audio output format initialization, wired SAF fonts directly to `SystemFont`, scoped `customWallpaper` transparency to active wallpapered channels only, preserved disabled state across `customAddons` SAF sync, and added Kotlin 4-bit `requireLowRegisters` + `requireUnpatched` guards\n* **Discord - Brazilian Portuguese translation overhaul (`pt-BR`):** Integrated `@ViictorNunes`'s native Brazilian Portuguese translation improvements (`1,110` updated localization strings and `2,128` override polishings, `#39`, Co-authored with `@ViictorNunes`)\n* **Discord - User Timezones relative diffs, Region Tabs & Profile badge (`userTimezones`):** Upgraded `TimezonePickerSheet` with region tabs (`Popular` | `UTC` | `Americas` | `Europe` | `Asia/Pacific` | `All`) and close header, added relative offset calculation (`+2h ahead` / `-5h behind` / `Same as you`) across profiles and optional chat badges, resolved `@username` labels, `Pick DM or friend...`, `Clear all`, and standalone `#15872` profile badge support (`#34`, `#37`, thanks `@masterwukong`, `@FexFIZZ`)\n* **Discord - Contributors & Discord upgrade tooling:** Added `@NaenWhite` (`#36`) to README bug-report credits and added cross-platform `scripts/hbc/upgrade_port.py` for future Discord Android target upgrades\n* **Discord - Custom AMOLED accent & Rich Presence controls (`amoledPreset`, `customRPC`):** Added full custom hex/RGB accent tuning for AMOLED themes (`#33`, thanks `@masterwukong`) and elapsed time offset, timer reset, conditional rule badge, time-window/status auto-apply rules, and auto media detection for Custom Rich Presence (`#42`, thanks `@FexFIZZ`)\n* **Discord - Custom Mods sandbox upgrades (`customAddons`):** Added SAF `mods/` folder sync, `// @name/@description/@author/@version` header parsing, in-app `Edit code` sheet action, `patcher.before`, persistent per-mod `storage`, starter templates, minimal `vendetta` wrapper (`metro`/`patcher`/`storage`), and explicit Vencord desktop DOM notice (`#43`, thanks `@FexFIZZ`)\n* **Discord - Contributors & thanks:** Huge thanks to `@masterwukong` (`#33`, `#34`, `#35`), `@NaenWhite` (`#36`), `@FexFIZZ` (`#37`, `#41`, `#42`, `#43`, `#48`), `@RABIDYOTE` (`#38`), `@ViictorNunes` (`#39`), `@Everettwuzhere` (`#40`), `@6ixOnTop` (`#44`), `@pohir88-lang` (`#45`), `@ilickft` (`#46`), `@XXXTofig` (`#47`), `@HUE-Stern` (`#32`), and `@2kshoka` (`#19`) for bug reports, translations, and feature ideas shaping `v0.0.13`\n",
+  "release_tag": "v0.0.13",
+  "release_date": "2026-12-15T02:00:55Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/88216232?v=4&s=128",

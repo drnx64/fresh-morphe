@@ -2,14 +2,28 @@
   "bundle": "6zev",
   "channel": "latest",
   "repo_url": "https://github.com/6zev/morphe-patches",
-  "created_at": "2026-12-13T07:50:57",
-  "version": "1.8.5",
-  "description": "## [1.8.5](https://github.com/6zev/morphe-patches/compare/v1.8.4...v1.8.5) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **never-stop:** resolve anchors from both builds and stop clobbering live registers ([4960011](https://github.com/6zev/morphe-patches/commit/4960011114f58151114cf54cc852a550b19853ca))",
+  "created_at": "2026-12-17T23:12:05",
+  "version": "1.10.0",
+  "description": "## [1.10.0](https://github.com/6zev/morphe-patches/compare/v1.9.1...v1.10.0) (2026-12-17)\n\n### ✨ New Features\n\n* **3.10:** support tvQuickActions Pro 3.10.0 ([7a58f97](https://github.com/6zev/morphe-patches/commit/7a58f97b8dbdcfb3895ec3d96f5d2e0d789992b6))",
   "apps": [
     {
       "app_name": "tvQuickActions Pro",
       "package": "dev.vodik7.tvquickactions",
       "patches": [
+        {
+          "name": "ADB speed-up: keep the server alive",
+          "description": "Stops the ADB speed-up server from exiting a few seconds after it starts. The engine's shutdown routine calls System.exit from a watchdog and from the \"no client connected\" path, which leaves the app without a socket and makes every key press fall back to a slow `input` command. The routine is turned into a return instead.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "ADB speed-up: verbose server logs",
+          "description": "Unlocks the engine's own log so a device log says why the ADB server stops. Every message the engine prints is gated by a level check that is always false in a release build; this patch makes it always true, so the lifecycle and both System.exit reasons show up under the \"Server\" tag.",
+          "use": false,
+          "options": [],
+          "compatible_versions": []
+        },
         {
           "name": "Never stop itself",
           "description": "Keeps the app from stopping its own package. Stop recent apps, Restart app and Force stop app all end in `am force-stop <package>` run over ADB, and the app is in the recents list it works from, so once an ADB connection is up the app stops itself, restarts, and loops every few seconds. The app only skips the foreground app, and only when the matching preference is enabled, so this covers what the preference does not. Custom ADB command actions are covered too, and such a command is logged under the TVQA-GUARD tag before it is dropped.",
@@ -24,6 +38,15 @@
           "options": [],
           "compatible_versions": [
             "3.8.0"
+          ]
+        },
+        {
+          "name": "Unlock native engine (3.10)",
+          "description": "Disarms the anti-tamper in the 3.10 libraries by reading their constructor table, PLT stubs and JNI symbols instead of fixed offsets: the constructors return immediately, the mutex the verification routine destroys is left alone, the library can no longer be unloaded, and the JNI entry that aborts the runtime returns.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.10.0"
           ]
         },
         {
@@ -54,10 +77,10 @@
     }
   ],
   "patches_name": "tvQuickActions Patches",
-  "fingerprint": "6c924da6f64ea95dd83483c832ecc02db4a5d40ff7e876cef08ae2eab2024c8f",
-  "release_notes": "## [1.8.5](https://github.com/6zev/morphe-patches/compare/v1.8.4...v1.8.5) (2026-12-13)\n\n### 🐛 Bug Fixes\n\n* **never-stop:** resolve anchors from both builds and stop clobbering live registers ([4960011](https://github.com/6zev/morphe-patches/commit/4960011114f58151114cf54cc852a550b19853ca))\n",
-  "release_tag": "v1.8.5",
-  "release_date": "2026-12-13T07:51:24Z",
+  "fingerprint": "f3baa954901139d9b704827ec803a4092640749de4375995fc3202da36577c6a",
+  "release_notes": "## [1.10.0](https://github.com/6zev/morphe-patches/compare/v1.9.1...v1.10.0) (2026-12-17)\n\n### ✨ New Features\n\n* **3.10:** support tvQuickActions Pro 3.10.0 ([7a58f97](https://github.com/6zev/morphe-patches/commit/7a58f97b8dbdcfb3895ec3d96f5d2e0d789992b6))\n",
+  "release_tag": "v1.10.0",
+  "release_date": "2026-12-17T23:12:34Z",
   "isPreRelease": false,
   "stars": 4,
   "avatarUrl": "https://avatars.githubusercontent.com/u/264537056?v=4&s=128",

@@ -2,17 +2,17 @@
   "bundle": "leoo0x1",
   "channel": "latest",
   "repo_url": "https://github.com/Leoo0x1/morphe-patches",
-  "created_at": "2026-12-12T04:14:02",
-  "version": "1.2.1",
-  "description": "### 🐛 Bug Fixes\n\n* **Pixel Camera - Open photos in your gallery:** Fixed the thumbnail going black and returning to the camera with galleries like AOSP Gallery\n",
+  "created_at": "2026-12-15T17:00:45",
+  "version": "1.2.0",
+  "description": "## [1.2.0](https://github.com/Leoo0x1/morphe-patches/compare/v1.1.0...v1.2.0) (2026-12-15)\n\n### ✨ New Features\n\n* **pixelcamera:** add Pixel Camera privacy and hardening patches ([fe2e74d](https://github.com/Leoo0x1/morphe-patches/commit/fe2e74d4177f7b01ce22b5442f918a3b9e0dd716))\n* **pixelcamera:** open system gallery instead of Google Photos ([975141e](https://github.com/Leoo0x1/morphe-patches/commit/975141e14d0145630e291af9cb9cdd6ced5b84b2))\n\n### 🐛 Bug Fixes\n\n* **pixelcamera:** show videos in gallery with image/jpeg intent ([f476484](https://github.com/Leoo0x1/morphe-patches/commit/f4764845e083c82afb1163c8baf2cbf5ed73fadb))",
   "apps": [
     {
       "app_name": "Discord - Talk, Play, Hang Out",
       "package": "com.discord",
       "patches": [
         {
-          "name": "Account switcher",
-          "description": "Switch between multiple Discord accounts from the You tab, your profile bar or Settings.",
+          "name": "Block telemetry hosts",
+          "description": "Makes every TLS connection to Sentry, AppsFlyer, OneLink, Qualtrics, Firebase Analytics and Crashlytics fail, by adding these domains to the network security config without a trust anchor. Discord's own traffic is not affected.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -20,142 +20,17 @@
           ]
         },
         {
-          "name": "Alert when you're removed",
-          "description": "Get a heads-up when a friend unfriends you, or a server kicks or bans you. Based on RemovedConnectionAlerts by iyu46.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Always trust links and files",
-          "description": "Opens links and files without Discord's \"Are you sure?\" warnings. Based on AlwaysTrust by zt and Trwy.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Anonymous file names",
-          "description": "Files you send get a random name instead of the one on your phone. Based on Anonymous File Names by k1ng_op.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Banners in Do Not Disturb",
-          "description": "New messages still pop up at the top while you're on Do Not Disturb, without a sound.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Bring back Tenor GIFs",
-          "description": "Tenor GIFs show in Discord's GIF picker again, mixed with Discord's own or on their own. Inspired by BringBackTenor by Livie.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Bulk delete messages",
-          "description": "Select multiple messages and delete them all at once, in one chat or across channels, servers and DMs.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Clean channel names",
-          "description": "Removes emoji and symbols from channel names, and can show spaces instead of dashes.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Clone emojis and stickers",
-          "description": "Tap a custom emoji or sticker in chat to add it to one of your servers. Based on ExpressionCloner by Ven.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Complete Quests automatically",
-          "description": "Finishes video, Play and Activity Quests in the background. Discord may pause Quests on accounts that do this.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Complete badges automatically",
-          "description": "Plays real PC games in the background, up to 3 at once, toward your Hours Played and Unique Games Played badges.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Compress big files",
-          "description": "Photos, videos and audio over Discord's file size limit are made smaller to fit as you send them, instead of being refused.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Copy profile bios",
-          "description": "Hold a bio to select and copy it.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Custom branding",
-          "description": "Installs Leoo0x1 as its own app next to the normal Discord app, with the name, color and icon you pick. It starts signed out and keeps its own settings. Notifications work in both.",
+          "name": "Disable Cronet media networking",
+          "description": "Makes media playback use ExoPlayer's own HTTP stack instead of the Cronet engine from Google Play services, so Google no longer sees CDN URLs and timings.",
           "use": false,
-          "options": [
-            {
-              "key": "appName",
-              "description": "Type the name shown under the icon on your home screen and in your app list."
-            },
-            {
-              "key": "packageName",
-              "description": "Type any name made of lowercase words joined by dots, like com.discord.leoo0x1. A name other than com.discord installs Leoo0x1 next to the normal Discord app. Type com.discord to replace Discord instead."
-            },
-            {
-              "key": "iconBackground",
-              "description": "The color behind the logo, to tell the two apps apart at a glance. Leave empty for Discord's blurple."
-            },
-            {
-              "key": "appIcon",
-              "description": "Replaces Discord's logo with your own square picture (PNG, JPG or WebP). Icon color still shows through any transparent parts. Leave empty to keep Discord's logo."
-            }
-          ],
+          "options": [],
           "compatible_versions": [
             "351.11 - Stable"
           ]
         },
         {
-          "name": "Custom idle time",
-          "description": "Choose how long Discord waits before setting you to Idle, or never. Discord's own time is 10 minutes.",
+          "name": "Disable OTA bundle updates",
+          "description": "Stops Discord from downloading and applying a new JavaScript bundle at runtime. The bundle is verified with an MD5 hash from the same server, so a compromised certificate replaces the code that holds the login token.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -163,44 +38,8 @@
           ]
         },
         {
-          "name": "Custom themes",
-          "description": "Install color themes from a link and switch between them. Works with Revenge and Vendetta themes.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Delete without a trace",
-          "description": "Blanks your message before deleting it, so message loggers on other clients keep nothing.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Disable advertising identifiers",
-          "description": "Stops Discord and AppsFlyer from reading your Google advertising ID. Always on once patched.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Disable analytics",
-          "description": "Stops Discord's usage tracking and the analytics events it uploads. Always on once patched.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Disable crash reporting",
-          "description": "Stops crash reports, screenshots and system logs from being sent to Sentry. Always on once patched.",
+          "name": "Disable Sentry crash reporting",
+          "description": "Stops crash reports, breadcrumbs and logcat buffers from being sent to Sentry by initialising the SDK with an empty DSN, the same way Discord's debug builds do. The SDK stays initialised, so nothing else breaks.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -209,7 +48,7 @@
         },
         {
           "name": "Disable install attribution",
-          "description": "Stops AppsFlyer from tracking how you installed the app. Some invite links that open before install may not work.",
+          "description": "Stops Discord from initialising AppsFlyer and from collecting the Google Play install referrer, so installs are no longer attributed and no advertising or FCM identifiers leave the device. Regular discord.com and discord:// links still open the app.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -217,8 +56,8 @@
           ]
         },
         {
-          "name": "Disable telemetry and touch logging",
-          "description": "Stops performance tracking, per-screen smoothness stats and records of what you tap. Always on once patched.",
+          "name": "Disable installed app probing",
+          "description": "Stops Discord from checking whether other apps are installed and removes those apps from the manifest's package visibility list, so the app inventory cannot be used as a device fingerprint.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -226,8 +65,8 @@
           ]
         },
         {
-          "name": "Double-tap to reply",
-          "description": "Double-tap a message to reply, or your own to edit it. Triple-tap your own to delete it. Based on Geastures+ by kmmiio99o.",
+          "name": "Disable logcat capture",
+          "description": "Stops Discord from continuously reading the app's logcat output, which is uploaded with crash reports. Message fragments, channel IDs and URLs were part of that buffer.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -235,8 +74,8 @@
           ]
         },
         {
-          "name": "Download voice messages",
-          "description": "A Download button under each voice message saves it to your phone. Based on VoiceDownload by puv.",
+          "name": "Disable screenshot detection",
+          "description": "Stops Discord from watching MediaStore for screenshots, so it no longer reads the names, paths and dates of images in shared storage.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -244,8 +83,8 @@
           ]
         },
         {
-          "name": "Edit messages on this phone",
-          "description": "Hold any message and change how it reads to you. Only you see the change.",
+          "name": "Disable touch telemetry",
+          "description": "Stops Discord from recording taps and inferring which conversation was touched, by making the touch analytics module inert in both directions.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -253,8 +92,8 @@
           ]
         },
         {
-          "name": "Edit servers locally",
-          "description": "Give any server your own name and icon. Only you see them. Based on EditServers by mwittrien.",
+          "name": "Harden exported components",
+          "description": "Stops other apps from binding Discord's RPC service, which accepts connections from any caller, and from launching its incoming call screen. Both components keep working for Discord itself.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -262,8 +101,8 @@
           ]
         },
         {
-          "name": "Edit without \"(edited)\"",
-          "description": "Edit a message without the \"(edited)\" tag. Only works while your message is the latest one in the chat: Leoo0x1 sends the new text as a new message and deletes the old one. Older messages are edited the normal way.",
+          "name": "Narrow WebView file provider",
+          "description": "Limits the WebView's content provider to Discord's own external files directory. Its manifest root covered the whole of shared storage, so a URI grant could point at any file on the SD card.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -271,206 +110,8 @@
           ]
         },
         {
-          "name": "Expand the message bar",
-          "description": "Adds a button to the top right of the message bar that opens it up tall, so you can see much more of what you're typing.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Fake deafen",
-          "description": "Look deafened in a call while you can still hear. Choose whether your mic stays muted.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Fast delete channels",
-          "description": "Delete a channel without the confirmation, or hold it and tap Delete channel in its menu. Needs Manage Channels. There is no undo.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Favourite any image or video",
-          "description": "Star any image or video to keep it in your GIF favourites.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Fix link previews",
-          "description": "Links to X, Instagram, TikTok, Tumblr and more show the post. Links you send go through an embed service like FxTwitter, without tracking, and X and Bluesky posts can be translated. Inspired by FixEmbed by the ShiggyCord team.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Fix unknown mentions",
-          "description": "@unknown-user mentions are looked up and show the person's name. Based on ValidUser by fshin, o.oer and kmmiio99o.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Full-screen chat in landscape",
-          "description": "Chat fills the screen sideways. Swipe from the left for servers and channels.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Hide blocked or ignored messages",
-          "description": "Removes the \"blocked messages\" and \"ignored messages\" rows from chat, and can hide replies to them too. From Rain.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Hide typing indicator",
-          "description": "Others won't see when you're typing. You still see when they are.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "HypeSquad house",
-          "description": "Join or leave a HypeSquad house (Bravery, Brilliance or Balance) from Leoo0x1 settings. Discord limits how often you can change house.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Icon packs",
-          "description": "Replace Discord's icons with community icon packs or a custom icon pack link. Works with Themes+ icon packs.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Jump to first message",
-          "description": "A button to go straight to the start of a chat, channel or thread.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Keep Bluetooth audio clear in calls",
-          "description": "Headphones stay in music quality in calls. Your phone's mic picks up your voice.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Keep deleted messages",
-          "description": "Deleted messages stay in chat, outlined in red, and edited messages show what they said before. Can be kept after restarting.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Keep media playing",
-          "description": "Voice messages and audio keep playing when you leave Discord or turn off the screen, and videos pop out into a small window.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Leave group DMs silently",
-          "description": "Leave group DMs without the \"left the group\" message. Based on SilentLeave by coder.gg.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Leoo0x1 button on profile bar",
-          "description": "A shortcut to Leoo0x1 settings, next to the notifications bell.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Leoo0x1 settings",
-          "description": "Adds Leoo0x1 to Discord's settings, where you turn each feature on or off, in your language. Needed by every feature.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Listen along",
-          "description": "Play what a friend is listening to on Spotify, from their profile. Needs Spotify Premium.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Load full-quality images",
-          "description": "Pictures in chat and full screen load as uploaded, not as Discord's smaller, compressed copy, and profile pictures stay sharp. Based on Uncompressed Discord Images by Knewest and HighResProfileImages by Kawtious.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Material You colors",
-          "description": "Colors Discord to match your wallpaper, in light and dark. Wallpaper colors need Android 12 or newer.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Message highlights",
-          "description": "Pick bar width and colors for replies, mentions and deleted messages.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "MicroG support",
-          "description": "Only for phones without Google Play services: gets notifications through microG RE instead. Install microG RE and turn on its Cloud Messaging first. Leave this off if you have Google Play services.",
+          "name": "Remove Google Analytics components",
+          "description": "Removes the Firebase and Google Analytics background services and the datatransport upload machinery that ships with them. Push notifications are not affected; check the app after applying in case a library expects the component.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -478,8 +119,8 @@
           ]
         },
         {
-          "name": "Mutual group DMs",
-          "description": "Profiles show the group DMs you share with that person.",
+          "name": "Remove debug artifacts",
+          "description": "Deletes React Native development sample pages and coroutines debug resources that ship in the release build, and clears the internal build server address that is exposed as a string resource.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -487,260 +128,8 @@
           ]
         },
         {
-          "name": "Pastel name colors",
-          "description": "Names without a role color get a soft pastel one.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Pause invites",
-          "description": "Hold a server's icon to pause its invites until you resume them, to stop a raid. Needs Manage Server.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Platform spoof",
-          "description": "Show as desktop, web or console instead of mobile. Discord doesn't allow this and it could put your account at risk. Use at your own risk.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Preview servers without joining",
-          "description": "Open a server from its ID or invite link and read it without joining. Based on GuildLurk by fshin.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Read all button",
-          "description": "A button under Direct Messages that marks servers, DMs or both as read.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Remove anything",
-          "description": "Tap a button you never use to remove it, right where it is: turn on removal mode, then tap the red X on the voice message, attach, gift, call, video, search, Quests, Shop or Nitro buttons, the Quests banner, attach menu items, message menu rows and quick reactions, profile menu items, Settings rows and more. Bring them back any time in Leoo0x1.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Reply without pinging",
-          "description": "Replies start with the ping off, so nobody gets pinged unless you turn it on.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Send Nitro stickers and emojis as links",
-          "description": "Sends Nitro emojis and stickers as links that show as the image.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Send audio as voice messages",
-          "description": "Audio files are sent as voice messages. Android 10 or newer.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Send long messages",
-          "description": "Type past the character limit. Long messages are sent in parts, split between lines or words. Based on SplitLargeMessages by sunnie.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Server info",
-          "description": "Hold a server's icon to see its details, boosts and friends there. Based on ServerInfo by fshin.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Show device indicators",
-          "description": "Desktop, mobile, web, console or VR icons next to names, colored by status.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Show file sizes when attaching",
-          "description": "Photos and videos in the picker show their size.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Show hidden channels",
-          "description": "Channels you can't open appear with a lock. Only their name and dates show, not messages.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Show owner and mod tags",
-          "description": "Shows an Owner, Admin, Manager or Mod tag next to people's names in chat. Based on StaffTag by mwittrien.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Show timeout duration",
-          "description": "A tag next to timed-out people says how long until they can talk again. Based on ShowTimeoutDuration by Ven.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Skip delete confirmation",
-          "description": "Messages and link previews are removed right away, with no \"Are you sure?\". It can't be undone.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Skip pin confirmation",
-          "description": "Pins and unpins messages without asking first. Based on NoConfirmPin by Skamt.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Tap mentions to open profiles",
-          "description": "Tap an @mention in the message bar to see who it is. Based on ClickableMentions by mwittrien.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Translate messages",
-          "description": "Messages in other languages show in yours. Their text is sent to Google Translate, without your account.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Unlock Discord experiments",
-          "description": "Adds Dev Tools to Settings, to try features Discord is still testing. Only on this phone. Based on Experiments by maisy.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Unlock Nitro themes",
-          "description": "Use Discord's gradient themes in Settings > Appearance without Nitro. Only this phone sees them.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Unlock app icons",
-          "description": "Use any Discord app icon in Settings without Nitro.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Use your phone's emojis",
-          "description": "In chat, reactions and the emoji picker, or from an emoji font you import.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Use your phone's font",
-          "description": "Replaces Discord's font everywhere with your phone's or one you import. Android 9 or newer.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "User activity notifications",
-          "description": "Shows a notice when chosen friends or users change status, start typing or send a message. Based on UserNotif by cywrx and coder.gg.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "User and server reviews",
-          "description": "Read and write reviews on profiles and servers, from the community ReviewDB service (manti.vendicated.dev).",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "View raw data",
-          "description": "Hold a message, channel, server, person or role to read its raw data as JSON and copy it. Email and phone number are left out.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "351.11 - Stable"
-          ]
-        },
-        {
-          "name": "Voice channel options",
-          "description": "Choose the volume, audio output and sounds for voice channels.",
+          "name": "Remove privacy-invasive permissions",
+          "description": "Removes the permissions Discord only needs for contact sync, advertising ID, install attribution, the in-call overlay and OEM cross-app data access. Reading contacts, the advertising ID and the install referrer then fail closed.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -755,8 +144,80 @@
       "package": "com.google.android.googlecamera",
       "patches": [
         {
-          "name": "Open photos in your gallery",
-          "description": "Tapping the photo thumbnail opens your gallery app, such as GrapheneOS Gallery, when Google Photos isn't installed, instead of asking you to install Google Photos.",
+          "name": "Block telemetry and AI hosts",
+          "description": "Adds a network security config with an empty trust anchor for ClientTracing, C2PA registration/timestamping, Camera Coach (Pixel Daimon) and Google Analytics hosts, so TLS connections to them fail inside the camera app. Other destinations, including Aratea model downloads, are not affected.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1034874806.21"
+          ]
+        },
+        {
+          "name": "Disable Camera Coach",
+          "description": "Disables Pixel Camera's Camera Coach (Gemini / Pixel Daimon) at its master feature flag: the Phenotype key is renamed so the shipped config cannot override it, and its default is changed from true to false. The Coach guidance UI and its AI request paths stay off.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1034874806.21"
+          ]
+        },
+        {
+          "name": "Disable Content Credentials (C2PA)",
+          "description": "Forces Pixel Camera's C2PA Content Credentials feature gate off, so the app no longer provisions hardware-backed keys, requests C2PA certificates or timestamps from Google, or embeds Content Credentials metadata in captured media.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1034874806.21"
+          ]
+        },
+        {
+          "name": "Disable Google Primes telemetry",
+          "description": "Stops Pixel Camera's Google Primes stack from initialising its metric collectors, logging network and app events, transmitting Clearcut metric snapshots (including lifeboat crash uploads) and capturing native crashes. The camera still captures and processes photos normally.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1034874806.21"
+          ]
+        },
+        {
+          "name": "Disable app backup",
+          "description": "Turns off Android backup and removes Pixel Camera's custom backup agent, so its settings, databases and serialised camera data can no longer be uploaded through cloud backup or copied during device transfer.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1034874806.21"
+          ]
+        },
+        {
+          "name": "Disable optional background components",
+          "description": "Disables legacy Google Analytics v4, the Compose preview debug activity, retail-demo and Pact camera servers, Wear remote control, the Sideline camera-HAL updater and KeepAlive prewarm jobs. Wear remote shutter, Google Photos camera-server integration and retail-demo mode stop working; the camera itself is unaffected.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1034874806.21"
+          ]
+        },
+        {
+          "name": "Harden exported components",
+          "description": "Stops other apps from accessing Pixel Camera's exported debug providers, Pact camera server, Wear remote control, ProcessingBoost/retail demo services and store marketing deep-link alias. The components keep working inside the app.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1034874806.21"
+          ]
+        },
+        {
+          "name": "Open gallery instead of Google Photos",
+          "description": "Makes the thumbnail and review-photo buttons open the system image gallery instead of requiring Google Photos. A plain implicit VIEW intent with MIME type image/jpeg shows Android's Open-with resolver with Just once / Always, remembers the chosen gallery, and opens the gallery's all-media browser with photos and videos, so the Photos required dialog no longer appears.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.3.038.1034874806.21"
+          ]
+        },
+        {
+          "name": "Remove privacy-invasive permissions",
+          "description": "Removes 19 permissions Pixel Camera only needs for geotagging, nearby Wi-Fi/local network features, Wear casting, the Sideline HAL updater, Primes storage metrics, Camera Coach (AICore) and C2PA timestamps. Camera, microphone and media permissions stay so the app still opens and captures normally.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -765,30 +226,14 @@
         }
       ],
       "developer": "com.google"
-    },
-    {
-      "app_name": "WhatsApp Messenger",
-      "package": "com.whatsapp",
-      "patches": [
-        {
-          "name": "MicroG support",
-          "description": "Only for phones without Google Play services: gets notifications through microG RE instead. Install microG RE and turn on its Cloud Messaging first. Leave this off if you have Google Play services.",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "2.26.48.78"
-          ]
-        }
-      ],
-      "developer": "WhatsApp LLC"
     }
   ],
   "patches_name": "Leoo0x1",
-  "fingerprint": "39528136eb2ef5b6df6a8bbb1a2470de7d56fa4e5ebdae3efdcfd56aab7fda61",
-  "release_notes": "## [1.2.1](https://github.com/Leoo0x1/morphe-patches/compare/v1.2.0...v1.2.1) (2026-12-12)\n\n### 🐛 Bug Fixes\n\n* **Pixel Camera - Open photos in your gallery:** Fixed the thumbnail going black and returning to the camera with galleries like AOSP Gallery\n",
-  "release_tag": "v1.2.1",
-  "release_date": "2026-12-12T04:15:49Z",
-  "isPreRelease": false,
+  "fingerprint": "832050c3d670baff77a09bc88c1c71c9fe105d821d0b94b2df16595013877284",
+  "release_notes": "## [1.3.0-dev.4](https://github.com/Leoo0x1/morphe-patches/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-12-16)\n\n### 🐛 Bug Fixes\n\n* **twitter:** filter promoted ads nested in timeline modules ([a40d36a](https://github.com/Leoo0x1/morphe-patches/commit/a40d36ad8f1d0cd6f1df4992464fb966cbed908d))\n",
+  "release_tag": "v1.3.0-dev.4",
+  "release_date": "2026-12-16T20:27:26Z",
+  "isPreRelease": true,
   "stars": 2,
   "avatarUrl": "https://avatars.githubusercontent.com/u/95370617?v=4&s=128",
   "repoDescription": "Leoo0x1 Patches: features, privacy options and microG support for Discord on Android, for use with Morphe. Based on Venus Patches by VenusIsJaded.",
