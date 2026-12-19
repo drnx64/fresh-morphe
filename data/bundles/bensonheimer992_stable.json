@@ -2,14 +2,28 @@
   "bundle": "bensonheimer992",
   "channel": "stable",
   "repo_url": "https://github.com/Bensonheimer992/Morphe-Patches",
-  "created_at": "2026-12-14T20:24:24",
-  "version": "1.1.1",
-  "description": "## [1.1.1](https://github.com/Bensonheimer992/Morphe-Patches/compare/v1.1.0...v1.1.1) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* Fragenfilter im Hochformat – Kacheln untereinander ([1277e3e](https://github.com/Bensonheimer992/Morphe-Patches/commit/1277e3e41ef4d26dd55c597c0ea2f44b8e5bfb14))",
+  "created_at": "2026-12-19T13:33:12",
+  "version": "1.4.2",
+  "description": "## [1.4.2](https://github.com/Bensonheimer992/Morphe-Patches/compare/v1.4.1...v1.4.2) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* School Planner 9.1.0 – WebDAV-Eingabefelder bei geöffneter Tastatur sichtbar halten ([103a389](https://github.com/Bensonheimer992/Morphe-Patches/commit/103a3891bc16cf4d71551042b75ef7ea612de172))",
   "apps": [
     {
       "app_name": "3CX",
       "package": "com.tcx.sipphone14",
       "patches": [
+        {
+          "name": "AMOLED black theme",
+          "description": "Makes the backgrounds of the dark theme true black, so AMOLED screens turn those pixels off.",
+          "use": true,
+          "options": [
+            {
+              "key": "blackSurfaces",
+              "description": "Also makes dialogs, menus, panels and the chat input bar black. Otherwise they are very dark grey (#121212), which sets them apart from the black background."
+            }
+          ],
+          "compatible_versions": [
+            "20.8.0"
+          ]
+        },
         {
           "name": "Custom Firebase configuration",
           "description": "Replaces the Firebase project of the app, which 3CX uses for push notifications and crash reports, with the one of a google-services.json. Push notifications from a 3CX phone system then no longer arrive, unless something sends them with this Firebase project. Without push, turn on \"Keep active\" in 3CX so it stays connected. Not tested on a device.",
@@ -26,6 +40,76 @@
         }
       ],
       "developer": "3CX"
+    },
+    {
+      "app_name": "School Planner",
+      "package": "daldev.android.gradehelper",
+      "patches": [
+        {
+          "name": "Disable Firebase Analytics",
+          "description": "Deactivates Firebase Analytics collection in School Planner.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.1.0"
+          ]
+        },
+        {
+          "name": "Disable automatic crash reports",
+          "description": "Turns off automatic Firebase Crashlytics uploads. Crash reports may still be stored locally.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.1.0"
+          ]
+        },
+        {
+          "name": "Hide iOS and Mac promotion",
+          "description": "Removes the Get on iOS & Mac entry from the navigation drawer.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.0"
+          ]
+        },
+        {
+          "name": "Hide rating prompt",
+          "description": "Stops School Planner from asking you to rate the app on Google Play.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.0"
+          ]
+        },
+        {
+          "name": "Local and WebDAV backups",
+          "description": "Adds file import, export and manual HTTPS WebDAV transfers to Backup and restore. Restoring replaces local planner data. No Google account required.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.1.0"
+          ]
+        },
+        {
+          "name": "Prevent Play Store redirect",
+          "description": "Skips the Google Play installation check that can redirect a patched app to the store at launch.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.0"
+          ]
+        },
+        {
+          "name": "Remove ads and Premium prompts",
+          "description": "Stops full-screen ads and hides Premium offers on the home screen, in the drawer, in Account and in Cloud Sync. Keeps subscription management and paid feature requirements unchanged.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.1.0"
+          ]
+        }
+      ],
+      "developer": "Andrea Dal Cin"
     },
     {
       "app_name": "360° online 2.0",
@@ -74,13 +158,65 @@
         }
       ],
       "developer": "DEGENER Verlag"
+    },
+    {
+      "app_name": "Fully Kiosk Browser & Lockdown",
+      "package": "de.ozerov.fully",
+      "patches": [
+        {
+          "name": "Block third-party cookies",
+          "description": "Reject third-party cookies in kiosk WebViews. Embedded sign-in flows may require them.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "62"
+          ]
+        },
+        {
+          "name": "Disable crash reporting",
+          "description": "Skip Fully's Sentry crash reporter initialization even if a reporting URL is configured.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "62"
+          ]
+        },
+        {
+          "name": "Local PLUS",
+          "description": "Use PLUS mode locally, hide the trial watermark and PIN hint, and report PLUS to local integrations. Does not grant cloud access.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "62"
+          ]
+        },
+        {
+          "name": "Require tap for media",
+          "description": "Require a user gesture before WebView media playback. Leave disabled for autoplay signage.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "62"
+          ]
+        },
+        {
+          "name": "Restrict local file pages",
+          "description": "Prevent file URL scripts from reading other files or arbitrary origins. May break offline dashboards.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "62"
+          ]
+        }
+      ],
+      "developer": "Fully Factory Kiosk Solutions"
     }
   ],
   "patches_name": "Benson's Patches",
-  "fingerprint": "6d60f9ca1747c951409a29a4928fe02226717c6176becef3ea2e28e6e85e9de6",
-  "release_notes": "## [1.1.1](https://github.com/Bensonheimer992/Morphe-Patches/compare/v1.1.0...v1.1.1) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* Fragenfilter im Hochformat – Kacheln untereinander ([1277e3e](https://github.com/Bensonheimer992/Morphe-Patches/commit/1277e3e41ef4d26dd55c597c0ea2f44b8e5bfb14))\n",
-  "release_tag": "v1.1.1",
-  "release_date": "2026-12-14T20:25:22Z",
+  "fingerprint": "1d6177ad972f56a0f6408bc811a9eec5e6375842b751f666870729d9ecd4b530",
+  "release_notes": "## [1.4.2](https://github.com/Bensonheimer992/Morphe-Patches/compare/v1.4.1...v1.4.2) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* School Planner 9.1.0 – WebDAV-Eingabefelder bei geöffneter Tastatur sichtbar halten ([103a389](https://github.com/Bensonheimer992/Morphe-Patches/commit/103a3891bc16cf4d71551042b75ef7ea612de172))\n",
+  "release_tag": "v1.4.2",
+  "release_date": "2026-12-19T13:34:08Z",
   "isPreRelease": false,
   "stars": 2,
   "avatarUrl": "https://avatars.githubusercontent.com/u/101340634?v=4&s=128",

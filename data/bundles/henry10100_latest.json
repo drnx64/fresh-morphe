@@ -1,0 +1,193 @@
+{
+  "bundle": "henry10100",
+  "channel": "latest",
+  "repo_url": "https://github.com/henry10100/Fujifilm-app",
+  "created_at": "2026-12-19T16:45:48",
+  "version": "1.7.123",
+  "description": "## [1.7.123](https://github.com/henry10100/Fujifilm-app/compare/v1.7.122...v1.7.123) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* ui調整 ([cbebf35](https://github.com/henry10100/Fujifilm-app/commit/cbebf355ff259511a5682f34964e04c5f3846a8d))",
+  "apps": [
+    {
+      "app_name": "台灣富士軟片資訊保養卡",
+      "package": "com.fujifilm.machinecard",
+      "patches": [
+        {
+          "name": "Bypass Launch Security Check",
+          "description": "略過重簽後查詢 Portal 觸發的 SecurityException 彈窗，直接依 taskNo 進入主畫面",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Support Dark Mode",
+          "description": "為保養卡 App 加上深淺色模式支援",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Unsigned Send Button Hint",
+          "description": "未簽名時點擊灰色的送出資料按鈕會跳出提示",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        }
+      ],
+      "developer": "com.fujifilm"
+    },
+    {
+      "app_name": "員工資料查詢",
+      "package": "com.xerox.mobility.employee",
+      "patches": [
+        {
+          "name": "Bypass Login Check",
+          "description": "跳過員工資料查詢 App 的 Portal 登入檢查",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Support Dark Mode",
+          "description": "為員工資料查詢 App 加上深淺色模式支援並保留切換時的查詢結果",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        }
+      ],
+      "developer": "com.xerox"
+    },
+    {
+      "app_name": "台灣富士軟片資訊",
+      "package": "com.xerox.mobility.portal",
+      "patches": [
+        {
+          "name": "Portal Custom Desc & Icon",
+          "description": "修改側邊欄 App 描述文字與 04.技術服務APP 列表圖示",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Portal Dark Mode & Autofill",
+          "description": "為台灣富士軟片資訊 App 加上深淺色模式與密碼管理器自動填入/儲存支援",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        }
+      ],
+      "developer": "com.xerox"
+    },
+    {
+      "app_name": "Xerox Service",
+      "package": "com.xerox.service",
+      "patches": [
+        {
+          "name": "Auto Refresh Tasks On Login",
+          "description": "登入進入主畫面後於 TaskFragment 自動觸發一次更新行程",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Custom Resource Overlay",
+          "description": "覆蓋自訂圖示並以 DOM 修改色碼與版面，支援系統深／淺色自動切換、自訂手機內 App 圖示",
+          "use": true,
+          "options": [
+            {
+              "key": "customIconPath",
+              "description": "輸入手機內 PNG 圖示的完整路徑（例如 /storage/emulated/0/Download/service_icon.png）。留空則使用內建預設圖示。"
+            }
+          ],
+          "compatible_versions": []
+        },
+        {
+          "name": "Debrief Back Button",
+          "description": "在日報作業畫面左上角顯示返回箭頭，點箭頭或按手機返回鍵皆直接回到行程管理詳情頁",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Debug Debrief Entry",
+          "description": "除錯用：顯示「單筆」按鈕，並繞過前置檢查直接進入日報作業、保養卡、備品 (Spare) 與抄錶 (Meter) 畫面",
+          "use": false,
+          "options": [
+            {
+              "key": "enableSingleRecordButton",
+              "description": "在行程管理頁面上方顯示「單筆」按鈕（方便在無行程時進入詳細頁面除錯）。"
+            },
+            {
+              "key": "enableDebriefDebug",
+              "description": "點擊「日報作業 (taskDebrief)」時無條件帶入假資料直接進入 DebriefActivity。"
+            },
+            {
+              "key": "enableMachineCardDebug",
+              "description": "點擊「保養卡 (taskMachineCard)」時繞過 Time Out、抄錶與重複作業檢查，直接開啟保養卡 App。"
+            },
+            {
+              "key": "debugMachineCardTaskNo",
+              "description": "有填寫時強制帶入輸入的單號直接開啟保養卡 App；留空則優先抓目前行程的真實 SR_TASK_NUM，若無單號才退回預設值 142114952.1。"
+            },
+            {
+              "key": "enableSpareDebug",
+              "description": "點擊「SPARE ITEM (taskSpareParts)」時無條件帶入預設資料直接進入 ActivitySpare。"
+            },
+            {
+              "key": "enableMeterDebug",
+              "description": "點擊「Meter (taskMeter)」時優先帶入目前行程資料（無行程時退回預設資料）直接進入 ActivityMeter。"
+            }
+          ],
+          "compatible_versions": []
+        },
+        {
+          "name": "Direct Login Bypass",
+          "description": "停用強制跳轉行動入口與提示 Toast，改為在登入頁直接輸入工號即可進入主畫面",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "MainActivity Logout Button",
+          "description": "在 MainActivity「行程管理」標題列最右側加入「登出」按鈕，點擊後彈出確認視窗並清除登入狀態返回登入頁",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Meter Error AlertDialog",
+          "description": "將抄錶檢核失敗的 Toast 改為可完整顯示多行的 AlertDialog",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Notice Large Dark Mode",
+          "description": "修正大型零件通知列表 (NotificationsFragment$ListAdapter) 深／淺色字色並移除客戶名稱前多餘冒號",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Task List Dark Mode",
+          "description": "修正工單列表 (TaskFragment$ListAdapter) 在深色模式下寫死淺灰底色與低對比深藍字的問題",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        }
+      ],
+      "developer": "com.xerox"
+    }
+  ],
+  "patches_name": "UserXYZ Patches",
+  "fingerprint": "84fcffb0e50e14663ef2a4838a70454097442daeade44785189501f6a424fa18",
+  "release_notes": "## [1.7.123](https://github.com/henry10100/Fujifilm-app/compare/v1.7.122...v1.7.123) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* ui調整 ([cbebf35](https://github.com/henry10100/Fujifilm-app/commit/cbebf355ff259511a5682f34964e04c5f3846a8d))\n",
+  "release_tag": "v1.7.123",
+  "release_date": "2026-12-19T16:46:33Z",
+  "isPreRelease": false,
+  "stars": 0,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/85150428?v=4&s=128",
+  "repoDescription": "",
+  "isArchived": false,
+  "isFork": false,
+  "forkParent": "",
+  "bundleImageUrl": ""
+}

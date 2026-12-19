@@ -2,9 +2,9 @@
   "bundle": "abhijat-dev",
   "channel": "stable",
   "repo_url": "https://github.com/ABHIJAT-DEV/Candy",
-  "created_at": "2026-12-15T23:06:33Z",
-  "version": "1.15.7",
-  "description": "## [1.15.7](https://github.com/ABHIJAT-DEV/Candy/compare/v1.15.6...v1.15.7) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **yourwidget:** inline FloatExpression values into IntegerExpression so ComponentVisibilityOperation works on Android 16 ([f447c69](https://github.com/ABHIJAT-DEV/Candy/commit/f447c6938205ebe63d554d67f3ead4298227d8da))",
+  "created_at": "2026-12-19T11:42:40Z",
+  "version": "1.21.0",
+  "description": "## [1.21.0](https://github.com/ABHIJAT-DEV/Candy/compare/v1.20.0...v1.21.0) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* **muzo:** avoid computeIfAbsent in Download Center (dex desugar) ([7d51bad](https://github.com/ABHIJAT-DEV/Candy/commit/7d51bad96aa4a00bc8fad72105bd898f00261e96))\n* **muzo:** drop absent Download Center inner class from payload list ([83f767a](https://github.com/ABHIJAT-DEV/Candy/commit/83f767a1a8e8d126e57ec4d0273116257a41329e))\n* **muzo:** drop absent Download Center inner class from payload list ([df441b1](https://github.com/ABHIJAT-DEV/Candy/commit/df441b1d59681b431cb6e1b5e1d4039aed4c8406))\n\n### ✨ New Features\n\n* **muzo:** lossless-only downloads, profile-menu Download Center, Muzo-styled center UI ([e82f627](https://github.com/ABHIJAT-DEV/Candy/commit/e82f6270a26c77e4f06fa6ffbb84f7bcb8361f8f))",
   "apps": [
     {
       "app_name": "Create My Widget",
@@ -1016,13 +1016,106 @@
         }
       ],
       "developer": "King"
+    },
+    {
+      "app_name": "Muzo",
+      "package": "com.shashwat.muzo",
+      "patches": [
+        {
+          "name": "Change package name",
+          "description": "Changes the app package name so the renamed app installs separately with its own data, alongside the original Muzo. Google sign-in and Firebase features are bound to the original package and may not work in the renamed install.",
+          "use": true,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "A new package name for the patched app."
+            }
+          ],
+          "compatible_versions": [
+            "9.0.0"
+          ]
+        },
+        {
+          "name": "Download artist",
+          "description": "Adds a Download Artist item to the artist menu (overflow and long-press), which downloads the artist's top songs plus their albums, singles and EPs through Muzo's normal download queue, grouped per album. Songs are queued once even when they appear in both top songs and an album.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.0.0"
+          ]
+        },
+        {
+          "name": "Download center",
+          "description": "Adds a Download Center page (profile menu button, second launcher icon, and tapping the download notification opens it), styled like Muzo: downloading songs with progress and speed, pause/resume per song and for all, cancel, full downloaded history with format, size, date and Music/Muzo path, and failed songs with retry. Pausing the in-flight song stops its transfer; resuming re-queues it and that song restarts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.0.0"
+          ]
+        },
+        {
+          "name": "Download full album",
+          "description": "Muzo already has a Download button on album and playlist pages, but it only queues the tracks loaded so far and collection pagination stops loading after 400 tracks, so long playlists can never be downloaded in full. This removes the 400-track loading cap so the whole album or playlist loads and the Download button queues every track.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.0.0"
+          ]
+        },
+        {
+          "name": "Download lossless (FLAC)",
+          "description": "Songs can play in Lossless quality but downloads always resolve the lossy stream, so a downloaded song is a small m4a even when it plays as FLAC. This makes downloads request the lossless stream too, falling back to the normal sources when no FLAC is available, and saves it with a .flac extension. During album downloads the lossless source starts refusing requests and refused songs silently landed as lossy .ogg, so downloads also retry the lossless resolve with backoff, pause briefly between tracks, and re-queue songs that still landed lossy. Lossy downloads are never saved: if FLAC is unavailable the song waits and retries lossless with backoff instead of completing as .ogg/.webm.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.0.0"
+          ]
+        },
+        {
+          "name": "Download to public Music folder",
+          "description": "Copies every completed download into the public Music/Muzo folder with its artist and title as the file name, so other music apps can see and play the songs. Muzo keeps its own copy for offline playback. Songs downloaded before patching are copied the next time a download runs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.0.0"
+          ]
+        },
+        {
+          "name": "Fix downloads stopping midway",
+          "description": "Downloads stop after roughly 10 songs because DownloadService is a plain background service: Android or the battery manager kills it minutes after the app is backgrounded, failed songs are never retried when the source starts refusing requests, and a hung song blocks the queue forever. This runs the service in the foreground with a wakelock, retries failed songs with backoff, restarts the service if it dies with songs still queued, and restarts it if a song makes no progress for three minutes.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.0.0"
+          ]
+        },
+        {
+          "name": "microG support",
+          "description": "Routes Google Play Services calls to microG/GmsCore instead of the real Play Services, so Continue with Google uses the account signed into microG. Sign-in bypasses Android Credential Manager (which only asks Play Services unless microG is selected as a credential provider, a setting some phones hide) and opens microG's account picker directly. Email and password sign-in is unaffected. Leave this off if your phone already has Play Services with your account.",
+          "use": false,
+          "options": [
+            {
+              "key": "gmsPackage",
+              "description": "Package name of the installed microG/GmsCore app."
+            },
+            {
+              "key": "spoofedSignature",
+              "description": "Real SHA-1 certificate digest of Muzo declared to microG via SPOOFED_PACKAGE_SIGNATURE so Google OAuth2 accepts token requests for the original package."
+            }
+          ],
+          "compatible_versions": [
+            "9.0.0"
+          ]
+        }
+      ],
+      "developer": "com.shashwat"
     }
   ],
   "patches_name": "Candy Patches",
-  "fingerprint": "27b5724d3f0fc75cc5f0d7e3fb37edb4c0684364f437009a937b164a021c7ef0",
-  "release_notes": "## [1.15.7](https://github.com/ABHIJAT-DEV/Candy/compare/v1.15.6...v1.15.7) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **yourwidget:** inline FloatExpression values into IntegerExpression so ComponentVisibilityOperation works on Android 16 ([f447c69](https://github.com/ABHIJAT-DEV/Candy/commit/f447c6938205ebe63d554d67f3ead4298227d8da))\n",
-  "release_tag": "v1.15.7",
-  "release_date": "2026-12-15T23:06:33Z",
+  "fingerprint": "48ab9a8cce74d0dc3cc45ab904c17ddb4321f18df7a36969aa5b0d1f75eb82a7",
+  "release_notes": "## [1.21.0](https://github.com/ABHIJAT-DEV/Candy/compare/v1.20.0...v1.21.0) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* **muzo:** avoid computeIfAbsent in Download Center (dex desugar) ([7d51bad](https://github.com/ABHIJAT-DEV/Candy/commit/7d51bad96aa4a00bc8fad72105bd898f00261e96))\n* **muzo:** drop absent Download Center inner class from payload list ([83f767a](https://github.com/ABHIJAT-DEV/Candy/commit/83f767a1a8e8d126e57ec4d0273116257a41329e))\n* **muzo:** drop absent Download Center inner class from payload list ([df441b1](https://github.com/ABHIJAT-DEV/Candy/commit/df441b1d59681b431cb6e1b5e1d4039aed4c8406))\n\n### ✨ New Features\n\n* **muzo:** lossless-only downloads, profile-menu Download Center, Muzo-styled center UI ([e82f627](https://github.com/ABHIJAT-DEV/Candy/commit/e82f6270a26c77e4f06fa6ffbb84f7bcb8361f8f))\n",
+  "release_tag": "v1.21.0",
+  "release_date": "2026-12-19T11:42:40Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/354807047?v=4&s=128",

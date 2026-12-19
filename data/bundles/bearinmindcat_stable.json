@@ -2,9 +2,9 @@
   "bundle": "bearinmindcat",
   "channel": "stable",
   "repo_url": "https://github.com/bearinmindcat/morphe-patches",
-  "created_at": "2026-11-30T16:49:05",
-  "version": "2.10.4",
-  "description": "## [2.10.4](https://github.com/bearinmindcat/morphe-patches/compare/v2.10.3...v2.10.4) (2026-11-30)\n\n### 🐛 Bug Fixes\n\n* add yelp patches ([be1c2a9](https://github.com/bearinmindcat/morphe-patches/commit/be1c2a90251fb665468dfc5bb01526aa6d2c00ec))",
+  "created_at": "2026-12-18T15:10:24",
+  "version": "2.10.5",
+  "description": "## [2.10.5](https://github.com/bearinmindcat/morphe-patches/compare/v2.10.4...v2.10.5) (2026-12-18)\n\n### 🐛 Bug Fixes\n\n* add google translate patches ([3ac26e1](https://github.com/bearinmindcat/morphe-patches/commit/3ac26e1020b0a7ab655976f4c33ca7d2584f4819))\n* add kayak and momondo patches ([abc68a8](https://github.com/bearinmindcat/morphe-patches/commit/abc68a885da0dbecf16375063a3db642ba42c0d1))\n* gmail builds as microg by default on non-mount installs; issue [#258](https://github.com/bearinmindcat/morphe-patches/issues/258) ([8e8fd97](https://github.com/bearinmindcat/morphe-patches/commit/8e8fd9786bbebf87c653daaa40da1ec585d806fb))\n* lg gallery no longer crashes on a zero-sized fast-scroll texture; issue [#265](https://github.com/bearinmindcat/morphe-patches/issues/265) ([1131bbe](https://github.com/bearinmindcat/morphe-patches/commit/1131bbe903fa3c0216771641e96a450f19484acd))\n* maps shows home and work shortcuts from local saved places; issue [#252](https://github.com/bearinmindcat/morphe-patches/issues/252) ([a2ffe19](https://github.com/bearinmindcat/morphe-patches/commit/a2ffe19613e6885fcac8c27df039d8f42231ff65))\n* modes and routines app picker lists apps off one ui; issue [#276](https://github.com/bearinmindcat/morphe-patches/issues/276) ([705b68b](https://github.com/bearinmindcat/morphe-patches/commit/705b68b13b48862b0cc266b61ba7b8ec1c64d417))\n* one ui home no longer crashes on android 17 and 18; issue [#281](https://github.com/bearinmindcat/morphe-patches/issues/281) ([7dc1bb7](https://github.com/bearinmindcat/morphe-patches/commit/7dc1bb7e5777e7b525448db31c1987a1fb417149))\n* oneplus my files finds its storage volume's real path; issue [#284](https://github.com/bearinmindcat/morphe-patches/issues/284) ([87057c7](https://github.com/bearinmindcat/morphe-patches/commit/87057c752dae403ba7076c61a428bfba32d2621a))\n* samsung gallery reads a photo's real gps position and geocodes its location category; issue [#270](https://github.com/bearinmindcat/morphe-patches/issues/270) ([2fe85dd](https://github.com/bearinmindcat/morphe-patches/commit/2fe85dda77a2f5f2ad2565938e98f2ae91ddf792))\n* samsung gallery set as wallpaper opens android's own crop flow off one ui; issue [#277](https://github.com/bearinmindcat/morphe-patches/issues/277) ([b9eeb7b](https://github.com/bearinmindcat/morphe-patches/commit/b9eeb7be67843e36ea4ea95d9b5f7d1a00f1acb5))\n* samsung gallery treats a refused samsung provider as absent; issue [#262](https://github.com/bearinmindcat/morphe-patches/issues/262) ([8f7cd4c](https://github.com/bearinmindcat/morphe-patches/commit/8f7cd4c16859c55c432e7b360d9f4a0a9b15d3d6))",
   "apps": [
     {
       "app_name": "Documents",
@@ -695,6 +695,67 @@
       "developer": "Google LLC"
     },
     {
+      "app_name": "Google Translate",
+      "package": "com.google.android.apps.translate",
+      "patches": [
+        {
+          "name": "Add microG-RE support",
+          "description": "Builds microG Translate, a separate app next to Google Translate that signs in through microG-RE. Not for root installs.",
+          "use": false,
+          "options": [
+            {
+              "key": "keepIconAndName",
+              "description": "No microG badge on the icon and no \"microG\" in the name. Still a separate app."
+            },
+            {
+              "key": "packageName",
+              "description": "The package microG Translate installs under. Must be a valid Android package name."
+            }
+          ],
+          "compatible_versions": [
+            "10.44.66.1019099605.2-release"
+          ]
+        },
+        {
+          "name": "Black theme",
+          "description": "Pure black dark mode.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "10.44.66.1019099605.2-release"
+          ]
+        },
+        {
+          "name": "Hide AI",
+          "description": "Hides Practice, the Gemini model picker, AI tools and AI promos; translations use the classic model.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "10.44.66.1019099605.2-release"
+          ]
+        },
+        {
+          "name": "Remove sign-in prompts",
+          "description": "Removes the \"Back up your translation history\" sheet and the Saved screen's sign-in card.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "10.44.66.1019099605.2-release"
+          ]
+        },
+        {
+          "name": "Remove telemetry",
+          "description": "Stops usage logging, performance reports, surveys, promo fetches and Google's push sign-up.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "10.44.66.1019099605.2-release"
+          ]
+        }
+      ],
+      "developer": "Google LLC"
+    },
+    {
       "app_name": "Gmail",
       "package": "com.google.android.gm",
       "patches": [
@@ -1018,6 +1079,72 @@
       "developer": "com.hihonor"
     },
     {
+      "app_name": "KAYAK: Flights, Hotels & Cars",
+      "package": "com.kayak.android",
+      "patches": [
+        {
+          "name": "Disable rating and update prompts",
+          "description": "No rating, app update, sign-in or new-feature prompts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "268.1"
+          ]
+        },
+        {
+          "name": "Hide ads",
+          "description": "Hides sponsored results and ads in flight, stay and car results.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "268.1"
+          ]
+        },
+        {
+          "name": "Open links in browser",
+          "description": "Opens partner sites in a browser tab instead of the in-app web view.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "268.1"
+          ]
+        },
+        {
+          "name": "Remove telemetry",
+          "description": "No analytics, attribution, session replay, crash reports or advertising ID.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "268.1"
+          ]
+        },
+        {
+          "name": "Show total price",
+          "description": "Shows stay prices with taxes and fees included, the nightly price under them.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "268.1"
+          ]
+        },
+        {
+          "name": "Sort by price",
+          "description": "Results open sorted cheapest first, or by the sort you last picked.",
+          "use": true,
+          "options": [
+            {
+              "key": "rememberSort",
+              "description": "New searches use the sort you last picked instead of cheapest first."
+            }
+          ],
+          "compatible_versions": [
+            "268.1"
+          ]
+        }
+      ],
+      "developer": "KAYAK.com"
+    },
+    {
       "app_name": "LG Health",
       "package": "com.lge.lifetracker",
       "patches": [
@@ -1179,6 +1306,72 @@
         }
       ],
       "developer": "Xiaomi Inc."
+    },
+    {
+      "app_name": "momondo: Flights, Hotels, Cars",
+      "package": "com.momondo.flightsearch",
+      "patches": [
+        {
+          "name": "Disable rating and update prompts",
+          "description": "No rating, app update, sign-in or new-feature prompts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "268.1"
+          ]
+        },
+        {
+          "name": "Hide ads",
+          "description": "Hides sponsored results and ads in flight, stay and car results.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "268.1"
+          ]
+        },
+        {
+          "name": "Open links in browser",
+          "description": "Opens partner sites in a browser tab instead of the in-app web view.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "268.1"
+          ]
+        },
+        {
+          "name": "Remove telemetry",
+          "description": "No analytics, attribution, session replay, crash reports or advertising ID.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "268.1"
+          ]
+        },
+        {
+          "name": "Show total price",
+          "description": "Shows stay prices with taxes and fees included, the nightly price under them.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "268.1"
+          ]
+        },
+        {
+          "name": "Sort by price",
+          "description": "Results open sorted cheapest first, or by the sort you last picked.",
+          "use": true,
+          "options": [
+            {
+              "key": "rememberSort",
+              "description": "New searches use the sort you last picked instead of cheapest first."
+            }
+          ],
+          "compatible_versions": [
+            "268.1"
+          ]
+        }
+      ],
+      "developer": "KAYAK.com"
     },
     {
       "app_name": "Moto App Launcher",
@@ -3798,10 +3991,10 @@
     }
   ],
   "patches_name": "bearinmind patches",
-  "fingerprint": "ecb5e2cef96bceeaa6b426e0b9b8dd288a99d34a1b912a8ba722d38db094ca7f",
-  "release_notes": "## [2.10.4](https://github.com/bearinmindcat/morphe-patches/compare/v2.10.3...v2.10.4) (2026-11-30)\n\n### 🐛 Bug Fixes\n\n* add yelp patches ([be1c2a9](https://github.com/bearinmindcat/morphe-patches/commit/be1c2a90251fb665468dfc5bb01526aa6d2c00ec))\n",
-  "release_tag": "v2.10.4",
-  "release_date": "2026-11-30T16:51:24Z",
+  "fingerprint": "3b7f66fcd7697007478bbe280f6a1fbae19ad45ca0c332ad650839fdeb52f0d1",
+  "release_notes": "## [2.10.5](https://github.com/bearinmindcat/morphe-patches/compare/v2.10.4...v2.10.5) (2026-12-18)\n\n### 🐛 Bug Fixes\n\n* add google translate patches ([3ac26e1](https://github.com/bearinmindcat/morphe-patches/commit/3ac26e1020b0a7ab655976f4c33ca7d2584f4819))\n* add kayak and momondo patches ([abc68a8](https://github.com/bearinmindcat/morphe-patches/commit/abc68a885da0dbecf16375063a3db642ba42c0d1))\n* gmail builds as microg by default on non-mount installs; issue [#258](https://github.com/bearinmindcat/morphe-patches/issues/258) ([8e8fd97](https://github.com/bearinmindcat/morphe-patches/commit/8e8fd9786bbebf87c653daaa40da1ec585d806fb))\n* lg gallery no longer crashes on a zero-sized fast-scroll texture; issue [#265](https://github.com/bearinmindcat/morphe-patches/issues/265) ([1131bbe](https://github.com/bearinmindcat/morphe-patches/commit/1131bbe903fa3c0216771641e96a450f19484acd))\n* maps shows home and work shortcuts from local saved places; issue [#252](https://github.com/bearinmindcat/morphe-patches/issues/252) ([a2ffe19](https://github.com/bearinmindcat/morphe-patches/commit/a2ffe19613e6885fcac8c27df039d8f42231ff65))\n* modes and routines app picker lists apps off one ui; issue [#276](https://github.com/bearinmindcat/morphe-patches/issues/276) ([705b68b](https://github.com/bearinmindcat/morphe-patches/commit/705b68b13b48862b0cc266b61ba7b8ec1c64d417))\n* one ui home no longer crashes on android 17 and 18; issue [#281](https://github.com/bearinmindcat/morphe-patches/issues/281) ([7dc1bb7](https://github.com/bearinmindcat/morphe-patches/commit/7dc1bb7e5777e7b525448db31c1987a1fb417149))\n* oneplus my files finds its storage volume's real path; issue [#284](https://github.com/bearinmindcat/morphe-patches/issues/284) ([87057c7](https://github.com/bearinmindcat/morphe-patches/commit/87057c752dae403ba7076c61a428bfba32d2621a))\n* samsung gallery reads a photo's real gps position and geocodes its location category; issue [#270](https://github.com/bearinmindcat/morphe-patches/issues/270) ([2fe85dd](https://github.com/bearinmindcat/morphe-patches/commit/2fe85dda77a2f5f2ad2565938e98f2ae91ddf792))\n* samsung gallery set as wallpaper opens android's own crop flow off one ui; issue [#277](https://github.com/bearinmindcat/morphe-patches/issues/277) ([b9eeb7b](https://github.com/bearinmindcat/morphe-patches/commit/b9eeb7be67843e36ea4ea95d9b5f7d1a00f1acb5))\n* samsung gallery treats a refused samsung provider as absent; issue [#262](https://github.com/bearinmindcat/morphe-patches/issues/262) ([8f7cd4c](https://github.com/bearinmindcat/morphe-patches/commit/8f7cd4c16859c55c432e7b360d9f4a0a9b15d3d6))\n",
+  "release_tag": "v2.10.5",
+  "release_date": "2026-12-18T15:12:46Z",
   "isPreRelease": false,
   "stars": 407,
   "avatarUrl": "https://avatars.githubusercontent.com/u/217530752?v=4&s=128",

@@ -2,9 +2,9 @@
   "bundle": "callmebeyonder",
   "channel": "latest",
   "repo_url": "https://github.com/callMeBeyonder/morphe-patches",
-  "created_at": "2026-12-18T11:09:48",
-  "version": "1.34.0",
-  "description": "## [1.34.0](https://github.com/callMeBeyonder/morphe-patches/compare/v1.33.0...v1.34.0) (2026-12-18)\n\n### ✨ New Features\n\n* **healthifyme:** support HealthifyMe v32.0 ([db0345e](https://github.com/callMeBeyonder/morphe-patches/commit/db0345e18f136a053b4d784eaf29065136511cf9))",
+  "created_at": "2026-12-19T09:53:29",
+  "version": "1.37.0",
+  "description": "## [1.37.0](https://github.com/callMeBeyonder/morphe-patches/compare/v1.36.0...v1.37.0) (2026-12-19)\n\n### ✨ New Features\n\n* **stronglifts:** support 4.4.2 with root and non-root patches ([f82a117](https://github.com/callMeBeyonder/morphe-patches/commit/f82a1176debd8a52acee8bb67d587d39333c55a4))",
   "apps": [
     {
       "app_name": "Jump Rope Training | Crossrope",
@@ -271,8 +271,6 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "v31.5",
-            "v31.6",
             "v32.0"
           ]
         },
@@ -282,30 +280,33 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "v31.5",
-            "v31.6",
             "v32.0"
           ]
         },
         {
           "name": "Remove analytics",
-          "description": "Stops Firebase Analytics and CleverTap reporting, AppsFlyer attribution, and Facebook automatic app events/advertiser-ID collection. CleverTap push/in-app initialisation is disabled; crash reporting and Branch deep links are kept.",
+          "description": "Stops Firebase Analytics and CleverTap event reporting, AppsFlyer attribution and property/UID collection, and Facebook automatic app events/advertiser-ID collection. CleverTap push/in-app initialisation is disabled by default (an option keeps CleverTap campaigns with events still off); first-party HME analytics is optionally blocked. Crash reporting and Branch deep links are kept.",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "keepCleverTapCampaigns",
+              "description": "Initialises CleverTap and keeps login/profile, location, FCM token, lifecycle callbacks and push rendering so CleverTap push/in-app campaigns work, while still disabling the CleverTap event funnel. Note: CleverTap then still receives identity/profile data, location and device token."
+            },
+            {
+              "key": "blockHmeAnalytics",
+              "description": "Also disables the app's own analytics uploads to analytics.healthifyme.com by forcing the hme_analytics_enabled preference check off. Off by default to keep existing behaviour."
+            }
+          ],
           "compatible_versions": [
-            "v31.5",
-            "v31.6",
             "v32.0"
           ]
         },
         {
           "name": "Unlock Premium",
-          "description": "Unlocks premium and freemium features in the app, including the full macro and micronutrient breakdown for food items and the dashboard freemium card locks, locked-state CTAs (e.g. \"Unlock Macros\"), and the expired-trial tag chips. Server-delivered content such as diet plans, coaching, and AI features may still require a real subscription.",
+          "description": "Unlocks premium and freemium features in the app, including the full macro and micronutrient breakdown, dashboard freemium card locks, locked-state CTAs (e.g. \"Unlock Macros\"), expired-trial tag chips, Insights upsell banners and \"out of free Suggestions\" cards, the SnapHome expired-trial banner, and the meal/calorie-budget editor and budget edit lock states, and the food-log \"Unlock Suggestions\" meal-suggestion lock. Server-delivered content such as diet plans, coaching, and AI features may still require a real subscription.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "v31.5",
-            "v31.6",
             "v32.0"
           ]
         },
@@ -315,8 +316,6 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "v31.5",
-            "v31.6",
             "v32.0"
           ]
         }
@@ -489,17 +488,19 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "5.8.15",
             "5.8.13"
           ]
         },
         {
           "name": "Unlock Premium (Root)",
-          "description": "Unlocks all premium features. Requires root: the patched build must be mounted over the genuine Play-signed install — a re-signed sideload will not work.",
+          "description": "Unlocks all premium features. Requires root: the patched build must be mounted over the genuine Play-signed install - a re-signed sideload will not work.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "5.8.11",
-            "5.8.13"
+            "5.8.15",
+            "5.8.13",
+            "5.8.11"
           ]
         }
       ],
@@ -515,15 +516,17 @@
           "use": false,
           "options": [],
           "compatible_versions": [
+            "1.5.1",
             "1.5.0"
           ]
         },
         {
           "name": "Unlock Premium (Root)",
-          "description": "Unlocks all premium features. Requires root: the patched build must be mounted over the genuine Play-signed install — a re-signed sideload will not work.",
+          "description": "Unlocks all premium features. Requires root: the patched build must be mounted over the genuine Play-signed install - a re-signed sideload will not work.",
           "use": true,
           "options": [],
           "compatible_versions": [
+            "1.5.1",
             "1.5.0"
           ]
         }
@@ -602,11 +605,20 @@
       "patches": [
         {
           "name": "Unlock Pro (Root)",
-          "description": "Unlocks all Pro and PowerPack features. Requires root: the patched build must be mounted over the genuine Play-signed install — a normal sideload will not run.",
+          "description": "Unlocks all Pro and PowerPack features by forcing the StrongLifts 4.4.2 PurchaseStatus entitlement to active Pro with the PowerPack past purchase. Requires root and mount: the patched build must be mounted over the genuine Play-signed install; a re-signed sideload is not supported.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "4.4.1"
+            "4.4.2"
+          ]
+        },
+        {
+          "name": "Unlock Pro (Sideload)",
+          "description": "Unlocks all Pro and PowerPack features by forcing the StrongLifts 4.4.2 PurchaseStatus entitlement to active Pro with the PowerPack past purchase. For a normal re-signed sideload install (no root): disables PairIP and restores its relocated string literals and virtualized lifecycle methods from a capture of the genuine build. Not for root + mount installs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.4.2"
           ]
         }
       ],
@@ -646,10 +658,10 @@
     }
   ],
   "patches_name": "Beyonder Morphe Patches",
-  "fingerprint": "fb57d1dd92e75fd56e59a6f7da09a212fcfd094c7c1adc212959b948b4db2c8e",
-  "release_notes": "## [1.34.0](https://github.com/callMeBeyonder/morphe-patches/compare/v1.33.0...v1.34.0) (2026-12-18)\n\n### ✨ New Features\n\n* **healthifyme:** support HealthifyMe v32.0 ([db0345e](https://github.com/callMeBeyonder/morphe-patches/commit/db0345e18f136a053b4d784eaf29065136511cf9))\n",
-  "release_tag": "v1.34.0",
-  "release_date": "2026-12-18T11:11:00Z",
+  "fingerprint": "494c789687d5eadbcf4ea533625ea06dab70776ae19bff6deed5962dadd36571",
+  "release_notes": "## [1.37.0](https://github.com/callMeBeyonder/morphe-patches/compare/v1.36.0...v1.37.0) (2026-12-19)\n\n### ✨ New Features\n\n* **stronglifts:** support 4.4.2 with root and non-root patches ([f82a117](https://github.com/callMeBeyonder/morphe-patches/commit/f82a1176debd8a52acee8bb67d587d39333c55a4))\n",
+  "release_tag": "v1.37.0",
+  "release_date": "2026-12-19T09:54:20Z",
   "isPreRelease": false,
   "stars": 13,
   "avatarUrl": "https://avatars.githubusercontent.com/u/56964754?v=4&s=128",
