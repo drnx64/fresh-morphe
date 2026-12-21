@@ -1,0 +1,54 @@
+{
+  "bundle": "bios007",
+  "channel": "stable",
+  "repo_url": "https://github.com/BIOS007/YouTube-Morphe-Rust",
+  "created_at": "2026-12-20T20:17:34Z",
+  "version": "0.4.1",
+  "description": "YTForge v0.4.1: Safety lock preventing standalone com.google.android.youtube patching without GmsCore support (targets app.morphe.android.youtube only).",
+  "apps": [
+    {
+      "app_name": "YouTube Morphe",
+      "package": "app.morphe.android.youtube",
+      "patches": [
+        {
+          "name": "YTForge Rust Loader",
+          "description": "Injects libytforge.so (arm64-v8a + x86_64), QuickJS/wasmi plugins, DeArrow, RYD, SponsorBlock, SQLite cache, and Share-sheet YTForge Inspect. Target app.morphe.android.youtube ONLY (requires MorpheApp/morphe-patches GmsCore support — do not patch stock com.google.android.youtube alone).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.35.448"
+          ]
+        }
+      ],
+      "developer": "app.morphe"
+    },
+    {
+      "app_name": "YouTube",
+      "package": "com.google.android.youtube",
+      "patches": [
+        {
+          "name": "YTForge Safe Clone",
+          "description": "Optional side-by-side clone patch (disabled by default) that renames the package, custom permissions (C2D_MESSAGE / DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION), and provider authorities so YouTube installs alongside the official app.",
+          "use": false,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "Target package name for side-by-side installation."
+            }
+          ],
+          "compatible_versions": [
+            "21.51.370",
+            "21.35.448"
+          ]
+        }
+      ],
+      "developer": "Google LLC"
+    }
+  ],
+  "patches_name": "YTForge Rust Loader Patches",
+  "fingerprint": "0fd9f0ca54c7d42c61c8c0571878ebb98bdd077be4c7ffede7a042d21106e6f2",
+  "release_notes": "Permanent safety lock: YTForge now targets **app.morphe.android.youtube** ONLY (plus a finalize safety guard throwing if package == com.google.android.youtube), so Morphe Manager cannot accidentally break stock YouTube without GmsCore support. PC patch-youtube.ps1 uses a clean 2-step pipeline (Morphe+GmsCore -> YTForge).",
+  "release_tag": "v0.4.1",
+  "release_date": "2026-12-20T20:17:34Z",
+  "isPreRelease": false
+}

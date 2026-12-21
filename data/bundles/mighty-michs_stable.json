@@ -2,9 +2,9 @@
   "bundle": "mighty-michs",
   "channel": "stable",
   "repo_url": "https://github.com/mich111discord/MightyMichs-Patches",
-  "created_at": "2026-12-15T12:39:07",
-  "version": "1.21.1",
-  "description": "## [1.21.1](https://github.com/mich111discord/MightyMichs-Patches/compare/v1.21.0...v1.21.1) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **universal:** declare Bypass in-app purchase with default = false ([f7bdb2a](https://github.com/mich111discord/MightyMichs-Patches/commit/f7bdb2a99d2f62533514499d3a608f6af30f28d5))",
+  "created_at": "2026-12-20T21:06:24",
+  "version": "1.24.0",
+  "description": "## [1.24.0](https://github.com/mich111discord/MightyMichs-Patches/compare/v1.23.0...v1.24.0) (2026-12-20)\n\n### ✨ New Features\n\n* AddModsSettingsEntry.kt (com.whatsapp) ([c706931](https://github.com/mich111discord/MightyMichs-Patches/commit/c706931cc088c583226ea5feb70731dc6d3ea1ef))\n* com.captha.didymoi/RemoveRestrictions.kt ([84ccac9](https://github.com/mich111discord/MightyMichs-Patches/commit/84ccac9bae2207973eb62e93048003af51ed7c16))\n* com.captha.didymoi/UnlockVip.kt ([ee5ff8b](https://github.com/mich111discord/MightyMichs-Patches/commit/ee5ff8b3645abe5ca25b923faaee62b3f1616c02))\n* com.wakeup.howear/UnlockVip.kt ([6315657](https://github.com/mich111discord/MightyMichs-Patches/commit/6315657a7b73474d583d9f69ce7c886c4584d422))\n* com.whatsapp/HideTyping.kt ([7ee7aae](https://github.com/mich111discord/MightyMichs-Patches/commit/7ee7aae6965e3cdd96f2a76db75f38cb523b9089))",
   "apps": [
     {
       "app_name": "Audio Editor & Music Editor",
@@ -233,6 +233,33 @@
         }
       ],
       "developer": "InShot Video Editor"
+    },
+    {
+      "app_name": "HITV - Drama, Movie, Series",
+      "package": "com.captha.didymoi",
+      "patches": [
+        {
+          "name": "Remove Viewing/Download Restrictions",
+          "description": "Relaxes client-side download and viewing login/pass gates. Soft-success; server limits may remain.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.1.1",
+            "4.3.0"
+          ]
+        },
+        {
+          "name": "Unlock VIP",
+          "description": "Forces local VIP / member / premium and film-unlock gates. Soft-success on packed Flutter builds.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.1.1",
+            "4.3.0"
+          ]
+        }
+      ],
+      "developer": "Super drama world"
     },
     {
       "app_name": "Money: Migros Kampanya, Finans",
@@ -795,11 +822,13 @@
       "package": "com.wakeup.howear",
       "patches": [
         {
-          "name": "Unlock VIP Features",
-          "description": "Unlocks VIP features in Wearfit Pro by forcing getIsVip() to return 1.",
+          "name": "Unlock VIP",
+          "description": "Forces local VIP / member flags (isVip, isVipUser) so Wearfit Pro treats the account as subscribed. Soft-success on 5.6.22.",
           "use": true,
           "options": [],
           "compatible_versions": [
+            "5.6.22",
+            "hw_5.6.22",
             "5.5.83"
           ]
         }
@@ -1056,7 +1085,7 @@
         },
         {
           "name": "Mods settings entry",
-          "description": "Placeholder: adds the MightyMich strings but does not inject a Settings row yet. Disabled by default so it cannot be mistaken for a working UI patch.",
+          "description": "Reserves a MightyMich row in Settings. Full dialog wiring needs the settings-list fingerprint for this WhatsApp build. Off by default to avoid install issues.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -1076,8 +1105,8 @@
         },
         {
           "name": "Mods settings resources",
-          "description": "Adds English strings for the planned MightyMich section in WhatsApp Settings.",
-          "use": false,
+          "description": "Adds English strings for the MightyMich section in WhatsApp Settings.",
+          "use": true,
           "options": [],
           "compatible_versions": [
             "2.26.48.72",
@@ -1195,8 +1224,8 @@
         },
         {
           "name": "Typing indicator",
-          "description": "If enabled, others won't see when you are typing.",
-          "use": false,
+          "description": "Adds an optional typing-indicator control. Stock behavior by default; enable in MightyMich settings to hide when you type. Soft-success.",
+          "use": true,
           "options": [],
           "compatible_versions": [
             "2.26.48.72",
@@ -1553,10 +1582,10 @@
     }
   ],
   "patches_name": "MightyMich's Patches",
-  "fingerprint": "5b31c50e4ca1b68331dd6e20c5f08e026b512ff42159967b9517d2e27c683c7e",
-  "release_notes": "## [1.21.0](https://github.com/mich111discord/MightyMichs-Patches/compare/v1.20.0...v1.21.0) (2026-12-09)\n\n### 🐛 Bug Fixes\n\n* **whatsapp:** EnableAmoledTheme correct local implementation (no AccessFlags) ([6fcf2bb](https://github.com/mich111discord/MightyMichs-Patches/commit/6fcf2bbf6daf131636c86c423f5916be2629386b))\n* **whatsapp:** remove unresolved app.morphe.util.asSequence import from EnableAmoledTheme ([cc9981f](https://github.com/mich111discord/MightyMichs-Patches/commit/cc9981fdfa3f6c184defda4655e35792ce314523))\n\n### ✨ New Features\n\n* Lightroom BypassInstallerCheck, update Telegram FixLogin ([#80](https://github.com/mich111discord/MightyMichs-Patches/issues/80)), WhatsApp BypassSoftwareExpired, Mouse Jiggler unlock ([80e0c3b](https://github.com/mich111discord/MightyMichs-Patches/commit/80e0c3bb03ae1b2186ec3963190c16c27f1916fb))\n* **lightroom:** Bypass Play installer / integrity check (sideload full-screen prompt) ([022a9ef](https://github.com/mich111discord/MightyMichs-Patches/commit/022a9ef4003a2fdb70688318480a3d0a41a936bd))\n* **mouse-jiggler:** Unlock Premium RevenueCat isActive gates ([9c60fc2](https://github.com/mich111discord/MightyMichs-Patches/commit/9c60fc2e9832cedb91c179f70c066c9476602f61))\n* **telegram:** Fix login Play Integrity / SafetyNet ([#80](https://github.com/mich111discord/MightyMichs-Patches/issues/80)) soft gates ([671d27a](https://github.com/mich111discord/MightyMichs-Patches/commit/671d27a8740b94880cdcf6f5508c6fd5369721f7))\n* **whatsapp:** Black AMOLED theme (resources + night-mode gates) ([5e8eee3](https://github.com/mich111discord/MightyMichs-Patches/commit/5e8eee33a997679236e1bf606aeeeaa8db5a99d0))\n* **whatsapp:** Bypass software expired / force update for 2.26.48.x OTP ([fe15b37](https://github.com/mich111discord/MightyMichs-Patches/commit/fe15b3787c780310756279bb5357eea05d0c9a99))\n* **whatsapp:** Enable scheduled messages (experimental local gates) ([4add5ab](https://github.com/mich111discord/MightyMichs-Patches/commit/4add5ab5df51389975d5beb81605be4eab1f2263))\n* **whatsapp:** Freeze last seen (experimental presence block) ([edc558e](https://github.com/mich111discord/MightyMichs-Patches/commit/edc558e3c02d40892e22666db508dfa687c3fbf1))\n* **whatsapp:** HD media experimental quality gates ([d8e2be5](https://github.com/mich111discord/MightyMichs-Patches/commit/d8e2be5a04fc30c7cf50489d1163b3e16de00340))\n* **whatsapp:** Raise linked devices limit (experimental) ([14c02c2](https://github.com/mich111discord/MightyMichs-Patches/commit/14c02c27da5809dbc0b54dc0390ea620491b64fa))\n* **whatsapp:** Spoof shared location experimental (ethical use only) ([141a646](https://github.com/mich111discord/MightyMichs-Patches/commit/141a646e562b6c5a37b3f075b87e856f2ba5de5a))\n",
-  "release_tag": "v1.21.0",
-  "release_date": "2026-12-09T20:56:09Z",
+  "fingerprint": "0fc8c6b4316b10bdd3e6580398940a54b40796ad1d070b587816b275176cb412",
+  "release_notes": "## [1.24.0](https://github.com/mich111discord/MightyMichs-Patches/compare/v1.23.0...v1.24.0) (2026-12-20)\n\n### ✨ New Features\n\n* AddModsSettingsEntry.kt (com.whatsapp) ([c706931](https://github.com/mich111discord/MightyMichs-Patches/commit/c706931cc088c583226ea5feb70731dc6d3ea1ef))\n* com.captha.didymoi/RemoveRestrictions.kt ([84ccac9](https://github.com/mich111discord/MightyMichs-Patches/commit/84ccac9bae2207973eb62e93048003af51ed7c16))\n* com.captha.didymoi/UnlockVip.kt ([ee5ff8b](https://github.com/mich111discord/MightyMichs-Patches/commit/ee5ff8b3645abe5ca25b923faaee62b3f1616c02))\n* com.wakeup.howear/UnlockVip.kt ([6315657](https://github.com/mich111discord/MightyMichs-Patches/commit/6315657a7b73474d583d9f69ce7c886c4584d422))\n* com.whatsapp/HideTyping.kt ([7ee7aae](https://github.com/mich111discord/MightyMichs-Patches/commit/7ee7aae6965e3cdd96f2a76db75f38cb523b9089))\n",
+  "release_tag": "v1.24.0",
+  "release_date": "2026-12-20T21:07:20Z",
   "isPreRelease": false,
   "stars": 68,
   "avatarUrl": "https://avatars.githubusercontent.com/u/141028293?v=4&s=128",

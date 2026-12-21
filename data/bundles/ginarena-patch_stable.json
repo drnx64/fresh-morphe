@@ -2,38 +2,128 @@
   "bundle": "ginarena-patch",
   "channel": "stable",
   "repo_url": "https://github.com/sagarkhansau19-svg/GinArena-patch",
-  "created_at": "2026-12-16T04:11:27",
-  "version": "3.0.0",
-  "description": "## [3.0.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.20.0...v3.0.0) (2026-12-16)\n\n### ⚠ BREAKING CHANGES\n\n* Daylio, Quick Rename and APK Decompiler patches are removed from the bundle.\n\n### 🐛 Bug Fixes\n\n* **mxplayer:** drop Download from Network Stream card description ([eb75193](https://github.com/ginDoki19/GinArena-patch/commit/eb751935c54c59684a134268c3934fdb8dbca0f7))\n* **mxplayer:** offline-safe codec re-patch; credit mpvRx design ([7221a07](https://github.com/ginDoki19/GinArena-patch/commit/7221a07e48e160c4008db3ba247f6410addbd673))\n\n### ✨ New Features\n\n* **adguard:** disable the app update check ([a050387](https://github.com/ginDoki19/GinArena-patch/commit/a050387a21f31f8b871b346c1106b059e192d070))\n* **adguard:** support 4.16.2 phone and Android TV builds ([9917e72](https://github.com/ginDoki19/GinArena-patch/commit/9917e72fe66969bb51bee00fbc6596e30671244c))\n* migrate to Patcher 2.8.2, drop Daylio, Quick Rename, APK Decompiler ([1f34449](https://github.com/ginDoki19/GinArena-patch/commit/1f34449ec1ed36e8f214d2424c243e50dff5b679))\n* **mxplayer:** add Immersive playback patch ([645f0cf](https://github.com/ginDoki19/GinArena-patch/commit/645f0cf2629d3247249945a1bd6958ca7ca3ddd2))\n* **mxplayer:** bring back Network Stream, target MX Player 3.7.1 ([04c1e4e](https://github.com/ginDoki19/GinArena-patch/commit/04c1e4e049d323aba6798ec1f29646d7fb4c9ad6))\n* **mxplayer:** bring back online subtitle entry ([06595a9](https://github.com/ginDoki19/GinArena-patch/commit/06595a91df6adce9409ae693b9087304527349c7))\n* **wps:** support 26.11.2 and fix scan export hang ([0b2b5ce](https://github.com/ginDoki19/GinArena-patch/commit/0b2b5cef3e87aef6a68dbc898e451aad73ecdd13))",
+  "created_at": "2026-12-21T13:22:05",
+  "version": "3.1.1",
+  "description": "## [3.1.1](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0...v3.1.1) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* **1dm:** correct README version and download link ([30c83d3](https://github.com/ginDoki19/GinArena-patch/commit/30c83d3fbf5501d38dd064890c78e983e2516128))\n\n### 🚀 Updated App Support\n\n* **1dm:** retarget patches to 21.0 ([fe3624d](https://github.com/ginDoki19/GinArena-patch/commit/fe3624dbfc1f44f2f01ae960ca26492c15be6aca))",
   "apps": [
+    {
+      "app_name": "AK47 Sports",
+      "package": "app.aksports.live",
+      "patches": [
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.7"
+          ]
+        },
+        {
+          "name": "Improve Android TV playback controls",
+          "description": "On Android TV, prefers the seekbar over play/pause when controls open. Seeking depends on the stream.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.7"
+          ]
+        },
+        {
+          "name": "Pin favourite categories to the top",
+          "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.7"
+          ]
+        },
+        {
+          "name": "Remove ads & restrictions",
+          "description": "Reduces ads and promo popups and offers optional restriction and debloat controls.",
+          "use": true,
+          "options": [
+            {
+              "key": "hidePromoMarquee",
+              "description": "Hides the scrolling promo announcement card on the Events and Player screens."
+            },
+            {
+              "key": "removePushNotifications",
+              "description": "Disables the app push service and notification delivery, skips Android 13+ notification permission prompts, and removes notification permissions and receivers."
+            },
+            {
+              "key": "bypassUpdateGate",
+              "description": "Skips forced and optional update lockouts on Splash startup and Player exit."
+            },
+            {
+              "key": "bypassEnvironmentChecks",
+              "description": "Bypasses root and sniffer-app lockouts. Only turn this on if the app refuses to run on your device."
+            },
+            {
+              "key": "stripNativeAndTelemetryBloat",
+              "description": "Removes selected native libraries and telemetry components. Firebase providers remain for compatibility."
+            }
+          ],
+          "compatible_versions": [
+            "1.7"
+          ]
+        }
+      ],
+      "developer": "app.aksports"
+    },
     {
       "app_name": "WPS Office-PDF, Word, Sheet",
       "package": "cn.wps.moffice_eng",
       "patches": [
         {
-          "name": "Google sign-in via MicroG RE",
-          "description": "Enables Google sign-in on re-signed WPS using MicroG RE. A Google account is required.",
+          "name": "Google sign-in through MicroG RE",
+          "description": "Enables Google sign-in in WPS through MicroG RE. A Google account is required.",
           "use": false,
           "options": [
             {
               "key": "spoofOriginalIdentity",
-              "description": "Tells MicroG the app's original name and signature, which is what makes Google accept the sign-in."
+              "description": "Lets Google recognize WPS during sign-in through MicroG RE."
             },
             {
               "key": "routeGoogleServices",
-              "description": "Points WPS's Play services calls at MicroG instead of Google."
+              "description": "Sends WPS Google service requests through MicroG RE."
             },
             {
               "key": "forceGmsAvailability",
-              "description": "MicroG fails Google's signature check, so this answers the availability check with yes."
+              "description": "Lets WPS treat MicroG RE as available Google services."
             },
             {
               "key": "routePush",
-              "description": "Sends push notifications through MicroG so they keep arriving."
+              "description": "Sends WPS push notifications through MicroG RE."
             },
             {
               "key": "addMicrogQueries",
-              "description": "Makes both Play services packages visible on Android 11+, so sign-in can reach MicroG. Stock WPS declares neither, so leaving this on changes nothing else."
+              "description": "Lets WPS find Google services and MicroG on Android 11 and later."
+            }
+          ],
+          "compatible_versions": [
+            "26.11.2"
+          ]
+        },
+        {
+          "name": "Reduce WPS ad and promo clutter",
+          "description": "Optional controls to block ads and hide upgrade promotions in WPS Office 26.11.2. Sign-in and premium access remain separate.",
+          "use": false,
+          "options": [
+            {
+              "key": "suppressServerAds",
+              "description": "Blocks WPS ads. Does not change membership or sign-in."
+            },
+            {
+              "key": "hideUpgradeTipsBar",
+              "description": "Hides storage and export upgrade prompts. Premium checks and other editor tips stay unchanged."
+            },
+            {
+              "key": "hideMeCampaigns",
+              "description": "Hides campaign cards on the Me tab. The membership card and other Me-tab features stay visible."
+            },
+            {
+              "key": "hideProUpgradeCards",
+              "description": "Hides the Pro+ card on the Me page and the promo banner in the account drawer. Other account details stay visible."
             }
           ],
           "compatible_versions": [
@@ -42,56 +132,56 @@
         },
         {
           "name": "Unlock premium features",
-          "description": "Unlocks selected local premium tools. Sign in first; options let you choose which tools to enable.",
+          "description": "Unlocks selected premium tools and hides related upgrade prompts. Sign in to WPS first.",
           "use": true,
           "options": [
             {
               "key": "bypassPrivilegeInterceptor",
-              "description": "Answers every premium check with \"yes\". This is the switch that actually unlocks the app - the options below it only tidy up what it produces."
+              "description": "Turns on WPS premium checks. Leave this on to unlock the selected tools below."
             },
             {
               "key": "unlockPremiumIdentity",
-              "description": "Shows your account as Premium, so upgrade banners and price cards go away."
+              "description": "Shows your account as Pro to hide upgrade and price prompts."
             },
             {
               "key": "unlockMemberLevel",
-              "description": "Tells the app you have a Pro membership, which opens the menu entries locked behind it."
+              "description": "Opens menu items reserved for Pro members."
             },
             {
               "key": "unlockPrivilegeChecks",
-              "description": "Answers \"do I own this?\" with yes, so premium fonts, templates and PDF tools open."
+              "description": "Unlocks premium fonts, templates, and PDF tools."
             },
             {
               "key": "removeAds",
-              "description": "Tells the app you are ad-free, so banner and full-screen ads are never requested."
+              "description": "Stops banner and full-screen ad requests."
             },
             {
               "key": "hideOwnedPrivilegeDialog",
-              "description": "Stops the popup that says you are already a WPS Premium user."
+              "description": "Hides the message saying you are already a WPS Premium user."
             },
             {
               "key": "bypassAsyncPrivilegeChecks",
-              "description": "Removes the storage and export-limit upsell banner shown above the tool pages. It overrides a single banner processor and answers its callback with \"do not show\", which is a path the stock code already uses. It does NOT touch the privilege/coroutine path. Verified working on device: banner gone, no hang."
+              "description": "Hides the storage and export upgrade banner above WPS tool pages."
             },
             {
               "key": "bypassScanEditorMembershipCallback",
-              "description": "Runs the basic scan-editor membership success callback immediately instead of waiting on the scan entitlement service. Premium effect checks use a separate route covered by the next option."
+              "description": "Enables the scan editor's basic save and export features."
             },
             {
               "key": "bypassScanPremiumEffectChecks",
-              "description": "Answers scan-editor premium effect entitlement checks directly. This covers Remove Handwriting and other diamond-marked effects, whose checkEx coroutine is separate from the basic save/export membership callback and can remain suspended without a service response."
+              "description": "Enables premium scan effects, including Remove Handwriting."
             },
             {
               "key": "denyAiPrivileges",
-              "description": "Deny AI-like IDs in the synchronous ownership checks. Does not block every AI path or the main interceptor bypass."
+              "description": "Blocks AI-related premium checks covered by this option; it does not disable every AI feature."
             },
             {
               "key": "reportAdGateOffline",
-              "description": "Tells the app ads are off before it contacts the server, so those requests never start."
+              "description": "Skips the ad-status check before WPS contacts its ad service."
             },
             {
               "key": "passSignatureCheck",
-              "description": "Only analytics reads this. It does not affect premium, ads or sign-in."
+              "description": "Affects analytics only; it does not change premium access, ads, or sign-in."
             }
           ],
           "compatible_versions": [
@@ -268,6 +358,70 @@
       "developer": "com.cricfytv"
     },
     {
+      "app_name": "FalconCast",
+      "package": "com.falconnew.live",
+      "patches": [
+        {
+          "name": "Hide FalconCast logo in player",
+          "description": "Hides the FalconCast icon watermark in the player without changing the app icon or other layouts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.3.4"
+          ]
+        },
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Disables Media3 auto-show before the first player attachment and hides at stream start, fullscreen changes, and PiP return. Controls remain user-accessible.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.3.4"
+          ]
+        },
+        {
+          "name": "Pin FalconCast categories",
+          "description": "Long-press a category to pin it, move it, or unpin it. The order is saved.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.3.4"
+          ]
+        },
+        {
+          "name": "Remove ads & restrictions",
+          "description": "Removes FalconCast ad and promo surfaces, with optional notification, update, environment-check, and native/telemetry controls.",
+          "use": true,
+          "options": [
+            {
+              "key": "hidePromoMarquee",
+              "description": "Clears the configured announcement and hides the Player and event-feed message cards."
+            },
+            {
+              "key": "removePushNotifications",
+              "description": "Disables FalconCast push delivery and removes its notification prompt and app push entry point."
+            },
+            {
+              "key": "bypassUpdateGate",
+              "description": "Skips the server-version update screen on startup; app content and network requests are retained."
+            },
+            {
+              "key": "bypassEnvironmentChecks",
+              "description": "Skips the optional RootBeer request gate. The native decoder bridge also replaces its signer/tamper gate for patched-build compatibility."
+            },
+            {
+              "key": "stripNativeAndTelemetryBloat",
+              "description": "Removes FalconCast's now-unused native decoder library and selected analytics/ad declarations; Firebase Remote Config remains."
+            }
+          ],
+          "compatible_versions": [
+            "4.3.4"
+          ]
+        }
+      ],
+      "developer": "com.falconnew"
+    },
+    {
       "app_name": "FCTV33",
       "package": "com.fctv77.app",
       "patches": [
@@ -390,6 +544,70 @@
         }
       ],
       "developer": "com.live"
+    },
+    {
+      "app_name": "LivXow",
+      "package": "com.livxow.tv",
+      "patches": [
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Keeps playback controls hidden when a stream opens or the player switches between embedded and fullscreen. The controls remain available.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5"
+          ]
+        },
+        {
+          "name": "Improve Android TV playback controls",
+          "description": "Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5"
+          ]
+        },
+        {
+          "name": "Pin favourite categories to the top",
+          "description": "Long-press categories to pin, reorder or unpin them. Your order is saved.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5"
+          ]
+        },
+        {
+          "name": "Remove ads & restrictions",
+          "description": "Reduces ads and promo popups and offers optional restriction and debloat controls.",
+          "use": true,
+          "options": [
+            {
+              "key": "hidePromoMarquee",
+              "description": "Hides the scrolling promo announcement card on the Events and Player screens."
+            },
+            {
+              "key": "removePushNotifications",
+              "description": "Disables the app push service and notification delivery, skips Android 13+ notification permission prompts, and removes notification permissions and receivers."
+            },
+            {
+              "key": "bypassUpdateGate",
+              "description": "Skips forced and optional update lockouts on Splash startup and Player exit."
+            },
+            {
+              "key": "bypassEnvironmentChecks",
+              "description": "Bypasses root and sniffer-app lockouts. Only turn this on if the app refuses to run on your device."
+            },
+            {
+              "key": "stripNativeAndTelemetryBloat",
+              "description": "Removes selected native libraries and telemetry components. Firebase providers remain for compatibility."
+            }
+          ],
+          "compatible_versions": [
+            "2.5"
+          ]
+        }
+      ],
+      "developer": "com.livxow"
     },
     {
       "app_name": "MX Player",
@@ -540,7 +758,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "2.5"
+            "2.6"
           ]
         },
         {
@@ -549,16 +767,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "2.5"
-          ]
-        },
-        {
-          "name": "Improve Android TV playback controls",
-          "description": "Helps the Android TV remote reveal native playback controls and focus the seekbar when available. Live streams may not be seekable.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "2.5"
+            "2.6"
           ]
         },
         {
@@ -567,20 +776,71 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "2.5"
+            "2.6"
           ]
         },
         {
           "name": "Remove ads & restrictions",
           "description": "Removes ads, promo popups and push notifications, and keeps channels working after patching.",
           "use": true,
+          "options": [
+            {
+              "key": "removePushNotifications",
+              "description": "Disables FCM push notifications and skips the notification permission prompt."
+            }
+          ],
+          "compatible_versions": [
+            "2.6"
+          ]
+        }
+      ],
+      "developer": "com.playz"
+    },
+    {
+      "app_name": "CricPK TV",
+      "package": "com.pro.cricpk",
+      "patches": [
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Keeps playback controls hidden when a stream opens or switches between embedded and fullscreen. The controls remain available.",
+          "use": true,
           "options": [],
+          "compatible_versions": [
+            "2.5"
+          ]
+        },
+        {
+          "name": "Remove ads & restrictions",
+          "description": "Suppresses in-app banners/startup promos and playback-launched external ads, removes the automatic Telegram join prompt, and provides push, update, environment and native/telemetry controls.",
+          "use": true,
+          "options": [
+            {
+              "key": "hidePromoMarquee",
+              "description": "Hides CricPK's scrolling notice bar on the Events and Player screens."
+            },
+            {
+              "key": "removePushNotifications",
+              "description": "Disables CricPK push delivery and skips Android notification permission prompts."
+            },
+            {
+              "key": "bypassUpdateGate",
+              "description": "Skips configured update lockouts on Splash startup and Player exit."
+            },
+            {
+              "key": "bypassEnvironmentChecks",
+              "description": "Bypasses root, capture-app, proxy-certificate and startup tamper lockouts. Enable only if CricPK blocks this device."
+            },
+            {
+              "key": "stripNativeAndTelemetryBloat",
+              "description": "Removes selected telemetry components and unused native libraries; Firebase Remote Config and core startup providers are retained."
+            }
+          ],
           "compatible_versions": [
             "2.5"
           ]
         }
       ],
-      "developer": "com.playz"
+      "developer": "com.pro"
     },
     {
       "app_name": "CricZ TV",
@@ -647,6 +907,57 @@
       "developer": "com.pro"
     },
     {
+      "app_name": "TFLIX",
+      "package": "com.tflix.rebuilt",
+      "patches": [
+        {
+          "name": "Hide playback controls at stream open",
+          "description": "Starts streams with playback controls hidden; tap the video to show them.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.0"
+          ]
+        },
+        {
+          "name": "Improve favorites navigation",
+          "description": "Adds a Favorites back control and returns to the previous section when leaving favorites.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.0"
+          ]
+        },
+        {
+          "name": "Remove sponsor ads",
+          "description": "Skips sponsor ads and offers controls for ad banners, the promo bar, update prompts, and the welcome prompt.",
+          "use": true,
+          "options": [
+            {
+              "key": "hideFeedBanner",
+              "description": "Removes the ADVERTISEMENT / event-sponsor banner block from the feed."
+            },
+            {
+              "key": "bypassForceUpdate",
+              "description": "Suppresses update dialogs and the force-update gate; update manually when desired."
+            },
+            {
+              "key": "hidePromoMarquee",
+              "description": "Hides the scrolling website and Firestick code announcement."
+            },
+            {
+              "key": "welcomePromptOffByDefault",
+              "description": "Starts with the community welcome prompt off; the in-app setting can turn it back on."
+            }
+          ],
+          "compatible_versions": [
+            "4.0"
+          ]
+        }
+      ],
+      "developer": "com.tflix"
+    },
+    {
       "app_name": "PDF Reader & Editor: Xodo",
       "package": "com.xodo.pdf.reader",
       "patches": [
@@ -676,42 +987,6 @@
       "package": "idm.internet.download.manager",
       "patches": [
         {
-          "name": "AdBlocker turbo & userscript bundle",
-          "description": "Updates the built-in ad blocker automatically in seconds instead of minutes, and can add a shortlink bypass userscript.",
-          "use": true,
-          "options": [
-            {
-              "key": "adblockerMode",
-              "description": "Cloud downloads ready-made filters in seconds (recommended). Local Turbo builds them on your device, faster than stock. Stock leaves 1DM unchanged."
-            },
-            {
-              "key": "bundleBypassShortlinks",
-              "description": "Installs and auto-updates a mobile shortlink bypass userscript. Keeps your on/off choice, and never returns if you delete it."
-            }
-          ],
-          "compatible_versions": [
-            "20.0"
-          ]
-        },
-        {
-          "name": "Browser setup prompts only once",
-          "description": "Shows the one-time browser setup prompts only once, even if you close the browser early.",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "20.0"
-          ]
-        },
-        {
-          "name": "Optimize cold start and battery",
-          "description": "Makes the app open faster, use less battery in the background, and stay in Recents when you press Back.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "20.0"
-          ]
-        },
-        {
           "name": "Preset browser settings",
           "description": "Sets Brave as the default search engine on fresh installs. You can change it anytime in 1DM.",
           "use": false,
@@ -730,16 +1005,25 @@
             }
           ],
           "compatible_versions": [
-            "20.0"
+            "21.0"
           ]
         },
         {
           "name": "Remove ads and promotions",
-          "description": "Removes banner and popup ads, upgrade offers, and sponsored shortcuts.",
+          "description": "Suppresses ads, promotions and server notifications while retaining download notifications.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "20.0"
+            "21.0"
+          ]
+        },
+        {
+          "name": "Suppress browser setup prompts",
+          "description": "Suppresses browser setup prompts and add-to-home suggestions without changing saved settings.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "21.0"
           ]
         }
       ],
@@ -747,10 +1031,10 @@
     }
   ],
   "patches_name": "GinArena Patch",
-  "fingerprint": "0ab28c321d1f66c078c0b174667362947bfa03532e7e50a485c1b5ce22b18665",
-  "release_notes": "# GinArena Patches v3.0.0\r\n\r\nThe big one. This release moves the whole patch bundle onto the new Morphe Patcher 2.8.2, adds AdGuard support for the Android TV build, and brings a set of MX Player and WPS updates. Everything below landed since v2.20.0.\r\n\r\n## ✨ New features\r\n\r\n### AdGuard: support for 4.16.2 phone and Android TV builds\r\nAdGuard support is retargeted to version 4.16.2. One patch now covers both the phone build (`42422001`) and the Android TV build (`42422002`), so you can patch either APK from the same bundle. Support for 4.16.1 and older is dropped. The phone build is tested on device, and both builds pass the full apply gates.\r\n\r\n### AdGuard: new \"Disable update check\" patch\r\nAdGuard checks its server for newer versions and can download the stock APK right over your patched install. This new patch (on by default) makes the update check answer \"up to date\" every time, before any request is made. No update notification, no update card, and no accidental overwrite. Filter updates run on a different path and keep working as before. Works on both the phone and Android TV builds.\r\n\r\n### MX Player: Network Stream is back, now on 3.7.1\r\nThe Network Stream card returns, retargeted to MX Player 3.7.1.\r\n\r\n### MX Player: online subtitles are back\r\nThe Subtitle panel's \"Online subtitles\" link and the player menu's Search item are visible again. Both open the stock OpenSubtitles flow.\r\n\r\n### MX Player: immersive playback\r\nA new patch for a cleaner player. When you tap the screen, only the controls show. The notification and navigation bars stay hidden, and the title turns into a compact scrolling line. Tested on 3.7.1.\r\n\r\n### WPS Office: support for 26.11.2\r\nWPS support is retargeted to build 1653 (version 26.11.2).\r\n\r\n## 🐛 Bug fixes\r\n\r\n- **WPS:** scan export no longer hangs. The premium checks for scans are complete now, so \"Remove Handwriting\" export stops waiting forever.\r\n- **MX Player:** the codec re-patch is offline-safe now, so it no longer depends on a network connection when applied.\r\n- **MX Player:** removed the \"Download\" wording from the Network Stream card description.\r\n\r\n## ⚠️ Removed patches (breaking change)\r\n\r\nWith the move to the new patcher, these patches are **removed from the bundle**:\r\n\r\n- Daylio premium\r\n- Quick Rename\r\n- APK Decompiler\r\n\r\nThey are not part of v3.0.0. If you still need them, stay on [v2.20.0](https://github.com/ginDoki19/GinArena-patch/releases/tag/v2.20.0).\r\n\r\n## 🔧 Under the hood: migration to Patcher 2.8.2\r\n\r\nThe whole bundle was rebuilt on Morphe Patcher 2.8.2. Every patch was re-derived against the current stock APKs, re-gated with local apply tests, signature checks, and re-apply checks, and the bundle loads clean in Morphe Manager. This is the base all future patches will build on.\r\n\r\n## 📖 Docs\r\n\r\n- New README guide sections for the MX Player subtitle and immersive playback patches.\r\n- New README section for the Network Stream card.\r\n- Credits updated: thanks to [heval99/Heval-Morphe-Patches](https://github.com/heval99/Heval-Morphe-Patches) for the AdGuard disable-update-check idea.\r\n\r\n## 📦 Install\r\n\r\nDownload **`patches-3.0.0.mpp`** from the assets below, load it in Morphe Manager, pick your app, and patch as usual.\r\n\r\n---\r\n\r\nFull changelog: [v2.20.0...v3.0.0](https://github.com/ginDoki19/GinArena-patch/compare/v2.20.0...v3.0.0)",
-  "release_tag": "v3.0.0",
-  "release_date": "2026-12-16T04:12:26Z",
+  "fingerprint": "436dd26f284d3dc11ad2a8d3daf5514ad0bcc273955f0dcced4af6a602c8fa98",
+  "release_notes": "# GinArena Patches v3.1.1\r\n\r\n### A cleaner 1DM, updated for 21.0\r\n\r\nThis release brings GinArena’s 1DM patches up to date with **1DM 21.0**, with a focus on a cleaner interface, fewer interruptions and a simpler browser setup. The rest of the supported app lineup carries over from v3.1.0.\r\n\r\n## ✨ What’s new\r\n\r\n### 1DM 21.0 support\r\n\r\nThe 1DM patch set now targets the free **1DM 21.0, build 30271** (`idm.internet.download.manager`). Use the [universal APKM from APKMirror](https://www.apkmirror.com/apk/vicky-bonick/idm-download-video-movie-music-anime-torrent/1dm-browser-video-download-21-0-release/1dm-browser-video-download-21-0-2-android-apk-download/).\r\n\r\n- **Remove ads and promotions** — on by default. Suppresses banner and interstitial ads, sponsored browser tiles, promotional strips, the upgrade footer and sale subtitle. It also suppresses server-delivered notifications, including non-promotional announcements, while retaining local download and service notifications. Notification behavior can vary by device and Android or Play Services version.\r\n- **Suppress browser setup prompts** — optional. Hides browser onboarding and add-to-home suggestions without changing existing settings or removing manually created shortcuts.\r\n- **Preset browser settings** — optional. On fresh installs, defaults search and suggestions to Brave and reverse-image search to Google. Providers can be changed in patch options; existing saved or imported choices are preserved.\r\n\r\n> **Compatibility:** 1DM 20.0 is no longer supported. These patches are for the free app and do not unlock paid 1DM+ features.\r\n\r\n### Retired 1DM features\r\n\r\nThe previous **AdBlocker turbo & userscript bundle** and **Optimize cold start and battery** patches have been removed. The former “Browser setup prompts only once” patch has been replaced by the optional prompt-suppression patch above.\r\n\r\n### Documentation\r\n\r\nThe supported-app table and download link now point to the correct **1DM 21.0 / build 30271** universal APKM. The hashes documented in the README identify the tested sample; the APKMirror download has not been independently hash-verified.\r\n\r\n## 📦 Release at a glance\r\n\r\n- **65 patches** across **18 supported apps**\r\n- **1DM target:** 21.0, build 30271, universal APKM\r\n- Other app targets remain unchanged from v3.1.0\r\n\r\nDownload **[patches-3.1.1.mpp](https://github.com/ginDoki19/GinArena-patch/releases/download/v3.1.1/patches-3.1.1.mpp)** and load it in Morphe. For app-specific compatibility and patch options, see the [README](https://github.com/ginDoki19/GinArena-patch/tree/v3.1.1#readme).\r\n\r\n**Full changelog:** [v3.1.0 → v3.1.1](https://github.com/ginDoki19/GinArena-patch/compare/v3.1.0...v3.1.1)\r\n",
+  "release_tag": "v3.1.1",
+  "release_date": "2026-12-21T13:23:13Z",
   "isPreRelease": false,
   "stars": 31,
   "avatarUrl": "https://avatars.githubusercontent.com/u/249589406?v=4&s=128",

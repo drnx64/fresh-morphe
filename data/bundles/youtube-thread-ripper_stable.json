@@ -2,9 +2,9 @@
   "bundle": "youtube-thread-ripper",
   "channel": "stable",
   "repo_url": "https://github.com/bennytsai1234/youtube-thread-ripper",
-  "created_at": "2026-11-29T23:30:00",
-  "version": "0.3.2",
-  "description": "## 0.3.2 (2026-11-29)\n\n### 🐞 Bug Fixes\n\n* **Cloudflare WARP while open:** YouTube often showed loading placeholders for 7-10 s each time it came to the foreground, and videos barely loaded. Cloudflare refuses part of the connections to its WARP address (ICMP port unreachable, decided per connection), and each refused handshake waited 5 s for the next try. A refused handshake is now resent on a new connection the moment the refusal arrives.\n\nBuilt for YouTube 21.16.256 with Morphe Patches 1.45.0 and Spoof video streams = visionOS. Checked on the phone on mobile data: connected 7.5 s and 10.4 s after start before, 0.47 s after (one refusal).",
+  "created_at": "2026-12-21T06:15:00",
+  "version": "0.4.0",
+  "description": "## 0.4.0 (2026-12-21)\n\n### ✨ Features\n\n* **YouTube 21.35.448 and Morphe Patches 2.6.0:** Ported to Morphe Patcher 2.x. All hooks moved to 21.35.448 (download source, LoadControl preload and stall recovery, WARP). The Thread Ripper settings now sit at the end of the Playback group of the Morphe settings.\n* **Multi-connection video download:** Seeking or changing quality cancels the old position's download at once, including one still waiting for its first response, so the new position gets the bandwidth. A piece the player is waiting on that makes no progress for 1.5 s while later pieces still arrive is retried right away from its first missing byte (`debug.tr.early_retry_ms`, 0 turns it off).\n\n### 🐞 Bug Fixes\n\n* **Multi-connection video download:** When a later piece answered first and the first piece was then refused (403), playback failed instead of handing the range back to the app.\n\nBuilt for YouTube 21.35.448 with Morphe Patches 2.6.0. In \"Spoof video streams\" choose visionOS or Android VR Downgraded: 2.6.0 defaults to TV_SABR, which the download patch leaves alone. Checked on the phone: playback with 8 connections at 20+ Mbps, seeks cancel the old download and open the new position at once (first piece in about 0.4 s), WARP connected 0.41 s after start, settings kept across the update.",
   "apps": [
     {
       "app_name": "YouTube",
@@ -16,7 +16,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "21.16.256"
+            "21.35.448"
           ]
         },
         {
@@ -25,7 +25,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "21.16.256"
+            "21.35.448"
           ]
         },
         {
@@ -34,7 +34,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "21.16.256"
+            "21.35.448"
           ]
         },
         {
@@ -43,7 +43,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "21.16.256"
+            "21.35.448"
           ]
         }
       ],
@@ -51,10 +51,10 @@
     }
   ],
   "patches_name": "Thread Ripper patches",
-  "fingerprint": "78a67c6f7ef4b0b788cf130b71547a66903ac7ee1c19da7ec93b4ea256827a89",
-  "release_notes": "## 0.3.0 (2026-10-10)\r\n\r\n### ✨ New Features\r\n\r\n* **Cloudflare WARP while open** (off by default): while YouTube is in the foreground it uses its own per-app VPN through Cloudflare WARP, and goes back to the normal connection in the background. A free WARP device is registered on first use; Android asks for VPN permission once. Useful when the direct connection to YouTube is slow at peak hours.\r\n\r\n### Changes\r\n\r\n* **Settings screen:** the Thread Ripper entry now looks like the official Morphe entries (icon, title only), and its texts are in Traditional Chinese.\r\n\r\nBuilt for YouTube 21.16.256 with Morphe Patches 1.45.0 and Spoof video streams = visionOS. WARP was checked on the phone: VPN up 0.3–0.4 s after a cold start, 40–116 Mbps per range, down on Home and up again on return.",
-  "release_tag": "v0.3.0",
-  "release_date": "2026-10-10T00:29:53Z",
+  "fingerprint": "0f3378baced8d01a411bd34e1170574e40d129d396d80edc128ad3886b567fbe",
+  "release_notes": "## 0.4.0 (2026-12-21)\r\n\r\n### ✨ Features\r\n\r\n* **YouTube 21.35.448 and Morphe Patches 2.6.0:** Ported to Morphe Patcher 2.x. All hooks moved to 21.35.448 (download source, LoadControl preload and stall recovery, WARP). The Thread Ripper settings now sit at the end of the Playback group of the Morphe settings.\r\n* **Multi-connection video download:** Seeking or changing quality cancels the old position's download at once, including one still waiting for its first response, so the new position gets the bandwidth. A piece the player is waiting on that makes no progress for 1.5 s while later pieces still arrive is retried right away from its first missing byte (`debug.tr.early_retry_ms`, 0 turns it off).\r\n\r\n### 🐞 Bug Fixes\r\n\r\n* **Multi-connection video download:** When a later piece answered first and the first piece was then refused (403), playback failed instead of handing the range back to the app.\r\n\r\nBuilt for YouTube 21.35.448 with Morphe Patches 2.6.0. In \"Spoof video streams\" choose visionOS or Android VR Downgraded: 2.6.0 defaults to TV_SABR, which the download patch leaves alone. Checked on the phone: playback with 8 connections at 20+ Mbps, seeks cancel the old download and open the new position at once (first piece in about 0.4 s), WARP connected 0.41 s after start, settings kept across the update.",
+  "release_tag": "v0.4.0",
+  "release_date": "2026-12-21T06:15:01Z",
   "isPreRelease": false,
   "stars": 4,
   "avatarUrl": "https://avatars.githubusercontent.com/u/104442934?v=4&s=128",

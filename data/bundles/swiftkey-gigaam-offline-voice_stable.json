@@ -2,9 +2,9 @@
   "bundle": "swiftkey-gigaam-offline-voice",
   "channel": "stable",
   "repo_url": "https://github.com/ElectroUndead/SwiftKey-GigaAM-Offline-Voice",
-  "created_at": "2026-12-18T11:50:00",
-  "version": "0.7.14",
-  "description": "Офлайн-голосовой ввод GigaAM (ONNX, GGUF и GigaAM Ukrainian с автопереключением по раскладке) и моды SwiftKey 9.13.21.4: 24 патча (удалена легаси-панель 123 с BB-кодами от kureichyk), 67 доп. тем, вырезана стоковая 153 МБ модель Whisper Microsoft, 29 кастомных раскладок Tanh/Kirhe и звук клавиш iOS.",
+  "created_at": "2026-12-21T17:17:10",
+  "version": "0.7.16",
+  "description": "Офлайн-голосовой ввод GigaAM (ONNX, GGUF и GigaAM Ukrainian с автопереключением по раскладке) и моды SwiftKey 9.13.21.4: 25 патчей (починена кнопка En/Ru в Kirhe, Kirhe только парными RU+EN/EN+RU — обычная и со стрелками, уменьшены цифры 0–9 с сохранением размера дефиса, исправлены пробелы для тире —/– и дефиса -), 67 доп. тем, вырезана стоковая 153 МБ модель Whisper Microsoft, 25 кастомных раскладок Tanh/Kirhe и звук клавиш iOS.",
   "apps": [
     {
       "app_name": "Microsoft SwiftKey AI Keyboard",
@@ -119,8 +119,17 @@
           ]
         },
         {
+          "name": "Исправление пробелов тире и дефиса",
+          "description": "Исправляет авторасстановку пробелов в SwiftKey: тире (— и –) окружается пробелами с обеих сторон без двойного пробела, а дефис (-) приклеивается к словам без лишних пробелов (удаляя автопробел после слова).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.13.21.4"
+          ]
+        },
+        {
           "name": "Кастомные раскладки (Tanh / Kirhe / стрелки у пробела)",
-          "description": "Добавляет 29 кастомных раскладок из мода Tanh и 4PDA (17 русских + 12 английских: Kirhe RU/EN/RU+EN, Jazzuri, Kureichyk 9 кл., Llerik 8 кл., 4-рядная, с рядом символов, PC, а также версии со стрелками курсора < > по бокам пробела, включая штатные Русскую и QWERTY) отдельными пунктами в списке раскладок SwiftKey, не заменяя штатные.",
+          "description": "Добавляет 25 кастомных раскладок из мода Tanh и 4PDA (15 русских + 10 английских: Kirhe только парными RU+EN/EN+RU в двух видах — обычная и со стрелками курсора < > у пробела, Jazzuri, Kureichyk 9 кл., Llerik 8 кл., 4-рядная, с рядом символов, PC, а также версии со стрелками, включая штатные Русскую и QWERTY) отдельными пунктами в списке раскладок SwiftKey, не заменяя штатные.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -240,10 +249,10 @@
     }
   ],
   "patches_name": "ElectroUndead",
-  "fingerprint": "6532b8261ba7c7d1d26921e111534c97feddd9b3783b45c56f584e8e35140727",
-  "release_notes": "Удалён легаси-мод «Цифровая панель 123 (типографика и BB-коды)» (ChykSymbolsPatch). В бандле 24 публичных патча, возвращена чистая работа штатных вариантов панели 123 (Вверху / Слева / Справа) без конфликта с кастомными раскладками.",
-  "release_tag": "v0.7.14-gigaam-mods",
-  "release_date": "2026-12-18T09:07:25Z",
+  "fingerprint": "ba78e3bc9fa2314be1fa65148b792d858e84f0b301881c5d7592f0a5f0fb8f06",
+  "release_notes": "SwiftKey 9.13.21.4 + офлайн-распознавание GigaAM (ONNX/GGUF) и моды, версия бандла 0.7.16.\r\n\r\nРаскладки Kirhe теперь только в парных вариантах: обычная пара RU+EN / EN+RU и пара со стрелками-курсорами у пробела. Одиночные Kirhe удалены; всего 25 кастомных раскладок (RU 15 + EN 10). Кнопка En/Ru переключает язык в обе стороны с одинаковым нижним рядом, без прыжков. Цифры 0-9 уменьшены, пробелы у дефиса/тире исправлены.\r\n\r\nФайлы: бандл патчей Morphe (.mpp), готовые APK — standalone и clone (arm64-v8a, стоковая модель Whisper удалена, подпись мод-ключом).\r\n\r\nПроверка: Morphe --validate 24/24 (standalone, пакет com.touchtype.swiftkey) и 25/25 (clone, пакет com.touchtype.swiftkey.modded) на стоковом SwiftKey 9.13.21.4. Живая проверка на MuMu: Kirhe RU+EN по умолчанию, переключение En <-> Ru в обе стороны без прыжков, цифры меньше, \"-\" в норме, экран звука открывается, logcat чист (\"Registered 25 custom layouts\", \"Resolved 25/25\"). Диктовка ONNX/GGUF отдельно в этом раунде не перезапускалась (код не менялся, полностью проверялась в 0.7.15). Источник патчей для Morphe: ветка main, файл patches-bundle.json (version 0.7.16). Подпись APK: debug.keystore (SHA256 5b9cb820bff8b6939c06e62621c106fc849e09a3304ea7b4623d6983890b13e0).\r\n",
+  "release_tag": "v0.7.16-gigaam-mods",
+  "release_date": "2026-12-21T19:43:55Z",
   "isPreRelease": false,
   "stars": 2,
   "avatarUrl": "https://avatars.githubusercontent.com/u/255537390?v=4&s=128",

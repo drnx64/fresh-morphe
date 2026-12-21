@@ -2,37 +2,21 @@
   "bundle": "x-swipe-patch",
   "channel": "stable",
   "repo_url": "https://github.com/richomeless/x-swipe-patch",
-  "created_at": "2026-12-19T02:00:13",
-  "version": "1.7.20",
-  "description": "## [1.7.20](https://github.com/richomeless/x-swipe-patch/compare/v1.7.19...v1.7.20) (2026-12-19)\n\n### 🐛 Bug Fixes\n\n* **Twitter:** swipe only while the video viewer is open ([5fa2898](https://github.com/richomeless/x-swipe-patch/commit/5fa289841abb375a6fb16f8b5555a7f2df39592b))",
+  "created_at": "2026-12-21T14:48:35",
+  "version": "1.8.7",
+  "description": "## [1.8.7](https://github.com/richomeless/x-swipe-patch/compare/v1.8.6...v1.8.7) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* **Twitter:** Unlock app icons and Ambient mode fixes, bundle is X-only now ([dc28f7d](https://github.com/richomeless/x-swipe-patch/commit/dc28f7da9c270c6d3f36708881b13cd4a737abea))",
   "apps": [
-    {
-      "app_name": "Google Maps",
-      "package": "com.google.android.apps.maps",
-      "patches": [
-        {
-          "name": "Maps: no Live Update request",
-          "description": "Stops Google Maps from requesting a promoted (Live Update) notification, so the navigation notification is posted as a normal ongoing one.",
-          "use": false,
-          "options": [],
-          "compatible_versions": [
-            "26.44.06.1006895251"
-          ]
-        }
-      ],
-      "developer": "Google LLC"
-    },
     {
       "app_name": "X",
       "package": "com.twitter.android",
       "patches": [
         {
           "name": "Ambient mode",
-          "description": "Soft glow around the video in the X video viewer, using the video's own colours (like Glass Player). Works on its own, without the swipe patch.",
+          "description": "Soft glow around the video in the X video viewer, using the video's own colours (like Glass Player). Works on its own, without the swipe patch. Switch it on or off, and set how far it reaches and how soft it is, in Piko settings > Swipe Patches > Video viewer.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "12.50.0-prod.01"
+            "12.53.0-prod.01"
           ]
         },
         {
@@ -78,16 +62,16 @@
             }
           ],
           "compatible_versions": [
-            "12.50.0-prod.01"
+            "12.53.0-prod.01"
           ]
         },
         {
-          "name": "Follow device rotation",
-          "description": "Fullscreen landscape follows how the phone is held: with the right side of the phone down the video enters reverse landscape, and flipping the phone 180 degrees in fullscreen flips the video with it, both ways. Works together with \"Swipe to fullscreen\".",
+          "name": "Duck other audio",
+          "description": "When an X video plays with sound, other apps (music, YouTube) are lowered instead of stopped, and come back up when the video pauses or closes. Keep audio playing must be OFF for this to work: enabling both breaks ducking completely.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "12.50.0-prod.01"
+            "12.53.0-prod.01"
           ]
         },
         {
@@ -96,43 +80,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "12.50.0-prod.01"
+            "12.53.0-prod.01"
           ]
         },
         {
-          "name": "Keep audio playing",
-          "description": "X videos no longer take audio focus from other apps and no longer stop when another app plays audio, so X can play together with music, other players or MixedAudio.",
+          "name": "Patch settings",
+          "description": "Mission accomplished: X 12.53 added native swipe to dismiss, so our swipe patches retired. Adds a settings section to Piko's settings (Piko NewX) with the Ambient mode switch (plus its reach and blur), the keep-audio-playing switch and the login token export/import rows. Needs the Piko NewX settings patch in the same build.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "12.50.0-prod.01"
-          ]
-        },
-        {
-          "name": "PiP for short videos",
-          "description": "Short videos also go picture-in-picture when you leave X while they play, the same way long videos already do. It still has to be playing and unmuted.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "12.50.0-prod.01"
-          ]
-        },
-        {
-          "name": "Swipe Patches settings",
-          "description": "Adds a \"Swipe Patches\" section to Piko's settings (Piko NewX) with a switch for each Swipe Patches feature: swipe to fullscreen, haptic feedback, ambient mode, follow device rotation and keep audio playing. Needs the Piko NewX settings patch in the same build.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "12.50.0-prod.01"
-          ]
-        },
-        {
-          "name": "Swipe to fullscreen",
-          "description": "In the video viewer, swipe up to enter fullscreen landscape, swipe down to return to portrait, and swipe down in portrait to dismiss the viewer.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "12.50.0-prod.01"
+            "12.53.0-prod.01"
           ]
         },
         {
@@ -141,7 +98,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "12.50.0-prod.01"
+            "12.53.0-prod.01"
+          ]
+        },
+        {
+          "name": "Unlock app icons",
+          "description": "Use the X Premium custom app icons without a subscription. The chosen icon is no longer reset to default for non-subscribers, and no analytics event is sent when you change it. Pick the icon in Piko settings > Swipe Patches > Video viewer > App icon (needs the Patch settings patch).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "12.53.0-prod.01"
           ]
         }
       ],
@@ -149,10 +115,10 @@
     }
   ],
   "patches_name": "X Swipe Patches",
-  "fingerprint": "ed67e63915fe17d77690db03a9e14e9284454113bbf20c4acc205a54b0d0d8c5",
-  "release_notes": "## [1.7.15](https://github.com/richomeless/x-swipe-patch/compare/v1.7.14...v1.7.15) (2026-12-17)\n\n### 🐛 Bug Fixes\n\n* **Twitter:** stabilise PiP source size and aspect against feedback ([cbfcd5b](https://github.com/richomeless/x-swipe-patch/commit/cbfcd5b84da52249a75dccb1439cad4ace71315f))\n",
-  "release_tag": "v1.7.15",
-  "release_date": "2026-12-17T23:27:25Z",
+  "fingerprint": "15b2ef327b6cd1429471f4ae0b84fb13d6e4a002165dd4d4a413c194bb1df76d",
+  "release_notes": "## [1.8.7](https://github.com/richomeless/x-swipe-patch/compare/v1.8.6...v1.8.7) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* **Twitter:** Unlock app icons and Ambient mode fixes, bundle is X-only now ([dc28f7d](https://github.com/richomeless/x-swipe-patch/commit/dc28f7da9c270c6d3f36708881b13cd4a737abea))\n",
+  "release_tag": "v1.8.7",
+  "release_date": "2026-12-21T14:49:12Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/143824122?v=4&s=128",

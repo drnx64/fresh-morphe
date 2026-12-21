@@ -1,0 +1,172 @@
+{
+  "bundle": "hartmanfrost",
+  "channel": "stable",
+  "repo_url": "https://github.com/hartmanfrost/plex-seek-patches",
+  "created_at": "2026-12-20T12:31:11Z",
+  "version": "1.0.0",
+  "description": "## 1.0.0 (2026-12-20)\n\n### ✨ New Features\n\n* Plex patches for faster seeking, the new player and telemetry blocking ([204f9f9](https://github.com/hartmanfrost/plex-seek-patches/commit/204f9f9a564b6b40c53ee7e24e6775130d21df6a))",
+  "apps": [
+    {
+      "app_name": "Plex: Find Movies & TV Shows",
+      "package": "com.plexapp.android",
+      "patches": [
+        {
+          "name": "Disable telemetry",
+          "description": "Keeps analytics, crash reports and attribution from leaving the device. Each channel can be turned back on in the patch options.",
+          "use": true,
+          "options": [
+            {
+              "key": "blockPlexAnalytics",
+              "description": "Usage events and impressions sent to analytics.plex.tv: app start and stop, screens viewed, clicks, sign-in, playback start and end, with device and account identifiers."
+            },
+            {
+              "key": "blockSentry",
+              "description": "Crash reports, performance traces and session replays sent to sentry.io."
+            },
+            {
+              "key": "blockStatsigEvents",
+              "description": "Reports of which feature variants you were shown, and the lookup of fallback hosts the Statsig client would retry them on. Feature flags keep working."
+            },
+            {
+              "key": "blockStatsigConfig",
+              "description": "Stops the app from asking Statsig for its feature flags. That request carries your Plex account id, a device id, subscription and server ownership facts and device details. Without it every server controlled feature stays at its built-in default, so the new player has to be chosen with the Next Player setting."
+            },
+            {
+              "key": "blockKochava",
+              "description": "Install attribution: install, sessions, identity link and push token."
+            },
+            {
+              "key": "blockVizbee",
+              "description": "Analytics of the cast SDK. Casting itself keeps working."
+            },
+            {
+              "key": "blockGiphy",
+              "description": "Reports of which GIFs were shown. GIF search keeps working."
+            },
+            {
+              "key": "blockAdMeasurement",
+              "description": "Click and campaign tracking at adsmeasurement.com."
+            },
+            {
+              "key": "blockAds",
+              "description": "Blocks the Google ad servers. Ad supported films and live channels may stop playing; turn this off if they do."
+            },
+            {
+              "key": "blockFirebase",
+              "description": "Firebase registers the app with Google using the package name and the fingerprint of the certificate the APK is signed with, which shows that it was re-signed. Push notifications stop working; with a re-signed APK Google most likely rejects them anyway."
+            },
+            {
+              "key": "removeAdvertisingId",
+              "description": "Removes the permission to read the device advertising ID, so every SDK gets zeros."
+            }
+          ],
+          "compatible_versions": [
+            "2026.24.1",
+            "2026.23.1"
+          ]
+        },
+        {
+          "name": "Faster exact seeking",
+          "description": "Seeking stays frame exact, but the frames between the previous keyframe and the seek position are decoded faster: the decoder is told to run above the film's frame rate, and frames no other frame depends on are not decoded at all.",
+          "use": true,
+          "options": [
+            {
+              "key": "decoderOperatingRate",
+              "description": "The rate the hardware decoder is asked to be ready for. Plex asks for the frame rate of the film. 0 keeps that."
+            },
+            {
+              "key": "skipNonReferenceFrames",
+              "description": "Leaves out the frames no other frame is predicted from while decoding up to the seek position. Only H.264. Turn off if the picture breaks up right after a seek."
+            }
+          ],
+          "compatible_versions": [
+            "2026.24.1",
+            "2026.23.1"
+          ]
+        },
+        {
+          "name": "Faster seek buffering",
+          "description": "Starts playback sooner after a seek, and sizes the player's buffers and its read-ahead cache from the memory that is free, in both directions, so more seeks need no network.",
+          "use": true,
+          "options": [
+            {
+              "key": "startBufferMs",
+              "description": "How much media must be buffered after a seek or at the start before playback begins. Plex uses 2500. Lower starts faster, too low can cause a stall right after the seek on a slow link."
+            },
+            {
+              "key": "rebufferMs",
+              "description": "How much media must be buffered before playback resumes after it ran out of data. Plex uses 5000."
+            },
+            {
+              "key": "seekPrefillMb",
+              "description": "After a seek the read-ahead cache holds back the first read until this much is downloaded, for up to 2 seconds. Plex uses 15 on most devices. Only the new player."
+            },
+            {
+              "key": "demuxCacheMb",
+              "description": "Size of the read-ahead cache when plenty of memory is free. Half of it is used when less is free, and Plex's own 50 MiB when memory is short. Plex uses 50 at most. Only the new player."
+            },
+            {
+              "key": "demuxCacheBackPercent",
+              "description": "Share of the read-ahead cache that keeps data behind the playback position. The rest is read ahead. Plex uses 30."
+            },
+            {
+              "key": "backBufferSeconds",
+              "description": "Longest stretch of already played media kept decoded-ready, so a jump back inside it is instant. It never takes more than a third of the player's buffer, so it is shorter on high bitrates. Plex keeps none. 0 leaves Plex's behaviour."
+            },
+            {
+              "key": "targetSeconds",
+              "description": "How much media the player tries to hold when memory allows. Plex aims for 120 and stops at 140 MiB."
+            },
+            {
+              "key": "maxSampleBufferMb",
+              "description": "Upper limit of the player's buffer of demuxed media. It is also limited to half of the free app heap. Plex stops at 140."
+            },
+            {
+              "key": "ramReserveMb",
+              "description": "Free memory that is never used for buffers. Buffers get a share of what is free above it."
+            },
+            {
+              "key": "ramSharePercent",
+              "description": "Share of the free memory above the reserve that the read-ahead cache and the player's buffer may use together."
+            },
+            {
+              "key": "ioChunkKb",
+              "description": "Data moves from the network into the demuxer in pieces of this size, each with a hand-over between two threads. Plex uses 8."
+            }
+          ],
+          "compatible_versions": [
+            "2026.24.1",
+            "2026.23.1"
+          ]
+        },
+        {
+          "name": "Keep playing after confirming a seek",
+          "description": "Fixes the new player staying paused after a seek on the seek bar is confirmed with the select key: Plex 2026.23.1 confirms the seek when the key goes down, and when it comes up the same press is handled once more as a click on play/pause.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2026.24.1",
+            "2026.23.1"
+          ]
+        },
+        {
+          "name": "Use the new player by default",
+          "description": "Makes the Next Player setting use the new player when it is left on Automatic, instead of waiting for Plex to roll it out to your account. Choosing Off still gives the previous player.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2026.24.1",
+            "2026.23.1"
+          ]
+        }
+      ],
+      "developer": "Plex, Inc."
+    }
+  ],
+  "patches_name": "Plex Seek Patches",
+  "fingerprint": "26c49aa27ed890caf6bb8d40a761a5b7744344836a6854dec25459614410fafd",
+  "release_notes": "## 1.0.0 (2026-12-20)\n\n### ✨ New Features\n\n* Plex patches for faster seeking, the new player and telemetry blocking ([204f9f9](https://github.com/hartmanfrost/plex-seek-patches/commit/204f9f9a564b6b40c53ee7e24e6775130d21df6a))\n",
+  "release_tag": "v1.0.0",
+  "release_date": "2026-12-20T12:31:11Z",
+  "isPreRelease": false
+}
