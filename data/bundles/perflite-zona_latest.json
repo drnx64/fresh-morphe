@@ -2,14 +2,34 @@
   "bundle": "perflite-zona",
   "channel": "latest",
   "repo_url": "https://github.com/PerfLite/morphe-patches-zona",
-  "created_at": "2026-12-20T05:41:00",
-  "version": "1.2.10",
-  "description": "Патчи к FreeZona World. В версии 1.2.10 добавлена поддержка FreeZona World 3.0.82 (1082) и исправлено чтение поля качества типа short в Preferred quality priority.",
+  "created_at": "2026-12-22T11:42:00",
+  "version": "1.3.2",
+  "description": "Патчи к FreeZona World. В версии 1.3.2 исправлен строгий приоритет предпочитаемых озвучек в Voiceover filter при асинхронной загрузке потоков и исправлено редактирование таймаута в Preferred quality priority.",
   "apps": [
     {
       "app_name": "Zona",
       "package": "free.zona",
       "patches": [
+        {
+          "name": "AMOLED theme",
+          "description": "Replaces dark slate app backgrounds with true black (#000000) for AMOLED displays.",
+          "use": false,
+          "options": [
+            {
+              "key": "pureBlackSurfaces",
+              "description": "Also turn card and container surfaces pure black (#000000) instead of subtle dark gray."
+            }
+          ],
+          "compatible_versions": [
+            "3.0.75",
+            "3.0.76",
+            "3.0.77",
+            "3.0.78",
+            "3.0.79",
+            "3.0.80",
+            "3.0.82"
+          ]
+        },
         {
           "name": "Disable analytics",
           "description": "Disables internal event tracking, ClickHouse telemetry, crash reporting, and AppMetrica SDK to enhance privacy and battery life.",
@@ -88,13 +108,45 @@
           ]
         },
         {
+          "name": "Player gestures",
+          "description": "Adds swipe gestures in the video player: vertical left for brightness, vertical right for volume, horizontal bottom for seeking.",
+          "use": false,
+          "options": [
+            {
+              "key": "enableBrightness",
+              "description": "Adjust screen brightness with a vertical swipe on the left edge (25%) of the player."
+            },
+            {
+              "key": "enableVolume",
+              "description": "Adjust media volume with a vertical swipe on the right edge (25%) of the player."
+            },
+            {
+              "key": "enableSeek",
+              "description": "Seek forward or backward with a horizontal swipe along the bottom 30% of the player."
+            },
+            {
+              "key": "seekStepSeconds",
+              "description": "Number of seconds to jump per bottom horizontal swipe (5 to 60). Default: 15."
+            }
+          ],
+          "compatible_versions": [
+            "3.0.75",
+            "3.0.76",
+            "3.0.77",
+            "3.0.78",
+            "3.0.79",
+            "3.0.80",
+            "3.0.82"
+          ]
+        },
+        {
           "name": "Preferred quality priority",
           "description": "Plays at the quality from \"Preferred quality\" instead of the last quality chosen by hand, and waits for preferred quality sources before falling back.",
           "use": true,
           "options": [
             {
               "key": "waitTimeoutSeconds",
-              "description": "Time to wait for slow 1080p stream providers (torrents/mirrors) before falling back to lower quality. If 1080p is found earlier, playback starts immediately. Allowed range: 1 to 30 seconds."
+              "description": "Time to wait for slow 1080p stream providers (torrents/mirrors) before falling back to lower quality. Allowed range: 1 to 30 seconds. Default: 5."
             }
           ],
           "compatible_versions": [
@@ -168,10 +220,10 @@
     }
   ],
   "patches_name": "Zona Patches",
-  "fingerprint": "0470c151abc438237e3f91e285bbc7d59cff06c0a8d783a1ecf48b60af112833",
-  "release_notes": "**Full Changelog**: https://github.com/PerfLite/morphe-patches-zona/compare/v1.2.9...v1.2.10",
-  "release_tag": "v1.2.10",
-  "release_date": "2026-12-20T05:42:38Z",
+  "fingerprint": "e68243e53111bfe327ccb60dcc21fd1d225167e729c6985f9c0af18546f2e4d5",
+  "release_notes": "## Изменения\n\n- **Фильтр озвучек (\\Voiceover filter\\)**: исправлен строгий приоритет предпочитаемых озвучек при асинхронной загрузке потоков (до таймаута плеер ждёт только 1-ю озвучку из списка, после таймаута фоллбек идёт строго по порядку).\n- **Приоритет качества (\\Preferred quality priority\\)**: исправлено редактирование поля таймаута в Morphe Manager (теперь его можно свободно очищать и менять).\n\n**Full Changelog**: https://github.com/PerfLite/morphe-patches-zona/compare/v1.3.1...v1.3.2",
+  "release_tag": "v1.3.2",
+  "release_date": "2026-12-22T11:42:45Z",
   "isPreRelease": false,
   "stars": 3,
   "avatarUrl": "https://avatars.githubusercontent.com/u/96340456?v=4&s=128",

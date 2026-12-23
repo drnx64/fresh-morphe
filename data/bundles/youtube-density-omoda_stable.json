@@ -2,14 +2,32 @@
   "bundle": "youtube-density-omoda",
   "channel": "stable",
   "repo_url": "https://github.com/otonieru/youtube-density-omoda",
-  "created_at": "2026-12-17T07:21:29",
-  "version": "0.1.2",
+  "created_at": "2026-12-22T16:44:25",
+  "version": "0.1.3",
   "description": "YouTube and YouTube Music on car head units: lets MyLauncher choose the app's screen density (System, 200, 213 or 240 dpi) while the head unit keeps its own. Use together with Morphe's YouTube / YouTube Music patches.",
   "apps": [
     {
       "app_name": "YouTube Music",
       "package": "com.google.android.apps.youtube.music",
       "patches": [
+        {
+          "name": "Low memory mode",
+          "description": "Tells YouTube Music the head unit is a low-memory device, so it keeps smaller image caches (album art, thumbnails) and leaves more memory for Maps and the system. Album art may look slightly softer.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.35.54"
+          ]
+        },
+        {
+          "name": "Normal heap",
+          "description": "Experimental. Switches off YouTube Music's \"large heap\", so its Java memory is capped at the head unit's normal limit and it frees memory sooner. Saves the most, but if YouTube Music needs more it can crash with an out-of-memory error: try it yourself before giving it to others.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.35.54"
+          ]
+        },
         {
           "name": "UI density from MyLauncher",
           "description": "Lets MyLauncher (Settings › Apps › Display size) choose this app's screen density (System, 200, 213 or 240 dpi) while the rest of the head unit keeps its own. Without MyLauncher the app keeps the system's density.",
@@ -65,10 +83,10 @@
     }
   ],
   "patches_name": "YouTube Head Unit Patches",
-  "fingerprint": "4654d97d000cb316bc4e386170b74864f5ecb34fe9f6215a83b243ca1e3486bd",
+  "fingerprint": "70c6ac258264a769af51bed53b3f8ee3ecb24a058cab3586261aaf532171ff60",
   "release_notes": "UI density from MyLauncher for YouTube and YouTube Music.",
-  "release_tag": "v0.1.2",
-  "release_date": "2026-12-17T07:22:35Z",
+  "release_tag": "v0.1.3",
+  "release_date": "2026-12-22T16:46:01Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/9674184?v=4&s=128",

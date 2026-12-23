@@ -2,10 +2,37 @@
   "bundle": "aqua",
   "channel": "stable",
   "repo_url": "https://github.com/anhtuan1402/aqua-patches",
-  "created_at": "2026-12-19T14:54:47",
-  "version": "1.21.1",
-  "description": "## v1.21.1\n\n* fix(glass): restore 24/26dp icon size and fix badged icon crop (v1.21.1) (54dbb30)",
+  "created_at": "2026-12-22T08:25:04",
+  "version": "1.23.0",
+  "description": "## v1.23.0\n\n* chore: bump version to 1.23.0 (e99f54c)\n* fix(blockblast): block internal DirectAd/ADX/RN engine and prevent server VIP reset (72b3951)\n* fix(blockblast): enable StartUp2Trace ad kill-switch and block MAX/Hungry Ads internals (8415d0d)\n* fix(blockblast): block all bundled ad SDKs and return false for isReady/canPlayAd (f463280)\n* feat(blockblast): add Unlock VIP and Remove ads patches for 11.2.2 (62660c2)",
   "apps": [
+    {
+      "app_name": "Block Blast!",
+      "package": "com.block.juggle",
+      "patches": [
+        {
+          "name": "Remove ads",
+          "description": "Blocks all ads across Block Blast!'s internal DirectAd/ADX/ReactNative engine, StartUp2Trace kill-switch, and all bundled ad SDKs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.2.2",
+            "10.4.5"
+          ]
+        },
+        {
+          "name": "Unlock VIP",
+          "description": "Grants permanent VIP (ad-free subscription) status on startup and blocks server VIP resets in Block Blast!.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "11.2.2",
+            "10.4.5"
+          ]
+        }
+      ],
+      "developer": "HungryStudio"
+    },
     {
       "app_name": "Facebook",
       "package": "com.facebook.katana",
@@ -62,7 +89,7 @@
         },
         {
           "name": "Hide Facebook ads, suggestions & Reels",
-          "description": "Filters Sponsored posts, Multi-Ads, People You May Know, Suggested Pages, Feed Reels/Stories, and provides Friends-only Focus Mode in Aqua Settings.",
+          "description": "Filters Sponsored posts (including outlined 583+ batch feed funnel), Reels/Watch video ad pools, Multi-Ads, People You May Know, Suggested Pages, Feed Reels/Stories, and provides Friends-only Focus Mode in Aqua Settings.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -93,6 +120,16 @@
         {
           "name": "Hold Stories at the end",
           "description": "Prevents Facebook Stories from auto-advancing when a photo timer or video ends; tap or swipe still advances normally. Configurable in Aqua Settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "590.1.0.55.111",
+            "590.0.0.3.111"
+          ]
+        },
+        {
+          "name": "Keep custom Facebook app icon",
+          "description": "Prevents Facebook's component manager from resetting a custom launcher icon alias back to the default icon.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -377,8 +414,8 @@
       "package": "com.locket.locket",
       "patches": [
         {
-          "name": "Ad-Free & Privacy Suite",
-          "description": "Removes History ads and upsell clutter, blocks telemetry/Sentry screenshots, enables Ghost mode (Lockets & Chat), EXIF scrubbing, watermark removal, screenshot privacy, and keeping deleted Lockets (configurable in Aqua Settings).",
+          "name": "60s video recording",
+          "description": "Unlocks video recording up to 60 seconds and safely guards RECORD_AUDIO permission.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -386,8 +423,71 @@
           ]
         },
         {
-          "name": "Camera Pro, Film Filters & Photobooth",
-          "description": "Unlocks 60s video recording, high-quality captures, silent shutter, no-crop photo fit, GLES2 live Film & Lens filters, and iOS-style viewfinder Photobooth.",
+          "name": "Film filters & live preview",
+          "description": "Adds iOS-style Film & Lens filters with GLES2 live viewfinder preview, silent shutter, and high-quality capture grading.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5.2"
+          ]
+        },
+        {
+          "name": "Ghost mode (Lockets & Chat)",
+          "description": "Prevents sending viewed/read receipts for Lockets and group chats (configurable in Aqua Settings).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5.2"
+          ]
+        },
+        {
+          "name": "Hide Locket ads & telemetry",
+          "description": "Removes History ads and upsell clutter, and blocks Sentry screenshot/telemetry capture.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5.2"
+          ]
+        },
+        {
+          "name": "Keep deleted Lockets",
+          "description": "Prevents Locket from purging deleted moments from your local History cache.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5.2"
+          ]
+        },
+        {
+          "name": "Live WebP frames & Photobooth",
+          "description": "Adds live WebP camera frame overlays (Locket.vn, iOS, Idol, Mascots) and multi-shot Photobooth mode.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5.2"
+          ]
+        },
+        {
+          "name": "No-crop photo fit",
+          "description": "Allows uploading full uncropped photos with a blurred background fit instead of forcing a square crop.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5.2"
+          ]
+        },
+        {
+          "name": "Remove share watermarks",
+          "description": "Removes the Locket watermark from shared photos and videos (configurable in Aqua Settings).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.5.2"
+          ]
+        },
+        {
+          "name": "Scrub EXIF metadata",
+          "description": "Strips GPS location and device EXIF metadata from photos before uploading.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -416,6 +516,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -426,6 +527,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -436,6 +538,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -451,6 +554,7 @@
             }
           ],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -461,6 +565,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -471,6 +576,18 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
+            "26.12.01",
+            "26.11.01"
+          ]
+        },
+        {
+          "name": "Ghi âm cuộc gọi",
+          "description": "Ghi âm cuộc gọi thoại và nhóm (thủ công hoặc tự động), chọn AAC/Opus và mức bitrate. Tìm kiếm, nghe lại, tải về máy và xóa bản ghi trong Cài đặt Aqua.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -481,6 +598,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -491,6 +609,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -501,6 +620,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -511,6 +631,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -521,6 +642,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -531,6 +653,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -541,6 +664,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -551,6 +675,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -561,6 +686,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -571,6 +697,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -581,6 +708,29 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
+            "26.12.01",
+            "26.11.01"
+          ]
+        },
+        {
+          "name": "Tin nhắn hai cột cho máy gập",
+          "description": "Hiển thị danh sách bên trái và nội dung chat bên phải trên máy gập/màn hình lớn. Hỗ trợ bật hai cột khi xoay ngang điện thoại và chỉnh tỉ lệ cột trong Cài đặt Aqua.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.12.02",
+            "26.12.01",
+            "26.11.01"
+          ]
+        },
+        {
+          "name": "Unlock ZCloud",
+          "description": "Unlock ZCloud features. Does not increase My Documents capacity (server side checks). Turning this on may hide Google Drive backup.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -591,6 +741,18 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
+            "26.12.01",
+            "26.11.01"
+          ]
+        },
+        {
+          "name": "Unlock zStyle",
+          "description": "Unlock ZStyle features. Does not unlock the profile customization feature exclusive to ZStyle (server side checks).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -601,6 +763,18 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "26.12.02",
+            "26.12.01",
+            "26.11.01"
+          ]
+        },
+        {
+          "name": "Đổi biểu tượng Zalo",
+          "description": "Chọn biểu tượng gốc, Thiên nhiên, Glitch, Pixel hoặc ảnh cá nhân. Đồng bộ biểu tượng màn hình mở và thông báo theo lựa chọn.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.12.02",
             "26.12.01",
             "26.11.01"
           ]
@@ -610,10 +784,10 @@
     }
   ],
   "patches_name": "Aqua Patches",
-  "fingerprint": "e1f2b0508f02a4e798ac03385c8aace020c180aefb4bc6d66e803209eab762cc",
-  "release_notes": "## v1.21.1\n\n* fix(glass): restore 24/26dp icon size and fix badged icon crop (v1.21.1) (54dbb30)",
-  "release_tag": "v1.21.1",
-  "release_date": "2026-12-19T14:54:53Z",
+  "fingerprint": "17a16e8c7c63777cfadcbcb0b7d8f1378dc429912745e558d4c490752460fda8",
+  "release_notes": "## v1.23.0\n\n* chore: bump version to 1.23.0 (e99f54c)\n* fix(blockblast): block internal DirectAd/ADX/RN engine and prevent server VIP reset (72b3951)\n* fix(blockblast): enable StartUp2Trace ad kill-switch and block MAX/Hungry Ads internals (8415d0d)\n* fix(blockblast): block all bundled ad SDKs and return false for isReady/canPlayAd (f463280)\n* feat(blockblast): add Unlock VIP and Remove ads patches for 11.2.2 (62660c2)",
+  "release_tag": "v1.23.0",
+  "release_date": "2026-12-22T08:25:11Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/19219881?v=4&s=128",

@@ -2,9 +2,9 @@
   "bundle": "morphe-patches-custom",
   "channel": "dev",
   "repo_url": "https://github.com/madushas/morphe-patches-custom",
-  "created_at": "2026-12-21T19:37:03",
-  "version": "1.3.3",
-  "description": "## [1.3.3](https://github.com/madushas/morphe-patches-custom/compare/v1.3.2...v1.3.3) (2026-12-22)\n\n### ✨ New Features\n\n* **Apneo:** Add new app support for `com.vmi.apneo.android` 1.5.13827 (APKS) with `Disable trackers` (disables Adjust plugin calls, referrer receiver and lifecycle provider; neutralises Google Analytics for Firebase plugin calls and measurement components; turns off Facebook auto events and advertiser-ID collection while keeping Facebook login; removes AD_ID, install-referrer and AdServices permissions) and opt-in `Unlock Apneo Pro (client-side)` (default off; forces the bundled web UI to Subscribed/Unlocked; Apneo server receipt validation still applies).\n* **Stamina:** Add new app support for `com.shuowang.stamina` 1.24.2 (41) with `Bypass PairIP license check`, `Disable trackers` (disables Facebook components and auto events/advertiser-ID collection, neutralises PostHog session replay and redirects its host, freezes Expo OTA updates, removes ad permissions) and `Debloat unused components` (disables Amazon IAP receiver/activity and removes `SYSTEM_ALERT_WINDOW`; keeps `DETECT_SCREEN_CAPTURE` required by expo-screen-capture at startup).\n* **Apneo:** Add `Google Sign-In support` for Apneo's classic Play Services `SignInHubActivity` flow through MicroG/GmsCore with original certificate `C2E8028009669D02C25BFE775A62328191F3C6C2`, package visibility, account permissions and `GoogleApiAvailability` success checks.\n* **Shared:** Make the GmsCore tracker cleanup tolerate vendor-renamed `AD_ID` permissions so Apneo still applies cleanly alongside GmsCore support.\n\n### 🐛 Bug Fixes\n\n* **Strava:** Fix GPS/location detection and workout recording under MicroG by namespacing the fused-location service intent action `com.google.android.location.internal.GoogleLocationManagerService.START` for fork vendors; stock GMS and official MicroG keep the Google literal action.\n* **Tooling:** Rebrand the README and project metadata from the original Pdb-only name to Madusha's Morphe Patches, a multi-app Morphe patch bundle for Android.",
+  "created_at": "2026-12-22T08:24:14",
+  "version": "1.4.0",
+  "description": "## [1.4.0](https://github.com/madushas/morphe-patches-custom/compare/v1.3.3...v1.4.0) (2026-12-22)\n\n### ✨ New Features\n\n* **Ninja VPN:** Add new app support for `app.ninjavpn.android` 1.4.8 (versionCode 45, arm64-v8a) with `Remove ads`, `Disable trackers`, `Debloat manifest`, `Disable prompts`, a native `Morphe settings` entry row at the top of the app's own settings sheet plus launcher long-press shortcut, `Server favourites & hidden` native star/hide row controls with ordered favourites and hidden-server management, `Hide Pro servers` display filter with Morphe switch, and the cosmetic `Subscription UI only (cosmetic)` patch.\n* **Ninja VPN:** `Subscription UI only (cosmetic)` (default on) shows the local Subscription/Active UI state only; it does not unlock a paid subscription or paid datacenters, and Play Billing tokens, paid server flags and Play Integrity stay server-side.\n* **Shima+ Dynamic Island:** Support 0.7.0 (versionCode 18) alongside 0.5.1 with re-anchored local `Unlock Pro`, updated PairIP/tracker/ad patches, and a new `Debloat` patch that removes obsolete storage/Bluetooth permissions, disables DataTransport and the exported profile receiver.\n* **Apneo:** Add `Morphe settings` with the shared settings screen, launcher long-press shortcut and bottom-right `M` FAB fallback for the Capacitor WebView host.\n* **Stamina:** Add `Morphe settings` with the shared settings screen, launcher long-press shortcut and bottom-right `M` FAB fallback for the React Native host.\n\n### 🐛 Bug Fixes\n\n* **Ninja VPN:** Fix native server-row star/hide controls not rendering by injecting the row hook before `dt0.b` reuses `p0` for its listener, and keep the WebView/React Native Morphe FAB persistent across host content-view changes so the Stamina entry stays visible.",
   "apps": [
     {
       "app_name": "Sider",
@@ -196,6 +196,85 @@
         }
       ],
       "developer": "SpaceX Super Intelligence"
+    },
+    {
+      "app_name": "Ninja VPN - Fast & Secure VPN",
+      "package": "app.ninjavpn.android",
+      "patches": [
+        {
+          "name": "Debloat manifest",
+          "description": "Disables the unused WorkManager, Room multi-instance and diagnostics components that Ninja VPN ships transitively through AdMob / Play Core. Keeps the VPN, billing and Firebase components the app actually uses.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.4.8"
+          ]
+        },
+        {
+          "name": "Disable prompts",
+          "description": "Skips the first-run consent sheet, the Play install-referrer read and the rating sheet. The referrer/rating values are also no longer attached to the edge manifest request.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.4.8"
+          ]
+        },
+        {
+          "name": "Disable trackers",
+          "description": "Turns off Google Analytics for Firebase measurement and DataTransport, applies the documented Firebase collection opt-outs, removes the install-referrer permission and stops Ninja VPN's own event upload. Core Firebase stays initialized.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.4.8"
+          ]
+        },
+        {
+          "name": "Hide Pro servers",
+          "description": "Removes servers the edge marks paid/Pro from the native home list. Controlled by the default-on \"Hide Pro servers\" Morphe switch (turn it off to show them again). Display filter only: Pro servers stay server-gated.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.4.8"
+          ]
+        },
+        {
+          "name": "Morphe settings",
+          "description": "Adds a native Morphe settings screen opened from a \"Morphe settings\" row at the top of the app's own settings sheet and the launcher long-press shortcut, with Ninja VPN runtime controls, recovery, backup/restore and diagnostics.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.4.8"
+          ]
+        },
+        {
+          "name": "Remove ads",
+          "description": "Removes the rewarded ad shown before a free VPN connect: disables the ad gate and preload, turns off AdMob's manifest components and strips the advertising-ID / AdServices permissions. Does not change any premium entitlement.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.4.8"
+          ]
+        },
+        {
+          "name": "Server favourites & hidden",
+          "description": "Adds star/hide controls to every native server row, pins favourite servers in saved order and removes hidden servers. Managed from Morphe settings (feature switch, favourites, hidden servers, restore). Only reorders/filters the rendered list; premium flags are untouched.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.4.8"
+          ]
+        },
+        {
+          "name": "Subscription UI only (cosmetic)",
+          "description": "Shows Ninja VPN's local Subscription/Active UI state only: isPremium returns true, Premium$Mode.get resolves to PREMIUM and the upgrade-sheet gate is suppressed. This does not unlock a paid subscription: Play Billing tokens, server-gated paid datacenters and the Play Integrity protect exchange stay server-side.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.4.8"
+          ]
+        }
+      ],
+      "developer": "Ninja VPN Ltd."
     },
     {
       "app_name": "DeepSeek - AI Assistant",
@@ -1053,6 +1132,17 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "0.7.0",
+            "0.5.1"
+          ]
+        },
+        {
+          "name": "Debloat",
+          "description": "Drops storage/Bluetooth permissions capped below minSdk 32 and disables the inert Google DataTransport components plus the exported baseline-profile install receiver.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "0.7.0",
             "0.5.1"
           ]
         },
@@ -1062,6 +1152,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "0.7.0",
             "0.5.1"
           ]
         },
@@ -1071,6 +1162,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "0.7.0",
             "0.5.1"
           ]
         },
@@ -1080,20 +1172,22 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "0.7.0",
             "0.5.1"
           ]
         },
         {
           "name": "Unlock Pro",
-          "description": "Forces every \"pro_unlock\" entitlement check to true, unlocking the client-side Pro features without touching the signed purchase store.",
+          "description": "Unlocks Shima+ Pro locally: forces the 0.7.0 Pro state store to the lifetime plan (and the 0.5.1 pro_unlock membership tests to true). The signed purchase store and Google Play billing are left untouched.",
           "use": true,
           "options": [
             {
               "key": "shimaUnlockPro",
-              "description": "Force all pro_unlock entitlement checks to true."
+              "description": "Unlock every client-side Pro gate."
             }
           ],
           "compatible_versions": [
+            "0.7.0",
             "0.5.1"
           ]
         }
@@ -1527,6 +1621,15 @@
           "compatible_versions": [
             "1.24.2"
           ]
+        },
+        {
+          "name": "Morphe settings",
+          "description": "Adds the native-themed Morphe settings screen opened from the launcher long-press shortcut and a bottom-right Morphe 'M' FAB, with Telegram updates, pause, backup/restore and diagnostics.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.24.2"
+          ]
         }
       ],
       "developer": "Stamina Technologies Limited"
@@ -1823,6 +1926,15 @@
         {
           "name": "Google Sign-In support",
           "description": "Enables native MicroG/GmsCore Google Sign-In compatibility for Apneo after re-signing: original-certificate identity metadata, package visibility, account permissions and bundled Play Services availability checks. Requires an installed MicroG/gmsCore fork with a signed-in Google account; Google and Apneo server-side account checks still apply.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.5.13827"
+          ]
+        },
+        {
+          "name": "Morphe settings",
+          "description": "Adds the native-themed Morphe settings screen opened from the launcher long-press shortcut and a bottom-right Morphe 'M' FAB, with Telegram updates, pause, backup/restore and diagnostics.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -2257,10 +2369,10 @@
     }
   ],
   "patches_name": "Madusha's Morphe Patches",
-  "fingerprint": "ff41af6d59dae1b8b8519e6815dcaced3c3f846f503d386d3766f98792be9fa9",
-  "release_notes": "## [1.3.3](https://github.com/madushas/morphe-patches-custom/compare/v1.3.2...v1.3.3) (2026-12-22)\n\n### ✨ New Features\n\n* **Apneo:** Add new app support for `com.vmi.apneo.android` 1.5.13827 (APKS) with `Disable trackers` (disables Adjust plugin calls, referrer receiver and lifecycle provider; neutralises Google Analytics for Firebase plugin calls and measurement components; turns off Facebook auto events and advertiser-ID collection while keeping Facebook login; removes AD_ID, install-referrer and AdServices permissions) and opt-in `Unlock Apneo Pro (client-side)` (default off; forces the bundled web UI to Subscribed/Unlocked; Apneo server receipt validation still applies).\n* **Stamina:** Add new app support for `com.shuowang.stamina` 1.24.2 (41) with `Bypass PairIP license check`, `Disable trackers` (disables Facebook components and auto events/advertiser-ID collection, neutralises PostHog session replay and redirects its host, freezes Expo OTA updates, removes ad permissions) and `Debloat unused components` (disables Amazon IAP receiver/activity and removes `SYSTEM_ALERT_WINDOW`; keeps `DETECT_SCREEN_CAPTURE` required by expo-screen-capture at startup).\n* **Apneo:** Add `Google Sign-In support` for Apneo's classic Play Services `SignInHubActivity` flow through MicroG/GmsCore with original certificate `C2E8028009669D02C25BFE775A62328191F3C6C2`, package visibility, account permissions and `GoogleApiAvailability` success checks.\n* **Shared:** Make the GmsCore tracker cleanup tolerate vendor-renamed `AD_ID` permissions so Apneo still applies cleanly alongside GmsCore support.\n\n### 🐛 Bug Fixes\n\n* **Strava:** Fix GPS/location detection and workout recording under MicroG by namespacing the fused-location service intent action `com.google.android.location.internal.GoogleLocationManagerService.START` for fork vendors; stock GMS and official MicroG keep the Google literal action.\n* **Tooling:** Rebrand the README and project metadata from the original Pdb-only name to Madusha's Morphe Patches, a multi-app Morphe patch bundle for Android.\n",
-  "release_tag": "v1.3.3",
-  "release_date": "2026-12-21T19:39:13Z",
+  "fingerprint": "58768865801034cd38d8e189ee6f8620c63e30393c855783fd6d4dc33300969c",
+  "release_notes": "## [1.4.0](https://github.com/madushas/morphe-patches-custom/compare/v1.3.3...v1.4.0) (2026-12-22)\n\n### ✨ New Features\n\n* **Ninja VPN:** Add new app support for `app.ninjavpn.android` 1.4.8 (versionCode 45, arm64-v8a) with `Remove ads`, `Disable trackers`, `Debloat manifest`, `Disable prompts`, a native `Morphe settings` entry row at the top of the app's own settings sheet plus launcher long-press shortcut, `Server favourites & hidden` native star/hide row controls with ordered favourites and hidden-server management, `Hide Pro servers` display filter with Morphe switch, and the cosmetic `Subscription UI only (cosmetic)` patch.\n* **Ninja VPN:** `Subscription UI only (cosmetic)` (default on) shows the local Subscription/Active UI state only; it does not unlock a paid subscription or paid datacenters, and Play Billing tokens, paid server flags and Play Integrity stay server-side.\n* **Shima+ Dynamic Island:** Support 0.7.0 (versionCode 18) alongside 0.5.1 with re-anchored local `Unlock Pro`, updated PairIP/tracker/ad patches, and a new `Debloat` patch that removes obsolete storage/Bluetooth permissions, disables DataTransport and the exported profile receiver.\n* **Apneo:** Add `Morphe settings` with the shared settings screen, launcher long-press shortcut and bottom-right `M` FAB fallback for the Capacitor WebView host.\n* **Stamina:** Add `Morphe settings` with the shared settings screen, launcher long-press shortcut and bottom-right `M` FAB fallback for the React Native host.\n\n### 🐛 Bug Fixes\n\n* **Ninja VPN:** Fix native server-row star/hide controls not rendering by injecting the row hook before `dt0.b` reuses `p0` for its listener, and keep the WebView/React Native Morphe FAB persistent across host content-view changes so the Stamina entry stays visible.\n",
+  "release_tag": "v1.4.0",
+  "release_date": "2026-12-22T08:29:28Z",
   "isPreRelease": false,
   "stars": 7,
   "avatarUrl": "https://avatars.githubusercontent.com/u/44031016?v=4&s=128",

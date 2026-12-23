@@ -2,9 +2,9 @@
   "bundle": "morphe-patches-27",
   "channel": "latest",
   "repo_url": "https://github.com/V1b3Harshal/morphe-patches",
-  "created_at": "2026-12-19T06:13:21",
-  "version": "1.0.8",
-  "description": "Release v1.0.8",
+  "created_at": "2026-12-22T08:44:54",
+  "version": "1.0.9",
+  "description": "Release v1.0.9",
   "apps": [
     {
       "app_name": "VPN Gate - Software Ethernet",
@@ -90,8 +90,35 @@
           ]
         },
         {
+          "name": "Google Sign-In support",
+          "description": "Routes Google Play Services to MicroG RE (app.revanced.android.gms) and injects Imou's original-certificate metadata, package visibility, account permissions and GMS availability answers so classic Google Sign-In works after re-signing. Also restores the original cert hash sent by Firebase Installations. Requires MicroG RE installed on the device; Google and Imou server-side account checks still apply.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "10.10.0"
+          ]
+        },
+        {
           "name": "Lock main stream and UHD quality",
           "description": "Forces the main stream at the highest clarity constant (UHD/4K) for Imou exports, downloads and playback.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "10.10.0"
+          ]
+        },
+        {
+          "name": "Spoof installer source",
+          "description": "Reports com.android.vending (Google Play Store, source 2) from GetInstallerPackageName and InstallSourceInfo lookups in Imou Life 10.10.0.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "10.10.0"
+          ]
+        },
+        {
+          "name": "Spoof signature verification",
+          "description": "Reports Imou's original signing certificate hash to the startup signature check so independently patched and re-signed APKs do not show \"Please download the official version of the Imou Life App\" and exit.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -103,10 +130,10 @@
     }
   ],
   "patches_name": "V1b3Harshal",
-  "fingerprint": "44d26b63d03e91981eb4b3cf2035f18edd629cb8523f89d05d5153570d67ab17",
-  "release_notes": "Add Imou Life 10.10.0 (500601) patch support. Six patches: Enable Imou premium (VAS rights), Lock main stream and UHD quality, Disable trackers (SensorsData/Facebook), Block telemetry and promo pushes (FCM alarm/ring/SOS preserved), Disable tracker providers and register evidence receiver, and Capture raw .dav evidence (pre-combine hook and DUMP-protected trigger). Bundle ships extensions/imou-evidence.mpe. VPN Gate patches unchanged.",
-  "release_tag": "v1.0.8",
-  "release_date": "2026-12-19T06:13:31Z",
+  "fingerprint": "06df7de8238055f2cfb4ec3744764ef80a38e9abe00c04c3acd1c18f9ee6214c",
+  "release_notes": "Imou Life 10.10.0 patch release.\n\n## Highlights\n\n### Google Sign-In support (MicroG)\n- Routes Google Play Services calls, permissions, actions, authorities and URIs to MicroG RE (`app.revanced.android.gms`).\n- Adds package visibility, account permissions, original-certificate metadata and GMS availability answers so classic Google Sign-In works on re-signed standalone APKs.\n- Restores the original Imou certificate hash for Firebase Installations.\n\n### Integrity check fixes\n- **Spoof signature verification** — reports Imou's original certificate SHA-1 to the startup Splash check, preventing the \"Please download the official version of the Imou Life App\" toast and delayed `System.exit(0)`.\n- **Spoof installer source** — reports `com.android.vending` (Google Play Store, source 2) from installer-source lookups.\n\n### Credits\n- Signature and installer spoof behavior adapted from Morphe's `SpoofSignaturePatch` and `ChangePackageInstallerPatch` (`MorpheApp/morphe-patches-library`, PR #61).\n- Google Sign-In integration targets MicroG RE (`app.revanced.android.gms`) and the microG project.",
+  "release_tag": "v1.0.9",
+  "release_date": "2026-12-22T08:45:02Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/48183202?v=4&s=128",

@@ -2,9 +2,9 @@
   "bundle": "likhsout",
   "channel": "stable",
   "repo_url": "https://github.com/likhsout/google-photonest",
-  "created_at": "2026-12-21T22:41:07Z",
-  "version": "1.4.1",
-  "description": "## [1.4.1](https://github.com/likhsout/google-photonest/compare/v1.4.0...v1.4.1) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* **Google Photos:** Toolkit failed to open with a NullPointerException ([ea3c5a6](https://github.com/likhsout/google-photonest/commit/ea3c5a6a2f9d9a92683543d7004eda4ecf50a0ad))",
+  "created_at": "2026-12-22T16:31:09",
+  "version": "1.6.4",
+  "description": "## [1.6.4](https://github.com/likhsout/google-photonest/compare/v1.6.3...v1.6.4) (2026-12-22)\n\n### 🐛 Bug Fixes\n\n* **Google Photos:** keep the timeline folder filter on album and collection queries ([8805169](https://github.com/likhsout/google-photonest/commit/8805169be736cdc019c4f4d6f7adc1b0e079586c))\n* **Google Photos:** run album and collection queries as stock SQL ([2b06fb4](https://github.com/likhsout/google-photonest/commit/2b06fb43974bd70a9350b5315192ff3e0e60b476))\n* **Google Photos:** stop the timeline folder filter slowing down Collections ([6792ac4](https://github.com/likhsout/google-photonest/commit/6792ac48a504efcb8e8233dcd989d8c81cc6eb7b))",
   "apps": [
     {
       "app_name": "Google Photos",
@@ -55,7 +55,7 @@
         },
         {
           "name": "Backup Health & Pipeline Ledger",
-          "description": "Adds a read-only Backup Health console for failed uploads plus a local pipeline & storage ledger self-check (spoofed profile, GmsCore binding, local/cloud counts, Doze status).",
+          "description": "Adds a Backup Health console for failed uploads, a list of local items that have no cloud copy with the likely reason and a retry through Photos' own Back up now scheduler (retry needs the Toolkit patch), plus a local pipeline & storage ledger self-check (spoofed profile, GmsCore binding, local/cloud counts, Doze status).",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -497,9 +497,16 @@
     }
   ],
   "patches_name": "Google Photonest",
-  "fingerprint": "942592198c34893e6d4e7e1ada2cefccccad13f1aeeb11f73b6d319303e1540e",
-  "release_notes": "## [1.4.1](https://github.com/likhsout/google-photonest/compare/v1.4.0...v1.4.1) (2026-12-21)\n\n### 🐛 Bug Fixes\n\n* **Google Photos:** Toolkit failed to open with a NullPointerException ([ea3c5a6](https://github.com/likhsout/google-photonest/commit/ea3c5a6a2f9d9a92683543d7004eda4ecf50a0ad))\n",
-  "release_tag": "v1.4.1",
-  "release_date": "2026-12-21T22:41:07Z",
-  "isPreRelease": false
+  "fingerprint": "1f1a82426e71ff5b6485bdeb5ae8d61264602140e8f8ad8e0db3dd76134d9773",
+  "release_notes": "## Google Photonest 1.6.4\n\nTwo changes since 1.6.2: the Collections tab opens much faster after a cold start, and the Backup Health \"Not backed up\" report explains more without slowing the list. This note covers 1.6.3 and 1.6.4 together.\n\n### Collections tab no longer slow after a cold start (1.6.4)\n\nWith the **Timeline folder filter** patch applied, the Collections tab could take 5–10 seconds to appear after a cold start on a large library.\n\n- **Cause:** the filter adds its conditions to every media query Photos builds, not only the main timeline. Each condition read the whole `remote_media` or `local_media` table, and Collections runs many small queries at once.\n- **Fix:** the same five conditions now look up only the row in question by `dedup_key` (`EXISTS` / `NOT EXISTS` instead of `IN (SELECT …)` / `NOT IN (SELECT …)`).\n- **What you see:** which items the timeline shows is unchanged, in both include and exclude mode. No setting changed.\n\n### \"Not backed up\" report (1.6.3)\n\nBackup Health is OFF by default; this only applies when you have turned it on.\n\n- **More detail in Copy report:** for camera items and items already in the Photos backup queue, the report now adds what the remote, merged and queue tables say about the same item (counts and flags only, never keys).\n- **Saved as a file too:** the report is also written to `not_backed_up_report.txt` in the app's own files folder, so a long report can be read without the clipboard. No new permission.\n- **The list opens without the extra work:** that detail is read only when you tap Copy report, on a background thread, with one grouped query per table.\n\nEverything here is read-only: the Photos database is opened read-only and nothing in it is changed.\n\n### How this was checked\n\n- Offline suites, JUnit and the Gradle build pass in CI for this release.\n- Timeline filter: the old and new queries returned identical results across 48 setting combinations on a generated 3,000-item SQLite library.\n- On a device: tried on one phone by the maintainer (Collections after a cold start, the \"Not backed up\" list and Copy report). Load time was not measured with tooling, and the emulator E2E suite was not re-run.\n\n### Known limits\n\n- The speed-up relies on Photos keeping `dedup_key` indexed in `remote_media` and `local_media`. This was not inspected on a real database.\n- If either table has rows with no `dedup_key`, the new conditions keep showing camera items that the old `NOT IN` form would have hidden.\n\n### Note on the generated changelog\n\nThe list below also shows \"run album and collection queries as stock SQL\" and \"keep the timeline folder filter on album and collection queries\". The second reverts the first; that bypass is **not** in this release.\n\n---\n\n## [1.6.4](https://github.com/likhsout/google-photonest/compare/v1.6.3...v1.6.4) (2026-12-22)\n\n### 🐛 Bug Fixes\n\n* **Google Photos:** keep the timeline folder filter on album and collection queries ([8805169](https://github.com/likhsout/google-photonest/commit/8805169be736cdc019c4f4d6f7adc1b0e079586c))\n* **Google Photos:** run album and collection queries as stock SQL ([2b06fb4](https://github.com/likhsout/google-photonest/commit/2b06fb43974bd70a9350b5315192ff3e0e60b476))\n* **Google Photos:** stop the timeline folder filter slowing down Collections ([6792ac4](https://github.com/likhsout/google-photonest/commit/6792ac48a504efcb8e8233dcd989d8c81cc6eb7b))\n\n## [1.6.3](https://github.com/likhsout/google-photonest/compare/v1.6.2...v1.6.3) (2026-12-22)\n\n### 🐛 Bug Fixes\n\n* **Google Photos:** explain \"Not backed up\" items in the report without slowing the list ([9cae238](https://github.com/likhsout/google-photonest/commit/9cae238562dab6cbbad2ae13358b01f96b6a865e))\n",
+  "release_tag": "v1.6.4",
+  "release_date": "2026-12-22T16:32:19Z",
+  "isPreRelease": false,
+  "stars": 2,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/102575935?v=4&s=128",
+  "repoDescription": "Google Photonest — unofficial Morphe-compatible patch bundle for the Google Photos Android app (GPL-3.0). Not a Google product. Continues GPhotos Ultimate, Morphe Google Photos and De-Vanced.",
+  "isArchived": false,
+  "isFork": false,
+  "forkParent": "",
+  "bundleImageUrl": "https://github.com/likhsout/google-photonest/raw/HEAD/patches-bundle.png"
 }

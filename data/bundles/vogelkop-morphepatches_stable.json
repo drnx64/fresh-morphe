@@ -2,9 +2,9 @@
   "bundle": "vogelkop-morphepatches",
   "channel": "stable",
   "repo_url": "https://github.com/maniesh-NR/Vogelkop-MorphePatches",
-  "created_at": "2026-12-21T11:41:10",
-  "version": "1.3.1",
-  "description": "## v1.3.1 — Android 16 startup hotfix\n\nFixes #4. The signature hook can now be subclassed by OperaApplication. On Android 16, Opera Stable 103.3.5234.91185 reached the welcome screen and remained in the foreground for 35 seconds with all nine applicable patches. This checks startup only. Repatch a clean Opera APK.\n\n**Signing key changed.** The previous private key was exposed in a public release asset and has been retired. Do not trust the old key. Compare the new public key below with morphe-signing.pub in this release before accepting a new trust prompt.\n\n`Zt0YuX3jzROhOoZXz63lS+Fb0BUxVwTezuH2hk+8Bgs=`",
+  "created_at": "2026-12-22T21:00:35",
+  "version": "1.5.0",
+  "description": "## v1.5.0 — 1DM routing and offline filter tools\n\n**Signing key changed since v1.4.1.** Before accepting the update, compare the new Ed25519 public key in Morphe with `jFPhZjkDjMHsuKoiLb1fJagLsAIXo5L+/Pqr8/zL6FE=`. The previous recovery file was unavailable.\n\n- The optional Stable download patch now opens 1DM Downloader directly. Complete 1DM setup first. If its Downloader alias is missing, the patch retries once within 1DM.\n- Prepare up to eight trusted, compiled OFA v2 lists as a local overlay. The tool rejects empty and duplicate lists.\n- Compare new stock APKs against saved Stable, Mini and GX reports. All 28 catalog entries retain their existing targets and defaults.\n\n### Testing and limits\n\nThe Android 16 test captured outgoing intents. Fresh real-client transfers, native ARM Stable and Beta navigation, Mini live browsing and on-device filter behavior remain unverified. ADM support is inferred. External downloads remain experimental and Stable-only.\n\n[Setup and test details](https://github.com/maniesh-NR/Vogelkop-MorphePatches/blob/v1.5.0/docs/v1.5.0-testing.md) · [PR #12](https://github.com/maniesh-NR/Vogelkop-MorphePatches/pull/12)",
   "apps": [
     {
       "app_name": "Opera: Private Web Browser",
@@ -20,6 +20,15 @@
           ]
         },
         {
+          "name": "Disable Rewards by default",
+          "description": "Start with Rewards disabled.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.92006"
+          ]
+        },
+        {
           "name": "Disable ad modules",
           "description": "Prevents Opera from loading its bundled third-party ad network modules (Liftoff/Vungle, Mintegral, Pangle/ByteDance) by breaking the reflective class lookup used by the ad mediation layer.",
           "use": true,
@@ -30,11 +39,66 @@
         },
         {
           "name": "Disable analytics & tracking",
-          "description": "Stops Firebase Analytics, Google Ads/Doubleclick/IMA and Leanplum from collecting or sending usage data by rewriting their endpoint constants to a dead host. Firebase infrastructure that features depend on (push notifications, feature flags) is left intact.",
+          "description": "Redirects recognized ad and analytics endpoint constants to an invalid host. Preserves unrelated URLs and cookie cleanup directives.",
           "use": true,
           "options": [],
           "compatible_versions": [
             "103.3.5234.91185"
+          ]
+        },
+        {
+          "name": "Disable bundled Opera Site Fixes",
+          "description": "Remove both bundled Site Fixes entries and their menu record. Does not modify remote updates.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.92006"
+          ]
+        },
+        {
+          "name": "Disable live scores by default",
+          "description": "Default live scores and betting odds to off.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.92006"
+          ]
+        },
+        {
+          "name": "Disable news feed by default",
+          "description": "Start with the news feed disabled on all screen sizes.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.92006"
+          ]
+        },
+        {
+          "name": "Enable ad blocking on first use",
+          "description": "Start with the ad blocker enabled. Saved preferences take priority.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.92006"
+          ]
+        },
+        {
+          "name": "External download manager",
+          "description": "Choose ADM or 1DM in the download sheet for public file links. Remember the choice per site. Keep Opera as fallback.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "103.3.5234.91185",
+            "105.1.5290.92006"
+          ]
+        },
+        {
+          "name": "Hide VPN Pro banners",
+          "description": "Suppress the Pro menu banner subscription and collapse the dedicated VPN Pro banner view. Leaves VPN connections and safety dialogs alone.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.92006"
           ]
         },
         {
@@ -56,8 +120,44 @@
           ]
         },
         {
+          "name": "Local appearance without daily check-ins",
+          "description": "Use bundled wallpaper and icon choices without waiting for points. Leaves account balances and purchase records alone.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.92006"
+          ]
+        },
+        {
+          "name": "Private usage and suggestion defaults",
+          "description": "Defaults usage statistics, clipboard suggestions, search recommendations and suggested Speed Dials to off. Does not change saved preferences or consent.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.92006"
+          ]
+        },
+        {
+          "name": "Quiet promotional defaults",
+          "description": "Defaults in-app offers, wallpaper prompts, feedback requests, feature tips and product suggestions to off.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.92006"
+          ]
+        },
+        {
+          "name": "Quiet suggestions and notification defaults",
+          "description": "Defaults trending searches, Rewards alerts and eSIM alerts to off. Keeps configuration from resetting the trending choice.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.92006"
+          ]
+        },
+        {
           "name": "Remove ad & tracking permissions",
-          "description": "Drops ad-profiling and tracking permissions from the manifest: Privacy Sandbox (ACCESS_ADSERVICES_*), Google Advertising ID, Play install-referrer attribution, basic phone state and Huawei store junk.",
+          "description": "Drops ad-profiling and tracking permissions from the manifest: Privacy Sandbox (ACCESS_ADSERVICES_*), Google Advertising ID, Play install-referrer attribution, basic phone state and Huawei store junk (except the Opera Mini privacy pilot).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -113,7 +213,17 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "104.0.5262.91143"
+            "104.0.5262.91143",
+            "105.1.5290.91889"
+          ]
+        },
+        {
+          "name": "Disable Rewards by default",
+          "description": "Start with Rewards disabled.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.91889"
           ]
         },
         {
@@ -122,16 +232,63 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "104.0.5262.91143"
+            "104.0.5262.91143",
+            "105.1.5290.91889"
           ]
         },
         {
           "name": "Disable analytics & tracking",
-          "description": "Stops Firebase Analytics, Google Ads/Doubleclick/IMA and Leanplum from collecting or sending usage data by rewriting their endpoint constants to a dead host. Firebase infrastructure that features depend on (push notifications, feature flags) is left intact.",
+          "description": "Redirects recognized ad and analytics endpoint constants to an invalid host. Preserves unrelated URLs and cookie cleanup directives.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "104.0.5262.91143"
+            "104.0.5262.91143",
+            "105.1.5290.91889"
+          ]
+        },
+        {
+          "name": "Disable bundled Opera Site Fixes",
+          "description": "Remove both bundled Site Fixes entries and their menu record. Does not modify remote updates.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.91889"
+          ]
+        },
+        {
+          "name": "Disable live scores by default",
+          "description": "Default live scores and betting odds to off.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.91889"
+          ]
+        },
+        {
+          "name": "Disable news feed by default",
+          "description": "Start with the news feed disabled on all screen sizes.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.91889"
+          ]
+        },
+        {
+          "name": "Enable ad blocking on first use",
+          "description": "Start with the ad blocker enabled. Saved preferences take priority.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.91889"
+          ]
+        },
+        {
+          "name": "Hide VPN Pro banners",
+          "description": "Suppress the Pro menu banner subscription and collapse the dedicated VPN Pro banner view. Leaves VPN connections and safety dialogs alone.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.91889"
           ]
         },
         {
@@ -140,7 +297,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "104.0.5262.91143"
+            "104.0.5262.91143",
+            "105.1.5290.91889"
           ]
         },
         {
@@ -149,16 +307,54 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "104.0.5262.91143"
+            "104.0.5262.91143",
+            "105.1.5290.91889"
+          ]
+        },
+        {
+          "name": "Local appearance without daily check-ins",
+          "description": "Use bundled wallpaper and icon choices without waiting for points. Leaves account balances and purchase records alone.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.91889"
+          ]
+        },
+        {
+          "name": "Private usage and suggestion defaults",
+          "description": "Defaults usage statistics, clipboard suggestions, search recommendations and suggested Speed Dials to off. Does not change saved preferences or consent.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.91889"
+          ]
+        },
+        {
+          "name": "Quiet promotional defaults",
+          "description": "Defaults in-app offers, wallpaper prompts, feedback requests, feature tips and product suggestions to off.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.91889"
+          ]
+        },
+        {
+          "name": "Quiet suggestions and notification defaults",
+          "description": "Defaults trending searches, Rewards alerts and eSIM alerts to off. Keeps configuration from resetting the trending choice.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "105.1.5290.91889"
           ]
         },
         {
           "name": "Remove ad & tracking permissions",
-          "description": "Drops ad-profiling and tracking permissions from the manifest: Privacy Sandbox (ACCESS_ADSERVICES_*), Google Advertising ID, Play install-referrer attribution, basic phone state and Huawei store junk.",
+          "description": "Drops ad-profiling and tracking permissions from the manifest: Privacy Sandbox (ACCESS_ADSERVICES_*), Google Advertising ID, Play install-referrer attribution, basic phone state and Huawei store junk (except the Opera Mini privacy pilot).",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "104.0.5262.91143"
+            "104.0.5262.91143",
+            "105.1.5290.91889"
           ]
         },
         {
@@ -167,7 +363,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "104.0.5262.91143"
+            "104.0.5262.91143",
+            "105.1.5290.91889"
           ]
         },
         {
@@ -185,7 +382,8 @@
             }
           ],
           "compatible_versions": [
-            "104.0.5262.91143"
+            "104.0.5262.91143",
+            "105.1.5290.91889"
           ]
         },
         {
@@ -194,7 +392,8 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "104.0.5262.91143"
+            "104.0.5262.91143",
+            "105.1.5290.91889"
           ]
         }
       ],
@@ -206,7 +405,7 @@
       "patches": [
         {
           "name": "Disable analytics & tracking",
-          "description": "Stops Firebase Analytics, Google Ads/Doubleclick/IMA and Leanplum from collecting or sending usage data by rewriting their endpoint constants to a dead host. Firebase infrastructure that features depend on (push notifications, feature flags) is left intact.",
+          "description": "Redirects recognized ad and analytics endpoint constants to an invalid host. Preserves unrelated URLs and cookie cleanup directives.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -214,8 +413,26 @@
           ]
         },
         {
+          "name": "GX ad blocking and promotion defaults",
+          "description": "Enables ad blocking by default. Disables promotional notifications, trending and extended statistics by default in GX 3.3.19.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.3.19"
+          ]
+        },
+        {
+          "name": "GX quiet start page",
+          "description": "Start with Highlights and Top sites off.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.3.19"
+          ]
+        },
+        {
           "name": "Remove ad & tracking permissions",
-          "description": "Drops ad-profiling and tracking permissions from the manifest: Privacy Sandbox (ACCESS_ADSERVICES_*), Google Advertising ID, Play install-referrer attribution, basic phone state and Huawei store junk.",
+          "description": "Drops ad-profiling and tracking permissions from the manifest: Privacy Sandbox (ACCESS_ADSERVICES_*), Google Advertising ID, Play install-referrer attribution, basic phone state and Huawei store junk (except the Opera Mini privacy pilot).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -260,13 +477,74 @@
         }
       ],
       "developer": "Opera"
+    },
+    {
+      "app_name": "Opera Mini: Fast Web Browser",
+      "package": "com.opera.mini.native",
+      "patches": [
+        {
+          "name": "Limit Mini measurement endpoints",
+          "description": "Redirects recognized Google measurement, Opera statistics and crash reporting addresses. Leaves Opera data savings, carrier and store endpoints alone.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "99.8.2254.3041"
+          ]
+        },
+        {
+          "name": "Mini Speed Dial only",
+          "description": "Default the start page to Speed Dial only instead of the news and entertainment tabs.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "99.8.2254.3041"
+          ]
+        },
+        {
+          "name": "Mini private defaults",
+          "description": "Decline the six optional data uses when accepting Mini's terms. Default usage reports off and ad blocking on. Keep manual controls.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "99.8.2254.3041"
+          ]
+        },
+        {
+          "name": "Mini quiet sports defaults",
+          "description": "Start with football, odds, the scoreboard and sports navigation off. Server overrides may still apply.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "99.8.2254.3041"
+          ]
+        },
+        {
+          "name": "Mini without MiniPay and mobile missions",
+          "description": "For new installs without a wallet only. Disable MiniPay initialization and mobile missions. Do not use if you need wallet access.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "99.8.2254.3041"
+          ]
+        },
+        {
+          "name": "Remove ad & tracking permissions",
+          "description": "Drops ad-profiling and tracking permissions from the manifest: Privacy Sandbox (ACCESS_ADSERVICES_*), Google Advertising ID, Play install-referrer attribution, basic phone state and Huawei store junk (except the Opera Mini privacy pilot).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "99.8.2254.3041"
+          ]
+        }
+      ],
+      "developer": "Opera"
     }
   ],
   "patches_name": "Vogelkop patches",
-  "fingerprint": "383536e782674017987bf06f606487f0a1a6d6bde235cde7dd4598dd0cad6e1b",
-  "release_notes": "## v1.2.6 - Durable signing key: one-time \"Trust\" prompt when updating\n\nNo patch-logic changes (patch classes byte-identical to v1.2.5). This release fixes the process problem behind the failed updates: every previous signing key was lost with a recycled build sandbox, forcing rotations at v1.2.0/v1.2.4/v1.2.5 that Morphe Manager rightly refused (it pins the signer on first install).\n\n- ONE permanent signing key from now on (stored durably; never rotates again). **When updating from v1.2.3/1.2.4/1.2.5, Manager shows a one-time \"new signing key\" confirmation - tap Trust.** That is the pinned-key change, not an attack.\n- STATE.md at the repo root now carries the full investigation memory (crash bisection status, welcome-init-failure analysis, build instructions), and the sandbox-storage release holds the unpatched .apkm inputs, diagnostic builds and keystores, so hourly sandbox wipes stop losing work.\n\nVerification: MorpheSig1 signature verified against morphe-signing.pub; end-to-end re-applied to Opera GX 3.3.18 and Opera Beta 104.0.5262 with Morphe Desktop (GX: 5 patches, Beta: 10 patches, all apply). Patch count: 10. Full history in CHANGELOG.md.",
-  "release_tag": "v1.2.6",
-  "release_date": "2026-11-09T04:26:56Z",
+  "fingerprint": "a06897a074620c871fec1b14c0a58bbdbdacbcf46d1f44b61f7fcd9fb7bef23d",
+  "release_notes": "## v1.5.0 — 1DM routing and offline filter tools\n\n**Signing key changed since v1.4.1.** Before accepting the update, compare the new Ed25519 public key in Morphe with `jFPhZjkDjMHsuKoiLb1fJagLsAIXo5L+/Pqr8/zL6FE=`. The previous recovery file was unavailable.\n\n- The optional Stable download patch now opens 1DM Downloader directly. Complete 1DM setup first. If its Downloader alias is missing, the patch retries once within 1DM.\n- Prepare up to eight trusted, compiled OFA v2 lists as a local overlay. The tool rejects empty and duplicate lists.\n- Compare new stock APKs against saved Stable, Mini and GX reports. All 28 catalog entries retain their existing targets and defaults.\n\n### Testing and limits\n\nThe Android 16 test captured outgoing intents. Fresh real-client transfers, native ARM Stable and Beta navigation, Mini live browsing and on-device filter behavior remain unverified. ADM support is inferred. External downloads remain experimental and Stable-only.\n\n[Setup and test details](https://github.com/maniesh-NR/Vogelkop-MorphePatches/blob/v1.5.0/docs/v1.5.0-testing.md) · [PR #12](https://github.com/maniesh-NR/Vogelkop-MorphePatches/pull/12)",
+  "release_tag": "v1.5.0",
+  "release_date": "2026-12-22T21:02:08Z",
   "isPreRelease": false,
   "stars": 5,
   "avatarUrl": "https://avatars.githubusercontent.com/u/83553290?v=4&s=128",
