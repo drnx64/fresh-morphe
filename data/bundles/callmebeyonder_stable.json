@@ -2,9 +2,9 @@
   "bundle": "callmebeyonder",
   "channel": "stable",
   "repo_url": "https://github.com/callMeBeyonder/morphe-patches",
-  "created_at": "2026-12-19T09:53:29",
-  "version": "1.37.0",
-  "description": "## [1.37.0](https://github.com/callMeBeyonder/morphe-patches/compare/v1.36.0...v1.37.0) (2026-12-19)\n\n### ✨ New Features\n\n* **stronglifts:** support 4.4.2 with root and non-root patches ([f82a117](https://github.com/callMeBeyonder/morphe-patches/commit/f82a1176debd8a52acee8bb67d587d39333c55a4))",
+  "created_at": "2026-12-23T13:18:32",
+  "version": "1.42.1",
+  "description": "## [1.42.1](https://github.com/callMeBeyonder/morphe-patches/compare/v1.42.0...v1.42.1) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **alphaprogression:** register Live Activity plugin for ongoing notifications ([a1d0a91](https://github.com/callMeBeyonder/morphe-patches/commit/a1d0a91c4a4dfbd7e3eccc8c1d4c24d41bfb88b9))",
   "apps": [
     {
       "app_name": "Jump Rope Training | Crossrope",
@@ -28,8 +28,17 @@
       "patches": [
         {
           "name": "Bypass PairIP checks",
-          "description": "Disables PairIP's native VM, signature check and Play licence verdicts so a re-signed build does not open the Play Store listing or crash, and restores the VM-relocated string literals captured from the genuine build. Experimental: three VM-virtualized receiver/background methods fall back to default return values.",
+          "description": "Disables PairIP's native VM, signature check and Play licence verdicts so a re-signed build does not open the Play Store listing or crash, restores the VM-relocated string literals captured from the genuine build, and restores the Capacitor local-notification receivers gutted by the VM bypass.",
           "use": false,
+          "options": [],
+          "compatible_versions": [
+            "7.7.1"
+          ]
+        },
+        {
+          "name": "Enable Live Activity plugin",
+          "description": "Registers the app's unregistered local Capacitor plugin (`AlphaLiveActivityPlugin`), so the persistent rest-timer / Live Update notification is posted during workouts.",
+          "use": true,
           "options": [],
           "compatible_versions": [
             "7.7.1"
@@ -82,6 +91,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
+            "273",
             "267"
           ]
         }
@@ -146,7 +156,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "2.58"
+            "2.61"
           ]
         }
       ],
@@ -488,8 +498,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "5.8.15",
-            "5.8.13"
+            "5.8.16"
           ]
         },
         {
@@ -498,9 +507,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "5.8.15",
-            "5.8.13",
-            "5.8.11"
+            "5.8.16"
           ]
         }
       ],
@@ -564,11 +571,11 @@
       "patches": [
         {
           "name": "Unlock BeStronger Pro",
-          "description": "Unlocks BeStronger Pro by injecting an active `BeStronger Pro` RevenueCat entitlement into the `CustomerInfo` map the React Native bridge already builds, and by no-opping the legacy purchase sync that can fail on a re-signed build. RevenueCat's native paywall UI and the account's real server-side entitlement are left untouched.",
+          "description": "Unlocks BeStronger Pro by appending a synthetic Play Billing purchase for the annual Pro product to the purchase list react-native-iap hands to JavaScript, and by keeping the billing callback from failing the flow on a re-signed build.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "7.6.9"
+            "7.8.2"
           ]
         }
       ],
@@ -625,6 +632,31 @@
       "developer": "StrongLifts"
     },
     {
+      "app_name": "Tracked • Workout & Nutrition",
+      "package": "com.tracked.mobile",
+      "patches": [
+        {
+          "name": "Disable PairIP license check",
+          "description": "Disables the PairIP Play licence check so a re-signed build launches instead of opening the Play Store listing or shutting itself down. Required for every re-signed build of this app.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.6.3"
+          ]
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "Unlocks Tracked Pro by reporting an active `Pro` RevenueCat entitlement to the app's JavaScript layer, unlocking the paid UI and client-side pro feature gates. Limitation: the account's real server-side entitlement, Play Billing, RevenueCat's native paywall and server-validated features (such as AI features and meal-photo results) remain unchanged and may still require a paid subscription. Requires the PairIP patch to launch.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.6.3"
+          ]
+        }
+      ],
+      "developer": "tracked"
+    },
+    {
       "app_name": "Apneo: Breath hold STA Trainer",
       "package": "com.vmi.apneo.android",
       "patches": [
@@ -658,10 +690,10 @@
     }
   ],
   "patches_name": "Beyonder Morphe Patches",
-  "fingerprint": "3a13895b0fff1ff7afbba177162fae715fba2b2db3e96056e03b53c6e0acee62",
-  "release_notes": "## [1.37.0](https://github.com/callMeBeyonder/morphe-patches/compare/v1.36.0...v1.37.0) (2026-12-19)\n\n### ✨ New Features\n\n* **stronglifts:** support 4.4.2 with root and non-root patches ([f82a117](https://github.com/callMeBeyonder/morphe-patches/commit/f82a1176debd8a52acee8bb67d587d39333c55a4))\n",
-  "release_tag": "v1.37.0",
-  "release_date": "2026-12-19T09:54:20Z",
+  "fingerprint": "e720457f71c3e9ce9a48d6be04816c997d2a616c0ea616c900fc772c9d2eb249",
+  "release_notes": "## [1.42.1](https://github.com/callMeBeyonder/morphe-patches/compare/v1.42.0...v1.42.1) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **alphaprogression:** register Live Activity plugin for ongoing notifications ([a1d0a91](https://github.com/callMeBeyonder/morphe-patches/commit/a1d0a91c4a4dfbd7e3eccc8c1d4c24d41bfb88b9))\n",
+  "release_tag": "v1.42.1",
+  "release_date": "2026-12-23T13:19:46Z",
   "isPreRelease": false,
   "stars": 13,
   "avatarUrl": "https://avatars.githubusercontent.com/u/56964754?v=4&s=128",
