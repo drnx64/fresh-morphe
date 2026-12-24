@@ -2,9 +2,9 @@
   "bundle": "nezumi-2711",
   "channel": "stable",
   "repo_url": "https://github.com/Nezumi-2711/morphe-patches",
-  "created_at": "2026-12-23T11:02:09",
-  "version": "2.1.0-dev.3",
-  "description": "## [2.1.0-dev.3](https://github.com/Nezumi-2711/morphe-patches/compare/v2.1.0-dev.2...v2.1.0-dev.3) (2026-12-23)\n\n### ✨ New Features\n\n* **Zalo:** add \"Back up now\" to the backup vault ([f1e7be6](https://github.com/Nezumi-2711/morphe-patches/commit/f1e7be680a83d0b50d9f7f6f994528b2f5ce3a58)), closes [#113](https://github.com/Nezumi-2711/morphe-patches/issues/113)\n* **Zalo:** add Custom auto replies for personal accounts ([43c4596](https://github.com/Nezumi-2711/morphe-patches/commit/43c459665bef2bb087fbfcba8ac1b4d73b291c2f)), closes [#112](https://github.com/Nezumi-2711/morphe-patches/issues/112)\n* **Zalo:** browse and delete the files Chat File Keeper keeps on S3 ([c4ad9fe](https://github.com/Nezumi-2711/morphe-patches/commit/c4ad9fea5a43f11cc1f806b244697dd37e9ce6f8)), closes [#113](https://github.com/Nezumi-2711/morphe-patches/issues/113)\n\n### 🐛 Bug Fixes\n\n* **Zalo:** show voice messages and fresh totals in the backup vault ([26628ee](https://github.com/Nezumi-2711/morphe-patches/commit/26628eef05c01aa3182bd613e8bb0204267d44c2)), closes [#113](https://github.com/Nezumi-2711/morphe-patches/issues/113)",
+  "created_at": "2026-12-24T10:14:48",
+  "version": "2.1.0-dev.5",
+  "description": "## [2.1.0-dev.5](https://github.com/Nezumi-2711/morphe-patches/compare/v2.1.0-dev.4...v2.1.0-dev.5) (2026-12-24)\n\n### ✨ New Features\n\n* **Zalo:** add a setting to send videos in high quality ([e0d440f](https://github.com/Nezumi-2711/morphe-patches/commit/e0d440f399ced9536a2c272b24330fbe02432f7f)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n* **Zalo:** block telemetry ([26fdf2b](https://github.com/Nezumi-2711/morphe-patches/commit/26fdf2b3c64f4524da0c151e3ea5e02acfd93545)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n* **Zalo:** hide Zalo's update prompts ([e11b29a](https://github.com/Nezumi-2711/morphe-patches/commit/e11b29af847248797b815bff73a340056514572b)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n* **Zalo:** record voice messages in high quality ([553f15f](https://github.com/Nezumi-2711/morphe-patches/commit/553f15fc575c42c7fe942cfd080656418ccd51d2)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n* **Zalo:** remove metadata from sent photos ([aeae0f7](https://github.com/Nezumi-2711/morphe-patches/commit/aeae0f7c404f573d38d763f5ee5ce2d45827c351)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n* **Zalo:** send long text as file in group chats ([94b074a](https://github.com/Nezumi-2711/morphe-patches/commit/94b074a510e5996e9694984fee6bffff6c52e4b3)), closes [#101](https://github.com/Nezumi-2711/morphe-patches/issues/101)\n* **Zalo:** view Stories anonymously ([aee2739](https://github.com/Nezumi-2711/morphe-patches/commit/aee2739fa9af7c58b18ad7f0939a60bd1b7898ec)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n\n### 🐛 Bug Fixes\n\n* **Zalo:** collapse the chat menu button too ([32b7a46](https://github.com/Nezumi-2711/morphe-patches/commit/32b7a46a3b3298c694fbf3c5256b46238f0380c3)), closes [#107](https://github.com/Nezumi-2711/morphe-patches/issues/107)",
   "apps": [
     {
       "app_name": "Zalo",
@@ -32,6 +32,15 @@
           "name": "Backup frequency",
           "description": "Adds auto-backup intervals of 1, 2, 6 or 12 hours for chat and media backups.",
           "use": false,
+          "options": [],
+          "compatible_versions": [
+            "26.12.01"
+          ]
+        },
+        {
+          "name": "Block telemetry",
+          "description": "Adds a setting to stop Zalo's usage tracking and Crashlytics crash reports. On by default. Always removes the two advertising ID permissions.",
+          "use": true,
           "options": [],
           "compatible_versions": [
             "26.12.01"
@@ -374,6 +383,24 @@
           ]
         },
         {
+          "name": "Hide update prompts",
+          "description": "Hides Zalo's new version notification and red dots, and stops it from installing a Google Play update at startup. Updating from Zalo's About page still works.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.12.01"
+          ]
+        },
+        {
+          "name": "High quality voice messages",
+          "description": "Adds a setting to record voice messages at 44.1 kHz and 128 kbps. Off by default.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.12.01"
+          ]
+        },
+        {
           "name": "Improve camera capture quality",
           "description": "Fixes overexposed or blurry photos from Zalo's in-app camera by taking real full-resolution photos and prioritising quality over shutter speed.",
           "use": false,
@@ -491,6 +518,15 @@
           ]
         },
         {
+          "name": "Remove photo metadata",
+          "description": "Removes location, device, time and motion photo video from photos before Zalo sends them. The image itself is not changed. Photos sent as files are left alone.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.12.01"
+          ]
+        },
+        {
           "name": "Replace Google services via microG",
           "description": "Uses microG for Google Drive photo backup and Google Maps. Requires microG (app.revanced.android.gms).",
           "use": true,
@@ -519,7 +555,7 @@
         },
         {
           "name": "Send long text as file",
-          "description": "Sends a long text typed in a 1-1 chat as a .txt file instead of splitting it into many messages, and raises the input limit to 100000 characters.",
+          "description": "Sends a long text typed in a 1-1 or group chat as a .txt file instead of splitting it into many messages, and raises the input limit to 100000 characters.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -529,6 +565,15 @@
         {
           "name": "Send photos in original quality",
           "description": "Unlocks Zalo's original-photo quality option and selects it by default, keeping the normal quality picker.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.12.01"
+          ]
+        },
+        {
+          "name": "Send videos in high quality",
+          "description": "Adds a setting to send chat videos at up to 1080p, 8 Mbps and 60 fps. Longer videos get a lower bitrate to stay within Zalo's size limit. Off by default.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -561,18 +606,27 @@
           "compatible_versions": [
             "26.12.01"
           ]
+        },
+        {
+          "name": "View stories anonymously",
+          "description": "Stops telling Zalo which Stories you have seen, so you do not appear in the viewer list. They still show as seen on this phone. Reacting or replying to a Story still reveals you.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.12.01"
+          ]
         }
       ],
       "developer": "Zalo Group"
     }
   ],
   "patches_name": "Nezumi Patches",
-  "fingerprint": "b06dab24d79bf523145805c79fd3fcbadb906afcbe93d3f9684fef24cf193b10",
-  "release_notes": "## [2.1.0-dev.3](https://github.com/Nezumi-2711/morphe-patches/compare/v2.1.0-dev.2...v2.1.0-dev.3) (2026-12-23)\n\n### ✨ New Features\n\n* **Zalo:** add \"Back up now\" to the backup vault ([f1e7be6](https://github.com/Nezumi-2711/morphe-patches/commit/f1e7be680a83d0b50d9f7f6f994528b2f5ce3a58)), closes [#113](https://github.com/Nezumi-2711/morphe-patches/issues/113)\n* **Zalo:** add Custom auto replies for personal accounts ([43c4596](https://github.com/Nezumi-2711/morphe-patches/commit/43c459665bef2bb087fbfcba8ac1b4d73b291c2f)), closes [#112](https://github.com/Nezumi-2711/morphe-patches/issues/112)\n* **Zalo:** browse and delete the files Chat File Keeper keeps on S3 ([c4ad9fe](https://github.com/Nezumi-2711/morphe-patches/commit/c4ad9fea5a43f11cc1f806b244697dd37e9ce6f8)), closes [#113](https://github.com/Nezumi-2711/morphe-patches/issues/113)\n\n### 🐛 Bug Fixes\n\n* **Zalo:** show voice messages and fresh totals in the backup vault ([26628ee](https://github.com/Nezumi-2711/morphe-patches/commit/26628eef05c01aa3182bd613e8bb0204267d44c2)), closes [#113](https://github.com/Nezumi-2711/morphe-patches/issues/113)\n",
-  "release_tag": "v2.1.0-dev.3",
-  "release_date": "2026-12-23T11:03:47Z",
+  "fingerprint": "75829e0d024003bfccce77a2272044e01e5303017894b57907697611204f9a7b",
+  "release_notes": "## [2.1.0-dev.5](https://github.com/Nezumi-2711/morphe-patches/compare/v2.1.0-dev.4...v2.1.0-dev.5) (2026-12-24)\n\n### ✨ New Features\n\n* **Zalo:** add a setting to send videos in high quality ([e0d440f](https://github.com/Nezumi-2711/morphe-patches/commit/e0d440f399ced9536a2c272b24330fbe02432f7f)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n* **Zalo:** block telemetry ([26fdf2b](https://github.com/Nezumi-2711/morphe-patches/commit/26fdf2b3c64f4524da0c151e3ea5e02acfd93545)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n* **Zalo:** hide Zalo's update prompts ([e11b29a](https://github.com/Nezumi-2711/morphe-patches/commit/e11b29af847248797b815bff73a340056514572b)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n* **Zalo:** record voice messages in high quality ([553f15f](https://github.com/Nezumi-2711/morphe-patches/commit/553f15fc575c42c7fe942cfd080656418ccd51d2)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n* **Zalo:** remove metadata from sent photos ([aeae0f7](https://github.com/Nezumi-2711/morphe-patches/commit/aeae0f7c404f573d38d763f5ee5ce2d45827c351)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n* **Zalo:** send long text as file in group chats ([94b074a](https://github.com/Nezumi-2711/morphe-patches/commit/94b074a510e5996e9694984fee6bffff6c52e4b3)), closes [#101](https://github.com/Nezumi-2711/morphe-patches/issues/101)\n* **Zalo:** view Stories anonymously ([aee2739](https://github.com/Nezumi-2711/morphe-patches/commit/aee2739fa9af7c58b18ad7f0939a60bd1b7898ec)), closes [#117](https://github.com/Nezumi-2711/morphe-patches/issues/117)\n\n### 🐛 Bug Fixes\n\n* **Zalo:** collapse the chat menu button too ([32b7a46](https://github.com/Nezumi-2711/morphe-patches/commit/32b7a46a3b3298c694fbf3c5256b46238f0380c3)), closes [#107](https://github.com/Nezumi-2711/morphe-patches/issues/107)\n",
+  "release_tag": "v2.1.0-dev.5",
+  "release_date": "2026-12-24T10:16:03Z",
   "isPreRelease": true,
-  "stars": 5,
+  "stars": 15,
   "avatarUrl": "https://avatars.githubusercontent.com/u/123229563?v=4&s=128",
   "repoDescription": "",
   "isArchived": false,

@@ -2,9 +2,9 @@
   "bundle": "btraas-morphe",
   "channel": "latest",
   "repo_url": "https://github.com/btraas/btraas-morphe-patches",
-  "created_at": "2026-12-01T10:54:31",
-  "version": "1.1.0",
-  "description": "## [1.1.0](https://github.com/btraas/btraas-morphe-patches/compare/v1.0.1...v1.1.0) (2026-12-01)\n\n### ✨ New Features\n\n* **Google Home:** Save event videos by default ([f390975](https://github.com/btraas/btraas-morphe-patches/commit/f390975255ffb06eb1da91316f14de82cc5dcec1))\n* **MyFitnessPal:** Always apply the unsupported sign-in notice ([71720ea](https://github.com/btraas/btraas-morphe-patches/commit/71720ea4caec40c710386a144db8f16e8aab1d94))\n* **Yahoo Fantasy:** Select GmsCore support by default ([1d1670a](https://github.com/btraas/btraas-morphe-patches/commit/1d1670a08bd5d2f48b33f8eebd4d9ea812ad7f45))",
+  "created_at": "2026-12-24T17:12:59",
+  "version": "1.4.0",
+  "description": "## [1.4.0](https://github.com/btraas/btraas-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-24)\n\n### ✨ New Features\n\n* **Torque Lite:** Add patches for Torque Lite 1.2.22 ([e3522db](https://github.com/btraas/btraas-morphe-patches/commit/e3522dbd26e14365eec75ef5ab84d4add1ccb4a0))\n\n### 🐛 Bug Fixes\n\n* **Torque Pro:** Place the default dial layout in the safe area ([3497134](https://github.com/btraas/btraas-morphe-patches/commit/349713499b78819c465378c2586bc8816f611ec5))",
   "apps": [
     {
       "app_name": "Google Home",
@@ -78,7 +78,7 @@
         },
         {
           "name": "Custom weekly goal",
-          "description": "Adds options to enter a custom weekly goal, such as losing 2.5 lb per week, to the Weekly Goal pop-up and the Welcome back screen's Goal pace.",
+          "description": "Adds options to enter a custom weekly goal, such as losing 1.25 lb per week, to the Weekly Goal pop-up and the Welcome back screen's Goal pace.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -115,6 +115,15 @@
         {
           "name": "GmsCore support",
           "description": "Uses GmsCore (microG) instead of Google Play services, so Google sign-in works in the patched app. Requires GmsCore to be installed.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.46.0"
+          ]
+        },
+        {
+          "name": "Goal weight date",
+          "description": "Adds an optional goal weight date row to the Goals screen, saved on the device.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -160,6 +169,24 @@
         {
           "name": "Undo quick log",
           "description": "After a quick log with a + button, shows Undo for a few seconds to remove the item again.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.46.0"
+          ]
+        },
+        {
+          "name": "Weight change",
+          "description": "Shows the estimated weekly weight change for the selected time range above the weight chart, and the change since the previous entry on each weight entry: green toward the goal weight, red away from it.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "26.46.0"
+          ]
+        },
+        {
+          "name": "Weight chart",
+          "description": "Adds options for the number of labels and grid lines on the measurements screen's weight chart, and an optional goal weight date, drawn as a dashed goal line.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -270,13 +297,117 @@
         }
       ],
       "developer": "Yahoo"
+    },
+    {
+      "app_name": "Torque Pro",
+      "package": "org.prowl.torque",
+      "patches": [
+        {
+          "name": "Arm64 support",
+          "description": "Adds 64-bit support, so phones without Arm32 emulation (such as Pixel 7 and later) can run it. Surface plot chart currently unsupported.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.8.202"
+          ]
+        },
+        {
+          "name": "Bump target SDK to 37 (Android 17)",
+          "description": "Edge to edge & taller screen support, reworked permissions (makes Google Play Protect happy). Keeps the connection to the adapter running in the background with a notification, and asks for permissions as required by newer SDK (full file access, nearby devices).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.8.202"
+          ]
+        },
+        {
+          "name": "Disable network",
+          "description": "Blocks all network access except Wi-Fi OBD adapters and other devices on your local network. Map tiles, theme downloads, and web upload to a server outside your local network stop working.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.8.202"
+          ]
+        },
+        {
+          "name": "Disable telemetry",
+          "description": "Allows connections to the Wi-Fi adapter, OpenStreetMap, theme downloads and a custom website if you enter one. Disables all other network access, including torque-bhp.com and ian-hawkins.com (update checks, optional tracking, etc.), social media and OpenStreetMap track uploads (not working anyway), and anything else. Dashboard map now loads its tiles from OpenStreetMap instead of Torque's servers.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.8.202"
+          ]
+        },
+        {
+          "name": "Disable unsupported features",
+          "description": "Greys out Twitter and Facebook logging in Data Logging & Upload, which no longer work, and only turns on web upload once you enter a webserver URL.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.8.202"
+          ]
+        },
+        {
+          "name": "Support current Android versions",
+          "description": "Makes the app install and run on current Android versions. Asks for the permissions that older versions granted on install before the app starts, and fixes the notification of the floating display and sharing screenshots and logs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.8.202"
+          ]
+        }
+      ],
+      "developer": "org.prowl"
+    },
+    {
+      "app_name": "Torque Lite (OBD2 & Car)",
+      "package": "org.prowl.torquefree",
+      "patches": [
+        {
+          "name": "Bump target SDK to 37 (Android 17)",
+          "description": "Edge to edge & taller screen support, reworked permissions (makes Google Play Protect happy). Asks for permissions as required by newer SDK (full file access, nearby devices).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.2.22"
+          ]
+        },
+        {
+          "name": "Fix theme browsing",
+          "description": "Switch to newer URL for themes that Torque Pro uses that was never backfilled to Torque Lite.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.2.22"
+          ]
+        },
+        {
+          "name": "Hide ads",
+          "description": "Hides the ad banner at the bottom of the screen, and stops loading ads.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.2.22"
+          ]
+        },
+        {
+          "name": "Support current Android versions",
+          "description": "Makes the app install and run on current Android versions. Asks for the permissions that older versions granted on install before the app starts, and fixes the status notification, GPS and sharing logs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.2.22"
+          ]
+        }
+      ],
+      "developer": "Ian Hawkins"
     }
   ],
   "patches_name": "btraas's patches",
-  "fingerprint": "80755da8969e245d7ec504fcafb34c5d24a4c9ac4675e58ff3b22384a151c504",
-  "release_notes": "## [1.1.0](https://github.com/btraas/btraas-morphe-patches/compare/v1.0.1...v1.1.0) (2026-12-01)\n\n### ✨ New Features\n\n* **Google Home:** Save event videos by default ([f390975](https://github.com/btraas/btraas-morphe-patches/commit/f390975255ffb06eb1da91316f14de82cc5dcec1))\n* **MyFitnessPal:** Always apply the unsupported sign-in notice ([71720ea](https://github.com/btraas/btraas-morphe-patches/commit/71720ea4caec40c710386a144db8f16e8aab1d94))\n* **Yahoo Fantasy:** Select GmsCore support by default ([1d1670a](https://github.com/btraas/btraas-morphe-patches/commit/1d1670a08bd5d2f48b33f8eebd4d9ea812ad7f45))\n",
-  "release_tag": "v1.1.0",
-  "release_date": "2026-12-01T10:55:25Z",
+  "fingerprint": "9a1bf8db95497ba9da8637b0cb9d335bac8d1e9f93353b019b3ac389b8033b8f",
+  "release_notes": "## [1.4.0](https://github.com/btraas/btraas-morphe-patches/compare/v1.3.0...v1.4.0) (2026-12-24)\n\n### ✨ New Features\n\n* **Torque Lite:** Add patches for Torque Lite 1.2.22 ([e3522db](https://github.com/btraas/btraas-morphe-patches/commit/e3522dbd26e14365eec75ef5ab84d4add1ccb4a0))\n\n### 🐛 Bug Fixes\n\n* **Torque Pro:** Place the default dial layout in the safe area ([3497134](https://github.com/btraas/btraas-morphe-patches/commit/349713499b78819c465378c2586bc8816f611ec5))\n",
+  "release_tag": "v1.4.0",
+  "release_date": "2026-12-24T17:14:05Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/12105355?v=4&s=128",

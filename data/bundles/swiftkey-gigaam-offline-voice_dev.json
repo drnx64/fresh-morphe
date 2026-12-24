@@ -48,7 +48,7 @@
         },
         {
           "name": "Extra keyboard themes",
-          "description": "Adds full SwiftKey theme packs (67 extra themes, including Black Glossy Tight) and refreshes the theme list.",
+          "description": "Adds full SwiftKey theme packs (66 extra themes, including Black Glossy Tight) and refreshes the theme list.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -58,6 +58,15 @@
         {
           "name": "Extra symbols on layouts",
           "description": "Adds extra long-press symbols to the standard layouts so you do not have to switch to the number/symbol panel. Russian: С — «», П — — –, Б — /, Ю — …, М — apostrophe and stress mark, К — © ®, Г and Ш — arrows, Р — ±, Й — °, О — ≈ ≠, А — • ✓. English (US): C — «», G — — –, V — apostrophe and stress mark, R — © ®, U and I — arrows, H — ±, Q — °, J — ≈ ≠, F — • ✓.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.13.21.4"
+          ]
+        },
+        {
+          "name": "GigaAM Ukrainian",
+          "description": "Adds Ukrainian CTC model selection, download and automatic switching by keyboard layout to GigaAM.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -119,6 +128,24 @@
           ]
         },
         {
+          "name": "Keys Cafe effects",
+          "description": "Adds selectable Keys Cafe style touch and swipe effects (sparks, ripple, bubbles, comet trail, neon glow) with live style switching in Mod settings.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "9.13.21.4"
+          ]
+        },
+        {
+          "name": "Layout Studio (visual layout editor)",
+          "description": "Author: ElectroUndead · source: https://github.com/ElectroUndead/SwiftKey-GigaAM-Offline-Voice\n\nAdds the built-in visual Layout Studio inside Mod settings to edit keys, rows, widths, popups, and hints live without rebuilding the APK, with import/export support.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.13.21.4"
+          ]
+        },
+        {
           "name": "Legacy Arabic 123 layout",
           "description": "Restores the legacy Arabic 123 layout: the letter و is third in the bottom row, and there is no separate ؤ key. Current layouts and the default selection are preserved. Select the restored layout in SwiftKey languages.",
           "use": true,
@@ -164,6 +191,15 @@
           ]
         },
         {
+          "name": "Theme Studio (live style.json editor)",
+          "description": "Author: ElectroUndead · source: https://github.com/ElectroUndead/SwiftKey-GigaAM-Offline-Voice\n\nAdds Theme Studio inside Mod settings to edit SwiftKey themes on the fly without rebuilding the APK: font size and weight, key spacing, palette colors, secondary character alignment/visibility, plus style.json/.zip import and export.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.13.21.4"
+          ]
+        },
+        {
           "name": "Toolbar settings",
           "description": "Adds a local toolbar editor to SwiftKey settings. Choose and reorder shortcuts; the item reorder button opens it. You can pick fewer or more shortcuts: the stock layout distributes the visible icons, and the More item stays available.",
           "use": true,
@@ -195,10 +231,10 @@
     }
   ],
   "patches_name": "ElectroUndead",
-  "fingerprint": "23287d907d2f73f531c9e6d51c82fd86d5e446c3c3e85388360c475dd7731850",
-  "release_notes": "﻿## Русский\n\n### Что нового в 0.7.24\n- **Панель редактирования текста:** правая верхняя кнопка буфера обмена теперь открывает встроенную историю буфера обмена SwiftKey вместо дублирования «Вставить» (если кнопка буфера скрыта с тулбара — срабатывает запасная вставка).\n- Проверено на эмуляторе и физическом устройстве (Vivo, OriginOS 7).\n\n### Готовые APK\nГотовые подписанные APK (standalone, clone, \beta) доступны в постоянной папке на Яндекс.Диске:\n- [Яндекс.Диск — Актуальные версии](https://yadi.sk/d/JdJRbO2WQrChTQ)\n\n### Источник для Morphe Manager\n```text\nhttps://raw.githubusercontent.com/ElectroUndead/SwiftKey-GigaAM-Offline-Voice/main/patches-bundle.json\n```\n\n---\n\n## English\n\n### What's New in 0.7.24\n- **Text editing panel:** the top-right clipboard button now opens SwiftKey's built-in clipboard history panel instead of duplicating Paste (falls back to Paste if the clipboard button is hidden from the toolbar).\n- Verified on emulator and physical device (Vivo, OriginOS 7).\n\n### Ready-to-install APKs\nPrebuilt signed APKs (standalone, clone, \beta) are available in the permanent Yandex Disk folder:\n- [Yandex Disk — Latest Builds](https://yadi.sk/d/JdJRbO2WQrChTQ)\n\n### Morphe Manager Source\n```text\nhttps://raw.githubusercontent.com/ElectroUndead/SwiftKey-GigaAM-Offline-Voice/main/patches-bundle.json\n```\r\n",
-  "release_tag": "v0.7.24-gigaam-mods",
-  "release_date": "2026-12-22T20:47:41Z",
+  "fingerprint": "0b5b7074962f3dd784d1453a7564f12ca0668d537742228e14fd98bd5908af0e",
+  "release_notes": "﻿## Русский\n\nИсправлен размер и масштабирование панели редактирования текста (**TextEditOverlay**) под любую высоту клавиатуры.\n\n- **Точная привязка к `keyboard_frame`:** высота панели и зона свайпа вниз теперь считаются по фактическим границам сетки клавиш (от `378px` минимальной до `863px+` высокой с рядом цифр), без щели сверху и без залезания на строку подсказок.\n- **Адаптивные иконки и отступы:** на низкой клавиатуре размер иконок (`16–25dp`), отступы и подписи клавиш (`АБВ`/`Aa`/`a←`/`→b`) масштабируются под высоту строки без обрезки; нижний отступ учитывает `WindowInsets`.\n- **Порог свайпа для низких клавиатур:** `minDy` снижен с `36dp` до `26dp`, чтобы жест свайпа вниз по пробелу срабатывал и на минимальной высоте без нижней полоски.\n- **Компактные сборки (~100 МБ):** без Whisper, `armeabi-v7a` и лишних языковых пакетов `lp.zip` в бете (`extractNativeLibs=\"true\"`, `.so` сжаты, звуки `res/raw/fx_*` сохранены `stored`).\n- **Готовые APK:** [Яндекс.Диск — Актуальные версии](https://yadi.sk/d/JdJRbO2WQrChTQ) (`standalone`, `clone`, `beta.1` — `.apk` на GitHub не загружаются).\n- **Патч для Morphe Manager:** прикреплён `swiftkey-clipboard-patches-0.7.27.mpp`.\n\n---\n\n## English\n\nHotfix making the **TextEditOverlay** panel adapt accurately to any keyboard height.\n\n- **Exact `keyboard_frame` bounds:** both panel height and the spacebar swipe-down hitbox now follow the real key grid bounds (from ultra-low `378px` to tall `863px+` with the number row), eliminating top gaps and toolbar overlap.\n- **Adaptive icons and spacing:** icon size (`16–25dp`), vertical padding, and key labels scale dynamically to row height so nothing clips on ultra-low keyboards; bottom inset uses `WindowInsets`.\n- **Lower swipe threshold:** `minDy` reduced from `36dp` to `26dp` so spacebar swipe-down triggers reliably on minimal-height keyboards without a bottom bar.\n- **Compact APKs (~100 MB):** stock Whisper, `armeabi-v7a`, and extra beta `lp.zip` packs removed (`extractNativeLibs=\"true\"`, compressed `.so`, stored `res/raw/fx_*` sounds).\n- **Ready-made APKs:** [Yandex.Disk — Latest versions](https://yadi.sk/d/JdJRbO2WQrChTQ) (`standalone`, `clone`, `beta.1` — no `.apk` files are uploaded to GitHub).\n- **Morphe patch bundle:** `swiftkey-clipboard-patches-0.7.27.mpp` attached below.\r\n",
+  "release_tag": "v0.7.27-gigaam-mods",
+  "release_date": "2026-12-23T11:50:26Z",
   "isPreRelease": false,
   "stars": 2,
   "avatarUrl": "https://avatars.githubusercontent.com/u/255537390?v=4&s=128",

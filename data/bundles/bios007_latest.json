@@ -2,9 +2,9 @@
   "bundle": "bios007",
   "channel": "latest",
   "repo_url": "https://github.com/BIOS007/YouTube-Morphe-Rust",
-  "created_at": "2026-12-20T20:15:30Z",
-  "version": "0.4.1",
-  "description": "YTForge v0.4.1: Safety lock preventing standalone com.google.android.youtube patching without GmsCore support (targets app.morphe.android.youtube only).",
+  "created_at": "2026-12-24T13:20:00Z",
+  "version": "0.5.1",
+  "description": "YTForge v0.5.1: Phase 1 Unified Async Fetcher (shared HTTP connection pool, in-flight coalescing, per-source timeouts, 429 backoff), batched JNI lookup, extensible FilterPipeline, bundled with MorpheApp/morphe-patches v2.7.0.",
   "apps": [
     {
       "app_name": "YouTube Morphe",
@@ -12,7 +12,7 @@
       "patches": [
         {
           "name": "YTForge Rust Loader",
-          "description": "Injects libytforge.so (arm64-v8a + x86_64), QuickJS/wasmi plugins, DeArrow, RYD, SponsorBlock, SQLite cache, and Share-sheet YTForge Inspect. Target app.morphe.android.youtube ONLY (requires MorpheApp/morphe-patches GmsCore support — do not patch stock com.google.android.youtube alone).",
+          "description": "Injects libytforge.so (arm64-v8a + x86_64), QuickJS/wasmi plugins, DeArrow, RYD, SponsorBlock, SQLite cache, and Share-sheet YTForge Inspect. Bundled with MorpheApp/morphe-patches v2.7.0 (includes GmsCore support).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -27,6 +27,19 @@
       "package": "com.google.android.youtube",
       "patches": [
         {
+          "name": "YTForge Rust Loader",
+          "description": "Injects libytforge.so (arm64-v8a + x86_64), QuickJS/wasmi plugins, DeArrow, RYD, SponsorBlock, SQLite cache, and Share-sheet YTForge Inspect. Bundled with MorpheApp/morphe-patches v2.7.0 (includes GmsCore support).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.35.448",
+            "21.50.524",
+            "21.49.128",
+            "21.47.485",
+            "21.51.370"
+          ]
+        },
+        {
           "name": "YTForge Safe Clone",
           "description": "Optional side-by-side clone patch (disabled by default) that renames the package, custom permissions (C2D_MESSAGE / DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION), and provider authorities so YouTube installs alongside the official app.",
           "use": false,
@@ -37,8 +50,11 @@
             }
           ],
           "compatible_versions": [
-            "21.51.370",
-            "21.35.448"
+            "21.35.448",
+            "21.50.524",
+            "21.49.128",
+            "21.47.485",
+            "21.51.370"
           ]
         }
       ],
@@ -46,10 +62,10 @@
     }
   ],
   "patches_name": "YTForge Rust Loader Patches",
-  "fingerprint": "42cb754363c422d7a77c1b48003abc0e8b1c1b959c4a67ae4b8f4ba781c75211",
-  "release_notes": "Permanent safety lock: YTForge now targets **app.morphe.android.youtube** ONLY (plus a finalize safety guard throwing if package == com.google.android.youtube), so Morphe Manager cannot accidentally break stock YouTube without GmsCore support. PC patch-youtube.ps1 uses a clean 2-step pipeline (Morphe+GmsCore -> YTForge).",
-  "release_tag": "v0.4.1",
-  "release_date": "2026-12-20T20:17:34Z",
+  "fingerprint": "3b7ba3b58a11be51086e4c3306b8776d0723e7f108bd93331e5437315dbdee03",
+  "release_notes": "Phase 1 Rust offload: UnifiedFetcher with shared HTTP connection pool, concurrent DeArrow/RYD/SponsorBlock fetching, in-flight coalescing, per-source timeouts, SponsorBlock+RYD 429 backoff, extensible MetadataFilter pipeline (Developer Mode toggle), and coarse-grained batched JNI (\nativeLookupVideosBatch). Combined with MorpheApp/morphe-patches v2.7.0 (GPL-3.0).",
+  "release_tag": "v0.5.1",
+  "release_date": "2026-12-24T13:19:04Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/91314280?v=4&s=128",

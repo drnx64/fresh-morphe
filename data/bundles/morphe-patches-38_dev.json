@@ -2,9 +2,9 @@
   "bundle": "morphe-patches-38",
   "channel": "dev",
   "repo_url": "https://github.com/hfbauman/morphe-patches",
-  "created_at": "2026-12-04T23:09:42",
-  "version": "1.0.0",
-  "description": "## 1.0.0 (2026-12-04)\n\n### ✨ New Features\n\n* Add Colgate Connect offline survival, backup/restore, branding, and package rename patches ([808e3f9](https://github.com/hfbauman/morphe-patches/commit/808e3f916555865fe0458ab5fc7e84aef4fd1370))",
+  "created_at": "2026-12-24T15:52:09",
+  "version": "1.1.0",
+  "description": "## [1.1.0](https://github.com/hfbauman/morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-24)\n\n### ✨ New Features\n\n* Add Change package name patch for HotWired side-by-side install ([e1a9619](https://github.com/hfbauman/morphe-patches/commit/e1a9619b92702aeb17505d536863d07bcd6f07a9))\n* Add HotWired Android Auto support patch ([bb81cf8](https://github.com/hfbauman/morphe-patches/commit/bb81cf8898b50e3c50530685d556cfcd925bce78))\n* **waze:** Allow any Waze version as an experimental target ([bea924f](https://github.com/hfbauman/morphe-patches/commit/bea924fef977d657d250006ed20ceb4825935ee8))\n* **waze:** Import Forsigh/waze-patches v0.30.79, add Change package name patch, and set up nightly upstream sync ([75206d4](https://github.com/hfbauman/morphe-patches/commit/75206d482dbe7ec054191c4ae67ab43d4d502685))\n\n### 🚀 Updated App Support\n\n* **waze:** Add Waze 5.30.4.900 as an experimental target ([d97033a](https://github.com/hfbauman/morphe-patches/commit/d97033a46c5b0d9da3e205fcd66fd1fcf63fabc7))",
   "apps": [
     {
       "app_name": "Colgate Connect",
@@ -100,14 +100,736 @@
         }
       ],
       "developer": "Colgate-Palmolive Company"
+    },
+    {
+      "app_name": "HOTWIRED Heated Gear App",
+      "package": "com.hotwired.mec",
+      "patches": [
+        {
+          "name": "Android Auto support",
+          "description": "Adds an Android Auto IoT CarAppService to control paired HotWired heated gear zones (Off, Low, Med, High, Max, and -1/+1 steps) directly from your Android Auto head unit.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.1.4"
+          ]
+        },
+        {
+          "name": "Change package name",
+          "description": "Changes the HotWired package name (and optionally app label) so the patched app can be installed side-by-side with the official HotWired app.",
+          "use": false,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "New Android package name (e.g. com.hotwired.mec.auto)."
+            },
+            {
+              "key": "appName",
+              "description": "Optional custom launcher/Android Auto label. Leave empty to keep the original name."
+            }
+          ],
+          "compatible_versions": [
+            "1.1.4"
+          ]
+        }
+      ],
+      "developer": "Comoto Holdings"
+    },
+    {
+      "app_name": "Waze Navigation & Live Traffic",
+      "package": "com.waze",
+      "patches": [
+        {
+          "name": "Accept AARE as car host",
+          "description": "Allows non-Google car hosts like AARE to show Waze's car screen.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Alert distances",
+          "description": "Choose how early alerts sound. Also has a speed-bump switch.",
+          "use": true,
+          "options": [
+            {
+              "key": "level",
+              "description": "Starting level, changeable inside Waze on 5.29. Moderate warns about 1.5x earlier, Heavier about 2.5x. Standard keeps Waze's own numbers."
+            },
+            {
+              "key": "bumps",
+              "description": "Waze nags about speed bumps ahead. Off silences them; stock is on."
+            },
+            {
+              "key": "police",
+              "description": "0 = keep the preset, Standard 600 m."
+            },
+            {
+              "key": "hazard",
+              "description": "0 = keep the preset, Standard 600 m."
+            },
+            {
+              "key": "accident",
+              "description": "0 = keep the preset, Standard 600 m."
+            },
+            {
+              "key": "traffic",
+              "description": "0 = keep the preset, Standard 600 m."
+            },
+            {
+              "key": "streets",
+              "description": "0 = keep the preset, Standard 500 m."
+            },
+            {
+              "key": "highways",
+              "description": "0 = keep the preset, Standard 1000 m."
+            },
+            {
+              "key": "freeways",
+              "description": "0 = keep the preset, Standard 2000 m."
+            },
+            {
+              "key": "blocked",
+              "description": "0 = keep the preset, Standard 400 m."
+            },
+            {
+              "key": "between",
+              "description": "0 = keep the preset, Standard 300 m."
+            },
+            {
+              "key": "cameras",
+              "description": "0 = keep the preset. In most countries Waze uses this one distance for every camera type; set it if camera alerts do not move."
+            },
+            {
+              "key": "zones",
+              "description": "5.29 only. 0 = keep the preset. Where Waze announces a zone instead of a camera (France and similar countries), how far ahead the zone is announced. Waze's own is about 600 m."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Allow high refresh rate",
+          "description": "Runs above 60 Hz, up to your screen's limit.",
+          "use": false,
+          "options": [
+            {
+              "key": "targetRefreshRate",
+              "description": "Refresh rate ceiling. 120 suits most phones; lower it if the phone gets hot."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Any audio app as a Waze audio partner",
+          "description": "Add almost any music app to Waze's audio player from inside Waze.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Auto zoom",
+          "description": "Keeps your auto-zoom choice from being reset.",
+          "use": true,
+          "options": [
+            {
+              "key": "mode",
+              "description": "speed = zoom out progressively with speed, yes = always on, no = off."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Bigger alert pins",
+          "description": "Makes alert pins bigger on the phone, car and map.",
+          "use": false,
+          "options": [
+            {
+              "key": "size",
+              "description": "Stock keeps Waze's own size."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Brief voice guidance",
+          "description": "Shorter spoken directions.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Cameras & hazards",
+          "description": "Shows every camera and road hazard, with switches for the extra kinds.",
+          "use": true,
+          "options": [
+            {
+              "key": "average",
+              "description": "Average-speed zone feature and recommended speed. Stock: on."
+            },
+            {
+              "key": "radarSound",
+              "description": "Plays the camera sound even when you are under the limit. Stock: on."
+            },
+            {
+              "key": "extraTypes",
+              "description": "Phone, bus, carpool, HOV and noise cameras. Experimental."
+            },
+            {
+              "key": "crosswalks",
+              "description": "Highway and raised crosswalks drawn on the map and announced. Stock: off."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Car map zoom",
+          "description": "Zooms the map on the car screen.",
+          "use": false,
+          "options": [
+            {
+              "key": "zoom",
+              "description": "Map scale on the car screen."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Car trip screen text",
+          "description": "Adds arrival time and time left to the car trip bar.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Change Waze icon",
+          "description": "Swap the Waze icon for the Reaper, a recoloured ghost or your own picture.",
+          "use": false,
+          "options": [
+            {
+              "key": "style",
+              "description": "Forsigh Reaper, the stock Waze ghost, or your own picture."
+            },
+            {
+              "key": "background",
+              "description": "Only used by the Waze ghost option. Stock is #FF33CCFF."
+            },
+            {
+              "key": "icon",
+              "description": "Square, 432x432 recommended, 192x192 minimum. PNG, JPG or WebP. Fills the icon."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Change package name",
+          "description": "Changes the Waze package name, ContentProvider authorities, and package-scoped permissions so the patched app can be installed side-by-side with the official Waze app.",
+          "use": false,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "New Android package name (e.g. com.waze.patched)."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Disable Play Store updates",
+          "description": "Stops the Play Store updating Waze.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Driving assistant",
+          "description": "Extra driving info in one place: cameras, speed limits, weather, police and stops.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Enable police & enforcement alerts",
+          "description": "Turns police and enforcement alerts on.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Extra map info",
+          "description": "Adds switches for the compass and for toll prices on routes.",
+          "use": true,
+          "options": [
+            {
+              "key": "compass",
+              "description": "Keeps the compass on the phone map (Waze has no compass on Android Auto). Stock: hidden."
+            },
+            {
+              "key": "tolls",
+              "description": "Shows what the toll costs on each route. Stock: hidden."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Forsigh Waze Settings",
+          "description": "Adds the Forsigh Patches menu to Waze's own Settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Hide recent destinations",
+          "description": "Adds a switch to hide recent destinations. Waze still stores them.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Instrument cluster support",
+          "description": "Shows the map and alerts on the car's cluster screen.",
+          "use": false,
+          "options": [
+            {
+              "key": "large",
+              "description": "Forces AAOS_LCV_SUPPORT_ENABLED. It is Waze's large-commercial-vehicle support (dimension bounds in millimetres), not a cluster layout size - off by default."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Keep Waze alive",
+          "description": "Adds a switch to keep Waze running in the background.",
+          "use": true,
+          "options": [
+            {
+              "key": "where",
+              "description": "Which surface stays alive."
+            },
+            {
+              "key": "minutes",
+              "description": "Phone background timeout and the Android Auto shutdown delay. Waze's own cap is 10."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Lane guidance",
+          "description": "Shows lane guidance, including straight-ahead hints.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Launch screen background colour",
+          "description": "Changes the background colour behind the Waze logo while it starts.",
+          "use": false,
+          "options": [
+            {
+              "key": "splashPreset",
+              "description": "Pick a colour, or choose Custom colour and type your own hex."
+            },
+            {
+              "key": "splashColor",
+              "description": "Only used when Launch screen is set to Custom colour."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Live drive sharing",
+          "description": "Adds the hidden share-your-drive link.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "New alert icons",
+          "description": "Uses Waze's newer alert icons.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "No duplicate car alerts",
+          "description": "Keeps alerts on the map only, without the extra car alert card.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "No usage stats",
+          "description": "Stops Waze collecting and uploading usage stats.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Picture-in-picture",
+          "description": "Floats Waze in a small window when you leave the app. Touch doesn't work yet.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Remove ads",
+          "description": "Removes ads.",
+          "use": true,
+          "options": [
+            {
+              "key": "beacons",
+              "description": "Waze's promotional beacon popups. Stock: shown."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Remove telemetry",
+          "description": "Stops crash reports and analytics leaving the app. Traffic and alerts still work.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Rename app",
+          "description": "Changes the app's name in your launcher. The package stays com.waze.",
+          "use": false,
+          "options": [
+            {
+              "key": "name",
+              "description": "Leave Waze for the stock name, or type your own (40 characters max)."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Resume drive prompt",
+          "description": "Adds a switch to hide Waze's offer to resume the last trip.",
+          "use": true,
+          "options": [
+            {
+              "key": "mode",
+              "description": "Hide: installs the switch (prompt stays until you turn it off). Stock: no switch."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Show FPS counter",
+          "description": "Adds a switch to show the map's frame rate at the top of the screen.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Skip sign-in",
+          "description": "Starts as a guest, straight to the map.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Smoother Android Auto map",
+          "description": "Smooths map movement on Android Auto.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Speed cameras",
+          "description": "Shows fixed speed cameras from Radarbot, on the phone and Android Auto.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Speed limits",
+          "description": "Keeps the limit sign on screen, warns when the limit drops and lets you report it.",
+          "use": true,
+          "options": [
+            {
+              "key": "alwaysOn",
+              "description": "Keeps the limit sign on screen when you are under the limit. Stock: hides."
+            },
+            {
+              "key": "decrease",
+              "description": "Warns when the limit falls, 1000 m ahead. Stock: on."
+            },
+            {
+              "key": "report",
+              "description": "Adds the report-limit option. Stock: off."
+            },
+            {
+              "key": "style",
+              "description": "Waze picks one by country; this forces it."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Speedometer & limit sign",
+          "description": "Changes the size of the speedometer and limit sign, and keeps them visible.",
+          "use": false,
+          "options": [
+            {
+              "key": "always",
+              "description": "Keeps the speedometer on screen from the first drive. Stock: appears after a few sessions."
+            },
+            {
+              "key": "dial",
+              "description": "Ring, speed number and unit."
+            },
+            {
+              "key": "sign",
+              "description": "The limit sign next to the speedometer."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Stop signs on the map",
+          "description": "Shows OpenStreetMap stop signs on the map, offline.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Theme",
+          "description": "Picks the map theme for day and night.",
+          "use": true,
+          "options": [
+            {
+              "key": "dayTheme",
+              "description": "The day map's theme. Stock leaves it untouched."
+            },
+            {
+              "key": "nightTheme",
+              "description": "The night map's theme. Stock leaves it untouched."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Traffic meter",
+          "description": "Shows the traffic meter on the car screen.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "UI Themes",
+          "description": "Changes Waze's colours, separately for light and dark mode.",
+          "use": false,
+          "options": [
+            {
+              "key": "lightTheme",
+              "description": "Applies in light mode: window, sheets, chips, text. Stock leaves light mode as Waze built it."
+            },
+            {
+              "key": "darkTheme",
+              "description": "Applies in light-off mode. Pure Black is the original AMOLED row; Stock leaves dark mode untouched."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "Unlock driver moods",
+          "description": "Unlocks all moods on the device.",
+          "use": true,
+          "options": [
+            {
+              "key": "keepMood",
+              "description": "Puts the mood you picked back when Waze starts again."
+            }
+          ],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        },
+        {
+          "name": "YouTube Music as a Waze audio partner",
+          "description": "Lets Morphe and stock YouTube Music play through Waze's audio player.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.29.5.0",
+            "5.30.0.0",
+            "5.30.4.900"
+          ]
+        }
+      ],
+      "developer": "Waze"
     }
   ],
   "patches_name": "hfbauman Morphe Patches",
-  "fingerprint": "b8b6791b781e1b1a91cfbfc1fcec2cd88cc959d6bfad18058140c83fa4101872",
-  "release_notes": "## [1.1.0-dev.5](https://github.com/hfbauman/morphe-patches/compare/v1.1.0-dev.4...v1.1.0-dev.5) (2026-12-21)\n\n### 🚀 Updated App Support\n\n* **waze:** Add Waze 5.30.4.900 as an experimental target ([d97033a](https://github.com/hfbauman/morphe-patches/commit/d97033a46c5b0d9da3e205fcd66fd1fcf63fabc7))\n",
-  "release_tag": "v1.1.0-dev.5",
-  "release_date": "2026-12-21T00:52:18Z",
-  "isPreRelease": true,
+  "fingerprint": "a4929ee530ff40c67deba28aa989fa2cccb7072a7cc483fafff9c931281ad837",
+  "release_notes": "## [1.1.0](https://github.com/hfbauman/morphe-patches/compare/v1.0.0...v1.1.0) (2026-12-24)\n\n### ✨ New Features\n\n* Add Change package name patch for HotWired side-by-side install ([e1a9619](https://github.com/hfbauman/morphe-patches/commit/e1a9619b92702aeb17505d536863d07bcd6f07a9))\n* Add HotWired Android Auto support patch ([bb81cf8](https://github.com/hfbauman/morphe-patches/commit/bb81cf8898b50e3c50530685d556cfcd925bce78))\n* **waze:** Allow any Waze version as an experimental target ([bea924f](https://github.com/hfbauman/morphe-patches/commit/bea924fef977d657d250006ed20ceb4825935ee8))\n* **waze:** Import Forsigh/waze-patches v0.30.79, add Change package name patch, and set up nightly upstream sync ([75206d4](https://github.com/hfbauman/morphe-patches/commit/75206d482dbe7ec054191c4ae67ab43d4d502685))\n\n### 🚀 Updated App Support\n\n* **waze:** Add Waze 5.30.4.900 as an experimental target ([d97033a](https://github.com/hfbauman/morphe-patches/commit/d97033a46c5b0d9da3e205fcd66fd1fcf63fabc7))\n",
+  "release_tag": "v1.1.0",
+  "release_date": "2026-12-24T15:53:06Z",
+  "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/60202942?v=4&s=128",
   "repoDescription": "",

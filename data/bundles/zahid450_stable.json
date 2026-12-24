@@ -1,0 +1,1687 @@
+{
+  "bundle": "zahid450",
+  "channel": "stable",
+  "repo_url": "https://github.com/zahid450/zee-morphe-patches",
+  "created_at": "2026-12-24T20:09:49Z",
+  "version": "1.2.0",
+  "description": "# Zee Morphe Patches v1.2.0\n\nOne integrated bundle (160 patches, 105 default ON) for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader, built from source in CI (run 51652332652). Add this repo as a Morphe source and Morphe Manager downloads this bundle automatically.\n\nPatch-time verified on all 7 target stocks (defaults, no force; Brave with selection/hosts options). Clone device-test on arm64-v8a Android 16 still pending — test in a clone first.",
+  "apps": [
+    {
+      "app_name": "Beeper: Every Chat in One App",
+      "package": "com.beeper.android",
+      "patches": [
+        {
+          "name": "Backup / device transfer",
+          "description": "Opt-in: device-to-device transfer only (Android 12+). Cloud backup stays off. Tokens/E2EE keys transfer; restore may break.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "4.70.2"
+          ]
+        },
+        {
+          "name": "Disable lapsed-account disabling",
+          "description": "Opt-in: composer stays enabled even if server marks account lapsed. Sends are server-visible and may be refused.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "4.70.2"
+          ]
+        },
+        {
+          "name": "Disable telemetry",
+          "description": "Disables crash reporting and product analytics.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.70.2"
+          ]
+        },
+        {
+          "name": "Enable Premium",
+          "description": "Unlocks Beeper Plus Plus: unlimited accounts and free-tier usage limits. Includes telemetry disabling (analytics carry plan_id).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.70.2"
+          ]
+        },
+        {
+          "name": "Enable remaining feature flags",
+          "description": "Enables undo-send. Polls/delete/disappearing/archive flags are dead columns in 4.70.2.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.70.2"
+          ]
+        },
+        {
+          "name": "GmsCore support",
+          "description": "Makes Google sign-in and Google services work. Requires MicroG RE. Needed for push notifications through MicroG RE.",
+          "use": false,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "Package name of the patched app. Keep the original to install over the existing app. A different name installs next to it, but can break features that are tied to the original package name."
+            }
+          ],
+          "compatible_versions": [
+            "4.70.2"
+          ]
+        },
+        {
+          "name": "Hide non-essential popovers",
+          "description": "Hides Rate, Connect-more, Play/nightly update and Labels migration popovers. Safety popovers kept.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.70.2"
+          ]
+        },
+        {
+          "name": "Hide upgrade banners",
+          "description": "Hides lapsed-subscription banner, remaining-accounts upgrade text and incognito advert.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.70.2"
+          ]
+        },
+        {
+          "name": "Screenshot privacy",
+          "description": "Blocks screenshots/recording and blanks recents preview (FLAG_SECURE), incl. auth WebView and note screens.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "4.70.2"
+          ]
+        },
+        {
+          "name": "Show Developer Tools",
+          "description": "Opt-in: shows Developer Tools and enables dev mode. Contains destructive tools; bug reports can send logs/plan to Beeper.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "4.70.2"
+          ]
+        }
+      ],
+      "developer": "Automattic, Inc"
+    },
+    {
+      "app_name": "Brave Private Web Browser, VPN",
+      "package": "com.brave.browser",
+      "patches": [
+        {
+          "name": "Anti-Adblock Wall Off",
+          "description": "Removes anti-adblock walls/popups (\"Access Blocked - disable your ad blocker\") that Brave content filters miss: on page load it deletes the overlay, unlocks scrolling, spoofs common adblock-detection globals, and keeps watching for re-added walls. Ads stay blocked. HONEST LIMITS: if a site withholds the article server-side until ads load, or replaces the whole page body, there is no content underneath to reveal - then only disabling Shields for that site or Reader mode helps. Clone-test first.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Background Video Playback",
+          "description": "Videos keep playing in background / picture-in-picture friendly (brave.background_video_playback). Pair with Force picture-in-picture patch for PiP on all sites. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Block Motion Sensors",
+          "description": "Stops sites from reading motion sensors to identify you.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Block Popups & Ratings",
+          "description": "Blocks rating popups, review requests and promo dialogs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Block Third-Party Cookies (cookie pref)",
+          "description": "OPT-IN, default OFF since 1.0.8: profile.cookie_controls_mode=1 (block third-party cookies) via Chromium pref. Brave Shields already blocks cross-site cookies by default, so this is enforcement only. Most suspicious persisted value in the every-launch ANR (fixed by data clear); enable alone in clone to bisect. Disabling later does NOT revert the written value.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Block Tracking Servers (native)",
+          "description": "Redirects Brave telemetry/ads/variations hosts inside libchrome.so to 0.0.0.0 (kveld9 host list, string-scan revival for 1.102.72). Test in clone first.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Block ads, trackers, and analytics",
+          "description": "Blocks ads, trackers, analytics, and unwanted content in apps and games using a hosts file.",
+          "use": true,
+          "options": [
+            {
+              "key": "hosts",
+              "description": "The hosts file containing hosts or domains you want to block. Select a file or paste the full file path."
+            },
+            {
+              "key": "redirectionIp",
+              "description": "The IP address to redirect blocked domains to. This will be used with your hosts list to block content."
+            },
+            {
+              "key": "isWildcard",
+              "description": "When enabled, entries like \"example.com\" also block subdomains like \"www.example.com\" and \"sub.www.example.com\"."
+            }
+          ],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Block advertising & device IDs",
+          "description": "Makes the Google advertising ID empty, marks ad tracking as limited, and\nblanks Android ID reads.\n\nApplies to any app. Features that rely on a stable device identifier may\ndegrade or reset.",
+          "use": true,
+          "options": [
+            {
+              "key": "blockAdvertisingId",
+              "description": "Return an empty advertising ID and report limited ad tracking."
+            },
+            {
+              "key": "blockAndroidId",
+              "description": "Return an empty string for Settings.Secure android_id reads."
+            }
+          ],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Bookmark speed dial",
+          "description": "Shows your mobile bookmarks as a grid of tiles on the new tab page.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave NTP four-column tiles",
+          "description": "Experimental version-unpinned patch (issue #24): keeps the new-tab pinned and most-visited tiles in a four-column grid that extends downwards, the same layout Brave uses with no background image, and keeps that layout when a background image is enabled. Neutralizes the \"brave.new_tab_page.show_background_image\" gate in the NTP builder that otherwise forces the tiles into a single horizontally scrolling row. Default off.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave Origin",
+          "description": "Unlocks Brave Origin feature switches across Rewards, News, Wallet, and VPN.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave Privacy Permissions",
+          "description": "Removes the advertising, tracking and unused hardware permissions Brave does not need.",
+          "use": true,
+          "options": [
+            {
+              "key": "stripAdvertisingAttribution",
+              "description": "Removes ACCESS_ADSERVICES_ATTRIBUTION (Android Privacy Sandbox attribution reporting)."
+            },
+            {
+              "key": "stripPromotedNotifications",
+              "description": "Removes POST_PROMOTED_NOTIFICATIONS (Android 16 promoted ongoing notifications). Standard download and web push notifications remain active."
+            },
+            {
+              "key": "stripXrHardware",
+              "description": "Removes HAND_TRACKING and SCENE_UNDERSTANDING_FINE permissions used only by unused XR/AR components."
+            },
+            {
+              "key": "stripPartnerExtras",
+              "description": "Removes com.chrome.permission.DEVICE_EXTRAS (unused Chrome OEM customization permission)."
+            },
+            {
+              "key": "stripAiCoreBinding",
+              "description": "WARNING: Breaks on-device AI features that bind to Google AICore."
+            },
+            {
+              "key": "stripLocation",
+              "description": "WARNING: Breaks website geolocation requests (maps, local search, and location-aware sites)."
+            },
+            {
+              "key": "stripBluetooth",
+              "description": "WARNING: Breaks Web Bluetooth API, BLE FIDO2/passkey security keys, and Bluetooth headset audio routing in WebRTC calls."
+            },
+            {
+              "key": "stripCamera",
+              "description": "WARNING: Breaks QR code scanning, WebRTC video calls, and website camera access."
+            },
+            {
+              "key": "stripMicrophone",
+              "description": "WARNING: Breaks voice search, WebRTC voice/video calls, and website microphone access."
+            },
+            {
+              "key": "stripBiometric",
+              "description": "WARNING: Breaks biometric Incognito tab lock, saved password unlock, and biometric WebAuthn/passkey prompts."
+            },
+            {
+              "key": "stripPackageVisibility",
+              "description": "WARNING: Breaks opening links in external apps, discovering third-party password managers, and external intent routing."
+            },
+            {
+              "key": "stripStorage",
+              "description": "WARNING: Breaks saving downloads and uploading local files on Android 12 and lower."
+            },
+            {
+              "key": "stripInstallPackages",
+              "description": "WARNING: Prevents Brave from launching the Android package installer directly when opening a downloaded APK."
+            },
+            {
+              "key": "stripPeripheralInput",
+              "description": "WARNING: Breaks WebHID peripheral access (external hardware controllers or security keys) and fullscreen Keyboard Lock API."
+            }
+          ],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave Startup Performance Optimization",
+          "description": "Optimizes startup time and eliminates background CPU/disk overhead by disabling unused OEM carrier partner customizations. Marks PartnerBrowserCustomizations initialized without SharedPreferences/ContentResolver/ThreadPool/timeout work, drains init callbacks immediately, and forces partner homepage and incognito lockdown gates closed.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave auto-hide toolbar with accessibility services",
+          "description": "Lets the address bar auto-hide while an accessibility service is on.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave custom webpage fonts",
+          "description": "Renders webpages in your chosen font. Icons and emoji keep theirs. Restart the browser after changing.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave disable ads",
+          "description": "Hides the Brave Rewards ads signup popup.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave disable telemetry",
+          "description": "Disables usage analytics, crash reports, Brave's P3A telemetry, the daily usage ping and install-referrer attribution.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave external downloader",
+          "description": "Sends downloads to another app. Off until you turn it on in Downloads settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave font picker in settings",
+          "description": "Adds Settings > Appearance > Font. Use a font APK or a TTF, OTF or TTC file.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave search engine icons",
+          "description": "Shows site icons for search engines without one, such as Naver and Daum.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Brave stable new tab background",
+          "description": "Applies the new tab background crop once and then keeps it fixed.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Clean New Tab",
+          "description": "Removes sponsored wallpapers, the news feed, and promo cards.",
+          "use": true,
+          "options": [
+            {
+              "key": "hideTopSites",
+              "description": "Removes most-visited tiles for a blank start page."
+            }
+          ],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Clean Share URL",
+          "description": "Strips tracking parameters (utm_*, fbclid, gclid, igshid, si, msclkid) when sharing or copying links.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.96.59"
+          ]
+        },
+        {
+          "name": "Clone Package & Branding",
+          "description": "Clone Brave for side-by-side test installs: modifies package name, authorities, and permissions. Default OFF — enable only for a clone build; the clone has separate data from main Brave. Package name and app label are options below.",
+          "use": false,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "New package identifier for side-by-side cloned installation."
+            },
+            {
+              "key": "appLabel",
+              "description": "Custom application name shown on home screen and launcher."
+            }
+          ],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Close Tab In Group Order",
+          "description": "Selects the previous tab in the tab group when closing a tab.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Custom Brave theme (kveld9)",
+          "description": "Applies custom colors to Brave's dark theme; defaults to pure black.",
+          "use": true,
+          "options": [
+            {
+              "key": "backgroundColor",
+              "description": "Opaque hexadecimal color for primary backgrounds and base window chrome. Defaults to pure OLED black (#000000)."
+            },
+            {
+              "key": "surfaceUsesBackground",
+              "description": "When enabled, cards, sheets, and dialogs share the primary background color. When disabled, elevated surfaces use the dedicated surface color below."
+            },
+            {
+              "key": "surfaceColor",
+              "description": "Opaque hexadecimal color for elevated surfaces such as cards, sheets, and dialogs. Defaults to OLED black (#000000); use #1e2029 for visible depth between tiers."
+            },
+            {
+              "key": "textColor",
+              "description": "Opaque hexadecimal color applied to primary text labels. Defaults to Brave light slate ink (#f0f2ff)."
+            },
+            {
+              "key": "accentColor",
+              "description": "Opaque hexadecimal color for interactive highlights, active switches, and links. Defaults to Brave purple-blue accent (#737ade)."
+            },
+            {
+              "key": "disableDynamicColors",
+              "description": "Prevents Android 12+ wallpaper palette extraction from replacing dark surfaces. When disabled, dynamic system colors take precedence."
+            },
+            {
+              "key": "windowBackgroundColor",
+              "description": "Opaque hexadecimal color for root window backgrounds in two-tier surface mode. Defaults to pure black (#000000)."
+            },
+            {
+              "key": "cardColor",
+              "description": "Opaque hexadecimal color for preference item cards in Settings. Defaults to OLED black (#000000); use #1e2029 for visible depth between tiers."
+            },
+            {
+              "key": "enablePreferenceCards",
+              "description": "Wraps settings and preference rows in rounded card shapes when two-tier surfaces are enabled."
+            },
+            {
+              "key": "modulateTextLuminance",
+              "description": "When enabled, scales text brightness across primary, secondary, and disabled tiers using luminance ratios. When disabled, applies the text ink color uniformly."
+            },
+            {
+              "key": "patchMaterialYouRoles",
+              "description": "Rewrites Android system neutral and surface container color roles in values-v31+ directories to theme colors."
+            },
+            {
+              "key": "patchLStarSelectors",
+              "description": "Rewrites tonal luminance selectors in color resources to match custom background and container surfaces."
+            },
+            {
+              "key": "patchVectorDrawables",
+              "description": "Rewrites hardcoded background and container fill colors inside vector drawables to match theme colors."
+            }
+          ],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Deactivate Firebase Analytics",
+          "description": "Deactivates Firebase Analytics and removes its associated broadcast receivers and services.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Deactivate Firebase Performance Monitoring",
+          "description": "Deactivates the collection of performance data on app start up time, network requests, and other related metrics.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Disable Battery Status API",
+          "description": "Drops BATTERY_CHANGED broadcasts in Chromium's BatteryStatusManager receiver so sites cannot fingerprint battery level/charging state via navigator.getBattery().",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Disable Battery Status API & OS Listener",
+          "description": "Neutralizes the Battery Status API (navigator.getBattery): OS battery broadcasts are answered with the spec default status (charging, level 1.0) instead of real values, so getBattery() resolves without fingerprinting data.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.96.59"
+          ]
+        },
+        {
+          "name": "Disable Firebase telemetry",
+          "description": "Disables Firebase telemetry collection flags and DataTransport sender entry points.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Disable Google Safe Browsing in WebView",
+          "description": "Disables the Google Safe Browsing checks in WebView. This doesn't apply to WebView within the SDK Runtime.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Disable metrics collection in WebView",
+          "description": "Disables the collection of diagnostic data or usage statistics that are sent to Google.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Disable mobile ads",
+          "description": "Disables banner, interstitial, and other ad formats.",
+          "use": true,
+          "options": [
+            {
+              "key": "disableAppLovinMax",
+              "description": "Disable App Open, Banner & MREC, Interstitial, Native, and Rewarded ad formats."
+            },
+            {
+              "key": "disableBigo",
+              "description": "Disable Banner, Native, Interstitial, Pop-up, Rewarded, and Splash ad formats."
+            },
+            {
+              "key": "disableGoogleAdMob",
+              "description": "Disable Banner, Interstitial, Native, Rewarded, Rewarded Interstitial, and App Open ad formats."
+            },
+            {
+              "key": "disableMetaAudienceNetwork",
+              "description": "Disable Banner, Medium rectangle, Interstitial, Native, Native Banner, Rewarded Video, and Rewarded Interstitial ad formats."
+            },
+            {
+              "key": "disableMintegral",
+              "description": "Disable Banner, Interstitial, Rewarded Video, Native, and Splash ad formats."
+            },
+            {
+              "key": "disableMyTarget",
+              "description": "Disable Banner, Interstitial, Rewarded, Native, Native Banner, In-Stream Video and Audio, and Carousel ad formats."
+            },
+            {
+              "key": "disablePangle",
+              "description": "Disable Banner, Interstitial, Native, Rewarded Video, and App Open ad formats."
+            },
+            {
+              "key": "disableTopOn",
+              "description": "Disable Banner, Interstitial, Native, Rewarded, and App Open ad formats."
+            },
+            {
+              "key": "disableUnity",
+              "description": "Disable Banner, Interstitial, Native, and Rewarded Video ad formats."
+            },
+            {
+              "key": "disableVungle",
+              "description": "Disable Banner, Interstitial, Native, Rewarded, and App Open ad formats."
+            },
+            {
+              "key": "disableYandex",
+              "description": "Disable Banner, Interstitial, Native, Rewarded, App Open, InStream, and Feed ad formats."
+            }
+          ],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Fix Firebase after re-signing",
+          "description": "Fixes Firebase services (push notifications, Remote Config, Firebase Auth) that break after Morphe re-signs the app with a different certificate.\n\nApply with Original app certificate patch — no other config needed.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Force copy and paste",
+          "description": "Lets you select, copy and paste text on pages that block it.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Force max refresh rate",
+          "description": "Runs Brave at your screen's highest refresh rate.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Force picture-in-picture",
+          "description": "Allows picture-in-picture on videos that disable it.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Fullscreen mode",
+          "description": "Adds a menu switch that hides the toolbars and system bars while you browse.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "HTTPS-First Always",
+          "description": "Always upgrade connections to HTTPS first, regular and Incognito (https_only_mode_enabled + https_first_mode_incognito_enabled, both registered profile prefs; https_first_mode was unregistered and crashed). Sites without HTTPS show a warning page. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Hard Privacy Defaults",
+          "description": "Reduce language fingerprint, de-AMP, debounce, no search suggestions, Google login prompts off, Do Not Track on, error-page/scout reporting off. Several already Brave defaults; patch enforces them. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Hide promotional prompts",
+          "description": "Hides the recurring default browser, rating and promo prompts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Keep toolbar visible",
+          "description": "Stops the toolbars from hiding while you scroll.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Locale PAK Slimmer",
+          "description": "Replaces unselected language PAKs in assets/locales/ with the English (en-US) PAK, so non-English native UI strings fall back to English.",
+          "use": true,
+          "options": [
+            {
+              "key": "locales",
+              "description": "Comma-separated locale codes to keep (e.g. 'es, es-419, en-US, pt-BR, fr, de'). English (en-US) is always kept as a safe fallback."
+            }
+          ],
+          "compatible_versions": [
+            "1.96.59"
+          ]
+        },
+        {
+          "name": "No Translate/Autofill Cloud",
+          "description": "Page translate and autofill profile/credit-card features off, so page content and form data are not offered to cloud services. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Parallel Downloading 6 Connections",
+          "description": "Brave native parallel downloading raised from Chromium default 3 requests / ~1.3 MB min slice to 6 requests / 256 KB min slice (enable-features ParallelDownloading:request_count/6/min_slice_size/262144, merged with any existing enable-features, never overwritten). 6 is the hard ceiling: Chromium allows 6 sockets per host, so more would only queue - for 16-64 threads use ADM via the Download-with popup. Helps only HTTP/1.1 servers that support Range + Content-Length and throttle per connection (up to ~2x vs 3); no gain on HTTP/2/QUIC downloads or when your link is already saturated. Keep Settings > Downloads > Parallel downloading ON. Verify in logcat: Exp2ParallelDl. Clone-test first; untick and re-patch to revert.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Preserve last active tab",
+          "description": "Disables the identified new-tab opening-screen override after inactivity. Does not prevent tab unloading under memory pressure.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Remove Debug Info",
+          "description": "Removes debug information (line numbers, variable names, source file references) from every class in the .dex files to reduce overall APK size.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Remove Duplicate Graphics",
+          "description": "Keeps only one screen-density copy of every duplicated drawable/mipmap file, Mipmaps follow this same order. Optionally strips device-specific resources (smartwatch, Android TV, etc.) entirely.",
+          "use": true,
+          "options": [
+            {
+              "key": "targetDensity",
+              "description": "Density bucket to prefer for images and other graphics; duplicates are stripped from every other bucket. If a particular resource was never shipped at this density, the next higher density available for it is kept instead, falling back to a lower one only if nothing higher exists either. Launcher icons ignore this setting and always keep their highest-quality copy."
+            },
+            {
+              "key": "stripSmartwatch",
+              "description": "Entirely removes resources qualified for smartwatches -- not just duplicate copies, all of them -- regardless of density. Off by default since it changes what device types the app supports."
+            },
+            {
+              "key": "stripAndroidTv",
+              "description": "Entirely removes resources qualified for Android TV -- not just duplicate copies, all of them -- regardless of density. Off by default since it changes what device types the app supports."
+            },
+            {
+              "key": "stripOtherFormFactors",
+              "description": "Entirely removes resources qualified for car head units, desk docks, or VR headsets -- not just duplicate copies, all of them -- regardless of density. Off by default since it changes what device types the app supports."
+            }
+          ],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Remove Extra Locale PAKs",
+          "description": "Replaces non-English Chromium locale packs with the English pack (English UI kept). Saves ~15 MB.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Remove Languages",
+          "description": "Removes translations for languages you don't use, in EVERY resource package of resources.arsc. ",
+          "use": true,
+          "options": [
+            {
+              "key": "keepLanguages",
+              "description": "Exact resource variants to preserve. \"ru\" keeps ONLY the unqualified ru dir (values-ru); it does NOT pull in ru-rRU or any other region. \"en-rIN\" keeps ONLY that region. List every variant you want kept, e.g. en, en-rIN, ru — anything not listed is removed."
+            }
+          ],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Remove Unused AI & VPN",
+          "description": "Zeroes unused AR and XR native libraries in place to shrink the app.",
+          "use": true,
+          "options": [
+            {
+              "key": "removeVpnLibrary",
+              "description": "Also zeroes the WireGuard library. Brave VPN stops working."
+            }
+          ],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Remove Unused AR & XR",
+          "description": "Deletes unused ARCore native libraries from the APK to reduce install size.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "SafeSearch Always Off (Secure DNS)",
+          "description": "SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=Cloudflare/Google/Quad9 DoH, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Sensor Privacy Guard",
+          "description": "Neutralizes motion, ambient, and orientation sensor providers to prevent hardware fingerprinting and tracking via Generic Sensor APIs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.96.59"
+          ]
+        },
+        {
+          "name": "Site Access (ECH + Resilient Secure DNS)",
+          "description": "Makes blocked/flaky sites open as reliably as a patch can. (1) Enables Encrypted Client Hello (ECH) + HTTPS DNS records (EncryptedClientHello, EncryptedClientHelloQuic, UseDnsHttpsSvcb, UseDnsHttpsSvcbAlpn via merged enable-features) so the site name in the TLS handshake is encrypted where the site supports ECH (mostly Cloudflare-fronted sites) - this is what ISP SNI filtering resets on. (2) Upgrades Secure DNS from 3 DoH resolvers (Cloudflare/Google/Quad9, themselves intermittently blocked on Pakistani mobile networks) to 8 unfiltered resolvers (adds AdGuard default not Family, NextDNS, ControlD unfiltered, LibreDNS, dns.sb) so one blocked resolver no longer makes sites fail until retry. Only upgrades the old template string; your own provider or Secure DNS off is respected. HONEST LIMIT: sites without ECH (e.g. Pornhub/XNXX publish no ECH) whose name the ISP resets will still not open reliably - no patch can hide a plaintext name the server cannot encrypt; those need a VPN/WARP/Psiphon/Tor tunnel. Verify in logcat: Exp2SiteAccess. Clone-test first; untick and re-patch to revert (written DNS templates stay until changed in Settings > Privacy > Secure DNS).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Skip First Run",
+          "description": "Skips the welcome screen, search engine selection, and onboarding First Run Experience (FRE) on clean installs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.96.59"
+          ]
+        },
+        {
+          "name": "Skip Welcome Screens",
+          "description": "Skips welcome, search choice and onboarding on fresh installs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Social Embeds Blocked",
+          "description": "Facebook/Twitter/LinkedIn embeds blocked (brave.fb_embed_default etc. — brave.shields.* names were unregistered and crashed). NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Speed: No Preload/Prediction",
+          "description": "Network prediction/preload off (net.network_prediction_options=never): less background traffic, less tracking surface, slightly slower first load on some sites. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Spoof USB debugging status",
+          "description": "Spoofs USB debugging and related developer settings through common Android APIs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Spoof VPN status",
+          "description": "Masks TRANSPORT_VPN and NOT_VPN through typed runtime guards, plus proven legacy/type and tunnel-name comparisons. Preserves other transports, DNS, routes, interface enumeration and callbacks. Native, reflective and server-side detection is not covered.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Spoof default proxy and DNS servers",
+          "description": "Makes ConnectivityManager.getDefaultProxy() return null and LinkProperties.getDnsServers() return an empty list, closing two detection checks not covered by Spoof VPN status (the system-default proxy, and loopback/private DNS server comparison).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Spoof emulator status",
+          "description": "Spoofs Build and system-property emulator signals and proven QEMU file probes. Leaves process and package-query contracts intact.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Spoof install source",
+          "description": "Spoofs package installer checks to report Google Play as the install source.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Stop Background Wakeups",
+          "description": "Stops Brave's background sync and its wakeups.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Stop Promo Notifications",
+          "description": "Stops tips, reward promos and marketing notifications.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Stop Text Sharing with System",
+          "description": "Stops sending page text to the Android capture service.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Stop unused feature wakeups",
+          "description": "Disables background components of features the defaults already turn off: Brave VPN service/receivers, Playlist services, Leo Actor service, home-screen widgets (widgets will disappear) and the package-change receiver that wakes Brave whenever any app is removed. Test in a clone first.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Strip menu and settings bloat",
+          "description": "Hides Wallet, Leo, News and VPN from the menu and settings, and Rewards from the menu.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Strip tracking parameters",
+          "description": "Removes tracking parameters from links you copy or share.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Userscripts",
+          "description": "Adds a userscript manager to the Brave menu that runs scripts on the pages you visit.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Video Autoplay Off",
+          "description": "Block video/media autoplay (media.block_autoplay=true, verified present in 1.102.72 libchrome). Videos should start only when you tap play; per-site autoplay exceptions in Brave site settings can still override this. Disabling later does NOT revert the written value; toggle in Brave site settings if needed.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "Web3/IPFS Off",
+          "description": "IPFS disabled and ENS/SNS/Unstoppable/IPFS domain resolving set to disabled (brave.ipfs.enabled=false, brave.ens/sns/unstoppable_domains/ipfs.resolve_method=1 (1=Disabled; 0 is Ask - fixed in 1.0.1); all verified in 1.102.72 libchrome). .eth/.crypto/IPFS links will not resolve. Disabling later does NOT revert written values.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        },
+        {
+          "name": "WebRTC IP Leak Protection",
+          "description": "WebRTC reveals only the public interface IP, hiding local/LAN addresses from websites (default_public_interface_only). NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.102.72"
+          ]
+        }
+      ],
+      "developer": "Brave Software"
+    },
+    {
+      "app_name": "Brave Beta",
+      "package": "com.brave.browser_beta",
+      "patches": [
+        {
+          "name": "Brave NTP four-column tiles",
+          "description": "Experimental version-unpinned patch (issue #24): keeps the new-tab pinned and most-visited tiles in a four-column grid that extends downwards, the same layout Brave uses with no background image, and keeps that layout when a background image is enabled. Neutralizes the \"brave.new_tab_page.show_background_image\" gate in the NTP builder that otherwise forces the tiles into a single horizontally scrolling row. Default off.",
+          "use": false,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Brave Startup Performance Optimization",
+          "description": "Optimizes startup time and eliminates background CPU/disk overhead by disabling unused OEM carrier partner customizations. Marks PartnerBrowserCustomizations initialized without SharedPreferences/ContentResolver/ThreadPool/timeout work, drains init callbacks immediately, and forces partner homepage and incognito lockdown gates closed.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        }
+      ],
+      "developer": "Brave Software"
+    },
+    {
+      "app_name": "Brave Nightly",
+      "package": "com.brave.browser_nightly",
+      "patches": [
+        {
+          "name": "Brave NTP four-column tiles",
+          "description": "Experimental version-unpinned patch (issue #24): keeps the new-tab pinned and most-visited tiles in a four-column grid that extends downwards, the same layout Brave uses with no background image, and keeps that layout when a background image is enabled. Neutralizes the \"brave.new_tab_page.show_background_image\" gate in the NTP builder that otherwise forces the tiles into a single horizontally scrolling row. Default off.",
+          "use": false,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Brave Startup Performance Optimization",
+          "description": "Optimizes startup time and eliminates background CPU/disk overhead by disabling unused OEM carrier partner customizations. Marks PartnerBrowserCustomizations initialized without SharedPreferences/ContentResolver/ThreadPool/timeout work, drains init callbacks immediately, and forces partner homepage and incognito lockdown gates closed.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        }
+      ],
+      "developer": "Brave Software"
+    },
+    {
+      "app_name": "Advanced Download Manager",
+      "package": "com.dv.adm",
+      "patches": [
+        {
+          "name": "ADM: Disable ads",
+          "description": "Skip ADM's Appodeal and AppBrain ad setup and display routines, the Disable-ads promo banner, and the Telegram join prompt.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "14.0.44"
+          ]
+        },
+        {
+          "name": "ADM: Increase connection limits",
+          "description": "Raise the download ceilings to 32 simultaneous downloads and 64 connections per download, and set torrent defaults to 500 global and 100 per torrent. Move the sliders up in settings after patching; servers may throttle or refuse many connections.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "14.0.44"
+          ]
+        },
+        {
+          "name": "Disable rating prompts",
+          "description": "Skip ADM's automatic rating prompt. The menu item that opens the same dialog on request is left intact.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "14.0.44"
+          ]
+        }
+      ],
+      "developer": "admtorrent"
+    },
+    {
+      "app_name": "ARY Plus",
+      "package": "com.release.arylive",
+      "patches": [
+        {
+          "name": "Bypass PairIP license check",
+          "description": "Skips PairIP / Play license dialog so resigned sideload builds can open.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.8.3"
+          ]
+        },
+        {
+          "name": "Custom branding",
+          "description": "Adds options to change the app icon and app name. Select Original for the real ARY PLUS logo, or Custom for the Morphe-style blue plus.",
+          "use": true,
+          "options": [
+            {
+              "key": "branding",
+              "description": "Original keeps the real ARY PLUS icon and name. Custom uses the Morphe-style blue plus icon and the custom app name."
+            },
+            {
+              "key": "customName",
+              "description": "App name used only when Branding is set to Custom."
+            }
+          ],
+          "compatible_versions": [
+            "3.8.3"
+          ]
+        },
+        {
+          "name": "Hide ads",
+          "description": "Disables interstitials, banners, native ads, Revive ads, home feed ad injectors, sticky HTML ads, player on-pause/vertical slots, IMA video ads and the UMP consent form. Video content keeps playing without an AdsLoader.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.8.3"
+          ]
+        }
+      ],
+      "developer": "ARY SERVICES LTD."
+    },
+    {
+      "app_name": "Vivaldi Browser - Fast & Safe",
+      "package": "com.vivaldi.browser",
+      "patches": [
+        {
+          "name": "Allow Screenshots",
+          "description": "OPT-IN, default OFF: mask FLAG_SECURE (0x2000) out of Window addFlags/setFlags, allowing screenshots in incognito and password dialogs. Removes that screenshot protection.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Block Vivaldi Sync (Java UI)",
+          "description": "Makes Vivaldi Sync login/registration unreachable: sync activities finish immediately and the Settings sync row is hidden. Native host replacement is a separate experimental default-OFF patch (old whole-URL method crashed startup; 1.0.7 Brave-method rewrite clone-test pending). Does not stop native sync for an already-logged-in profile.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Block Vivaldi Sync (experimental native hosts)",
+          "description": "EXPERIMENTAL, default OFF, clone test pending: Brave-method host-only replacement in libchrome.so (scheme/path/port preserved, host -> 0.0.0.0 + '/' padding) for Sync endpoints bifrost/login/stream. Previous whole-URL method crashed startup; this method is not known-to-crash and not proven safe. Java UI Sync block is already default ON; this native layer is extra. Enable only in a clone, one experimental patch at a time.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Block Vivaldi Telemetry",
+          "description": "Java-level blocks: crash-dump upload, DirectMatch, install referrer, wallpaper polling, UKM, DataTransport schedulers. Native libchrome endpoint redirection is a separate experimental default-OFF patch (old whole-URL method crashed startup; 1.0.7 Brave-method rewrite clone-test pending); by default telemetry endpoints are not redirected.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Block cleartext traffic (NSC)",
+          "description": "OPT-IN, default OFF: networkSecurityConfig cleartextTrafficPermitted=false (manifest usesCleartextTraffic alone does NOT override NSC). Breaks legacy HTTP sites/local dev servers. Chromium web traffic largely uses its own net stack; this mainly affects Java/GMS traffic - do not oversell.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Block user-added CAs (NSC)",
+          "description": "OPT-IN, default OFF: remove user trust-anchors from networkSecurityConfig, keeping system CAs. Breaks your own MITM/filtering CAs if any; gains MITM resistance for Java/GMS traffic (Chromium web cert verification is separate).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Clean Share URL",
+          "description": "Strips tracking parameters (utm_*, fbclid, gclid, igshid, si, msclkid) when sharing or copying links.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Clean Speed Dial Bookmarks",
+          "description": "Removes sponsored commercial affiliate bookmarks, hides the 3-dot customize button on the Start Page.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Close Tabs on Exit",
+          "description": "Prevents tab restoration on startup, ensuring Vivaldi always opens with a clean Start Page session regardless of how the app was terminated.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Disable Background Sync & Periodic Sync",
+          "description": "Prevents Web Background Sync and Periodic Sync APIs from scheduling wakeups and background tasks in Android JobScheduler.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Disable Battery Status API & OS Listener",
+          "description": "Neutralizes the Battery Status API (navigator.getBattery): OS battery broadcasts are answered with the spec default status (charging, level 1.0) instead of real values, so getBattery() resolves without fingerprinting data.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Disable Chromium Tips & Notification Scheduler",
+          "description": "Eliminates periodic background wakeups, native library loading, and in-product promotional tips from Chromium tips scheduler.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Disable Vivaldi Prompts & In-App Popups",
+          "description": "Disables in-app donation prompts, search engine switch promos, rate-app popups, background privacy report alarms, default browser promo handlers, and hides the Vivaldia game from the main menu.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Locale PAK Slimmer",
+          "description": "Replaces unselected language PAKs in assets/locales/ with the English (en-US) PAK, so non-English native UI strings fall back to English.",
+          "use": true,
+          "options": [
+            {
+              "key": "locales",
+              "description": "Comma-separated locale codes to keep (e.g. 'es, es-419, en-US, pt-BR, fr, de'). English (en-US) is always kept as a safe fallback."
+            }
+          ],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Privacy Permissions (remainder)",
+          "description": "Strips POST_PROMOTED_NOTIFICATIONS and DEVICE_EXTRAS permissions (verified present; advertising/attribution already stripped by Universal Telemetry Neutralizer - no duplication). Optional categories below default OFF; enabling them can break the named feature.",
+          "use": true,
+          "options": [
+            {
+              "key": "stripAicore",
+              "description": "Remove com.google.android.apps.aicore.service.BIND_SERVICE."
+            },
+            {
+              "key": "stripLocation",
+              "description": "Remove ACCESS_FINE/COARSE_LOCATION. Breaks site geolocation."
+            },
+            {
+              "key": "stripBluetooth",
+              "description": "Remove Bluetooth permissions. Breaks Web Bluetooth."
+            },
+            {
+              "key": "stripCameraMic",
+              "description": "Remove CAMERA and RECORD_AUDIO. Breaks calls/camera sites."
+            },
+            {
+              "key": "stripBiometric",
+              "description": "Remove USE_BIOMETRIC/USE_FINGERPRINT. Breaks biometric unlock."
+            },
+            {
+              "key": "stripQueryAll",
+              "description": "Remove QUERY_ALL_PACKAGES. May break app-link handling."
+            },
+            {
+              "key": "stripStorage",
+              "description": "Remove READ/WRITE_EXTERNAL_STORAGE."
+            },
+            {
+              "key": "stripInstall",
+              "description": "Remove REQUEST_INSTALL_PACKAGES. Breaks installing APKs from Vivaldi."
+            },
+            {
+              "key": "stripHid",
+              "description": "Remove ACCESS_HID and CAPTURE_KEYBOARD."
+            }
+          ],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Resource Slimmer",
+          "description": "Strips bundled stock wallpapers, sponsored Speed Dial thumbnails, partner favicons, Privacy Sandbox attestations, and hardens declarative preference defaults.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "SafeSearch Always Off + Resilient Secure DNS",
+          "description": "Single DNS owner: sets Secure DNS secure mode with 8 DoH resolvers (Cloudflare/Google/Quad9 (malware-blocking filtered)/AdGuard unfiltered/NextDNS/ControlD/LibreDNS/dns.sb) so network DNS cannot lock SafeSearch on (forcesafesearch) and one blocked resolver does not break resolution. Write-once logic: your own provider or later Secure DNS change in settings is respected. HONEST LIMIT: if the network blocks DoH endpoints, sites may fail in secure mode - set Settings Secure DNS back to Automatic/Off or use a VPN. Disabling later does NOT revert written values.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Sensor Privacy Guard",
+          "description": "Neutralizes motion, ambient, and orientation sensor providers to prevent hardware fingerprinting and tracking via Generic Sensor APIs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Site Access ECH (experimental)",
+          "description": "EXPERIMENTAL, default OFF: enable EncryptedClientHello + UseDnsHttpsSvcb via merged enable-features so SNI is encrypted where sites publish ECH (mostly Cloudflare). Feature strings are weak-evidence in libchrome (same as Brave); efficacy unverified - clone-test and check chrome://version command line. Quic/Alpn variants excluded (absent). Pair with Secure DNS patch.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Skip First Run",
+          "description": "Skips the welcome screen, search engine selection, and onboarding First Run Experience (FRE) on clean installs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Universal Telemetry Neutralizer",
+          "description": "Strips advertising and Privacy Sandbox permissions, disables analytics ContentProviders and telemetry background services (Firebase, Sentry, Adjust, AppsFlyer, DataTransport), and injects telemetry opt-out metadata.",
+          "use": true,
+          "options": [
+            {
+              "key": "revokePermissions",
+              "description": "Remove AD_ID, Privacy Sandbox attribution/topics/audiences, and Play Install Referrer permissions from AndroidManifest.xml."
+            },
+            {
+              "key": "disableProviders",
+              "description": "Disable analytics ContentProviders (Google Measurement, Sentry, Facebook, Flurry, Branch, AppsFlyer)."
+            },
+            {
+              "key": "disableServices",
+              "description": "Disable Google Measurement, Google DataTransport, and AppsFlyer background job services."
+            },
+            {
+              "key": "disableReceivers",
+              "description": "Disable install referrer and analytics measurement broadcast receivers (Adjust, AppsFlyer, Google Measurement)."
+            },
+            {
+              "key": "injectOptOutFlags",
+              "description": "Inject meta-data opt-out entries into application tag (Firebase Analytics, Crashlytics, Performance, AppsFlyer, Sentry)."
+            },
+            {
+              "key": "disableFirebaseInit",
+              "description": "Disable com.google.firebase.provider.FirebaseInitProvider. Default is false to prevent issues in apps that depend on Firebase Auth or push notifications."
+            }
+          ],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi Hosts Blocker Layer (experimental native hosts)",
+          "description": "EXPERIMENTAL, default OFF, clone test pending: Brave-method host-only replacement in libchrome.so (scheme/path preserved, host -> 0.0.0.0 + '/' padding) for update/crash/crashpad/downloads/location/vivaldi.com. Previous whole-URL method crashed startup; this method is not known-to-crash and not proven safe. downloads host block also stops adblock/DDG list updates. Enable only in a clone, one experimental patch at a time.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi Startup Performance Optimization",
+          "description": "Bypasses carrier partner customizations and Automotive OEM reflection on cold startup.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Block Third-Party Cookies (cookie pref)",
+          "description": "OPT-IN, default OFF: profile.cookie_controls_mode=1 (block third-party cookies). In Brave this persisted value was ANR-suspect; enable alone and clone-bisect first. Disabling later does NOT revert the written value.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Force Screen Timeout",
+          "description": "OPT-IN, default OFF: View.setKeepScreenOn becomes no-op and FLAG_KEEP_SCREEN_ON (0x80) is masked at the 2 Window.addFlags const sites, so video/screen WakeLock API cannot keep the screen awake. Breaks video keep-awake.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: HTTPS-First Always",
+          "description": "Always upgrade connections to HTTPS first, regular and Incognito (https_only_mode_enabled + https_first_mode_incognito_enabled, verified registered in Vivaldi 8.3.4192.96 libchrome). Sites without HTTPS show a warning page. Applied once delayed after profile load; disabling later does NOT revert written values (Vivaldi settings or data clear).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Hard Privacy Defaults",
+          "description": "Search suggestions off, Do Not Track on, alternate error pages and Safe Browsing scout reporting off (Chromium prefs verified in Vivaldi libchrome; Brave-only brave.* prefs excluded, absent here). Applied once delayed; disabling later does NOT revert written values.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: No Translate/Autofill Cloud",
+          "description": "OPT-IN, default OFF: page translate and autofill profile/credit-card features off, so page content and form data are not offered to cloud services. Disabling later does NOT revert written values.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Parallel Downloading 6 Connections",
+          "description": "Native parallel downloading raised to 6 requests / 256 KB min slice (enable-features ParallelDownloading merged, never overwritten). Helps only HTTP/1.1 Range servers throttling per connection; no gain on HTTP/2/QUIC. For 16-64 threads use ADM/IDM. Clone-test first; untick and re-patch to revert.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Speed: No Preload/Prediction",
+          "description": "Network prediction/preloading off (net.network_prediction_options=2 never), so Vivaldi does not speculatively connect to predicted sites. Applied once delayed; disabling later does NOT revert the written value.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Spoof USB debugging status",
+          "description": "OPT-IN, default OFF: adb_enabled/debug_app settings read as off in the single verified call site (chrome-command-line gate). Low value; breaks /data/local/tmp/chrome-command-line dev gate.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Spoof VPN status",
+          "description": "OPT-IN, default OFF: NetworkCapabilities.hasTransport(VPN)=false and hasCapability(NOT_VPN)=true via runtime guard (3+6 call sites verified). Changes Chromium connection-type classification to native - clone-test alone; captive-portal/network-change behaviour may differ.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Spoof default proxy and DNS servers",
+          "description": "OPT-IN, default OFF: system proxy reported as none and DNS server list as empty. In Vivaldi these call sites are functional Chromium net code (ProxyChangeListener, DnsStatus), so this kills system-proxy use and degrades private-DNS status - clone-test alone. Compounds with Secure DNS patch.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Spoof install source",
+          "description": "Installer checks report Google Play (com.android.vending): 6 getInstallerPackageName + 1 getInstallingPackageName call sites verified in Vivaldi 8.3.4192.96. Play-only UI/update prompts may appear.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Strip logging (android.util.Log)",
+          "description": "OPT-IN, default OFF: nop all 2,606 android.util.Log emitting invokes (isLoggable/getStackTraceString kept). WARNING: destroys logcat evidence used for crash audits - leave OFF unless you specifically want silent logs.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: Video Autoplay Off",
+          "description": "Block video/media autoplay (media.block_autoplay=true, verified in Vivaldi libchrome). Videos start only when you tap play; per-site exceptions can still override. Applied once delayed; disabling later does NOT revert the written value.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Vivaldi: WebRTC IP Leak Protection",
+          "description": "WebRTC IP handling = default_public_interface_only, so sites cannot enumerate local/private IPs via WebRTC. Applied once delayed; disabling later does NOT revert the written value.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        },
+        {
+          "name": "Wake Locks Off",
+          "description": "OPT-IN, default OFF: nop WakeLock acquire/release (3 acquire sites, all Firebase/GMS - none media/download). Only affects FCM/IID sync wakefulness. Keep WAKE_LOCK permission (stripping it alone risks SecurityException).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "8.3.4192.96"
+          ]
+        }
+      ],
+      "developer": "Vivaldi Technologies"
+    },
+    {
+      "app_name": "1DM: Browser & Video Download",
+      "package": "idm.internet.download.manager",
+      "patches": [
+        {
+          "name": "Disable ads",
+          "description": "Skip 1DM's consent/Appodeal/Smaato/Amazon ad init, banner (including the remote-config banner and browser tab-switch banner) and interstitial display, and the 1DM+ house promo banner/card.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "20.0",
+            "21.0"
+          ]
+        },
+        {
+          "name": "Increase connection limits",
+          "description": "Raise the download ceilings to 32 simultaneous downloads and 64 parts per download. Move the sliders up in settings after patching; servers may throttle or refuse many connections.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "20.0",
+            "21.0"
+          ]
+        }
+      ],
+      "developer": "Vicky Bonick"
+    },
+    {
+      "app_name": "Video Downloader",
+      "package": "video.downloader.videodownloader",
+      "patches": [
+        {
+          "name": "Disable downloader from download menu",
+          "description": "Stops this app offering itself in Android's 'Download file with' list for web downloads.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8.0"
+          ]
+        },
+        {
+          "name": "Fast multi-thread download",
+          "description": "Downloads large files in more parallel parts like ADM/IDM: with Unlock Premium, 12 parts under 50 MiB and 16 parts at 50 MiB+. Only new downloads; existing partials keep their old split. Some servers limit connections, then speed may not increase.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8.0"
+          ]
+        },
+        {
+          "name": "Fix HLS seek playback",
+          "description": "Remuxes classic MPEG-TS HLS downloads to MP4 so seeking in players has no dark frames, and runs the conversion when the download finishes even if the app is minimized.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8.0"
+          ]
+        },
+        {
+          "name": "Hide notification permission popup",
+          "description": "Stops the 'Why do we need permissions?' notification popup. Storage permission popup is kept. Download progress notifications need notification permission allowed in Android settings.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8.0"
+          ]
+        },
+        {
+          "name": "Popup blocker",
+          "description": "Blocks popups and popunder redirects with Allow / Block / Always Block prompts. Adds \"Manage popup rules\" as the last item of the 3-dot menu.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8.0"
+          ]
+        },
+        {
+          "name": "Remove Ads",
+          "description": "Stops the app from requesting and showing banner ads.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8.0"
+          ]
+        },
+        {
+          "name": "Remove from default browser list",
+          "description": "Stops this app appearing in Android's default-browser / 'open with' list for web links.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8.0"
+          ]
+        },
+        {
+          "name": "Skip splash screen",
+          "description": "Skips the splash screen so the app opens directly to the main screen.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8.0"
+          ]
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "Marks the app as having the Remove Ads purchase: no ads, no \"Remove Ads\" menu items and no watch-a-video-to-unlock prompts.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2.8.0"
+          ]
+        },
+        {
+          "name": "Use Your Own Host File For Stronger AdBlock",
+          "description": "Replaces res/raw/hosts.txt with a text/host file you select.",
+          "use": false,
+          "options": [
+            {
+              "key": "hostsFile",
+              "description": "Text/host file that replaces the built-in res/raw/hosts.txt."
+            }
+          ],
+          "compatible_versions": [
+            "2.8.0"
+          ]
+        }
+      ],
+      "developer": "InShot Inc."
+    }
+  ],
+  "patches_name": "Zee Morphe Patches",
+  "fingerprint": "c0ca90fbe9f93f96d1ae82fd8529078bbd140310daba1ec1c82038c9859af7a1",
+  "release_notes": "# Zee Morphe Patches v1.2.0\n\n## v1.2.0 — first source-built integrated bundle (25 Dec 2026)\n\n- One integrated `patches-1.2.0.mpp` (160 patches, 105 default ON) built from the Kotlin source in this repo by GitHub Actions CI (`buildAndroid`, run 51652332652, commit 64caa90), replacing the hand-assembled merged v1.1.0 bundle. Same patch names and per-patch defaults as v1.1.0.\n- Exact CI artifact downloaded and verified: artifact `zee-morphe-patches-mpp` 4,089,578 bytes, sha256 `07a4b822e34e897191832fdb8b4a6b1f9bdfb450deb3641c36f2767497098105` (matches the GitHub artifact digest); `patches-1.2.0.mpp` 2,883,102 bytes, sha256 `525a3fa806be4e81720265c1e7db35a2231daa95bf9a5ceeaa9500f1b0e79563`.\n- Patch-time verified with Morphe Desktop, defaults, no `--force`, unsigned, 0 failures: Brave 1.102.72 Monoarm64 60 applied (59 defaults + external-downloader selection, 2.0.5 defaults options file — hosts option required), Vivaldi 8.3.4192.96 23, 1DM 21.0 2, ADM 14.0.44 3, ARY PLUS 3.8.3 3, Beeper 4.70.2 6, Video Downloader 2.8.0 9 — matching merged v1.1.0 counts.\n- Honest status: build/patch-time success is not runtime success. Clone device-test of v1.2.0 on my arm64-v8a Android 16 device is still pending; per-app legacy bundles were device-verified. Test in a clone first.\n- `patches-list.json` / `patches-bundle.json` updated to 1.2.0. Some runtime extension `.mpe` files remain prebuilt upstream binaries — see `PREBUILT.md`.\n\n",
+  "release_tag": "v1.2.0",
+  "release_date": "2026-12-24T20:09:49Z",
+  "isPreRelease": false
+}

@@ -2,9 +2,9 @@
   "bundle": "sahilwasgood",
   "channel": "stable",
   "repo_url": "https://github.com/sahilwasgood/patches",
-  "created_at": "2026-11-12T11:09:19",
-  "version": "1.5.0",
-  "description": "## [1.5.0](https://github.com/sahilwasgood/patches/compare/v1.4.3...v1.5.0) (2026-11-12)\n\n### ✨ New Features\n\n* **tradingview:** route native watchlist UI to Cloudflare sync backend and remove custom button ([4ac04bc](https://github.com/sahilwasgood/patches/commit/4ac04bc4b6ab62db1b6052938a3f035dfa996f39))",
+  "created_at": "2026-12-24T17:19:51",
+  "version": "1.6.1",
+  "description": "## [1.6.1](https://github.com/sahilwasgood/patches/compare/v1.6.0...v1.6.1) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* **aadhaar:** kill PairIP exit doors (local installer, processResponse, KeyImport, StartupLauncher) ([afd8349](https://github.com/sahilwasgood/patches/commit/afd8349e9a4b37eccdaabceccdb09228fe6717b5))",
   "apps": [
     {
       "app_name": "YouTube Music",
@@ -257,13 +257,65 @@
         }
       ],
       "developer": "TradingView Inc."
+    },
+    {
+      "app_name": "Aadhaar",
+      "package": "in.gov.uidai.pehchaan",
+      "patches": [
+        {
+          "name": "Allow screenshots",
+          "description": "Removes the FLAG_SECURE restriction Compose dialogs apply (androidx.compose.ui.window secure flag), so screenshots and screen recordings of the app's dialogs are no longer blocked or captured black.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.5.8"
+          ]
+        },
+        {
+          "name": "Disable PairIP signature and license checks",
+          "description": "Stops the PairIP startup layer from rejecting a re-signed build: signature verification becomes a no-op and the Play license check never starts. VMRunner context setup is kept, which the encrypted code paths need.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.5.8"
+          ]
+        },
+        {
+          "name": "Disable Splash security gates",
+          "description": "Forces the five SplashActivity checks (root-tool blacklist, Xposed/frida presence, debugger/TracerPid, maps/tmp/stack scan, HTTP proxy) to return false, so startup proceeds with debugging/root signals present.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.5.8"
+          ]
+        },
+        {
+          "name": "Disable Xposed-module marker scan",
+          "description": "Forces general.e (the scan of every installed app for Xposed-module markers) to return false, so merely having an Xposed-module app installed - even disabled - no longer trips the security violation dialog.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.5.8"
+          ]
+        },
+        {
+          "name": "Disable merged security engine",
+          "description": "Forces the merged engine (fb.a) to report no violation, retiring all 34 shuffled checks (native bitmask, Java re-implementations and the Xposed-module marker scan) in one edit.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.5.8"
+          ]
+        }
+      ],
+      "developer": "Unique Identification Authority of India"
     }
   ],
   "patches_name": "sahilwasgood's patches",
-  "fingerprint": "46dc3c56a0ed5a9bcdc0e5fc855dc8156d569af6900506a0042285440cb6d249",
-  "release_notes": "## [1.5.0](https://github.com/sahilwasgood/patches/compare/v1.4.3...v1.5.0) (2026-11-12)\n\n### ✨ New Features\n\n* **tradingview:** route native watchlist UI to Cloudflare sync backend and remove custom button ([4ac04bc](https://github.com/sahilwasgood/patches/commit/4ac04bc4b6ab62db1b6052938a3f035dfa996f39))\n",
-  "release_tag": "v1.5.0",
-  "release_date": "2026-11-12T11:10:02Z",
+  "fingerprint": "44d73fc4dc092d7a6a263aaf36abdf2586620d18476bf4964bcb4c3d41bf9370",
+  "release_notes": "## [1.6.1](https://github.com/sahilwasgood/patches/compare/v1.6.0...v1.6.1) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* **aadhaar:** kill PairIP exit doors (local installer, processResponse, KeyImport, StartupLauncher) ([afd8349](https://github.com/sahilwasgood/patches/commit/afd8349e9a4b37eccdaabceccdb09228fe6717b5))\n",
+  "release_tag": "v1.6.1",
+  "release_date": "2026-12-24T17:20:43Z",
   "isPreRelease": false,
   "stars": 6,
   "avatarUrl": "https://avatars.githubusercontent.com/u/341977773?v=4&s=128",

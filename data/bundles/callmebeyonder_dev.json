@@ -2,9 +2,9 @@
   "bundle": "callmebeyonder",
   "channel": "dev",
   "repo_url": "https://github.com/callMeBeyonder/morphe-patches",
-  "created_at": "2026-12-23T13:18:32",
-  "version": "1.42.1",
-  "description": "## [1.42.1](https://github.com/callMeBeyonder/morphe-patches/compare/v1.42.0...v1.42.1) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **alphaprogression:** register Live Activity plugin for ongoing notifications ([a1d0a91](https://github.com/callMeBeyonder/morphe-patches/commit/a1d0a91c4a4dfbd7e3eccc8c1d4c24d41bfb88b9))",
+  "created_at": "2026-12-24T16:37:10",
+  "version": "1.46.0",
+  "description": "## [1.46.0](https://github.com/callMeBeyonder/morphe-patches/compare/v1.45.0...v1.46.0) (2026-12-24)\n\n### ✨ New Features\n\n* **mifitness:** add patches for Mi Fitness 3.60.0i ([8d3e5e5](https://github.com/callMeBeyonder/morphe-patches/commit/8d3e5e565a2afeee5ad797b39c926ddb84a27587))",
   "apps": [
     {
       "app_name": "Jump Rope Training | Crossrope",
@@ -333,6 +333,40 @@
       "developer": "HealthifyMe: Health, Nutrition & Weight Loss"
     },
     {
+      "app_name": "Hybrid Calisthenics - Fitness",
+      "package": "com.hybridcalisthenics.app",
+      "patches": [
+        {
+          "name": "Disable Expo OTA updates",
+          "description": "Stops expo-updates from downloading a production JavaScript bundle over the embedded one. Required by the premium bundle patch so a later Expo update cannot replace the patched JavaScript.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.49.0"
+          ]
+        },
+        {
+          "name": "Show Premium in RevenueCat",
+          "description": "Injects an active `Premium` entitlement into the RevenueCat `CustomerInfo` map handed to JavaScript, so the Subscription screen and sale/upsell checks match the main Premium unlock. Server-side account state and the real RevenueCat backend are untouched.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.49.0"
+          ]
+        },
+        {
+          "name": "Unlock Hybrid Calisthenics Premium",
+          "description": "Unlocks Hybrid Calisthenics Premium by rewriting every verified `isPremium` property read (and the `hasEbook` read) in the Hermes bytecode bundle to constant true and refreshing the bundle's SHA-1 trailer. The stock bundle is verified before patching. Expo OTA updates are disabled so a downloaded bundle cannot overwrite the patched one. Server-side account state and purchases are not affected.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.49.0"
+          ]
+        }
+      ],
+      "developer": "Hybrid Calisthenics"
+    },
+    {
       "app_name": "Carbon - Macro Coach & Tracker",
       "package": "com.joincarbon.nutrition",
       "patches": [
@@ -388,6 +422,31 @@
         }
       ],
       "developer": "GAINS COACH PTY LTD"
+    },
+    {
+      "app_name": "Lyfta: Gym Log Workout Tracker",
+      "package": "com.lyfta",
+      "patches": [
+        {
+          "name": "Unlock Premium (Root)",
+          "description": "Unlocks all premium features by forcing the local subscription access state to \"premium\". Requires root and mount: the patched build must be mounted over the genuine Play-signed install; a re-signed sideload is not supported because Lyfta 1.628 is protected by PairIP Variant C.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.628"
+          ]
+        },
+        {
+          "name": "Unlock Premium (Sideload)",
+          "description": "Unlocks all premium features on a normal re-signed sideload (no root) by disabling PairIP, restoring the 1,339 VM-relocated strings and the 20 virtualized method stubs from the captured 1.628 build, and forcing the local subscription access state to \"premium\". Not for root + mount installs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.628"
+          ]
+        }
+      ],
+      "developer": "Lyfta Gym Workout Tracker"
     },
     {
       "app_name": "CalisthenicsLab: Calisthenics",
@@ -523,8 +582,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "1.5.1",
-            "1.5.0"
+            "1.6.0"
           ]
         },
         {
@@ -533,8 +591,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "1.5.1",
-            "1.5.0"
+            "1.6.0"
           ]
         }
       ],
@@ -673,6 +730,92 @@
       "developer": "Ajarus"
     },
     {
+      "app_name": "Mi Fitness (Xiaomi Wear)",
+      "package": "com.xiaomi.wearable",
+      "patches": [
+        {
+          "name": "Disable Crashlytics",
+          "description": "Adds firebase_crashlytics_collection_enabled=false to the manifest so Crashlytics does not collect crash reports even when Firebase is initialized for push messaging. The keepCrashlytics option (default off) skips the manifest edit so stock Crashlytics collection stays enabled. For standard non-root re-signed installs only (unavailable on root mount installs); signature-gated Xiaomi account and system services remain unavailable.",
+          "use": true,
+          "options": [
+            {
+              "key": "keepCrashlytics",
+              "description": "Skip the manifest edit so Crashlytics collects crash reports as stock whenever FirebaseApp is initialized (including for FCM push). Privacy: crash and ANR reports are uploaded to Firebase Crashlytics. Off by default, which adds firebase_crashlytics_collection_enabled=false."
+            }
+          ],
+          "compatible_versions": [
+            "3.60.0i"
+          ]
+        },
+        {
+          "name": "Fix device connection (local core)",
+          "description": "Forces the app's bundled local wear-core instead of the remote com.xiaomi.mi_connect_service system service, which rejects the re-signed build's signature and leaves the Device tab Connect button a silent no-op. For standard non-root re-signed installs only (unavailable on root mount installs); signature-gated Xiaomi account and system services remain unavailable.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.60.0i"
+          ]
+        },
+        {
+          "name": "Remove analytics and telemetry",
+          "description": "Stops the app's Firebase Analytics event and user-property reporting, disables the Xiaomi OneTrack SDK and DFX log upload pipeline, skips the MiWearTrack wrapper init (local hardening), and skips Sentry initialization. Firebase is still initialized for FCM push; Crashlytics is handled by the separate Disable Crashlytics patch. Options keepFirebaseAnalytics, keepOneTrack and keepSentry independently skip each group to keep the stock behavior (all off by default). For standard non-root re-signed installs only (unavailable on root mount installs); signature-gated Xiaomi account and system services remain unavailable.",
+          "use": true,
+          "options": [
+            {
+              "key": "keepFirebaseAnalytics",
+              "description": "Skip the Firebase Analytics facade patches (report, init, setCommonProperty) so the app's Firebase Analytics event and user-property reporting stays stock. FCM push still works; Crashlytics is still governed by the separate Disable Crashlytics patch. Privacy: sends app usage events and health/demographic user properties to Google."
+            },
+            {
+              "key": "keepOneTrack",
+              "description": "Skip forcing OneTrack.isDisable, the DfxTrack.initOneTrack early return and the MiWearTrack.init early return, restoring stock OneTrack event tracking and DFX/FDS log uploads. Privacy: sends device and health events plus DFX logs to Xiaomi."
+            },
+            {
+              "key": "keepSentry",
+              "description": "Skip the ExceptionCapture.initExceptionMonitor early return so Sentry initializes manually as stock (auto-init remains off via manifest io.sentry.auto-init=false). Privacy: sends exception/ANR reports with sendDefaultPii=true to Xiaomi's cn/sg Sentry DSNs."
+            }
+          ],
+          "compatible_versions": [
+            "3.60.0i"
+          ]
+        },
+        {
+          "name": "Unlock membership (client-side)",
+          "description": "Forces the client-side membership entitlement checks (VipInfo.getActive() to true and MembershipHelperImpl.getVipInfo to a synthetic active VipInfo) so local VIP gates treat the account as an active member. Client-side gate bypass only: server-side memberships, paid watch faces, VIP courses and ECG/AI entitlements are not unlocked. For standard non-root re-signed installs only (unavailable on root mount installs); signature-gated Xiaomi account and system services remain unavailable.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.60.0i"
+          ]
+        },
+        {
+          "name": "Use app-local Xiaomi account (non-root login)",
+          "description": "Switches the app from the system Xiaomi account service to its bundled app-local Xiaomi account stack and login UI (Xiaomi ID/password, phone/OTP, SNS over HTTPS), because standard non-root re-signed builds are refused a system service token (ERROR_APP_PERMISSION_FORBIDDEN). Verified on device (3.60.0i) to restore the login token, profile nickname/avatar and cloud sync; requires signing in again once after patching. Local band sync and health data keep working. For standard non-root re-signed installs only (unavailable on root mount installs).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.60.0i"
+          ]
+        }
+      ],
+      "developer": "Beijing Xiaomi Mobile Software Co.,Ltd"
+    },
+    {
+      "app_name": "Health Tick: Weight & Health",
+      "package": "in.yoboshu.yoboshu",
+      "patches": [
+        {
+          "name": "Unlock Health Tick Premium",
+          "description": "Unlocks Health Tick Premium by forcing the Dart AOT payment status (libapp.so) to onGoingPlan at every verified status write site. Also disables Shorebird OTA auto-updates in shorebird.yaml so an update cannot replace the patched snapshot. arm64-v8a only; build-id and stock words are verified before patching.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "5.7.4"
+          ]
+        }
+      ],
+      "developer": "Health Tick: Behavioural Science weight loss app"
+    },
+    {
       "app_name": "Calisteniapp: Workout Programs",
       "package": "me.inakitajes.calisteniapp",
       "patches": [
@@ -690,12 +833,12 @@
     }
   ],
   "patches_name": "Beyonder Morphe Patches",
-  "fingerprint": "9da4ed5cda4993d7d888d840d7532c1b268e453951e8d7ef648b9ce612444f8e",
-  "release_notes": "## [1.42.1](https://github.com/callMeBeyonder/morphe-patches/compare/v1.42.0...v1.42.1) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **alphaprogression:** register Live Activity plugin for ongoing notifications ([a1d0a91](https://github.com/callMeBeyonder/morphe-patches/commit/a1d0a91c4a4dfbd7e3eccc8c1d4c24d41bfb88b9))\n",
-  "release_tag": "v1.42.1",
-  "release_date": "2026-12-23T13:19:46Z",
+  "fingerprint": "a059232ac9bc01e4c198d9bf5fe3934d40ef00d724fe9f330a7c69c7da4194da",
+  "release_notes": "## [1.46.0](https://github.com/callMeBeyonder/morphe-patches/compare/v1.45.0...v1.46.0) (2026-12-24)\n\n### ✨ New Features\n\n* **mifitness:** add patches for Mi Fitness 3.60.0i ([8d3e5e5](https://github.com/callMeBeyonder/morphe-patches/commit/8d3e5e565a2afeee5ad797b39c926ddb84a27587))\n",
+  "release_tag": "v1.46.0",
+  "release_date": "2026-12-24T16:38:14Z",
   "isPreRelease": false,
-  "stars": 13,
+  "stars": 17,
   "avatarUrl": "https://avatars.githubusercontent.com/u/56964754?v=4&s=128",
   "repoDescription": "Beyonder Morphe patches",
   "isArchived": false,

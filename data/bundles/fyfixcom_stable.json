@@ -2,14 +2,23 @@
   "bundle": "fyfixcom",
   "channel": "stable",
   "repo_url": "https://github.com/fyfixCOM/fifix",
-  "created_at": "2026-12-21T22:35:27",
-  "version": "0.1.25",
-  "description": "### ✨ New Features\n\n* **Discord - Sharp emoji corners (`sharpEmojiCorners`):** Animated (Nitro) and custom emojis in chat are drawn with sharp corners instead of rounded ones, with an animated-only sub-switch; only this phone's rendering changes, never the emoji images ([#23](https://github.com/fyfixCOM/fifix/issues/23))\n\n### 🐛 Bug Fixes\n\n* **Discord - Session keeper (`bootstrap.js`):** Fixed minimizing Discord being able to sign you out: a gateway close that arrives shaped like auth failure (code 4004) while the app is in the background is now held, the token is re-checked with GET /users/@me when the app returns, and the logout only runs if Discord really refuses the token. A token that still answers is dropped and the socket reconnects as itself; a real refusal (password change, sign-out everywhere) still signs you out ([#22](https://github.com/fyfixCOM/fifix/issues/22))\n\n### 🔧 Improvements\n\n* **Discord - Server settings viewer (`serverInfo`):** Added Copy settings snapshot (JSON), which copies exactly what the viewer shows — roles, permissions, cached members and the overview — with no tokens or account data\n* **Discord - Testing status:** The #22 fix is verified by static traces and mocked-lifecycle regression tests; an Android device test is still wanted. Sharp emoji corners (#23) changes only the chat renderer; other emoji surfaces (reactions, the picker) keep Discord's shape\n",
+  "created_at": "2026-12-24T18:22:30",
+  "version": "0.1.26",
+  "description": "### ✨ New Features\n\n* **Discord - Sharp emoji corners (`sharpEmojiCorners`):** Custom and animated (Nitro) emojis are drawn with sharp corners instead of rounded ones: emojis sent as links in chat, and the sheet that opens when you tap an emoji. Emojis sent as links are drawn by Android's own embed view, so that part is native code. Only this phone's rendering changes, never the emoji images. The switch is on the Nitro stickers and emojis page, next to Whole emoji corners for everyone, and works even while sending as links is off ([#23](https://github.com/fyfixCOM/fifix/issues/23))\n* **Discord - Send Nitro stickers and emojis as links (`freeNitro`):** Added Whole emoji corners for everyone (off by default), which sends emojis with a transparent edge so Discord's rounding doesn't cut their corners on anyone's phone; these links go through wsrv.nl, a third-party image service ([#23](https://github.com/fyfixCOM/fifix/issues/23))\n* **Discord - AI text helper (`aiTextHelper`):** Rewrites text with your own OpenAI-compatible endpoint and key, from its own page, a message's hold menu, or the sparkles button next to the emoji button in the message bar (off by default). A tap on that button rewrites the message you're writing with your own instruction; holding it offers Fix typos, Shorten, Translate and Undo. Text goes only to the endpoint you set. The key stays out of logs and backups, and is only sent over https or to a server in your own network\n* **Discord - Detailed message reactors (`whoReacted`):** Added Avatars on reactions (off by default), which shows who reacted right on each reaction in chat: up to 5 pictures, then +N. The pictures are drawn by native code; Discord is asked who reacted one reaction at a time, only for reactions on your screen\n* **Discord - Stay in empty calls (`stayInCalls`):** Keeps you in a call you're alone in, where Discord normally drops you after 3 minutes (off by default)\n* **Discord - Copy link in the leaving warning (`linkAlertCopy`):** Adds a Copy link button to Discord's question before it opens a link outside the app (off by default)\n* **Discord - Voice channel options (`voiceOptions`):** Added switches for 12 more of Discord's own sounds, such as mute, deafen, push to talk, camera, streams, calling and new messages, next to the join and leave ones that were already there\n* **Discord - Copy emoji name (`copyEmojiName`):** Added Copy emoji name to the emoji long-press sheet (off by default)\n* **Discord - Skip desktop-only Quests (`questsSkipDesktop`):** Leaves out Quests that need a Windows client, which Discord can answer with a sign-out (off by default) ([#25](https://github.com/fyfixCOM/fifix/issues/25))\n* **Discord - Fifix Hub:** Added a search field, a Needs attention list for features that Discord made stop, with Try again, and one button that turns off every account-risk feature\n\n### 🐛 Bug Fixes\n\n* **Discord - Complete badges and Complete quests (`badges`, `quests`):** Fixed reports carrying on after Discord refused them, which could end in a sign-out: badges stop at HTTP 401 or 403 until you switch Complete badges off and on, a wait Discord asks for (`Retry-After`) is respected, and Windows activity reports no longer carry this phone's session ID ([#25](https://github.com/fyfixCOM/fifix/issues/25))\n* **Discord - Voice note speed & background play (`voicePlayback`):** Fixed two wrong jumps in the injected player code\n* **Discord - Crash and troubleshooting reports:** Fixed the report's list of settings printing the AI text helper's API key, and short typed lists such as keywords and muted words. If you shared a report while a key was saved, replace that key\n* **Discord - Load full-quality images (`fullImages`):** Fixed the image zoom viewer from a message's hold menu, which could not be closed, and its switch only moving once the page was opened again\n* **Discord - Translate outgoing messages (`translateOutgoing`):** Fixed long messages, above all Japanese, Russian or Arabic ones, going out untranslated with \"Translation offline\", and a mention, link or emoji the translator left out being lost\n* **Discord - Remind me later (`remindMe`):** Fixed reminders only loading once a message's hold menu was opened, and reminders that came due while Discord was closed being thrown away. Switching it off also holds reminders until it's on again\n* **Discord - Call features (`autoLeaveEmpty`, `voiceSleepTimer`, `callReminder`, `leaveWhenDeafened`, `lateCallNotice`, `aloneAlert`):** Fixed switches and times changed during a call having no effect until the next call\n* **Discord - Keep media playing (`backgroundMedia`):** Fixed the notification showing the last recording's picture, never trying a failed picture again, and its seek bar drifting at speeds other than 1x\n* **Discord - Send audio as voice messages (`voice`):** Fixed recordings with a damaged sample being refused, and the sixth and later audio files of one message being refused\n* **Discord - Live character counter (`charCounter`):** Fixed Nitro Basic accounts being shown a limit of 4000 instead of 2000\n* **Discord - Local bookmarks, drafts, favorite channels and Rich Presence (`localBookmarks`, `persistentDrafts`, `favoriteChannels`, `customRPC`):** Fixed the note sheet getting stuck when its bookmark was removed, the draft being written counting as the oldest, DMs in favorites having no name, and Rich Presence being sent again for changes that weren't yours\n* **Discord - Detailed message reactors (`whoReacted`):** Fixed the reactor sheet asking Discord's store for people with the wrong arguments\n* **Discord - Languages:** Fixed Fifix being called something else in a few Finnish, Hindi, Korean, Russian and Chinese texts, and \"Channel\" and \"Stickers\" staying in English in Recent channels, Favorite channels and the emoji browser\n\n### 🔧 Improvements\n\n* **Discord - Testing status:** The Stay in empty calls, Copy link, extra sound and reaction avatar switches were checked on one Android phone; other phones and Android versions still need testing. Sharp emoji corners was seen working on one phone for emojis sent as links; its emoji sheet part still needs a phone check\n",
   "apps": [
     {
       "app_name": "Discord - Talk, Play, Hang Out",
       "package": "com.discord",
       "patches": [
+        {
+          "name": "AI text helper",
+          "description": "Client-only: Rewrites text with your own OpenAI-compatible endpoint and key. Text goes only to the endpoint you set; Fifix has no server in the middle.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
         {
           "name": "Account & server creation dates",
           "description": "Shows exact creation dates and ages decoded from Discord Snowflakes on user profiles and server menus.",
@@ -344,6 +353,24 @@
           ]
         },
         {
+          "name": "Copy emoji name",
+          "description": "Safe: Adds Copy emoji name to the emoji long-press sheet, so you can paste :name: anywhere.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Copy link in the leaving warning",
+          "description": "Safe: Adds a Copy link button to Discord's question before it opens a link outside the app.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
           "name": "Copy profile bios",
           "description": "Hold a bio to select and copy it.",
           "use": true,
@@ -469,7 +496,7 @@
         },
         {
           "name": "Detailed message reactors",
-          "description": "Adds a View all reactors sheet to message hold menus that auto-loads reactors with one-tap ID copying.",
+          "description": "Adds a View all reactors sheet to message hold menus that auto-loads reactors with one-tap ID copying, and can show who reacted as small avatars on each reaction in chat.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1567,7 +1594,7 @@
         },
         {
           "name": "Sharp emoji corners",
-          "description": "Client-only: Custom and animated (Nitro) emojis in chat are drawn with sharp corners instead of rounded ones. Only how this phone draws them; the emoji images themselves never change. Thanks to @itserenx for the suggestion (#23).",
+          "description": "Client-only: Custom and animated (Nitro) emojis in chat are drawn with sharp corners instead of rounded ones, including emojis sent as links. Only how this phone draws them; the emoji images themselves never change. Thanks to @itserenx for the suggestion (#23).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1703,6 +1730,15 @@
         {
           "name": "Startup & memory profiler",
           "description": "Surfaces measured Discord cold-start phase timings, live Hermes JS heap stats, and one-tap cache trimming.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "355.10 - Stable"
+          ]
+        },
+        {
+          "name": "Stay in empty calls",
+          "description": "Client-only: Discord no longer drops you from a call after you have been alone in it for 3 minutes. You stay until you leave.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1966,10 +2002,10 @@
     }
   ],
   "patches_name": "fyfixCOM",
-  "fingerprint": "98815f1714d2da8837c959db58f243ebf48321373bfee3a8c9b534c40b35f84b",
-  "release_notes": "## [0.1.25](https://github.com/fyfixCOM/fifix/compare/v0.1.24...v0.1.25) (2026-12-21)\r\n\r\n### ✨ New Features\r\n\r\n* **Discord - Sharp emoji corners (`sharpEmojiCorners`):** Animated (Nitro) and custom emojis in chat are drawn with sharp corners instead of rounded ones, with an animated-only sub-switch; only this phone's rendering changes, never the emoji images ([#23](https://github.com/fyfixCOM/fifix/issues/23))\r\n\r\n### 🐛 Bug Fixes\r\n\r\n* **Discord - Session keeper (`bootstrap.js`):** Fixed minimizing Discord being able to sign you out: a gateway close that arrives shaped like auth failure (code 4004) while the app is in the background is now held, the token is re-checked with GET `/users/@me` when the app returns, and the logout only runs if Discord really refuses the token. A token that still answers is dropped and the socket reconnects as itself; a real refusal (password change, sign-out everywhere) still signs you out ([#22](https://github.com/fyfixCOM/fifix/issues/22))\r\n\r\n### 🔧 Improvements\r\n\r\n* **Discord - Server settings viewer (`serverInfo`):** Added Copy settings snapshot (JSON), which copies exactly what the viewer shows — roles, permissions, cached members and the overview — with no tokens or account data\r\n* **Discord - Testing status:** The #22 fix is verified by static traces and mocked-lifecycle regression tests; an Android device test is still wanted. Sharp emoji corners (#23) changes only the chat renderer; other emoji surfaces (reactions, the picker) keep Discord's shape\n\n### 💙 Contributors\n\nThanks @gaga337 and @itserenx for the reports that shaped this release, and @fyfixCOM for the fixes.",
-  "release_tag": "v0.1.25",
-  "release_date": "2026-12-22T01:01:31Z",
+  "fingerprint": "f18eb0fa528aa5bc30a06bcf017e03f23c9395bf122b5bd2bdfed859973a668d",
+  "release_notes": "## [0.1.26](https://github.com/fyfixCOM/fifix/compare/v0.1.25...v0.1.26) (2026-12-24)\n\n### ✨ New Features\n\n* **Discord - Sharp emoji corners (`sharpEmojiCorners`):** Custom and animated (Nitro) emojis are drawn with sharp corners instead of rounded ones: emojis sent as links in chat, and the sheet that opens when you tap an emoji. Emojis sent as links are drawn by Android's own embed view, so that part is native code. Only this phone's rendering changes, never the emoji images. The switch is on the Nitro stickers and emojis page, next to Whole emoji corners for everyone, and works even while sending as links is off ([#23](https://github.com/fyfixCOM/fifix/issues/23))\n* **Discord - Send Nitro stickers and emojis as links (`freeNitro`):** Added Whole emoji corners for everyone (off by default), which sends emojis with a transparent edge so Discord's rounding doesn't cut their corners on anyone's phone; these links go through wsrv.nl, a third-party image service ([#23](https://github.com/fyfixCOM/fifix/issues/23))\n* **Discord - AI text helper (`aiTextHelper`):** Rewrites text with your own OpenAI-compatible endpoint and key, from its own page, a message's hold menu, or the sparkles button next to the emoji button in the message bar (off by default). A tap on that button rewrites the message you're writing with your own instruction; holding it offers Fix typos, Shorten, Translate and Undo. Text goes only to the endpoint you set. The key stays out of logs and backups, and is only sent over https or to a server in your own network\n* **Discord - Detailed message reactors (`whoReacted`):** Added Avatars on reactions (off by default), which shows who reacted right on each reaction in chat: up to 5 pictures, then +N. The pictures are drawn by native code; Discord is asked who reacted one reaction at a time, only for reactions on your screen\n* **Discord - Stay in empty calls (`stayInCalls`):** Keeps you in a call you're alone in, where Discord normally drops you after 3 minutes (off by default)\n* **Discord - Copy link in the leaving warning (`linkAlertCopy`):** Adds a Copy link button to Discord's question before it opens a link outside the app (off by default)\n* **Discord - Voice channel options (`voiceOptions`):** Added switches for 12 more of Discord's own sounds, such as mute, deafen, push to talk, camera, streams, calling and new messages, next to the join and leave ones that were already there\n* **Discord - Copy emoji name (`copyEmojiName`):** Added Copy emoji name to the emoji long-press sheet (off by default)\n* **Discord - Skip desktop-only Quests (`questsSkipDesktop`):** Leaves out Quests that need a Windows client, which Discord can answer with a sign-out (off by default) ([#25](https://github.com/fyfixCOM/fifix/issues/25))\n* **Discord - Fifix Hub:** Added a search field, a Needs attention list for features that Discord made stop, with Try again, and one button that turns off every account-risk feature\n\n### 🐛 Bug Fixes\n\n* **Discord - Complete badges and Complete quests (`badges`, `quests`):** Fixed reports carrying on after Discord refused them, which could end in a sign-out: badges stop at HTTP 401 or 403 until you switch Complete badges off and on, a wait Discord asks for (`Retry-After`) is respected, and Windows activity reports no longer carry this phone's session ID ([#25](https://github.com/fyfixCOM/fifix/issues/25))\n* **Discord - Voice note speed & background play (`voicePlayback`):** Fixed two wrong jumps in the injected player code\n* **Discord - Crash and troubleshooting reports:** Fixed the report's list of settings printing the AI text helper's API key, and short typed lists such as keywords and muted words. If you shared a report while a key was saved, replace that key\n* **Discord - Load full-quality images (`fullImages`):** Fixed the image zoom viewer from a message's hold menu, which could not be closed, and its switch only moving once the page was opened again\n* **Discord - Translate outgoing messages (`translateOutgoing`):** Fixed long messages, above all Japanese, Russian or Arabic ones, going out untranslated with \"Translation offline\", and a mention, link or emoji the translator left out being lost\n* **Discord - Remind me later (`remindMe`):** Fixed reminders only loading once a message's hold menu was opened, and reminders that came due while Discord was closed being thrown away. Switching it off also holds reminders until it's on again\n* **Discord - Call features (`autoLeaveEmpty`, `voiceSleepTimer`, `callReminder`, `leaveWhenDeafened`, `lateCallNotice`, `aloneAlert`):** Fixed switches and times changed during a call having no effect until the next call\n* **Discord - Keep media playing (`backgroundMedia`):** Fixed the notification showing the last recording's picture, never trying a failed picture again, and its seek bar drifting at speeds other than 1x\n* **Discord - Send audio as voice messages (`voice`):** Fixed recordings with a damaged sample being refused, and the sixth and later audio files of one message being refused\n* **Discord - Live character counter (`charCounter`):** Fixed Nitro Basic accounts being shown a limit of 4000 instead of 2000\n* **Discord - Local bookmarks, drafts, favorite channels and Rich Presence (`localBookmarks`, `persistentDrafts`, `favoriteChannels`, `customRPC`):** Fixed the note sheet getting stuck when its bookmark was removed, the draft being written counting as the oldest, DMs in favorites having no name, and Rich Presence being sent again for changes that weren't yours\n* **Discord - Detailed message reactors (`whoReacted`):** Fixed the reactor sheet asking Discord's store for people with the wrong arguments\n* **Discord - Languages:** Fixed Fifix being called something else in a few Finnish, Hindi, Korean, Russian and Chinese texts, and \"Channel\" and \"Stickers\" staying in English in Recent channels, Favorite channels and the emoji browser\n\n### 🔧 Improvements\n\n* **Discord - Testing status:** The Stay in empty calls, Copy link, extra sound and reaction avatar switches were checked on one Android phone; other phones and Android versions still need testing. Sharp emoji corners was seen working on one phone for emojis sent as links; its emoji sheet part still needs a phone check\n",
+  "release_tag": "v0.1.26",
+  "release_date": "2026-12-24T18:35:37Z",
   "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/321883447?v=4&s=128",

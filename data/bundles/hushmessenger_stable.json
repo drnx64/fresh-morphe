@@ -2,9 +2,9 @@
   "bundle": "hushmessenger",
   "channel": "stable",
   "repo_url": "https://github.com/SysAdminDoc/HushMessenger",
-  "created_at": "2026-12-13T04:22:20",
-  "version": "0.33.0",
-  "description": "HushMessenger v0.33.0 patches Messenger 590.0.0.61.199. It needs Morphe Manager 2.11.0 or newer, or morphe-desktop 2.7.0 on a computer.\n\nUpdate Morphe Manager to 2.11.0 before you add this one, since older Managers won't load it. This release moves to Messenger 590, so grab the 590.0.0.61.199 APK from APKMirror and patch that with the same signing key, and your settings carry over. APKMirror only has arm64 builds of 590 so far, so a 32-bit phone should stay on v0.32.0 for now. The settings can show in your own language now, and the message log can save or delete the photos, videos and voice messages it kept. Auto reply can take turns and answer only the chats you pick. Live captions can work out which language the other person speaks. A new switch also brings back Turn off and Delete secure storage for accounts where Messenger hides them.\n\n### New\n\n- `Settings language` is a new row under Appearance on the App tab. Pick one of the nine languages the settings come in, and HushMessenger's screens and its own messages switch to it while Messenger keeps its own. It starts on `Same as Messenger`. Saved choice files leave it out, so a phone you restore them on keeps its own pick. Refs #281.\n- Photos, voice messages and videos kept in the message log have Save and Delete buttons now. Save writes the file wherever you pick, and Delete takes it out of the log with an Undo right there in case you tapped it by mistake. A playing voice message or video also gets a bar you can drag to jump around in it. Refs #289.\n- The message log's settings say how much room its kept photos, videos and voice messages take, with a `Delete kept media` button under that line. One tap frees the room and the messages keep their words. Undo puts the files back if you change your mind. Refs #338.\n- Auto reply can take turns when more than one reply matches. Pick `Take turns` under Edit replies and each chat gets the next matching reply after the one it got last, so the same person doesn't keep seeing the same words. `First match` is still the default. Refs #295.\n- Auto reply has a list of chats it answers. A chat shows up there once it sends a message one of your replies would answer, and turning any of them on means only those chats get answered. With none on, it answers everyone like before. Group chats still need `Answer in group chats too`. Refs #332.\n- `Your own chat sounds` has two more sounds, Seen and Typing, for when someone sees your message or starts typing in the chat you have open. They only play where Messenger would play its own. Every sound also has `No sound` now, so you can keep Sending quiet and still hear Sent. Refs #224.\n- The Controls and App tabs in HushMessenger's settings end in Page up and Page down buttons, so the long list moves a screen at a time, plus a Restart button that's there even when no change is waiting on a restart. With large text or on a narrow screen they get their own row under the tabs. Refs #207.\n- Live captions on calls can work out the language for you. On Android 14 and newer, when your phone's speech recognizer has two or more languages downloaded, `Language they speak` lists `Detect the language`. The recognizer tells which of those languages the other person is using and switches to it, and captions get translated from whatever it heard. Refs #311.\n- `Show turn off and delete for secure storage` is a new switch under Privacy, and it starts off. Some accounts don't get Messenger's `Turn off secure storage` row in Message storage. With this on, that row comes back, and `Delete secure storage` shows up once storage is off. Messenger still asks before either one changes anything. Refs #197.\n\n### Changed and fixed\n\n- When your phone's own speech recognizer turns a language down, Live captions on calls asks the phone's other recognizer apps too (Samsung phones carry their own next to Google's). One that has the language on the phone, or can download it, and takes it the way a call asks gets saved for that language, and calls listen through it. Settings still checks before it saves, so a language nothing on the phone can do is still turned down there. Refs #244.\n- The message log's `Unsent` filter shows from the start now. It used to turn up only after something had been unsent, so it looked like it was missing. Refs #272.\n- `See-through tab bar` on Frosted really blurs the chats behind the floating tab bar now, on Android 12 and newer. Before, Frosted was only the most solid of the four levels. Refs #277.\n- The `Facebook package to open` option of `Clone install under another package name` gives HushFacebook's clone (com.facebook.katana.hush) as its example now. The old example didn't match it. Refs #283.\n- With `Translucent chat bars` on, going back from a themed chat to the chat list no longer leaves the chat's color behind the status bar until you scroll. Refs #279.\n- HushMessenger's settings no longer crash when you come back to them after Android closed Messenger in the background. The page could hand a text box's saved state to a switch, and it stopped with an error. Refs #314.\n- A voice message or video that finished downloading after its message left the log (after a Clear, or with the switch turned off) is deleted right away now. Before, it could stay in Messenger's files for good. Refs #338.\n- With `Blur behind menus` and `Floating message menu` on, the message you press and hold stays sharp over the blur on every account now. On some accounts Messenger puts its emoji row where your finger is instead of on top of the message, and the message blurred away while the sender's photo or the message under it stayed sharp. A photo in an album brings the whole album up with it too. Refs #278, #297, #313, #162.\n- `Floating message menu` finds Messenger's emoji row by the name Messenger gives it now, so nothing else low in the menu gets taken for the row and covered by the card. Refs #293.\n- With `Translucent chat bars` on, the newest message no longer hides behind the message box after a chat opens. When Messenger set the list's spacing again on its own, or the message box grew a moment after the chat opened, the messages kept the old room and even scrolling down couldn't bring the last one up until you left the chat and came back. The room under both bars is put back right away now. Refs #292, #298, #315, #251.\n- With `Mark chats read on this phone` on, a chat you open stops looking unread in the chat list right away. Before, its row could stay bold until you left the list and came back once or twice. Refs #286.\n- With `Translucent chat bars` and `Jump to the first message or a date` both on, tapping the message box could open a see-through calendar. The messages run on under the box with that switch, and a tap on a date between them opens the day picker, so a date sitting under the box took the tap. A tap on the box or the top bar stays theirs now. Refs #315.\n- With `Slide along the tab bar` on, each tab now opens as the glass highlight reaches it, so Messenger's own blue highlight moves along with your finger instead of waiting until you let go. Letting go leaves that tab open, and a slide that gets interrupted goes back to the tab you started on. Refs #285, #194.\n- `Smaller stories row` keeps the row at your size when Messenger builds it again or when you scroll back up to it. It used to show at full size for a moment, or until the next time the screen moved if the scroll stopped first. Refs #240.\n- `Your own tab icons` lists the tabs your bar actually has now, in the bar's order, once Messenger has drawn it. Messenger's People tab can go by Stories with the stories icon, and a picture set on the Stories row never reached it, so that row reads `People or Stories` now. The Friends tab (Instants) has a row of its own too. Refs #186.\n- `Show Remove contact` puts Remove contact in the menu you get when you press and hold a chat with one person you aren't friends with. Holding someone in Messenger's contact list doesn't open any menu now, so the switch never had a place to show up and sat on \"Waiting for Messenger to use it\". Friends, pages and group chats don't get the row. Refs #339, #253.\n- The patches now take Messenger 590.0.0.61.199 and drop 588. All four of 590's APK builds on APKMirror are covered. They're all arm64, since APKMirror has no armv7 build of 590 yet. Refs #145.\n- `Save any story` sits under Photos and videos now, in Morphe's patch list and in HushMessenger settings, next to the other ways of keeping media. Your pick for it stays as it was.\n- The patches are built with Morphe patcher 2.9.0 now, the one that comes with Morphe Manager 2.11.0 and Morphe Desktop 2.7.0. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.11.0 or newer (or Desktop to 2.7.0) before you add this release.\n- With `Keep photos at full size` or `Keep videos` on, the message log swaps a notification's small preview for the photo or video itself once it's on the phone, in encrypted chats too. Before, an entry could keep the blurry preview for good. Refs #307.\n- A HushMessenger screen or video window left open behind other apps no longer keeps the phone busy. Its shimmering title and the video window's progress checks stop while you can't see them and pick up again when you come back. Refs #320.\n- Facebook videos shared from the Facebook app play in the chat now with `Play video links in the chat` on. Those links carry a share code that Facebook's player turns away as unavailable, so HushMessenger opens the link's page once, without cookies, to find the video it points to. A share link to a post or a photo still opens in Facebook. Refs #330.\n- TikTok links play in TikTok's newer player, which starts by itself. When TikTok won't play a video outside its app, the link opens in TikTok instead of leaving a dark window or a card that says to watch it on TikTok. Refs #330.\n- Instagram videos start playing as soon as the post shows in the video window. Before, the window showed the video's first picture, and a tap on it could take you to Instagram. Refs #330.\n\n### Checks\n\n- For developers, the build runs on Gradle 9.9.4, outside the four Gradle security advisories published on November 19, and on the Morphe settings plugin 2.3.0, which brings the Android Gradle plugin 9.5.3. The Gradle Plugin Portal publishes that plugin as `software.morphe.patches` now, and the patcher comes from Maven Central as `io.github.morpheapp:morphe-patcher` 2.9.0 (its jar is the same file GitHub Packages served). Bouncy Castle is 1.87 everywhere the build pulls it in. The plugin stamps the list of patch classes it adds to the bundle with the clock, so `buildAndroid` puts every entry back on the manifest's fixed time and two builds of one commit still come out the same.\n- For developers, lint 9.5.3 follows ShortcutManager's worker thread annotations through every caller, so the Menu row's check for the launcher shortcut and the shortcut's use report now run on the shortcut thread. The check answers from the last read and asks for a new one in the background.\n- For developers, the release script now waits up to 8 minutes for GitHub to serve the new source index. Right after the push, GitHub's raw copy can stay on the old one for about 5 minutes.",
+  "created_at": "2026-12-23T20:13:33",
+  "version": "0.34.0",
+  "description": "HushMessenger v0.34.0 patches Messenger 591.1.0.72.94. It needs Morphe Manager 2.12.0 or newer, or morphe-desktop 2.8.0 on a computer.\n\nUpdate Morphe Manager to 2.12.0 before you add this one, since older Managers won't load it. Then grab the 591.1.0.72.94 APK from APKMirror and patch it with the same signing key, and your settings carry over. Any of the 23 APKs APKMirror has for 591 works this time, so you don't have to find the right build number, and 32-bit phones that had to stay on Messenger 588 can move up. A cloned Messenger installs again. `Hide Meta AI` hides the round Muse button on the chat list too, and `Blur behind menus` keeps the message you're holding sharp.\n\n### Changed and fixed\n\n- Works with Messenger 591.1.0.72.94, and 590 is retired. All 23 APK builds APKMirror has for 591 are covered, so it no longer matters which one you download. Until now a build that wasn't on the list stopped the patch before it began, and Morphe Manager has no way to say which ones are. The 32-bit (armeabi-v7a) builds are back too, so a phone that had to stay on Messenger 588 can move up.\n- `Paste a photo into the chat` now hooks Messenger's keyboard `onCommitContent` listener (`paste_photo_keyboard`) in addition to the view receive-content listener, so pasting photos from Gboard or Samsung Keyboard clipboard panels waits in the chat tray instead of sending immediately on Android 17 and Messenger 590. Refs #394, #180.\n- `Blur behind menus` and `Floating message menu` now keep non-clickable Messenger 590 text, link, and forwarded message bubbles sharp above the blur instead of lifting only the tiny sender avatar or forward icon beside them; `Translucent chat bars` also fades spanning opaque theme children inside chat bars and blurs themed wallpaper siblings cleanly. Refs #407, #403, #364.\n- `Jump to the first message or a date` no longer opens the date picker when tapping non-clickable Messenger 590 text message rows, holding a message, or tapping while a message menu is open. Refs #381.\n- Fixed several runtime edge cases in the settings and media helpers: call recording pause timing now updates atomically and unregisters prior notification receivers before re-registering; `SettingsActivity.rowIcon` now derives every sub-switch icon from `Settings.SUB_SWITCHES`; `ChoiceCodec.clean` validates bounds and allowed choices across all backed-up keys; `MaterialYouTheme.bind` caps repeated host failures instead of retrying on every layout pass; `MessageLogAttachment` checks 64-bit content lengths and enforces HTTPS-only bounded redirects; and `UpdateCheck` disconnects off the UI thread and guards detached release buttons.\n- The patches are built with Morphe patcher 2.9.1 now, the one that comes with Morphe Manager 2.12.0 and Morphe Desktop 2.8.0. It fixes shared patch dependency resolution across all controls and updates ARSCLib (`07bc67108b`) for faster resource indexing and safe parallel reads.\n- `Hide Meta AI` hides the round Muse button at the bottom right of the chat list too. Messenger 590 added it as a second AI button, apart from the Meta AI one the switch already hid. Found and patched by csagataj2 in pull request #402. Refs #371.\n- A cloned Messenger 590 installs again. Android stopped it with \"Failed to install app\", because 590 brought a screen whose task name starts with a colon and the clone put its own name in front of that. Names like that are left alone now, since Android already ties them to the clone. Refs #366, #374.\n- Only Messenger itself can open the message log or the Schedule a message sheet now. Settings opened from outside Messenger take a page and a section and nothing more, and only a section that really exists gets remembered as open. The app drawer icon, the shortcuts and the logo long press work as before.\n- Playing a video link in the chat no longer empties the cookies and saved page data that every web page in Messenger shares, which could sign you out of pages Messenger opens in its own browser. Closing the player now ends only the cookies it added, and deletes only YouTube's and TikTok's saved page data.\n- A link inside the video player opens only if it's a web address, and only in apps that take links from a browser. The YouTube player also talks to nothing but YouTube's own frame now.\n- A photo picked in the phone's gallery, a video a camera app keeps in its own gallery and the choices file are only taken from another app now. A file path, or one of HushMessenger's own files, is turned down. Each photo or video the phone's camera takes also gets a random file name.\n- Read a file stops as soon as a backup unpacks past its size limit, counting the parts this version doesn't use too. A restored auto reply picture is saved again as a fresh copy of the picture alone, the way picking it does.\n- Save to a file builds its zip in Messenger's cache instead of holding all of it in memory. The file it writes is the same as before.\n- `Keep a message log` patched in without Hide chosen chats, Scheduled messages or Special contacts now puts its row in the menu you get when you press and hold a chat. That row needs details about the chat list that only those other controls handed over.\n- `Show turn off and delete for secure storage` is gone. Messenger 591 took both rows off its Message storage page, so the switch had nothing left to show. Refs #197.\n\n### Checks\n\n- **Tooling:** The build runs on Morphe's 2.3.1 Gradle plugin. It keeps 2.3.0's Android Gradle Plugin 9.5.3 and Kotlin 2.4.21 and only lets its tasks run under Gradle's configuration cache. Its checksums are recorded.\n- **Tooling:** `SettingsActivity` isn't exported anymore, so adb can't start it by name. The release walk, and anything else that opens settings from adb, goes through the new `app.hushmessenger.extension.SettingsEntry`, which passes on the page and section extras only.\n- For developers, the release walk and `scripts/phone.ps1` no longer check for a phone call or a ringing phone before they tap, install or start the app, so a phone with a work line gets walked like any other. A tap, swipe or key still needs Messenger in front.\n- For developers, the release walk now moves a walk-list device that a retarget left on an older Messenger build up to the newest stock build in place, instead of passing it over. A device whose own build goes back on after the walk is still passed over. For 0.33.0 the emulator had to be moved to 590 by hand before it could walk.\n- For developers, the release script now takes the fixture folder, Desktop jar and its other settings from the saved user values even when the shell that started it still holds older ones. The first 0.33.0 gate ran every native test against the 588 fixtures because of that.\n- For developers, `scripts/new_control.py` reads the target from the test totals, so its last steps name `fixtures/590` and `HOOKS_590` instead of a retired 589 folder and constant.\n- **Tooling:** Hooks no longer accept a Messenger build where a long or double lands on top of a register they rely on. A long fills two registers, and eleven of the checks (and their copies in the Java compat report) only looked at the first one, so a changed build could have slipped past them. Those checks now share one register helper in `BytecodeAnalysis.kt`.\n- **Tooling:** A patch run no longer keeps the build's string tables, message getters and other findings once it's over, so a patcher that stays loaded starts the next run clean and frees that memory. A shared check that throws and falls back to its own walk now says so in the patch log.\n- **Tooling:** The Java compat report checks `Remove contact` for a free register too. Its hook was found after that check ran, so the check never saw it.\n- **Tooling:** Patching does less repeat work over Messenger's classes. The finders share one map of classes by name instead of nineteen copies, the AI sticker cells and the new-message constructor are found once each, and two checks read classes without copying them for editing.\n- For developers, each unit test run now empties its temporary folder first. The test JVMs left unpacked class files there on every run, and Morphe's settings plugin walks that folder before every build, so builds took longer to start the more piled up.\n- **Tooling:** `scripts/check_release.py --metadata-only` checks the README, the bug form, the source index and the release notes without a signed bundle, and the release script's dry run and preflight stage run it. Text that doesn't fit the release now stops it before the 43-minute gate. v0.28.0, v0.32.0 and v0.33.0 each failed one of these checks after the gate and had to run it again.\n- **Tooling:** The release script puts `patches-list.json` back too when prepare fails, and it only downloads the served source index's bundle when the link is this release's own asset. Its temporary downloads are removed even when a check fails, `-Abandon` works without a release state folder, and a build stage missing its tools names the Morphe Desktop version the pinned patcher needs instead of 1.20.0.\n- **Tooling:** `scripts/new_control.py` stopped with \"no heading count\" for any section `SettingsNavigationTest` lists, since the headings show `0/15` (on, then total) now. It reads that count, adds rows to every translation table in `src/main/l10n` instead of a fixed list, and still finds `EXPERIMENTAL` when the set is wrapped over several lines.\n- **Tooling:** The release walk takes `-AndroidUser` (or a `users` entry for the device on the walk list) and passes it to every install, `am`, `pm` and `appops` call, so a phone that keeps Messenger only in a work profile gets that copy walked, installed and put back. Grants are read from that user's block of `dumpsys package`. `-Package` only takes an Android package name, and each link goes to the phone's shell quoted.\n- **Tooling:** `scripts/phone.ps1` refuses a shell line that names `input` alongside `;`, `&`, `|`, a backtick, `$(` or a line break, since `echo; input tap ...` got a tap past the check for what's in front. Leases are written whole and moved into place, so another reader never sees half of one, and the pulled screen dump is deleted once it's read.\n- **Tooling:** `scripts/phone.ps1` can drive a phone that's off USB but still on wireless debugging. Set `HUSHMESSENGER_PHONE_ADDRESS` to its `IP:port` when taking the lease and every adb call goes there, while the lease file keeps the phone's real serial, so other sessions still see who has it.\n- **Tooling:** `scripts/bundle_signature.py generate` writes the private key readable by its owner alone (mode 600, and on Windows an access list with only the current user), and signing multiplies by the secret scalar with a fixed-length ladder instead of one whose steps follow its bits. Signatures come out byte for byte the same.\n- **Tooling:** `scripts/check_install.py` checks a 32-bit (armeabi-v7a) Messenger build too. It refused any APK without arm64 libraries, though Messenger 584 to 588 had armv7 builds the patches took and a later version may again. The phone has to list the APK's ABI, and an APK mixing ABIs or holding a library of the wrong kind is still refused.\n- **Tooling:** `gradle.properties` sets explicit Gradle and Kotlin daemon heap and Metaspace limits (`-Xmx3g -XX:MaxMetaspaceSize=1g` and `-Xmx1536m -XX:MaxMetaspaceSize=512m`, exiting immediately on OOM), and GitHub Actions caps workers at two so CI and fresh checkouts do not exhaust default Metaspace during release lint and Kotlin compilation.\n- **Tooling:** GitHub Actions runs the patch and extension unit tests, the extension's lint, an unsigned bundle build with the catalog check, and the script tests on every push to main and every pull request. The tests that replay on stock Messenger APKs skip there, and nothing gets signed, uploaded or released.\n- **Tooling:** A build doesn't need a GitHub token any more. Everything pinned comes from the Plugin Portal, Maven Central, Google or JitPack, so `settings.gradle.kts` drops the GitHub Packages repository, and the Linux aapt2 checksum is recorded for the CI runner.\n- **Tooling:** `:patches:buildAndroid` writes the bundle beside itself and moves it into place, so a build stopped partway never leaves half an `.mpp`. Whether a signing key is set (never the key itself) and `morphe-signing.pub` are inputs of the task now, and the catalog and frozen-bundle checks no longer create the jar task or resolve the test classpath while Gradle configures them.",
   "apps": [
     {
       "app_name": "Messenger",
@@ -16,7 +16,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -25,7 +25,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -34,7 +34,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -43,7 +43,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -52,7 +52,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -61,7 +61,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -70,7 +70,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -79,7 +79,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -88,7 +88,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -97,7 +97,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -106,7 +106,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -115,7 +115,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -124,7 +124,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -133,7 +133,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -155,7 +155,7 @@
             }
           ],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -177,7 +177,7 @@
             }
           ],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -191,7 +191,7 @@
             }
           ],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -205,7 +205,7 @@
             }
           ],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -214,7 +214,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -223,7 +223,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -232,7 +232,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -241,7 +241,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -250,7 +250,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -259,7 +259,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -268,7 +268,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
+          ]
+        },
+        {
+          "name": "Hide Add people in calls",
+          "description": "Takes the Add people button off the top right of the call screen, so nobody gets pulled into a call by a stray tap. Everything else on the call screen stays where it was. Your next call picks up the change. Starts off. Turn it on in HushMessenger settings > Controls.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "591.1.0.72.94"
           ]
         },
         {
@@ -277,7 +286,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -286,7 +295,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -295,7 +304,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -304,7 +313,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -313,7 +322,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -322,7 +331,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -331,7 +340,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -340,7 +349,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -349,7 +358,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -358,7 +367,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -367,7 +376,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -376,7 +385,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -385,7 +394,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -394,7 +403,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -403,7 +412,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -412,7 +421,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -421,7 +430,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -430,7 +439,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -439,7 +448,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -448,7 +457,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -457,7 +466,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -466,7 +475,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -475,7 +484,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -484,7 +493,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -493,7 +502,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -502,7 +511,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -511,7 +520,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -520,7 +529,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -529,7 +538,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -538,7 +547,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -547,7 +556,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -556,7 +565,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -565,7 +574,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -574,7 +583,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -583,7 +592,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -592,7 +601,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -601,7 +610,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -610,7 +619,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -619,7 +628,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -628,7 +637,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -637,7 +646,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -646,7 +655,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -655,7 +664,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -664,7 +673,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -673,7 +682,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -682,7 +691,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -691,7 +700,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -700,7 +709,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -709,7 +718,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -718,7 +727,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -727,7 +736,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -736,7 +745,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -745,7 +754,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -754,7 +763,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -763,7 +772,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -772,7 +781,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -781,7 +790,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -790,7 +799,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -799,7 +808,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -808,7 +817,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -817,7 +826,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -826,7 +835,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
+          ]
+        },
+        {
+          "name": "Open the chat list from notifications",
+          "description": "Tapping a message notification opens Messenger on your chat list instead of the chat, so the chat doesn't open and isn't marked Seen until you pick it. Messenger starts over on the chat list, so a screen you left open in it closes. Reply and the notification's other buttons work as before. Starts off. Turn it on in HushMessenger settings > Controls.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "591.1.0.72.94"
           ]
         },
         {
@@ -835,7 +853,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -844,7 +862,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -853,7 +871,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -862,7 +880,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -871,7 +889,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -880,7 +898,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -889,7 +907,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -898,7 +916,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -907,7 +925,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -916,7 +934,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
+          ]
+        },
+        {
+          "name": "Quiet the chat heads notice",
+          "description": "Keeps the Chat heads active notice off a paired watch and stops it alerting again each time another chat head opens. Android needs the notice on the phone while chat heads run, so it stays in the notification shade, silent and at the bottom. Starts off. Turn it on in HushMessenger settings > Controls.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "591.1.0.72.94"
           ]
         },
         {
@@ -925,7 +952,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -934,7 +961,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -943,7 +970,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -952,7 +979,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -961,7 +988,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -970,7 +997,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -979,7 +1006,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -988,7 +1015,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -997,7 +1024,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1006,7 +1033,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1015,7 +1042,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1024,7 +1051,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1033,7 +1060,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1042,7 +1069,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1051,7 +1078,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1060,7 +1087,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1069,7 +1096,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1078,7 +1105,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1087,7 +1114,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1096,7 +1123,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1105,16 +1132,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
-          ]
-        },
-        {
-          "name": "Show turn off and delete for secure storage",
-          "description": "Bring back Turn off secure storage, and Delete secure storage once it's off, in Message storage. Messenger asks before either one changes anything. Starts off. Turn it on in HushMessenger settings > Controls.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1123,7 +1141,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1132,7 +1150,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1141,7 +1159,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1150,7 +1168,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1159,7 +1177,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1173,7 +1191,7 @@
             }
           ],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1182,7 +1200,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1191,7 +1209,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1200,7 +1218,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1209,7 +1227,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1218,7 +1236,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1227,7 +1245,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1236,7 +1254,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1245,7 +1263,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1254,7 +1272,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1263,7 +1281,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
+          ]
+        },
+        {
+          "name": "Translate messages",
+          "description": "Shows messages written in another language in your phone's language, with the original words under them. Your phone's own translator does it, the one Live captions on calls uses, so nothing is sent anywhere and there's no account or key to set up. A language your phone has no translation for stays as it is. A message already on screen when its translation is ready changes the next time the chat draws it. Android 13 and newer. Starts off. Turn it on in HushMessenger settings > Controls.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1272,7 +1299,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1281,7 +1308,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1290,7 +1317,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1299,7 +1326,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1308,7 +1335,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1317,7 +1344,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1326,7 +1353,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1335,7 +1362,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1344,7 +1371,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1353,7 +1380,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         },
         {
@@ -1362,7 +1389,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "590.0.0.61.199"
+            "591.1.0.72.94"
           ]
         }
       ],
@@ -1370,12 +1397,12 @@
     }
   ],
   "patches_name": "HushMessenger",
-  "fingerprint": "26f0e654a6d6aeb9868d21e892b4b64b4af5189858415ff437926505d88d1bf1",
-  "release_notes": "HushMessenger v0.33.0 patches Messenger 590.0.0.61.199. It needs Morphe Manager 2.11.0 or newer, or morphe-desktop 2.7.0 on a computer. Update Morphe Manager to 2.11.0 before you add this one, since older Managers won't load it. This release moves to Messenger 590, so grab the 590.0.0.61.199 APK from APKMirror and patch that with the same signing key, and your settings carry over. APKMirror only has arm64 builds of 590 so far, so a 32-bit phone should stay on v0.32.0 for now. The settings can show in your own language now, and the message log can save or delete the photos, videos and voice messages it kept. Auto reply can take turns and answer only the chats you pick. Live captions can work out which language the other person speaks. A new switch also brings back Turn off and Delete secure storage for accounts where Messenger hides them.\n\n### New in this release\n\n- `Settings language` is a new row under Appearance on the App tab. Pick one of the nine languages the settings come in, and HushMessenger's screens and its own messages switch to it while Messenger keeps its own. It starts on `Same as Messenger`. Saved choice files leave it out, so a phone you restore them on keeps its own pick. Refs #281.\n- Photos, voice messages and videos kept in the message log have Save and Delete buttons now. Save writes the file wherever you pick, and Delete takes it out of the log with an Undo right there in case you tapped it by mistake. A playing voice message or video also gets a bar you can drag to jump around in it. Refs #289.\n- The message log's settings say how much room its kept photos, videos and voice messages take, with a `Delete kept media` button under that line. One tap frees the room and the messages keep their words. Undo puts the files back if you change your mind. Refs #338.\n- Auto reply can take turns when more than one reply matches. Pick `Take turns` under Edit replies and each chat gets the next matching reply after the one it got last, so the same person doesn't keep seeing the same words. `First match` is still the default. Refs #295.\n- Auto reply has a list of chats it answers. A chat shows up there once it sends a message one of your replies would answer, and turning any of them on means only those chats get answered. With none on, it answers everyone like before. Group chats still need `Answer in group chats too`. Refs #332.\n- `Your own chat sounds` has two more sounds, Seen and Typing, for when someone sees your message or starts typing in the chat you have open. They only play where Messenger would play its own. Every sound also has `No sound` now, so you can keep Sending quiet and still hear Sent. Refs #224.\n- The Controls and App tabs in HushMessenger's settings end in Page up and Page down buttons, so the long list moves a screen at a time, plus a Restart button that's there even when no change is waiting on a restart. With large text or on a narrow screen they get their own row under the tabs. Refs #207.\n- Live captions on calls can work out the language for you. On Android 14 and newer, when your phone's speech recognizer has two or more languages downloaded, `Language they speak` lists `Detect the language`. The recognizer tells which of those languages the other person is using and switches to it, and captions get translated from whatever it heard. Refs #311.\n- `Show turn off and delete for secure storage` is a new switch under Privacy, and it starts off. Some accounts don't get Messenger's `Turn off secure storage` row in Message storage. With this on, that row comes back, and `Delete secure storage` shows up once storage is off. Messenger still asks before either one changes anything. Refs #197.\n\n### Fixes and changes\n\n- When your phone's own speech recognizer turns a language down, Live captions on calls asks the phone's other recognizer apps too (Samsung phones carry their own next to Google's). One that has the language on the phone, or can download it, and takes it the way a call asks gets saved for that language, and calls listen through it. Settings still checks before it saves, so a language nothing on the phone can do is still turned down there. Refs #244.\n- The message log's `Unsent` filter shows from the start now. It used to turn up only after something had been unsent, so it looked like it was missing. Refs #272.\n- `See-through tab bar` on Frosted really blurs the chats behind the floating tab bar now, on Android 12 and newer. Before, Frosted was only the most solid of the four levels. Refs #277.\n- The `Facebook package to open` option of `Clone install under another package name` gives HushFacebook's clone (com.facebook.katana.hush) as its example now. The old example didn't match it. Refs #283.\n- With `Translucent chat bars` on, going back from a themed chat to the chat list no longer leaves the chat's color behind the status bar until you scroll. Refs #279.\n- HushMessenger's settings no longer crash when you come back to them after Android closed Messenger in the background. The page could hand a text box's saved state to a switch, and it stopped with an error. Refs #314.\n- A voice message or video that finished downloading after its message left the log (after a Clear, or with the switch turned off) is deleted right away now. Before, it could stay in Messenger's files for good. Refs #338.\n- With `Blur behind menus` and `Floating message menu` on, the message you press and hold stays sharp over the blur on every account now. On some accounts Messenger puts its emoji row where your finger is instead of on top of the message, and the message blurred away while the sender's photo or the message under it stayed sharp. A photo in an album brings the whole album up with it too. Refs #278, #297, #313, #162.\n- `Floating message menu` finds Messenger's emoji row by the name Messenger gives it now, so nothing else low in the menu gets taken for the row and covered by the card. Refs #293.\n- With `Translucent chat bars` on, the newest message no longer hides behind the message box after a chat opens. When Messenger set the list's spacing again on its own, or the message box grew a moment after the chat opened, the messages kept the old room and even scrolling down couldn't bring the last one up until you left the chat and came back. The room under both bars is put back right away now. Refs #292, #298, #315, #251.\n- With `Mark chats read on this phone` on, a chat you open stops looking unread in the chat list right away. Before, its row could stay bold until you left the list and came back once or twice. Refs #286.\n- With `Translucent chat bars` and `Jump to the first message or a date` both on, tapping the message box could open a see-through calendar. The messages run on under the box with that switch, and a tap on a date between them opens the day picker, so a date sitting under the box took the tap. A tap on the box or the top bar stays theirs now. Refs #315.\n- With `Slide along the tab bar` on, each tab now opens as the glass highlight reaches it, so Messenger's own blue highlight moves along with your finger instead of waiting until you let go. Letting go leaves that tab open, and a slide that gets interrupted goes back to the tab you started on. Refs #285, #194.\n- `Smaller stories row` keeps the row at your size when Messenger builds it again or when you scroll back up to it. It used to show at full size for a moment, or until the next time the screen moved if the scroll stopped first. Refs #240.\n- `Your own tab icons` lists the tabs your bar actually has now, in the bar's order, once Messenger has drawn it. Messenger's People tab can go by Stories with the stories icon, and a picture set on the Stories row never reached it, so that row reads `People or Stories` now. The Friends tab (Instants) has a row of its own too. Refs #186.\n- `Show Remove contact` puts Remove contact in the menu you get when you press and hold a chat with one person you aren't friends with. Holding someone in Messenger's contact list doesn't open any menu now, so the switch never had a place to show up and sat on \"Waiting for Messenger to use it\". Friends, pages and group chats don't get the row. Refs #339, #253.\n- The patches now take Messenger 590.0.0.61.199 and drop 588. All four of 590's APK builds on APKMirror are covered. They're all arm64, since APKMirror has no armv7 build of 590 yet. Refs #145.\n- `Save any story` sits under Photos and videos now, in Morphe's patch list and in HushMessenger settings, next to the other ways of keeping media. Your pick for it stays as it was.\n- The patches are built with Morphe patcher 2.9.0 now, the one that comes with Morphe Manager 2.11.0 and Morphe Desktop 2.7.0. Manager won't load a bundle made with a newer patcher than its own, so update Manager to 2.11.0 or newer (or Desktop to 2.7.0) before you add this release.\n- With `Keep photos at full size` or `Keep videos` on, the message log swaps a notification's small preview for the photo or video itself once it's on the phone, in encrypted chats too. Before, an entry could keep the blurry preview for good. Refs #307.\n- A HushMessenger screen or video window left open behind other apps no longer keeps the phone busy. Its shimmering title and the video window's progress checks stop while you can't see them and pick up again when you come back. Refs #320.\n- Facebook videos shared from the Facebook app play in the chat now with `Play video links in the chat` on. Those links carry a share code that Facebook's player turns away as unavailable, so HushMessenger opens the link's page once, without cookies, to find the video it points to. A share link to a post or a photo still opens in Facebook. Refs #330.\n- TikTok links play in TikTok's newer player, which starts by itself. When TikTok won't play a video outside its app, the link opens in TikTok instead of leaving a dark window or a card that says to watch it on TikTok. Refs #330.\n- Instagram videos start playing as soon as the post shows in the video window. Before, the window showed the video's first picture, and a tap on it could take you to Instagram. Refs #330.\n\n### Reports this release changed something for\n\n#145, #162, #186, #194, #197, #207, #224, #240, #244, #251, #253, #272, #277, #278, #279, #281, #283, #285, #286, #289, #292, #293, #295, #297, #298, #307, #311, #313, #314, #315, #320, #330, #332, #338 and #339.\n\nFull history is in the [changelog](https://github.com/SysAdminDoc/HushMessenger/blob/main/CHANGELOG.md).\n\n### How to update\n\n1. Update Messenger to 590.0.0.61.199 first. On [APKMirror's 590.0.0.61.199 page](https://www.apkmirror.com/apk/facebook-2/messenger/facebook-messenger-590-0-0-61-199-release/), take a build whose version code is 348023504, 348023523, 348023594 or 348023597. APKMirror shows the code for each download, and a build posted there after this release may not be supported yet.\n2. In Morphe Manager (2.11.0 or newer), open **Sources** and refresh HushMessenger. The card should say **146 patches**.\n3. Patch Messenger again and install it over your current one. Your settings carry over.\n\nPatching on a computer? `patches-0.33.0.mpp` below is the same bundle for Morphe Desktop 2.7.0 or newer. It's a patch bundle, not a Messenger APK. `SHA256SUMS.txt` and its signature let you check the download, and the README says how.\n",
-  "release_tag": "v0.33.0",
-  "release_date": "2026-12-13T06:58:19Z",
+  "fingerprint": "a02dcebecc9b784f7f80c11f1e6e7da870092566cc37c83df5ddad7f46e0e35c",
+  "release_notes": "HushMessenger v0.34.0 patches Messenger 591.1.0.72.94. It needs Morphe Manager 2.12.0 or newer, or morphe-desktop 2.8.0 on a computer. Update Morphe Manager to 2.12.0 before you add this one, since older Managers won't load it. Then grab the 591.1.0.72.94 APK from APKMirror and patch it with the same signing key, and your settings carry over. Any of the 23 APKs APKMirror has for 591 works this time, so you don't have to find the right build number, and 32-bit phones that had to stay on Messenger 588 can move up. A cloned Messenger installs again. `Hide Meta AI` hides the round Muse button on the chat list too, and `Blur behind menus` keeps the message you're holding sharp.\n\n### Fixes and changes\n\n- Works with Messenger 591.1.0.72.94, and 590 is retired. All 23 APK builds APKMirror has for 591 are covered, so it no longer matters which one you download. Until now a build that wasn't on the list stopped the patch before it began, and Morphe Manager has no way to say which ones are. The 32-bit (armeabi-v7a) builds are back too, so a phone that had to stay on Messenger 588 can move up.\n- `Paste a photo into the chat` covers the clipboard panels in Gboard and Samsung Keyboard too. A photo pasted from there waits in the chat tray, where it used to send right away on Messenger 590 and Android 17. Refs #394, #180.\n- `Blur behind menus` and `Floating message menu` keep the message you're holding sharp when it's text, a link or a forward. On Messenger 590 only the small picture or the forward arrow beside it stayed clear. `Translucent chat bars` also handles themed chats better at the top and bottom, where a solid strip could show. Refs #407, #403, #364.\n- `Jump to the first message or a date` doesn't open the calendar anymore when you tap or hold a message, or tap while a message's menu is open. Refs #381.\n- Smaller fixes: pausing a call recording keeps its time right, every switch under another one has its icon, and a choices backup with a value that isn't allowed gets that value left out. Saving a photo or voice message to the log follows secure links only, and leaving the settings while an update check runs is safe now.\n- The patches are built with Morphe patcher 2.9.1, the one that comes with Morphe Manager 2.12.0 and Morphe Desktop 2.8.0.\n- `Hide Meta AI` hides the round Muse button at the bottom right of the chat list too. Messenger 590 added it as a second AI button, apart from the Meta AI one the switch already hid. Found and patched by csagataj2 in pull request #402. Refs #371.\n- A cloned Messenger 590 installs again. Android stopped it with \"Failed to install app\", because 590 brought a screen whose task name starts with a colon and the clone put its own name in front of that. Names like that are left alone now, since Android already ties them to the clone. Refs #366, #374.\n- Only Messenger itself can open the message log or the Schedule a message sheet now. Settings opened from outside Messenger take a page and a section and nothing more, and only a section that really exists gets remembered as open. The app drawer icon, the shortcuts and the logo long press work as before.\n- Playing a video link in the chat no longer empties the cookies and saved page data that every web page in Messenger shares, which could sign you out of pages Messenger opens in its own browser. Closing the player now ends only the cookies it added, and deletes only YouTube's and TikTok's saved page data.\n- A link inside the video player opens only if it's a web address, and only in apps that take links from a browser. The YouTube player also talks to nothing but YouTube's own frame now.\n- A photo picked in the phone's gallery, a video a camera app keeps in its own gallery and the choices file are only taken from another app now. A file path, or one of HushMessenger's own files, is turned down. Each photo or video the phone's camera takes also gets a random file name.\n- Read a file stops as soon as a backup unpacks past its size limit, counting the parts this version doesn't use too. A restored auto reply picture is saved again as a fresh copy of the picture alone, the way picking it does.\n- Save to a file builds its zip in Messenger's cache instead of holding all of it in memory. The file it writes is the same as before.\n- `Keep a message log` patched in without Hide chosen chats, Scheduled messages or Special contacts now puts its row in the menu you get when you press and hold a chat. That row needs details about the chat list that only those other controls handed over.\n- `Show turn off and delete for secure storage` is gone. Messenger 591 took both rows off its Message storage page, so the switch had nothing left to show. Refs #197.\n\n### Reports this release changed something for\n\n#180, #197, #364, #366, #371, #374, #381, #394, #403 and #407.\n\nFull history is in the [changelog](https://github.com/SysAdminDoc/HushMessenger/blob/main/CHANGELOG.md).\n\n### How to update\n\n1. Update Messenger to 591.1.0.72.94 first. On [APKMirror's 591.1.0.72.94 page](https://www.apkmirror.com/apk/facebook-2/messenger/facebook-messenger-591-1-0-72-94-release/), take a build whose version code is 348119478, 348119480, 348119483, 348119484, 348119485, 348119494, 348119500, 348119501, 348119511, 348119513, 348119515, 348119517, 348119518, 348119547, 348119550, 348119552, 348119553, 348119568, 348119570, 348119571, 348119572, 348119575 or 348119580. APKMirror shows the code for each download, and a build posted there after this release may not be supported yet.\n2. In Morphe Manager (2.12.0 or newer), open **Sources** and refresh HushMessenger. The card should say **145 patches**.\n3. Patch Messenger again and install it over your current one. Your settings carry over.\n\nPatching on a computer? `patches-0.34.0.mpp` below is the same bundle for Morphe Desktop 2.8.0 or newer. It's a patch bundle, not a Messenger APK. `SHA256SUMS.txt` and its signature let you check the download, and the README says how.\n\n",
+  "release_tag": "v0.34.0",
+  "release_date": "2026-12-23T23:46:45Z",
   "isPreRelease": false,
-  "stars": 231,
+  "stars": 315,
   "avatarUrl": "https://avatars.githubusercontent.com/u/54586742?v=4&s=128",
   "repoDescription": "Morphe patches for Facebook Messenger. Privacy switches and fewer promotions.",
   "isArchived": false,

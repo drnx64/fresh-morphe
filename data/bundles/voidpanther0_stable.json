@@ -2,9 +2,9 @@
   "bundle": "voidpanther0",
   "channel": "stable",
   "repo_url": "https://github.com/VoidPanther0/Morphe-Patches",
-  "created_at": "2026-12-23T13:43:23Z",
-  "version": "0.4.1",
-  "description": "## [0.4.1](https://github.com/VoidPanther0/Morphe-Patches/compare/v0.4.0...v0.4.1) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **hamro:** declare minSdk 24 in compatibility metadata ([637b513](https://github.com/VoidPanther0/Morphe-Patches/commit/637b51360fc735afd6e797194ad7412760108da5))",
+  "created_at": "2026-12-24T12:09:17",
+  "version": "1.1.0",
+  "description": "## [1.1.0](https://github.com/VoidPanther0/Morphe-Patches/compare/v1.0.0...v1.1.0) (2026-12-24)\n\n### ✨ New Features\n\n* add steering documentation, agents, and Aptoide ad-blocking and security bypass patches ([135f870](https://github.com/VoidPanther0/Morphe-Patches/commit/135f870584c394227212188abd25aeb4b26f0607))",
   "apps": [
     {
       "app_name": "eSewa - Mobile Wallet (Nepal)",
@@ -12,8 +12,17 @@
       "patches": [
         {
           "name": "Allow app data backup",
-          "description": "Enables Android backup so app data can be pulled with adb.",
-          "use": true,
+          "description": "Sets android:allowBackup to true so the app's data can be backed up. This lowers security, and modern Android ignores adb backup for most apps.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "4.9.1.5"
+          ]
+        },
+        {
+          "name": "Bypass root detection",
+          "description": "Makes the client-side root check return false, so the root detection dialog is not shown. Play Integrity verdicts are evaluated server-side and are unaffected.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
@@ -21,26 +30,26 @@
         },
         {
           "name": "Disable Facebook SDK auto-init",
-          "description": "Stops the Facebook SDK from initializing at startup. Facebook login will not work.",
-          "use": true,
+          "description": "Turns off automatic Facebook SDK initialization. Facebook login will not work.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
           ]
         },
         {
-          "name": "Disable Firebase Analytics collection",
-          "description": "Turns off Firebase Analytics collection at app startup.",
-          "use": true,
+          "name": "Disable Firebase Analytics collection at app start",
+          "description": "Passes false to FirebaseAnalytics.setAnalyticsCollectionEnabled in AppController.onCreate so Firebase stops collecting analytics.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
           ]
         },
         {
-          "name": "Disable Play Integrity attestation",
-          "description": "Skips installing the Play Integrity App Check provider.",
-          "use": true,
+          "name": "Disable Firebase Analytics tracker events",
+          "description": "Drops events sent through the Firebase Analytics tracker.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
@@ -48,8 +57,8 @@
         },
         {
           "name": "Disable Plotline tracking",
-          "description": "Disables Plotline's automatic activity tracking.",
-          "use": true,
+          "description": "Drops events sent to Plotline. Plotline in-app messages and flows may stop working.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
@@ -57,17 +66,17 @@
         },
         {
           "name": "Disable VPN detection",
-          "description": "Stops the app from blocking features when a VPN connection is detected.",
-          "use": true,
+          "description": "Makes the client-side VPN check return false, so the blocking VPN dialog is not shown.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
           ]
         },
         {
-          "name": "Disable analytics",
-          "description": "Drops every analytics event sent to Firebase, Facebook and Plotline.",
-          "use": true,
+          "name": "Disable all analytics",
+          "description": "Drops every event before it reaches the trackers. Plotline messaging and Facebook tracking also stop.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
@@ -75,8 +84,8 @@
         },
         {
           "name": "Disable app update prompt",
-          "description": "Skips the forced and optional app update dialogs.",
-          "use": true,
+          "description": "Makes the update check report that no update is required, ignoring the server response.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
@@ -84,17 +93,17 @@
         },
         {
           "name": "Disable crash reporting",
-          "description": "Stops logged errors from being reported to Crashlytics.",
-          "use": true,
+          "description": "Stops Timber-forwarded non-fatal errors from reaching Crashlytics. Fatal crash upload is handled by Crashlytics itself and is not disabled.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
           ]
         },
         {
-          "name": "Disable root detection",
-          "description": "Stops the app from treating a rooted device as insecure.",
-          "use": true,
+          "name": "Enable Chucker network inspector",
+          "description": "Forces the Chucker network inspector on, so requests and responses can be inspected in the app.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
@@ -102,17 +111,8 @@
         },
         {
           "name": "Enable app debugging",
-          "description": "Marks the app as debuggable so a debugger can attach.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "4.9.1.5"
-          ]
-        },
-        {
-          "name": "Enable network inspector",
-          "description": "Enables the bundled Chucker network inspector for HTTP traffic.",
-          "use": true,
+          "description": "Adds android:debuggable to the application so a debugger can attach. The app may refuse to run on secure builds, and this is detectable server-side.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
@@ -120,8 +120,8 @@
         },
         {
           "name": "Force dark theme",
-          "description": "Ignores the saved theme and always uses the dark theme.",
-          "use": true,
+          "description": "Forces the app into night mode regardless of the selected theme.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
@@ -129,8 +129,8 @@
         },
         {
           "name": "Unredact HTTP logs",
-          "description": "Stops the HTTP logger from redacting tpin, token and Authorization headers.",
-          "use": true,
+          "description": "Stops adding header names to the HTTP logging redaction set. This exposes tpin, token and Authorization values in logs and is a security risk.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "4.9.1.5"
@@ -144,252 +144,108 @@
       "package": "com.hamropatro",
       "patches": [
         {
-          "name": "Block banner ads",
-          "description": "Stops banner ad requests and refreshes.",
-          "use": true,
+          "name": "Bypass update prompt",
+          "description": "Skips the deep-link update prompt by forcing the parsed version code to zero before it is compared. The server can still reject old clients.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Block fullscreen ads",
-          "description": "Stops fullscreen and roadblock ad activities from launching.",
-          "use": true,
+          "name": "Close interstitial ad activity",
+          "description": "Finishes the interstitial ad activity as soon as it starts, using its own null-creative exit path. Interstitials that grant a reward will not grant it.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Block interstitial ads",
-          "description": "Stops interstitial ads from loading or showing.",
-          "use": true,
+          "name": "Close roadblock ad activity",
+          "description": "Finishes the roadblock ad activity as soon as it starts. Content gated behind a roadblock may stay locked, so verify the app after applying it.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Disable APM Insight",
-          "description": "Stops the ManageEngine APM engine, its native crash handler and uploads.",
-          "use": true,
+          "name": "Disable ads",
+          "description": "Blocks creatives returned by Hamro Patro's own ad fulfilment client, so Hamro-hosted banners, native and interstitial ads have nothing to render. Ad SDKs bundled in the app may still show their own ads.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Disable AppLovin MAX",
-          "description": "Skips AppLovin MAX initialization and its consent dialog.",
-          "use": true,
+          "name": "Disable all ad placements",
+          "description": "Returns an empty ad unit for every Hamro Patro ad placement, covering the banner, fullscreen, native and roadblock getters at once. Rewarded and ad-for-content flows stop working, and hardcoded ad units are not covered.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Disable FCM token refresh",
-          "description": "Keeps the stored push token and stops uploading a rotated one.",
-          "use": true,
+          "name": "Disable app data backup",
+          "description": "Sets allowBackup to false, so app data is not included in Android backups.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Disable Firebase Analytics",
-          "description": "Drops every Firebase Analytics event.",
-          "use": true,
+          "name": "Disable legacy Google Analytics hits",
+          "description": "Drops every legacy Google Analytics (GA v3) hit sent through Tracker.send. Google Tag Manager tags that use the same tracker also stop.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Disable Firebase Crashlytics",
-          "description": "Stops crash reports from being collected and uploaded.",
-          "use": true,
+          "name": "Drop Firebase Analytics events",
+          "description": "Drops every Firebase Analytics event before it is logged. Firebase Auth, Messaging and Crashlytics are left alone.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Disable Firebase In-App Messaging",
-          "description": "Stops In-App Messaging from fetching campaigns or collecting data.",
-          "use": true,
+          "name": "Hide profileable flag",
+          "description": "Removes the profileable flag, so shell tools cannot profile the app.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Disable Firebase Performance",
-          "description": "Drops every Firebase Performance metric before it is cached or uploaded.",
-          "use": true,
+          "name": "Skip onboarding",
+          "description": "Treats onboarding as already completed, so the onboarding activity finishes instead of showing its screens.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Disable Meta Audience Network",
-          "description": "Skips Meta Audience Network initialization.",
-          "use": true,
+          "name": "Unexport live activity",
+          "description": "Sets LiveActivitySingle exported to false. It has no intent filter, so same-app explicit intents still reach it.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
           ]
         },
         {
-          "name": "Disable PGL SSDK",
-          "description": "Stops the PGL risk-control SDK from initializing. Pangle ads and device-token checks may degrade.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Disable Play Integrity",
-          "description": "Skips the Play Integrity attestation in phone sign-in.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Disable all FCM push",
-          "description": "Drops every FCM message, notification and data payload. Incoming-call pushes stop too.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Disable app backup",
-          "description": "Turns off Android backup for app data.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Disable app update",
-          "description": "Stops the Play in-app update prompts and the HWS bundle downloader.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Disable cleartext traffic",
-          "description": "Allows HTTPS only, in the manifest and the network security config.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Disable heads-up notifications",
-          "description": "Lowers channel importance so notifications stay in the shade instead of popping up.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Disable notification permission prompt",
-          "description": "Never asks for POST_NOTIFICATIONS on Android 13 and newer.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Enable app debugging",
-          "description": "Marks the app as debuggable so a debugger can attach.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Enable network inspector",
-          "description": "Adds a body-level OkHttp logger to the native REST client.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Remove ads",
-          "description": "Stops the ad mediation and consent stack from initializing.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Remove advertising ID permission",
-          "description": "Drops the advertising ID and Privacy Sandbox permissions.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Remove contacts permission",
-          "description": "Drops the contacts read permission.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Remove persistent notification",
-          "description": "Treats the sticky date notification as disabled so its foreground service never starts.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Remove phone state permission",
-          "description": "Drops the phone state read permission.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Remove storage permission",
-          "description": "Drops the external storage read and write permissions.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "10.7.34"
-          ]
-        },
-        {
-          "name": "Strip advertising ID",
-          "description": "Returns a zeroed advertising ID and reports limit-ad-tracking as enabled.",
-          "use": true,
+          "name": "Unexport splash activity",
+          "description": "Sets SplashActivity exported to false. It has no intent filter, so same-app explicit intents still reach it.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "10.7.34"
@@ -397,12 +253,186 @@
         }
       ],
       "developer": "Hamro Patro"
+    },
+    {
+      "app_name": "Khalti",
+      "package": "com.khalti",
+      "patches": [
+        {
+          "name": "Disable AppMeasurement components",
+          "description": "Disables the Google Analytics AppMeasurement receiver and services, so queued events are not uploaded.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.48.01"
+          ]
+        },
+        {
+          "name": "Disable CleverTap lifecycle tracking",
+          "description": "Stops CleverTap from registering activity lifecycle callbacks; CleverTap in-app notifications may stop working.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.48.01"
+          ]
+        },
+        {
+          "name": "Disable Crashlytics collection",
+          "description": "Disables Crashlytics collection through manifest metadata; crash reporting stops.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.48.01"
+          ]
+        },
+        {
+          "name": "Disable Firebase Analytics collection",
+          "description": "Disables Firebase Analytics collection and automatic screen reporting through manifest metadata.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.48.01"
+          ]
+        },
+        {
+          "name": "Disable PairIP license check",
+          "description": "Disables the local PairIP license check; server-side checks are unaffected.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.48.01"
+          ]
+        },
+        {
+          "name": "Disable Sentry telemetry",
+          "description": "Drops the Sentry DSN so events and crash reports are not uploaded.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.48.01"
+          ]
+        },
+        {
+          "name": "Remove Sentry manifest providers",
+          "description": "Removes Sentry's manifest providers, disabling app-start performance instrumentation and NDK crash capture.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "3.48.01"
+          ]
+        }
+      ],
+      "developer": "IME Khalti Limited"
+    },
+    {
+      "app_name": "Nagarik App",
+      "package": "com.yajtech.nagarikapp",
+      "patches": [
+        {
+          "name": "Add InAppWebView FileProvider",
+          "description": "Declares the InAppWebView file provider the plugin already expects, using the existing provider_paths resource. Without it, camera capture in the WebView file chooser fails.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.112"
+          ]
+        },
+        {
+          "name": "Allow screenshots",
+          "description": "Clears the FLAG_SECURE constant used by screen_protector, so the app can be screenshotted and recorded. This exposes any screen the app marked as protected, including identity documents.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.112"
+          ]
+        },
+        {
+          "name": "Bypass RootBeer root check",
+          "description": "Makes the RootBeer root check always return false.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.112"
+          ]
+        },
+        {
+          "name": "Bypass safe_device root check",
+          "description": "Makes the safe_device isJailBroken check always return false.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.112"
+          ]
+        },
+        {
+          "name": "Disable Crashlytics crash reporting",
+          "description": "Adds firebase_crashlytics_collection_enabled=false to the manifest. Crash reporting stops, so crashes are no longer sent to Crashlytics.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.112"
+          ]
+        },
+        {
+          "name": "Disable Firebase Analytics collection metadata",
+          "description": "Adds firebase_analytics_collection_enabled=false to the manifest so the Analytics SDK does not collect at startup. This is separate from the event-logging patch.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.112"
+          ]
+        },
+        {
+          "name": "Disable Firebase Analytics event logging",
+          "description": "Drops events sent through FirebaseAnalytics.logEvent.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.112"
+          ]
+        },
+        {
+          "name": "Hide developer options and USB debugging status",
+          "description": "Reports developer options and USB debugging as disabled to the safe_device plugin. This only hides the status from the app; the system settings are unchanged.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.112"
+          ]
+        },
+        {
+          "name": "Hide root detection details",
+          "description": "Makes the safe_device root, emulator and su-path detail checks return false. This hides entries from the app's root report; it does not make the device unrooted.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.112"
+          ]
+        },
+        {
+          "name": "Ignore mock location flag",
+          "description": "Reports locations as not coming from a mock provider. This changes only the flag the app reads; the location request itself is untouched.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "2.0.112"
+          ]
+        }
+      ],
+      "developer": "Government of Nepal"
     }
   ],
   "patches_name": "VoidPanther0 Patches",
-  "fingerprint": "de38b876b56a4189a63979e827fc7b4cee1270d9075c1e0fb5ff9bba10574ac6",
-  "release_notes": "## [0.4.1](https://github.com/VoidPanther0/Morphe-Patches/compare/v0.4.0...v0.4.1) (2026-12-23)\n\n### 🐛 Bug Fixes\n\n* **hamro:** declare minSdk 24 in compatibility metadata ([637b513](https://github.com/VoidPanther0/Morphe-Patches/commit/637b51360fc735afd6e797194ad7412760108da5))\n",
-  "release_tag": "v0.4.1",
-  "release_date": "2026-12-23T13:43:23Z",
-  "isPreRelease": false
+  "fingerprint": "1e559dc61d2d43af594161883cd41177a2ea2f639aa198e06dc163e0fbf95ad0",
+  "release_notes": "## [1.1.0](https://github.com/VoidPanther0/Morphe-Patches/compare/v1.0.0...v1.1.0) (2026-12-24)\n\n### ✨ New Features\n\n* add steering documentation, agents, and Aptoide ad-blocking and security bypass patches ([135f870](https://github.com/VoidPanther0/Morphe-Patches/commit/135f870584c394227212188abd25aeb4b26f0607))\n",
+  "release_tag": "v1.1.0",
+  "release_date": "2026-12-24T12:09:58Z",
+  "isPreRelease": false,
+  "stars": 1,
+  "avatarUrl": "https://avatars.githubusercontent.com/u/274742012?v=4&s=128",
+  "repoDescription": "",
+  "isArchived": false,
+  "isFork": false,
+  "forkParent": "",
+  "bundleImageUrl": ""
 }
