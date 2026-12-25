@@ -2,14 +2,23 @@
   "bundle": "morphe-jumpjump",
   "channel": "stable",
   "repo_url": "https://github.com/NaxonM/morphe-jumpjump-patches",
-  "created_at": "2026-12-24T09:55:45",
-  "version": "1.3.1",
-  "description": "## [1.3.1](https://github.com/NaxonM/morphe-jumpjump-patches/compare/v1.3.0...v1.3.1) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* keep original JumpJumpVPN label by default and set APKM metadata with APKMirror link ([d3cd734](https://github.com/NaxonM/morphe-jumpjump-patches/commit/d3cd734281e5bf2a9c5b938d5e24886c1194286c))",
+  "created_at": "2026-12-25T11:42:36",
+  "version": "1.4.0",
+  "description": "## [1.4.0](https://github.com/NaxonM/morphe-jumpjump-patches/compare/v1.3.1...v1.4.0) (2026-12-25)\n\n### ✨ New Features\n\n* add Iran domain/IP bypass (Chocolate4U lite), LAN bypass, custom DNS options, 48 Iran apps, and centered Mod Info dialog ([0d4a736](https://github.com/NaxonM/morphe-jumpjump-patches/commit/0d4a736256fc0d11c0f77d331d5428658687111b))\n* deepen APK debloat (-23 MB), add live startup stage HUD, and redesign Mod Info Bento sheet ([7cf262a](https://github.com/NaxonM/morphe-jumpjump-patches/commit/7cf262acb76cc6064f6622d8e45c16d45a05461f))\n* redesign Mod Info bottom sheet, harden Android 12 locale check, and fix HideVipServers dependency ([72413bd](https://github.com/NaxonM/morphe-jumpjump-patches/commit/72413bd4cd09d5cfa1fb0d88595468d67fb2d142))\n\n### 🐛 Bug Fixes\n\n* fix disconnect crash and strip 57.9k dead SDK classes ([55de1b0](https://github.com/NaxonM/morphe-jumpjump-patches/commit/55de1b0696ddd063b65a39f1f90cc6b32df27608))\n* hook proxyConnectorStart registerE and bundle full Chocolate4U geosite.dat with PRIVATE category ([9a4b60a](https://github.com/NaxonM/morphe-jumpjump-patches/commit/9a4b60ada4753f80f68ecc1b40887f636a5d6f09))",
   "apps": [
     {
       "app_name": "JumpJumpVPN: Fast & Secure",
       "package": "app.jumpjumpvpn.jumpjumpvpn",
       "patches": [
+        {
+          "name": "Bypass Iran domains & IPs",
+          "description": "Replaces bundled geoip.dat/geosite.dat (~27 MB -> 8.3 MB) with Chocolate4U Iran-v2ray-rules (geoip-lite + geosite) and routes Iranian domains (.ir, geosite:ir), Iranian/private IPs (geoip:ir, geoip:private) directly outside the tunnel while blocking geosite:ads (PersianBlocker + AdGuard).",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "3.6.5"
+          ]
+        },
         {
           "name": "Clean Home & Settings UI",
           "description": "Hides the Home Mail button, Settings SECURITY section, and trims APP to Languages and Versions in libapp.so. Keeps ACCOUNT visible for free login.",
@@ -20,10 +29,19 @@
           ]
         },
         {
-          "name": "Custom DNS (AdGuard + Cloudflare)",
-          "description": "Sets AdGuard DNS (94.140.14.14) ahead of Cloudflare (1.1.1.1) inside the VPN tunnel and labels the active session \"JumpJump MOD\".",
+          "name": "Custom DNS & LAN bypass",
+          "description": "Configures custom primary/secondary DNS inside the VPN tunnel (default: AdGuard 94.140.14.14 + Cloudflare 1.1.1.1), marks the tunnel unmetered (Android 10+), bypasses private LAN subnets (Android 13+), and labels the session \"JumpJump MOD\".",
           "use": true,
-          "options": [],
+          "options": [
+            {
+              "key": "primaryDns",
+              "description": "Primary IPv4 DNS server used inside the VPN tunnel."
+            },
+            {
+              "key": "secondaryDns",
+              "description": "Fallback IPv4 DNS server used inside the VPN tunnel."
+            }
+          ],
           "compatible_versions": [
             "3.6.5"
           ]
@@ -84,7 +102,7 @@
         },
         {
           "name": "Mod info, changelog & updates",
-          "description": "Shows a concise localized overview of key patch changes on launch, adds a Home-only MOD pill, dynamic launcher shortcuts, and a GitHub Releases update checker that opens Morphe Manager.",
+          "description": "Shows a centered Mod Info dialog on launch, adds a Home-only MOD pill, dynamic launcher shortcuts, and a GitHub Releases update checker that opens Morphe Manager.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -93,7 +111,7 @@
         },
         {
           "name": "Preset Iran bypass list",
-          "description": "Sets Split Tunneling to \"Bypass VPN\" mode with 21 Iranian banking, telecom, shopping, and utility apps pre-selected on first launch.",
+          "description": "Sets Split Tunneling to \"Bypass VPN\" mode with 48 Iranian banking, messenger, map, transport, shopping, streaming, telecom, and government apps pre-selected on first launch.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -111,7 +129,7 @@
         },
         {
           "name": "Remove ads & telemetry",
-          "description": "Strips ad, billing, Age Signals, and analytics components/permissions from the manifest, spoofs device IDs, disables AppMetrica/Play Integrity/DataTransport/Firebase collection, and removes dead ad SDK assets and classes (~16 MB smaller).",
+          "description": "Strips ad, billing, Age Signals, and analytics components/permissions from the manifest, spoofs device IDs, disables AppMetrica/Play Integrity/DataTransport/Firebase/Tencent Beacon collection, and removes dead ad/media/billing SDK assets, drawables, native libs, and 57.9k+ classes (~32 MB total APK reduction with Iran rules).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -150,10 +168,10 @@
     }
   ],
   "patches_name": "JumpJump VPN Patches",
-  "fingerprint": "7a2a32dcab667d7bdd2fa1b84b1dbb78c2682db4f8c72ba51291ad853a112d14",
-  "release_notes": "## [1.3.1](https://github.com/NaxonM/morphe-jumpjump-patches/compare/v1.3.0...v1.3.1) (2026-12-24)\n\n### 🐛 Bug Fixes\n\n* keep original JumpJumpVPN label by default and set APKM metadata with APKMirror link ([d3cd734](https://github.com/NaxonM/morphe-jumpjump-patches/commit/d3cd734281e5bf2a9c5b938d5e24886c1194286c))\n",
-  "release_tag": "v1.3.1",
-  "release_date": "2026-12-24T09:56:27Z",
+  "fingerprint": "afab7ef2cf78a9513b7fe832ed467ea4fe4a9f43c109e266b709f839ff06359e",
+  "release_notes": "## [1.4.0](https://github.com/NaxonM/morphe-jumpjump-patches/compare/v1.3.1...v1.4.0) (2026-12-25)\n\n### ✨ New Features\n\n* add Iran domain/IP bypass (Chocolate4U lite), LAN bypass, custom DNS options, 48 Iran apps, and centered Mod Info dialog ([0d4a736](https://github.com/NaxonM/morphe-jumpjump-patches/commit/0d4a736256fc0d11c0f77d331d5428658687111b))\n* deepen APK debloat (-23 MB), add live startup stage HUD, and redesign Mod Info Bento sheet ([7cf262a](https://github.com/NaxonM/morphe-jumpjump-patches/commit/7cf262acb76cc6064f6622d8e45c16d45a05461f))\n* redesign Mod Info bottom sheet, harden Android 12 locale check, and fix HideVipServers dependency ([72413bd](https://github.com/NaxonM/morphe-jumpjump-patches/commit/72413bd4cd09d5cfa1fb0d88595468d67fb2d142))\n\n### 🐛 Bug Fixes\n\n* fix disconnect crash and strip 57.9k dead SDK classes ([55de1b0](https://github.com/NaxonM/morphe-jumpjump-patches/commit/55de1b0696ddd063b65a39f1f90cc6b32df27608))\n* hook proxyConnectorStart registerE and bundle full Chocolate4U geosite.dat with PRIVATE category ([9a4b60a](https://github.com/NaxonM/morphe-jumpjump-patches/commit/9a4b60ada4753f80f68ecc1b40887f636a5d6f09))\n",
+  "release_tag": "v1.4.0",
+  "release_date": "2026-12-25T11:43:11Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/63204126?v=4&s=128",

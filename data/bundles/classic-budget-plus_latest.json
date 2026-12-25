@@ -30,7 +30,7 @@
         },
         {
           "name": "Budget amounts from the phone",
-          "description": "Experimental: set budgeted amounts, zero a month or quick-budget (last month / average) from the phone. Writes the same monthlyCategoryBudget items as YNAB 4 desktop, keeps budget notes, and refuses edits it cannot do safely. Limited to TEST and COPY budgets.",
+          "description": "Set budgeted amounts, move money between categories, zero a month or quick-budget (last month / average) from the phone. Writes the same monthlyCategoryBudget items as YNAB 4 desktop, keeps budget notes, and refuses edits it cannot do safely. The original app can only read the budget.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -125,7 +125,7 @@
         },
         {
           "name": "Notification profiles",
-          "description": "Profile-based notifications, native transaction drafts and optional Enable Banking import.",
+          "description": "Reads payment notifications of the banks you choose and prepares transactions to review and save. Optionally downloads transactions from the bank through Enable Banking (EU).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -161,7 +161,7 @@
         },
         {
           "name": "Recover a device letter (advanced)",
-          "description": "Each synced budget uses a letter per device. YNAB 4 for Windows reads only A–Z (26 places per budget). A normal app update keeps the existing registration. If Plus cannot find its registration and a letter is free, this patch can offer your previous letter before writing a new one. The phone model is only a clue. Register with the new letter if unsure. Recover a letter only if it belonged to your previous installation and that installation will never sync this budget again. Plus checks synchronization before changing the registration. Available with Dropbox in the production edition and with supported TEST/COPY profiles in the TEST edition. The offer requires no other YNAB edition on this phone.",
+          "description": "Each synced budget uses a letter per device. YNAB 4 for Windows reads only A–Z (26 places per budget). A normal app update keeps the existing registration. If Plus cannot find its registration and a letter is free, this patch can offer your previous letter before writing a new one. The phone model is only a clue. Register with the new letter if unsure. Recover a letter only if it belonged to your previous installation and that installation will never sync this budget again. Plus checks synchronization before changing the registration. When all 26 letters are taken, it offers the letters of retired phones instead. Works with Dropbox, a synced folder and Koofr, not with other WebDAV servers. The offer requires no other YNAB edition on this phone.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -170,7 +170,7 @@
         },
         {
           "name": "Reports",
-          "description": "Read-only reports from the main menu: spending by category and payee (with trends), income vs expense, net worth, by person (device), upcoming scheduled payments. Filters like YNAB 4 desktop. Also a home-screen widget and an optional overspending alert. Never writes to the budget.",
+          "description": "Read-only reports from the main menu: spending by category and payee (with trends), income vs expense, net worth, by device, upcoming scheduled payments. Filters like YNAB 4 desktop. Also a home-screen widget and an optional overspending alert. Never writes to the budget.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -200,10 +200,10 @@
     }
   ],
   "patches_name": "Classic Budget Plus",
-  "fingerprint": "fc297798c6e127fd13580a142daccdcd45109fb0639904db42caa2f654b160a2",
-  "release_notes": "A pre-release that makes **Budgeting** easier to read, lets you undo an operation on a whole month, and asks fewer needless questions in the bank review.\n\n### Features\n\n- **Undo in Budgeting**: after **Quick budget**, **Zero month** or **Available → 0**, a bar above the table offers **Undo** until you leave the screen. Amounts you changed later stay as they are.\n- **Longer category names in Budgeting**: the amount columns take only the width they need, and a long name continues in a second, smaller line. The rows are as high as before.\n- **Clearer bulk operations**: the window names the operation, shows the amounts before and after, and lists the categories to leave out by group.\n- **Fewer questions about scheduled transactions**: in the bank review, a transfer near the day of a schedule used to wait under **To decide** even with another payee and another amount. Now it waits only when the amount is the same or close, the payee looks the same, or the payee is unknown. A schedule can still be chosen under **Save as**.\n- **Reports start higher on the screen**, and the chosen view and period are filled in, so they stand out.\n\n### Bug Fixes\n\n- **Checkboxes in dark mode**: an empty checkbox on Plus screens was almost invisible. It now has a clear outline.\n- **Month in the title**: some languages showed the wrong form of the month, for example “grudnia 2026” in Polish instead of “grudzień 2026”.\n- **Dates and amounts**: transaction lists in reports show dates like the other screens, and the choices in the bank review show amounts with the currency.\n- **Polish messages** for schedules that could not be saved, and shorter texts under **Devices** and the schedule list.\n",
-  "release_tag": "v1.0.8-dev.4",
-  "release_date": "2026-12-23T11:58:19Z",
+  "fingerprint": "4d1ee73980a5ce06029a3c7e1363b43502c1a58f96fbe064716a5f643db72521",
+  "release_notes": "A pre-release about **speed and trust**: amounts in Budgeting save in the background, refunds from the bank are no longer proposed as income, and changing the sync method keeps your Plus settings.\n\n**Coming from 1.0.8-dev.5?** Update before you use **Change sync method** or **Dropbox folder**: that version could erase rules, notification profiles and the bank connection on the phone when you did.\n\n### Features\n\n- **Faster saving in Budgeting**: saving an amount, **Zero month**, **Available → 0** and **Undo** no longer freeze the screen on a large budget. **Search transactions** opens faster too.\n- **Fewer taps in the amount window**: the keyboard opens by itself, **✓** on it saves, and **Next ›** saves and goes to the next category.\n- **Cover overspending**: tap a red **Available** amount to cover it from another category or from **To be budgeted**. The category menu has it too.\n- **Skip older notifications**: when many cards wait in **To review**, skip those older than 7 days, before today or before a date you choose, with **Undo**. A newly imported profile asks only once whether it reads notifications correctly.\n- **Scheduled transactions**: choose **Outflow** or **Inflow** instead of typing a minus, and change the account of an existing schedule. Plus no longer picks the first category for you.\n- **Bank import**: when one bank fails, the others still download, and the screen names the bank and the reason. Plus reminds you 7 days before the consent ends and offers **Renew the consent**.\n- **Settings backup** now includes category goals, saved filters, Budgeting choices and bank options. Export a new file: older ones do not have them.\n- **One look for all windows**, including the questions, errors and calendar of the original app.\n- **Recover a device letter**: works with your own Dropbox folder, a synced folder and Koofr, and offers old letters when all 26 are taken.\n\n### Bug Fixes\n\n- **Refunds from the bank** were prepared as income for this month. Plus now proposes the category of the matching purchase, or asks.\n- **Change sync method** and **Dropbox folder** erased payee and transfer rules, the bank connection, notification profiles and Budgeting choices on the phone.\n- **Unsent category changes** (name, note, order, hiding) were not counted: **Sync status** said that everything was sent, and changing the sync method could lose them.\n- **Device letters**: a failed check, a conflicted copy or an unreadable device file could silently give the phone a new letter. Plus now stops and asks. With a synced folder, a phone interrupted while saving keeps its letter.\n- **Amount window**: on Android 16 it could stay under the keyboard together with **Save**. With larger text, some suggestions were cut off.\n- **Decimal comma** works in every amount field.\n- **More than 32 saved conflicts** stopped the import of further changes.\n- **A phone restored from an older backup** is told to load the budget again, with a button for it. **Sync now** could not help there.\n- Entered data stays when you split the screen, windows stay open after a wrong entry, and warnings are easier to read in the light theme.\n",
+  "release_tag": "v1.0.8-dev.6",
+  "release_date": "2026-12-25T10:04:21Z",
   "isPreRelease": true,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/113207399?v=4&s=128",

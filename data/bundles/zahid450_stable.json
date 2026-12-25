@@ -4,7 +4,7 @@
   "repo_url": "https://github.com/zahid450/zee-morphe-patches",
   "created_at": "2026-12-24T22:18:57Z",
   "version": "1.2.1",
-  "description": "# Zee Morphe Patches v1.2.1\n\nFixes v1.2.0, which Morphe Manager could not load ('latest release has no patches Morphe can load'): the CI bundle was missing classes.dex. One integrated bundle (160 patches, 105 default ON) for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader, built from source in CI (run 51676446835) with classes.dex verified present. Add this repo as a Morphe source and Morphe Manager downloads this bundle automatically.\n\nPatch-time verified (list-patches 160/105, ADM test-patch 3 applied, no force). Clone device-test on arm64-v8a Android 16 still pending — test in a clone first.",
+  "description": "# Zee Morphe Patches v2.1.9 (integration candidate, not released)\n\nOne integrated bundle (158 patches, 101 default ON; Brave 70/57) for Brave, Vivaldi, 1DM, ADM, ARY PLUS, Beeper and Video Downloader. Finalized PR #10 repairs on a clean branch from main. Internal Anti-Adblock Wall Off patch removed (Zahid decision); Brave native Shields stay. Disable Google Safe Browsing in WebView default ON. Merge to main only after CI build, clone device test and Zahid final approval.",
   "apps": [
     {
       "app_name": "Beeper: Every Chat in One App",
@@ -113,15 +113,6 @@
       "package": "com.brave.browser",
       "patches": [
         {
-          "name": "Anti-Adblock Wall Off",
-          "description": "Removes anti-adblock walls/popups (\"Access Blocked - disable your ad blocker\") that Brave content filters miss: on page load it deletes the overlay, unlocks scrolling, spoofs common adblock-detection globals, and keeps watching for re-added walls. Ads stay blocked. HONEST LIMITS: if a site withholds the article server-side until ads load, or replaces the whole page body, there is no content underneath to reveal - then only disabling Shields for that site or Reader mode helps. Clone-test first.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "1.102.72"
-          ]
-        },
-        {
           "name": "Background Video Playback",
           "description": "Videos keep playing in background / picture-in-picture friendly (brave.background_video_playback). Pair with Force picture-in-picture patch for PiP on all sites. NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
           "use": true,
@@ -150,8 +141,8 @@
         },
         {
           "name": "Block Third-Party Cookies (cookie pref)",
-          "description": "OPT-IN, default OFF since 1.0.8: profile.cookie_controls_mode=1 (block third-party cookies) via Chromium pref. Brave Shields already blocks cross-site cookies by default, so this is enforcement only. Most suspicious persisted value in the every-launch ANR (fixed by data clear); enable alone in clone to bisect. Disabling later does NOT revert the written value.",
-          "use": true,
+          "description": "OPT-IN, default OFF (general profile; can break SSO/payment/embedded login): profile.cookie_controls_mode=1 (block third-party cookies) via Chromium pref. Brave Shields already blocks cross-site cookies by default, so this is enforcement only. Most suspicious persisted value in the every-launch ANR (fixed by data clear); enable alone in clone to bisect. Disabling later does NOT revert the written value.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "1.102.72"
@@ -226,7 +217,7 @@
         },
         {
           "name": "Brave Origin",
-          "description": "Unlocks Brave Origin feature switches across Rewards, News, Wallet, and VPN.",
+          "description": "Unlocks Brave Origin feature switches across Rewards, News, and Wallet. VPN switch removed (Brave VPN needs Origin).",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -395,15 +386,6 @@
           ]
         },
         {
-          "name": "Clean Share URL",
-          "description": "Strips tracking parameters (utm_*, fbclid, gclid, igshid, si, msclkid) when sharing or copying links.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "1.96.59"
-          ]
-        },
-        {
           "name": "Clone Package & Branding",
           "description": "Clone Brave for side-by-side test installs: modifies package name, authorities, and permissions. Default OFF — enable only for a clone build; the clone has separate data from main Brave. Package name and app label are options below.",
           "use": false,
@@ -520,15 +502,6 @@
           ]
         },
         {
-          "name": "Disable Battery Status API & OS Listener",
-          "description": "Neutralizes the Battery Status API (navigator.getBattery): OS battery broadcasts are answered with the spec default status (charging, level 1.0) instead of real values, so getBattery() resolves without fingerprinting data.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "1.96.59"
-          ]
-        },
-        {
           "name": "Disable Firebase telemetry",
           "description": "Disables Firebase telemetry collection flags and DataTransport sender entry points.",
           "use": true,
@@ -539,7 +512,7 @@
         },
         {
           "name": "Disable Google Safe Browsing in WebView",
-          "description": "Disables the Google Safe Browsing checks in WebView. This doesn't apply to WebView within the SDK Runtime.",
+          "description": "WARNING: Disables Google Safe Browsing checks for Android WebView content, reducing phishing and malware protection in embedded WebViews. This does not disable Safe Browsing in Brave's main browser engine. This doesn't apply to WebView within the SDK Runtime.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -791,12 +764,12 @@
         },
         {
           "name": "Remove Unused AI & VPN",
-          "description": "Zeroes unused AR and XR native libraries in place to shrink the app.",
+          "description": "Zeroes unused AR and XR native libraries in place to shrink the app. The WireGuard VPN library is removed by default (Brave VPN does not work without Origin; use an external VPN instead).",
           "use": true,
           "options": [
             {
               "key": "removeVpnLibrary",
-              "description": "Also zeroes the WireGuard library. Brave VPN stops working."
+              "description": "Also zeroes the WireGuard library. Brave VPN stops working while this option is enabled (default ON: Brave VPN needs Origin)."
             }
           ],
           "compatible_versions": [
@@ -813,26 +786,8 @@
           ]
         },
         {
-          "name": "SafeSearch Always Off (Secure DNS)",
-          "description": "SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=Cloudflare/Google/Quad9 DoH, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "1.102.72"
-          ]
-        },
-        {
-          "name": "Sensor Privacy Guard",
-          "description": "Neutralizes motion, ambient, and orientation sensor providers to prevent hardware fingerprinting and tracking via Generic Sensor APIs.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "1.96.59"
-          ]
-        },
-        {
-          "name": "Site Access (ECH + Resilient Secure DNS)",
-          "description": "Makes blocked/flaky sites open as reliably as a patch can. (1) Enables Encrypted Client Hello (ECH) + HTTPS DNS records (EncryptedClientHello, EncryptedClientHelloQuic, UseDnsHttpsSvcb, UseDnsHttpsSvcbAlpn via merged enable-features) so the site name in the TLS handshake is encrypted where the site supports ECH (mostly Cloudflare-fronted sites) - this is what ISP SNI filtering resets on. (2) Upgrades Secure DNS from 3 DoH resolvers (Cloudflare/Google/Quad9, themselves intermittently blocked on Pakistani mobile networks) to 8 unfiltered resolvers (adds AdGuard default not Family, NextDNS, ControlD unfiltered, LibreDNS, dns.sb) so one blocked resolver no longer makes sites fail until retry. Only upgrades the old template string; your own provider or Secure DNS off is respected. HONEST LIMIT: sites without ECH (e.g. Pornhub/XNXX publish no ECH) whose name the ISP resets will still not open reliably - no patch can hide a plaintext name the server cannot encrypt; those need a VPN/WARP/Psiphon/Tor tunnel. Verify in logcat: Exp2SiteAccess. Clone-test first; untick and re-patch to revert (written DNS templates stay until changed in Settings > Privacy > Secure DNS).",
+          "name": "SafeSearch Always Off + Site Access (ECH + Resilient Secure DNS)",
+          "description": "Single owner for SafeSearch-off, resilient Secure DNS and Site Access ECH. SafeSearch always OFF from the start, no login: sets Secure DNS (dns_over_https.mode=secure, templates=8 resilient unfiltered DoH resolvers (Cloudflare/Google/Quad9/AdGuard unfiltered/NextDNS/ControlD/LibreDNS/dns.sb), single Secure DNS owner, verified in 1.102.72 libchrome) so Brave stops using the network DNS that locks Google SafeSearch on (forcesafesearch). Pair with safesearch-off.user.js in this bundle (Google safe=off, Brave Search safesearch=off cookie, Bing/DuckDuckGo off). 1.0.8: applied ONCE - if Secure DNS is already on with your own provider it is left alone, and if you later change Secure DNS in Brave settings that choice now sticks (1.0.7 re-enforced it every launch, so the setting could not be changed while the patch was installed). HONEST LIMITS: if your network also blocks DoH endpoints, sites may fail to load in secure mode - set Settings > Privacy > Secure DNS back to Automatic/Off (now respected) or use a VPN. Disabling the patch later does NOT revert written values; change them in Brave settings.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -860,7 +815,7 @@
         {
           "name": "Social Embeds Blocked",
           "description": "Facebook/Twitter/LinkedIn embeds blocked (brave.fb_embed_default etc. — brave.shields.* names were unregistered and crashed). NOTE: disabling this patch later does NOT revert values already written to the profile (recovery: Brave settings or data clear).",
-          "use": true,
+          "use": false,
           "options": [],
           "compatible_versions": [
             "1.102.72"
@@ -949,7 +904,7 @@
         },
         {
           "name": "Stop unused feature wakeups",
-          "description": "Disables background components of features the defaults already turn off: Brave VPN service/receivers, Playlist services, Leo Actor service, home-screen widgets (widgets will disappear) and the package-change receiver that wakes Brave whenever any app is removed. Test in a clone first.",
+          "description": "OPT-IN, ALL-OR-NOTHING: disables Brave VPN WireGuard service/receivers (VPN will stop working), Playlist playback services, Leo Actor service, home-screen widgets (widgets disappear), and the package-change receiver for web-app cleanup. This is not limited to features disabled by defaults. Default OFF. Test in a clone first.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -1061,7 +1016,7 @@
       "patches": [
         {
           "name": "ADM: Disable ads",
-          "description": "Skip ADM's Appodeal and AppBrain ad setup and display routines, the Disable-ads promo banner, and the Telegram join prompt.",
+          "description": "Removes ADM ads and prompts: Appodeal banner and interstitial ads, the AppBrain banner, the 'Disable ads' promo banner, and the Telegram join prompt.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -1360,7 +1315,7 @@
         },
         {
           "name": "Universal Telemetry Neutralizer",
-          "description": "Strips advertising and Privacy Sandbox permissions, disables analytics ContentProviders and telemetry background services (Firebase, Sentry, Adjust, AppsFlyer, DataTransport), and injects telemetry opt-out metadata.",
+          "description": "Vivaldi only (despite the legacy 'Universal' name; scoped to com.vivaldi.browser, not a universal/any-app patch — for other apps use 'Block Trackers (Universal)'). Strips advertising and Privacy Sandbox permissions, disables analytics ContentProviders and telemetry background services (Firebase, Sentry, Adjust, AppsFlyer, DataTransport), and injects telemetry opt-out metadata.",
           "use": true,
           "options": [
             {
@@ -1679,10 +1634,10 @@
     }
   ],
   "patches_name": "Zee Morphe Patches",
-  "fingerprint": "c0ca90fbe9f93f96d1ae82fd8529078bbd140310daba1ec1c82038c9859af7a1",
-  "release_notes": "# Zee Morphe Patches v1.2.0\n\n## v1.2.0 — first source-built integrated bundle (25 Dec 2026)\n\n- One integrated `patches-1.2.0.mpp` (160 patches, 105 default ON) built from the Kotlin source in this repo by GitHub Actions CI (`buildAndroid`, run 51652332652, commit 64caa90), replacing the hand-assembled merged v1.1.0 bundle. Same patch names and per-patch defaults as v1.1.0.\n- Exact CI artifact downloaded and verified: artifact `zee-morphe-patches-mpp` 4,089,578 bytes, sha256 `07a4b822e34e897191832fdb8b4a6b1f9bdfb450deb3641c36f2767497098105` (matches the GitHub artifact digest); `patches-1.2.0.mpp` 2,883,102 bytes, sha256 `525a3fa806be4e81720265c1e7db35a2231daa95bf9a5ceeaa9500f1b0e79563`.\n- Patch-time verified with Morphe Desktop, defaults, no `--force`, unsigned, 0 failures: Brave 1.102.72 Monoarm64 60 applied (59 defaults + external-downloader selection, 2.0.5 defaults options file — hosts option required), Vivaldi 8.3.4192.96 23, 1DM 21.0 2, ADM 14.0.44 3, ARY PLUS 3.8.3 3, Beeper 4.70.2 6, Video Downloader 2.8.0 9 — matching merged v1.1.0 counts.\n- Honest status: build/patch-time success is not runtime success. Clone device-test of v1.2.0 on my arm64-v8a Android 16 device is still pending; per-app legacy bundles were device-verified. Test in a clone first.\n- `patches-list.json` / `patches-bundle.json` updated to 1.2.0. Some runtime extension `.mpe` files remain prebuilt upstream binaries — see `PREBUILT.md`.\n\n",
-  "release_tag": "v1.2.0",
-  "release_date": "2026-12-24T20:09:49Z",
+  "fingerprint": "d316037fc4989484c6be0f34e2337fab2cb63e1b65ff67b3e172b8f6d14717f0",
+  "release_notes": "## v1.2.1 — fix: classes.dex missing, Morphe Manager could not load v1.2.0 (25 Dec 2026)\n\n- **Bug:** Morphe Manager said \"latest release has no patches Morphe can load\" for v1.2.0. The bundle had no `classes.dex` (JVM `.class` files only): Desktop loads that, Android Manager cannot. Cause: CI ran `buildAndroid` (which dexes the bundle in place) and *then* `generatePatchesList`, which depends on `build` -> `jar`; re-running jar stripped the dex.\n- **Fix:** CI now runs `generatePatchesList` first and `buildAndroid` last, with a hard gate that fails the build if `classes.dex` is absent; `generatePatchesList` is also `finalizedBy buildAndroid` in `patches/build.gradle.kts`. The release workflow now attaches **only** `bundles/patches-<version>.mpp` (no legacy per-app bundles) and refuses to release a bundle without `classes.dex`.\n- Same patches as v1.2.0: 160 patches, 105 default ON, identical names/defaults. Built from source in CI (run 51676446835, commit 53a865a); exact artifact downloaded and hash-verified: artifact `zee-morphe-patches-mpp` 3,595,270 bytes, sha256 `f6bebd50f49e69bc684461bd1f65930bf1154b240f0847e190917cc20af6c674` (matches GitHub artifact digest); `patches-1.2.1.mpp` 3,719,210 bytes, sha256 `d6e1a20afb8a277ce82e2c57ad5afc49da6558ed6375ee18f58ebaee596033cc`, 999 entries including `classes.dex`.\n- Verified with Morphe Desktop 2.8.0: `list-patches` 160 / 105 default ON; ADM 14.0.44 test-patch (defaults, no `--force`) 3 applied, exit 0. (v1.2.0 was already patch-time verified on all 7 stocks; patch code is unchanged.)\n- Honest status: clone device-test on my arm64-v8a Android 16 device is still pending — test in a clone first. If Manager still shows v1.2.0, remove and re-add the source, or clear Manager's cache, then refresh.\n\n## v1.2.0 — first source-built integrated bundle (25 Dec 2026)\n\n- One integrated `patches-1.2.0.mpp` (160 patches, 105 default ON) built from the Kotlin source in this repo by GitHub Actions CI (`buildAndroid`, run 51652332652, commit 64caa90), replacing the hand-assembled merged v1.1.0 bundle. Same patch names and per-patch defaults as v1.1.0.\n- Exact CI artifact downloaded and verified: artifact `zee-morphe-patches-mpp` 4,089,578 bytes, sha256 `07a4b822e34e897191832fdb8b4a6b1f9bdfb450deb3641c36f2767497098105` (matches the GitHub artifact digest); `patches-1.2.0.mpp` 2,883,102 bytes, sha256 `525a3fa806be4e81720265c1e7db35a2231daa95bf9a5ceeaa9500f1b0e79563`.\n- Patch-time verified with Morphe Desktop, defaults, no `--force`, unsigned, 0 failures: Brave 1.102.72 Monoarm64 60 applied (59 defaults + external-downloader selection, 2.0.5 defaults options file — hosts option required), Vivaldi 8.3.4192.96 23, 1DM 21.0 2, ADM 14.0.44 3, ARY PLUS 3.8.3 3, Beeper 4.70.2 6, Video Downloader 2.8.0 9 — matching merged v1.1.0 counts.\n- Honest status: build/patch-time success is not runtime success. Clone device-test of v1.2.0 on my arm64-v8a Android 16 device is still pending; per-app legacy bundles were device-verified. Test in a clone first.\n- `patches-list.json` / `patches-bundle.json` updated to 1.2.0. Some runtime extension `.mpe` files remain prebuilt upstream binaries — see `PREBUILT.md`.\n\n## Userscripts audit — 24 Dec 2026\n\n- Anti-Anti-Adblock 1.1.0, Anti-Adblock Wall 1.4.0, Move2Link+Siendu Cleaner 1.2.0: ChatGPT-refined set audited; genuine fixes integrated (double-onload, insertBefore shim, XHR terminal state, scope separation, ad-only meta-refresh), black-screen backdrop/shadow/content-hidden recovery retained.\n\n## v1.1.0 — integrated bundle\n\n- One compiled `patches-1.1.0.mpp` (160 patches, 105 default ON) merging Brave 2.0.7, Vivaldi 1.1.1, 1DM 1.0.3, ADM 1.0.2, ARY PLUS 1.0.1, Beeper 1.1.1, Video Downloader 1.1.1.\n- Fixed `patches-bundle.json` download_url (was empty — Add to Morphe could not download).\n- 16 duplicate patch names app-prefixed (Vivaldi:/ADM:) so selection/options do not clash.\n- Patch-time verified defaults on all 7 target stocks without force: Brave 59, Vivaldi 23, 1DM 2, ADM 3, ARY 3, Beeper 6, Video 9; 0 failures.\n- Verified on my arm64-v8a android 16 device (per-app bundles).\n\n# Changelog\n\n## v1.0.0 (2026-12-24)\n\nFirst public release of the Zee Morphe Patches collection.\n\n- Zee-Brave 2.0.7 (92 patches, 59 default ON) + external-downloader selection (60)\n- Zee-Vivaldi 1.1.1 (40 patches, 23 default ON), Tier 1 + Tier 2 audit-fixed\n- Zee-IDM 1.0.3, Zee-ADM 1.0.2 (64 parts device-confirmed)\n- Zee-ARY-PLUS 1.0.1, Zee-Beeper 1.1.1, Zee-Video-Downloader 1.1.1\n- Userscripts: anti-anti-adblock, anti-adblock-wall, move2link-siendu-cleaner\n\nRuntime status: all bundles verified on my arm64-v8a android 16 device.\n",
+  "release_tag": "v1.2.1",
+  "release_date": "2026-12-24T22:18:57Z",
   "isPreRelease": false,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/59261681?v=4&s=128",

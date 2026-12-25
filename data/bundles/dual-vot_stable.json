@@ -2,9 +2,9 @@
   "bundle": "dual-vot",
   "channel": "stable",
   "repo_url": "https://github.com/sashade8-ship-it/dual-vot-patches",
-  "created_at": "2026-12-22T23:40:50",
-  "version": "2.7.0-dualvot.8.6.1",
-  "description": "## Dual VoT Patches 2.7.0-dualvot.8.6.1\n\nBug-fix release based on Morphe Patches 2.7.0.\n\n### Fixes\n\n- Reload the Google/other voice-over translation when the same video is reopened after leaving the player. The player button no longer stays active with no translated audio.\n- Keep the existing behavior of stopping translation when a different video starts.\n\n### Validation\n\n- Android patch bundle compiled successfully.\n- Both translation patches are present in generated metadata.\n- Existing voice-over and automation tests passed.\n\nAndroid device confirmation is pending.",
+  "created_at": "2026-12-25T12:55:54",
+  "version": "2.8.0-dualvot.8.6.1",
+  "description": "## Dual VoT Patches 2.8.0-dualvot.8.6.1\n\nStable automated update based on Morphe Patches 2.8.0.\n\n### Included\n\n- Google/other and Yandex voice-over translation in one patch bundle.\n- Separate player controls with mutual exclusion.\n- Dual VoT volume controls and automatic reset when the video changes.\n- Requests for previously untranslated Yandex videos.\n\n### Validation\n\n- Android patch bundle compiled successfully.\n- Both translation patches are present in generated metadata.\n- Required Dual VoT integration sources and bundle manifest were verified.\n\nThis release was produced automatically. Runtime regressions that cannot be\ndetected by compilation should be reported in this repository.",
   "apps": [
     {
       "app_name": "YouTube Music",
@@ -445,19 +445,6 @@
           ]
         },
         {
-          "name": "GmsCore support",
-          "description": "Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "9.51.51",
-            "9.50.51",
-            "9.44.56",
-            "9.35.54",
-            "9.15.51"
-          ]
-        },
-        {
           "name": "Gradient effects",
           "description": "Adds options to disable gradient background effects in the player, Home tab, and playlist or album headers.",
           "use": true,
@@ -551,6 +538,19 @@
         {
           "name": "Media notification controls",
           "description": "Adds options to disable the seekbar and previous/next buttons in the media notification and headphone controls.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "9.51.51",
+            "9.50.51",
+            "9.44.56",
+            "9.35.54",
+            "9.15.51"
+          ]
+        },
+        {
+          "name": "MicroG support",
+          "description": "Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -707,19 +707,6 @@
         {
           "name": "Playlist track tap action",
           "description": "Adds an option to play only the tapped track of a playlist or album, or to add it to the queue, instead of replacing the queue with the whole playlist.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "9.51.51",
-            "9.50.51",
-            "9.44.56",
-            "9.35.54",
-            "9.15.51"
-          ]
-        },
-        {
-          "name": "PoToken provider",
-          "description": "Adds option to get PoToken using an external PoToken minter app.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -940,8 +927,8 @@
         },
         {
           "name": "Smart loudness control",
-          "description": "Adds an option to change the loudness target of loudness normalization from the player menu, and to raise the volume of quiet tracks.",
-          "use": true,
+          "description": "Adds an option to change the loudness target of loudness normalization from the player menu, to raise the volume of quiet tracks, and to change the sound with an equalizer, effects and 8D audio.",
+          "use": false,
           "options": [],
           "compatible_versions": [
             "9.51.51",
@@ -1062,7 +1049,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1077,7 +1063,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1086,13 +1071,12 @@
         },
         {
           "name": "Ambient mode",
-          "description": "Adds Enhanced Ambient mode, Shorts ambient mode, ambient colors for the home page and channel pages, and options to force Ambient mode on, bypass its power saving restrictions, and disable it entirely or in fullscreen.",
+          "description": "Adds Enhanced Ambient mode, Shorts ambient mode, ambient colors for the home page, channel pages and the watch page, and options to force Ambient mode on, bypass its power saving restrictions, and disable it entirely or in fullscreen.",
           "use": true,
           "options": [],
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1112,7 +1096,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1127,7 +1110,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1142,7 +1124,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1157,7 +1138,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1172,7 +1152,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1187,7 +1166,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1202,7 +1180,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1217,7 +1194,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1232,7 +1208,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1252,7 +1227,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1267,7 +1241,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1282,7 +1255,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1297,7 +1269,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1312,7 +1283,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1327,7 +1297,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1342,7 +1311,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1357,7 +1325,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1372,7 +1339,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1400,7 +1366,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1415,7 +1380,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1430,7 +1394,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1445,7 +1408,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1460,7 +1422,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1475,7 +1436,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1490,7 +1450,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1505,7 +1464,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1520,7 +1478,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1535,7 +1492,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1550,7 +1506,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1565,7 +1520,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1580,7 +1534,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1595,7 +1548,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1610,7 +1562,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1625,7 +1576,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1640,7 +1590,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1655,7 +1604,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1670,7 +1618,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1685,7 +1632,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1700,7 +1646,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1715,7 +1660,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1730,7 +1674,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1745,7 +1688,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1760,7 +1702,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1775,7 +1716,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1790,7 +1730,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1805,7 +1744,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1820,7 +1758,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1835,7 +1772,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1850,7 +1786,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1865,7 +1800,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1880,7 +1814,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1895,7 +1828,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1910,7 +1842,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1925,7 +1856,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1940,7 +1870,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1955,7 +1884,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1964,13 +1892,12 @@
         },
         {
           "name": "Glass player control buttons",
-          "description": "Adds an option to draw the background of the player control buttons, of the video time, of the fullscreen quick actions and of the SponsorBlock skip buttons as frosted glass.",
+          "description": "Adds an option to draw the background of the player control buttons, of the video time, of the fullscreen quick actions, of the SponsorBlock skip buttons and of the swipe controls overlay as frosted glass.",
           "use": true,
           "options": [],
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -1985,22 +1912,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
-            "21.35.448",
-            "21.28.208",
-            "21.23.492",
-            "20.26.46"
-          ]
-        },
-        {
-          "name": "GmsCore support",
-          "description": "Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "21.50.524",
-            "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2024,7 +1935,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2039,7 +1949,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2054,7 +1963,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2069,7 +1977,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2084,7 +1991,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2099,7 +2005,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2114,7 +2019,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2129,7 +2033,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2144,7 +2047,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2159,7 +2061,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2174,7 +2075,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2189,7 +2089,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2204,7 +2103,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2219,7 +2117,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2234,7 +2131,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2249,7 +2145,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2264,7 +2159,20 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
+            "21.35.448",
+            "21.28.208",
+            "21.23.492",
+            "20.26.46"
+          ]
+        },
+        {
+          "name": "Liquid glass",
+          "description": "Adds an option to draw the glass navigation bar, glass miniplayer, glass menus, glass thumbnail badges and the player and miniplayer buttons as liquid glass. Before Android 13 a simpler glass is drawn.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.50.524",
+            "21.49.128",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2279,7 +2187,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2294,7 +2201,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2309,7 +2215,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2324,7 +2229,20 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
+            "21.35.448",
+            "21.28.208",
+            "21.23.492",
+            "20.26.46"
+          ]
+        },
+        {
+          "name": "MicroG support",
+          "description": "Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.50.524",
+            "21.49.128",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2339,7 +2257,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2354,7 +2271,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2378,7 +2294,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2393,7 +2308,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2408,7 +2322,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2423,7 +2336,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2438,7 +2350,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2453,7 +2364,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2468,7 +2378,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2483,7 +2392,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2498,7 +2406,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2513,7 +2420,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2528,7 +2434,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2543,7 +2448,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2558,7 +2462,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2573,7 +2476,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2588,7 +2490,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2603,7 +2504,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2618,7 +2518,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2638,7 +2537,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2653,7 +2551,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2668,7 +2565,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2677,13 +2573,12 @@
         },
         {
           "name": "Playlist improvements",
-          "description": "Adds options to widen playlist drag handles, reorder videos by long press, hide removal confirmations, and restore the old button that opens the playlist below the player.",
+          "description": "Adds options to widen playlist drag handles, reorder videos by long press, hide removal confirmations, keep the position of the playlist panel, and restore the old button that opens the playlist below the player.",
           "use": true,
           "options": [],
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2698,22 +2593,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
-            "21.35.448",
-            "21.28.208",
-            "21.23.492",
-            "20.26.46"
-          ]
-        },
-        {
-          "name": "PoToken provider",
-          "description": "Adds option to get PoToken using an external PoToken minter app.",
-          "use": true,
-          "options": [],
-          "compatible_versions": [
-            "21.50.524",
-            "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2728,7 +2607,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2743,7 +2621,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2758,7 +2635,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2773,7 +2649,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2788,7 +2663,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2803,7 +2677,20 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
+            "21.35.448",
+            "21.28.208",
+            "21.23.492",
+            "20.26.46"
+          ]
+        },
+        {
+          "name": "Restore old YouTube font",
+          "description": "Adds an option to use the previous YouTube font instead of the new YouTube Marquee font. This patch works with YouTube 21.32 and newer.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "21.50.524",
+            "21.49.128",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2818,7 +2705,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2833,7 +2719,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2848,7 +2733,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2863,7 +2747,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2878,7 +2761,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2893,7 +2775,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2908,7 +2789,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2923,7 +2803,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2938,7 +2817,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2953,7 +2831,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2968,7 +2845,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2983,7 +2859,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -2992,7 +2867,7 @@
         },
         {
           "name": "Shorts icon style",
-          "description": "Adds an option to change the style of the Shorts action button icons.",
+          "description": "Adds options to change the style of the Shorts action button icons and to fill the liked heart with a picked photo.",
           "use": true,
           "options": [
             {
@@ -3003,7 +2878,20 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
+            "21.35.448",
+            "21.28.208",
+            "21.23.492",
+            "20.26.46"
+          ]
+        },
+        {
+          "name": "Shorts seekbar position",
+          "description": "Adds options to move the seekbar of the Shorts player up and change its side margins.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "21.50.524",
+            "21.49.128",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3018,7 +2906,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3033,7 +2920,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3048,7 +2934,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3063,7 +2948,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3078,7 +2962,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3093,7 +2976,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3108,7 +2990,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3123,7 +3004,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3147,7 +3027,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3162,7 +3041,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3177,7 +3055,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3192,7 +3069,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3207,7 +3083,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3222,7 +3097,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3237,7 +3111,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3252,7 +3125,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3267,7 +3139,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3282,7 +3153,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3297,7 +3167,6 @@
           "compatible_versions": [
             "21.50.524",
             "21.49.128",
-            "21.47.485",
             "21.35.448",
             "21.28.208",
             "21.23.492",
@@ -3528,7 +3397,7 @@
         },
         {
           "name": "Customize post layout",
-          "description": "Adds options to show or hide the view count of posts, to move the vote and comment buttons of posts to the right side, to swap the vote and comment buttons, to hide the username, user avatar, subreddit icon and mod badges in the header of posts in the feeds, and to hide the whole header of posts that show the author. Moving and swapping the buttons works with Reddit 2026.39.0 and newer, and the header options work with Reddit 2026.24.0 and newer. While a header option is on, Reddit 2026.47.0 and newer show the header layout of the home feed in feeds that would use the newer credit bar layout.",
+          "description": "Adds options to show or hide the view count of posts, to move the vote and comment buttons of posts to the right side, to swap the vote and comment buttons, to hide the username, user avatar, subreddit icon and mod badges in the header of posts in the feeds, to hide the whole header of posts that show the author, and to hide the menu button of posts in the feeds. Moving and swapping the buttons works with Reddit 2026.39.0 and newer, and the header options work with Reddit 2026.24.0 and newer. While a header option is on, Reddit 2026.47.0 and newer show the header layout of the home feed in feeds that would use the newer credit bar layout.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -4073,8 +3942,36 @@
           ]
         },
         {
+          "name": "Hide pinned posts",
+          "description": "Adds an option to hide pinned posts in subreddit feeds.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2026.51.0",
+            "2026.50.0",
+            "2026.49.0",
+            "2026.40.0",
+            "2026.24.0",
+            "2026.10.0"
+          ]
+        },
+        {
           "name": "Hide post buttons",
           "description": "Adds options to hide the buttons of posts in the feeds, the post detail screen and the media viewer, such as the Join, vote, comment, award, repost and share buttons. Hiding the buttons below posts works with Reddit 2026.24.0 and newer.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2026.51.0",
+            "2026.50.0",
+            "2026.49.0",
+            "2026.40.0",
+            "2026.24.0",
+            "2026.10.0"
+          ]
+        },
+        {
+          "name": "Hide search bar logo",
+          "description": "Adds an option to hide the Reddit logo in the search bar.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -4369,6 +4266,20 @@
         {
           "name": "Private browsing mode",
           "description": "Adds an option to choose whether private browsing uses Anonymous Browsing or Incognito. This patch works with Reddit 2026.40.0 to 2026.47.0.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "2026.51.0",
+            "2026.50.0",
+            "2026.49.0",
+            "2026.40.0",
+            "2026.24.0",
+            "2026.10.0"
+          ]
+        },
+        {
+          "name": "Recently visited community limit",
+          "description": "Adds an option to set how many communities Reddit keeps in Recently Visited.",
           "use": true,
           "options": [],
           "compatible_versions": [
@@ -4722,10 +4633,10 @@
     }
   ],
   "patches_name": "Dual VoT Patches",
-  "fingerprint": "d2ac5b425c0e9f31b254644a5a5ea2f8096c092b14183fdafbf720487d403111",
-  "release_notes": "## Dual VoT Patches 2.7.0-dualvot.8.6.1\n\nBug-fix release based on Morphe Patches 2.7.0.\n\n### Fixes\n\n- Reload the Google/other voice-over translation when the same video is reopened after leaving the player. The player button no longer stays active with no translated audio.\n- Keep the existing behavior of stopping translation when a different video starts.\n\n### Validation\n\n- Android patch bundle compiled successfully.\n- Both translation patches are present in generated metadata.\n- Existing voice-over and automation tests passed.\n\nAndroid device confirmation is pending.\n",
-  "release_tag": "v2.7.0-dualvot.8.6.1",
-  "release_date": "2026-12-22T23:45:58Z",
+  "fingerprint": "2ab290e7ecbd80e55d1676000e7e1b1bf4efe3bf2558c27658d4defcb0017c57",
+  "release_notes": "## Dual VoT Patches 2.8.0-dualvot.8.6.1\n\nStable automated update based on Morphe Patches 2.8.0.\n\n### Included\n\n- Google/other and Yandex voice-over translation in one patch bundle.\n- Separate player controls with mutual exclusion.\n- Dual VoT volume controls and automatic reset when the video changes.\n- Requests for previously untranslated Yandex videos.\n\n### Validation\n\n- Android patch bundle compiled successfully.\n- Both translation patches are present in generated metadata.\n- Required Dual VoT integration sources and bundle manifest were verified.\n\nThis release was produced automatically. Runtime regressions that cannot be\ndetected by compilation should be reported in this repository.\n",
+  "release_tag": "v2.8.0-dualvot.8.6.1",
+  "release_date": "2026-12-25T13:01:25Z",
   "isPreRelease": false,
   "stars": 19,
   "avatarUrl": "https://avatars.githubusercontent.com/u/235972620?v=4&s=128",
