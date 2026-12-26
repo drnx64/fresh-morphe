@@ -2,10 +2,58 @@
   "bundle": "badfella",
   "channel": "latest",
   "repo_url": "https://github.com/XBadFellaX/BadFella-Patches",
-  "created_at": "2026-12-25T19:00:03",
-  "version": "3.0.0",
-  "description": "## 3.0.0 (2026-12-25)\n\n### ⚠ BREAKING CHANGES\n\n* offer only the latest reviewed app versions\n\n### 🐛 Bug Fixes\n\n* **brams:** support keyboard 1.5.44 6a241a6\n* **build:** compile pinned Morphe dependencies in CI 1150f63\n* keep rolling 2-3 reviewed versions for fast-moving apps f6ed917\n* **linkedin,wisprflow:** support LinkedIn 4.1.1287 and Wispr Flow 2.9.1 36fdabb\n* **linkedin:** keep video tab icons readable and support Android 14+ GmsCore 52e32c1\n* **linkedin:** support LinkedIn 4.1.1288 (build 219600) b3e6a02\n* **ticktick:** preserve com.google account type for microG RE 699cd29\n* **ticktick:** support TickTick 8.3.3.1 and prepare v3.0.0-dev.4 preview 09ef683\n* **wanderlog:** support Wanderlog 2.232 2fc4491\n\n### ✨ New Features\n\n* **brams:** enable local Brams Pass One entitlement 98770b3\n* **gmscore:** support Morphe MicroG 8.0 (app.morphe.android.gms) 5e3e39e\n* offer only the latest reviewed app versions a6f758c\n* **ticktick:** add GmsCore support for Google Calendar integration 7264a37",
+  "created_at": "2026-12-26T09:07:56",
+  "version": "3.1.0",
+  "description": "## 3.1.0 (2026-12-26)\n\n### 🐛 Bug Fixes\n\n* **tickbase:** preserve null-user guard in computeAchievements e78cb97\n* **tickbase:** show Forever and hide trial/purchase UI on My Premium f3c5ffc\n\n### ✨ New Features\n\n* **tickbase:** add one billion XP to Unlock all achievements 211c6e9\n* **tickbase:** add opt-in GmsCore support for push notifications 4778a45\n* **tickbase:** add opt-in Unlock all achievements patch f5535f9\n* **tickbase:** add Tickbase Premium and notification patches 95b694b\n* **tickbase:** enable local Founder badges, crown, and gold icon 3f8e847\n* **tickbase:** hide trial countdown and See Premium button on Account settings 26be55e",
   "apps": [
+    {
+      "app_name": "Tickbase",
+      "package": "app.tickbase.mobile",
+      "patches": [
+        {
+          "name": "Restore notifications",
+          "description": "Restores Firebase installation certificate metadata and PackageManager signature spoofing on re-signed Tickbase builds so push notifications keep working.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.6.3"
+          ]
+        },
+        {
+          "name": "Tickbase GmsCore support",
+          "description": "Routes push notifications through Morphe MicroG (or legacy microG RE) instead of Google Play services. Requires MicroG installed. Google sign-in opens in the browser and works without this patch. Includes Restore notifications.",
+          "use": false,
+          "options": [
+            {
+              "key": "gmsCoreVendor",
+              "description": "Package prefix of the MicroG provider to route Google Play services calls to."
+            }
+          ],
+          "compatible_versions": [
+            "1.6.3"
+          ]
+        },
+        {
+          "name": "Tickbase Premium",
+          "description": "Enables client-side Premium features and limits, bypasses PairIP license checks, and disables Expo OTA updates. Server-side attachments, shared list creation, and email-to-task remain unchanged.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "1.6.3"
+          ]
+        },
+        {
+          "name": "Unlock all achievements",
+          "description": "Shows every badge as earned and adds one billion XP, which reaches the top level (99). On this device only. Includes Tickbase Premium.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "1.6.3"
+          ]
+        }
+      ],
+      "developer": "Caesoose Studios Limited"
+    },
     {
       "app_name": "Brams Keyboard",
       "package": "com.adrienmaciel.bramskeyboard",
@@ -782,11 +830,11 @@
     }
   ],
   "patches_name": "BadFella Patches",
-  "fingerprint": "72a3efba5929728254c98003b01664a7ef860b899b4689180352655b7be49b95",
-  "release_notes": "## BadFella Patches v3.0.0\n\n### Highlights\n\n- **Morphe MicroG 8.0 (`app.morphe.android.gms`) default:** Updated **GmsCore support** patches across **Brams Keyboard**, **LinkedIn**, and **TickTick** to default to Morphe MicroG 8.0 (`app.morphe.android.gms`), with a new `gmsCoreVendor` patch option (`app.morphe` or `app.revanced`) for users staying on legacy `app.revanced.android.gms`. On Android 14+, GmsCore support now also rewrites `CredentialProviderPlayServicesImpl` responses through your configured GmsCore provider.\n- **Rolling latest reviewed versions:** Focused Morphe Manager compatibility selections across fast-moving apps (**LinkedIn**, **TickTick**, **Wanderlog**, and **Wispr Flow**) onto their latest 2 to 3 reviewed releases, and narrowed **Ultimea** to its latest reviewed release (`1.4.5` build `520`), removing experimental wildcard and outdated version entries.\n\n### App Updates\n\n- **Brams Keyboard:**\n  - Enabled local **Brams Pass One** entitlement (`LQ1/j3;->e` / `LQ1/i3;->e`) alongside local Brams Pass (Pro) and max Brams Points, while keeping server-side Firebase wallet and sync server-controlled.\n  - Restored and verified compatibility on `1.5.49` (build `457`) and `1.5.44` (build `445`), retaining support for `1.5.29` and `1.5.30`.\n  - Updated **Brams Keyboard GmsCore support** to default to Morphe MicroG 8.0 with the `gmsCoreVendor` selector.\n- **LinkedIn:**\n  - Added reviewed support for **LinkedIn `4.1.1288` (build `219600`)** alongside `4.1.1287` (build `219500`) and `4.1.1284` (build `219200`).\n  - Updated **Open links directly** for the new `NavigateToUrlActionViewData` constructor parameter.\n  - Fixed unselected bottom navigation bar icons and labels disappearing on the light glass capsule when viewing the Video tab.\n  - Updated the runtime MicroG check to detect the configured `gmsCoreVendor` package and guide legacy MicroG users to install Morphe MicroG without needing to uninstall first.\n- **TickTick:**\n  - Added optional **GmsCore support** (`default = false`) to route Google sign-in, Google Calendar integration (preserving the `\"com.google\"` `AccountManager` account type), and push notifications through microG RE instead of Google Play services, now defaulting to Morphe MicroG 8.0 with `gmsCoreVendor`.\n  - Added reviewed support for **TickTick `8.3.3.1` (build `8331`)** while keeping `8.3.2.0` (build `8320`) and `8.3.1.1` (build `8311`), and added verified Uptodown and PureApps stock source metadata in `stock-sources.json`.\n- **Wanderlog:**\n  - Added reviewed support for **Wanderlog `2.232` (build `2026121100`)**, adapting HBC98 bytecode hooks for deduplicated paywall and badge functions while retaining `2.230` (build `2026112404`) and `2.229` (build `2026111701`).\n- **Wispr Flow:**\n  - Added reviewed support for **Wispr Flow `2.9.1` (build `190`)** alongside `2.9.0`.\n- **Build & Documentation:**\n  - Compiled pinned Morphe dependencies directly in CI for reproducible bundle builds, and updated generated README/PATCHES compatibility tables to point readers to each tag's `patches-list.json` and emphasize providing full native-library split bundles (such as ARM64 `libmmkv.so` for TickTick).\n\n### Upgrading\n\nRefresh **BadFella Patches** in Morphe Manager, select the unmodified stock APK, APKM, APKS, or XAPK matching a listed version above, re-patch, and install using your existing Manager signing key to preserve app data. If you select a **GmsCore support** patch with default settings, ensure Morphe MicroG 8.0 (`app.morphe.android.gms`) is installed (or set `gmsCoreVendor` to `app.revanced` for legacy RE MicroG).\n",
-  "release_tag": "v3.0.0",
-  "release_date": "2026-12-25T19:01:16Z",
-  "isPreRelease": false,
+  "fingerprint": "0eae82486972d06ebc655813f66c9c7b59f61233e757612624ab3363bc782641",
+  "release_notes": "## BadFella Patches v3.2.0-dev.2\r\n\r\n### Bug Fixes\r\n\r\n- **TickTick:** fix `GmsCore support` failing on R8-obfuscated TickTick builds (`CredentialProviderFactory not found`) by disabling Android 14+ platform `CredentialProviderFrameworkImpl` when `CredentialProviderFactory` is renamed or inlined, so Sign in with Google routes through the MicroG-backed Play services provider.\r\n\r\n### Installation\r\n\r\n1. Enable pre-releases for BadFella Patches in Morphe Manager and refresh the source.\r\n2. Select stock TickTick (`8.3.1.1`, `8.3.2.0`, or `8.3.3.1`) and enable **GmsCore support** (requires Morphe MicroG 8.0+ or legacy MicroG RE configured via patch options).\r\n\r\n### Notes\r\n\r\n- Runtime sign-in behavior on Android 14+ with MicroG has not yet been verified on device in this preview; server-side Pro restrictions on calendar integration remain unchanged.\r\n",
+  "release_tag": "v3.2.0-dev.2",
+  "release_date": "2026-12-26T18:48:45Z",
+  "isPreRelease": true,
   "stars": 4,
   "avatarUrl": "https://avatars.githubusercontent.com/u/77979578?v=4&s=128",
   "repoDescription": "Community app patches by BadFella.",

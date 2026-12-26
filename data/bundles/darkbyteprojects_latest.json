@@ -2,9 +2,9 @@
   "bundle": "darkbyteprojects",
   "channel": "latest",
   "repo_url": "https://github.com/darkbyteprojects/darkbyte-patches",
-  "created_at": "2026-12-23T12:50:05",
-  "version": "1.6.0",
-  "description": "## [1.6.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.5.0...v1.6.0) (2026-12-23)\n\n### ✨ New Features\n\n* **Crex:** Add `MicroG support` patch ([13f7c2e](https://github.com/darkbyteprojects/darkbyte-patches/commit/13f7c2e165d02ae3dfa03c3fda391691ca1628b6))\n* **Crex:** Add `Unlock Premium` patch ([b2cd086](https://github.com/darkbyteprojects/darkbyte-patches/commit/b2cd0860a095a25399deae4547025b690d3c3d46))\n* **HabitKit - Unlock Premium:** Unlock `LIFETIME` subscription ([a61ec04](https://github.com/darkbyteprojects/darkbyte-patches/commit/a61ec04e9ea5ffdd5a523d5c97e9dccf5404d54e))\n* **HabitKit:** Add `MicroG support` patch ([5fb9144](https://github.com/darkbyteprojects/darkbyte-patches/commit/5fb914444d6dcd417de0a675a303745df82aebfe))\n* **HabitKit:** Add `Unlock Premium` patch ([c8d8d86](https://github.com/darkbyteprojects/darkbyte-patches/commit/c8d8d862d6182c0b20dc8ec8d9215206be610dc4))\n* **Hindu Calendar:** Add `Disable ads and trackers` patch ([a605a0a](https://github.com/darkbyteprojects/darkbyte-patches/commit/a605a0a2463b5a2fec3db643e8fa43b0d225efda))",
+  "created_at": "2026-12-26T05:59:36",
+  "version": "1.7.0",
+  "description": "## [1.7.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.6.0...v1.7.0) (2026-12-26)\n\n### ✨ New Features\n\n* **MicroG support:** Add Morphe MicroG as default package name `app.morphe.android.gms` ([01a25d6](https://github.com/darkbyteprojects/darkbyte-patches/commit/01a25d65eb921982e1ae7eb3235b4665cdd82cd0))\n* **Samsung Capture:** Add `Change package name` patch ([d159576](https://github.com/darkbyteprojects/darkbyte-patches/commit/d1595761c000a7ab54b25aaf77d2fd7e587f8461))\n* **Samsung Capture:** Add `Disable share one app toggle` experimental patch ([1c3b431](https://github.com/darkbyteprojects/darkbyte-patches/commit/1c3b431ceb31981212d7dd7ff0c30215e9b35da5))\n* **Samsung Capture:** Add `Enable non-One UI ROM support` patch ([79b2a7c](https://github.com/darkbyteprojects/darkbyte-patches/commit/79b2a7c1b1330f61299a7fc7e20bd3c59feced90))\n\n### 🚀 Updated App Support\n\n* **Samsung Capture:** Add support for `6.2.44.29` ([3744d2f](https://github.com/darkbyteprojects/darkbyte-patches/commit/3744d2faffd1eea4773a899f57d87af289449c1c))",
   "apps": [
     {
       "app_name": "Hindi News by Dainik Bhaskar",
@@ -105,12 +105,12 @@
       "patches": [
         {
           "name": "MicroG support",
-          "description": "Redirects Google Play Services and Credential Manager to MicroG-RE (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds — needed for HabitKit's Google Drive backup/restore.",
-          "use": false,
+          "description": "Redirects Google Play Services and Credential Manager to Morphe MicroG (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds — needed for HabitKit's Google Drive backup/restore.",
+          "use": true,
           "options": [
             {
               "key": "gmsCoreVendorGroupId",
-              "description": "Package prefix of the installed GmsCore / MicroG provider (e.g. app.revanced -> app.revanced.android.gms)."
+              "description": "Package prefix of the installed GmsCore / MicroG provider (e.g. app.morphe -> app.morphe.android.gms)."
             },
             {
               "key": "spoofedSignatureSha1",
@@ -134,17 +134,59 @@
       "developer": "Sebastian Röhl"
     },
     {
+      "app_name": "Samsung capture",
+      "package": "com.samsung.android.app.smartcapture",
+      "patches": [
+        {
+          "name": "Change package name",
+          "description": "Installs next to Samsung's own Samsung Capture on Galaxy phones (One UI Core).",
+          "use": false,
+          "options": [
+            {
+              "key": "packageName",
+              "description": "Must be a valid Android package name."
+            }
+          ],
+          "compatible_versions": [
+            "6.2.12",
+            "6.2.44.29"
+          ]
+        },
+        {
+          "name": "Disable share one app toggle (⚠ Experimental)",
+          "description": "Adds a toggle to disable Android default picker's 'Share one app' option to set 'Share entire screen' option as a default.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.2.12",
+            "6.2.44.29"
+          ]
+        },
+        {
+          "name": "Enable non-One UI ROM support",
+          "description": "Makes Samsung Capture's screen recorder and editor usable on non-One UI ROMs.",
+          "use": true,
+          "options": [],
+          "compatible_versions": [
+            "6.2.12",
+            "6.2.44.29"
+          ]
+        }
+      ],
+      "developer": "com.samsung"
+    },
+    {
       "app_name": "CREX - Just Cricket",
       "package": "in.cricketexchange.app.cricketexchange",
       "patches": [
         {
           "name": "MicroG support",
-          "description": "Redirects Google Play Services and Credential Manager to MicroG-RE (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds.",
-          "use": false,
+          "description": "Redirects Google Play Services and Credential Manager to Morphe MicroG (or a custom GmsCore vendor group ID) so Google Sign-In works on re-signed builds.",
+          "use": true,
           "options": [
             {
               "key": "gmsCoreVendorGroupId",
-              "description": "Package prefix of the installed GmsCore / MicroG provider (e.g. app.revanced -> app.revanced.android.gms)."
+              "description": "Package prefix of the installed GmsCore / MicroG provider (e.g. app.morphe -> app.morphe.android.gms)."
             },
             {
               "key": "spoofedSignatureSha1",
@@ -169,11 +211,11 @@
     }
   ],
   "patches_name": "DarkByte Patches",
-  "fingerprint": "d4febb9065e0e371f40c141f0a4e8ebf46a28dcd341a70e90def8ea3b82ffa21",
-  "release_notes": "## [1.6.0](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.5.0...v1.6.0) (2026-12-23)\n\n### ✨ New Features\n\n* **Crex:** Add `MicroG support` patch ([13f7c2e](https://github.com/darkbyteprojects/darkbyte-patches/commit/13f7c2e165d02ae3dfa03c3fda391691ca1628b6))\n* **Crex:** Add `Unlock Premium` patch ([b2cd086](https://github.com/darkbyteprojects/darkbyte-patches/commit/b2cd0860a095a25399deae4547025b690d3c3d46))\n* **HabitKit - Unlock Premium:** Unlock `LIFETIME` subscription ([a61ec04](https://github.com/darkbyteprojects/darkbyte-patches/commit/a61ec04e9ea5ffdd5a523d5c97e9dccf5404d54e))\n* **HabitKit:** Add `MicroG support` patch ([5fb9144](https://github.com/darkbyteprojects/darkbyte-patches/commit/5fb914444d6dcd417de0a675a303745df82aebfe))\n* **HabitKit:** Add `Unlock Premium` patch ([c8d8d86](https://github.com/darkbyteprojects/darkbyte-patches/commit/c8d8d862d6182c0b20dc8ec8d9215206be610dc4))\n* **Hindu Calendar:** Add `Disable ads and trackers` patch ([a605a0a](https://github.com/darkbyteprojects/darkbyte-patches/commit/a605a0a2463b5a2fec3db643e8fa43b0d225efda))\n",
-  "release_tag": "v1.6.0",
-  "release_date": "2026-12-23T12:50:56Z",
-  "isPreRelease": false,
+  "fingerprint": "1238c56bbb926c328501eb795169897d95e7965a0a011489fe502fe47763954f",
+  "release_notes": "## [1.8.0-dev.2](https://github.com/darkbyteprojects/darkbyte-patches/compare/v1.8.0-dev.1...v1.8.0-dev.2) (2026-12-26)\n\n### 🐛 Bug Fixes\n\n* **Samsung Capture - Unlock selfie camera:** Fix selfie camera issue in version `6.2.12` ([a30c799](https://github.com/darkbyteprojects/darkbyte-patches/commit/a30c7993bfb1f35997b5b122c055fb747ee8aa86))\n",
+  "release_tag": "v1.8.0-dev.2",
+  "release_date": "2026-12-26T17:39:48Z",
+  "isPreRelease": true,
   "stars": 4,
   "avatarUrl": "https://avatars.githubusercontent.com/u/319824423?v=4&s=128",
   "repoDescription": "Custom morphe patches for android apps.",

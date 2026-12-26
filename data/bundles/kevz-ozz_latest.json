@@ -2,21 +2,30 @@
   "bundle": "kevz-ozz",
   "channel": "latest",
   "repo_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
-  "created_at": "2026-12-15T01:44:17",
-  "version": "0.0.13",
-  "description": "### ✨ New Features\n\n* **Discord - Force mobile notifications (`forceMobileNotifications`):** Added per-device & this-device notification switches with active online-session suppression, batch device toggles, `1500ms` per-channel flood cooldown, consistent `quietHours` gating, monochrome `ic_notification_24dp` notification icon, local Android `NotificationManager` alerts, explicit strictly-local privacy notice, and automatic export/log redaction (`#35`, thanks `@masterwukong`)\n* **Discord - On-device Gemini Nano, Local AI & AI Companion Studio (`aiReply`, Beta):** Marked the entire AI Companion clearly as **Beta** (`Draft-Only Safe Mode` + `BETA` badge), removed hardcoded model presets in favor of live model auto-detection across AICore Gemini Nano, local Ollama / `llama.cpp` / PocketPal / LM Studio servers, and Cloud BYOK APIs (`/v1beta/models` & `/models`), added Identity & unfinished-draft context awareness (`You → Chat`, offline Context Packet Preview), opt-in 100% local **Learn My Typing Style**, 1-tap Tone Bar (`Natural | Casual | Concise | Funny`) in `Ask AI Anything`, 3 Quick Reply Ideas, Proofread, Cancel AI, per-channel AI bar mute, and **\"Ask AI\"** Features search (`#41`, thanks `@FexFIZZ`)\n* **Discord - Visual Theme Studio & Local SAF Folder Sync (`customThemes`):** Added Android Storage Access Framework (SAF) folder sync for local `.json` themes and `.ttf`/`.otf` fonts plus a live Visual Theme Studio editor with instant mock Discord UI preview, 4 starter presets, WCAG `< 4.5:1` contrast warning, Edit in Theme Studio long-press action, RGB mixer, undo, and JSON export (`#38`, thanks `@RABIDYOTE`)\n* **Discord - Disable Play Store updates (`disablePlayStoreUpdates`):** Added Morphe manifest patch (enabled by default for non-mount installs) setting `android:versionCode=\"2147483647\"` and clearing `versionCodeMajor` so Google Play stops prompting or overwriting stock-package `com.discord` installs without affecting `ClientInfoModule`\n\n### 🐛 Bug Fixes\n\n* **Discord - Collectibles Shop / Orbs resilience & Get Nitro restoration (`hideUpsells`):** Fixed `#16662` (`useAndroidUnsyncedFilter`) array-transform compatibility inside `#16660` (`useFilteredAndSortedProducts`) so Shop product cards (`HeroBlock`, `FeedBlock`, `ShelfBlock`, `ShopCategory`) render without `undefined is not a function`, preserved `Set` returns on `#9327` (`useLoadedGoogleSkuIds`) for Orbs checkout, cleared stuck `isFetchingGoogleSkus` spinners on Play Billing connection errors, added 3-arg `#11305` -> `#6381` mobile price fallback, added `ShopErrorBoundary` + `Nitro Store Unavailable` fallback, and kept **Get Nitro** visible by default with 1-tap restore (`#40`, thanks `@Everettwuzhere`)\n* **Discord - Startup `AppContainer` hook slot isolation:** Fixed `TypeError: Cannot create property 'current' on number '1'` in `useRequestGatewaySocket` by isolating `#16066` `AppContainer` from hook slot `#0` drift and assigning unique component hook tags\n* **Discord - Routes, timezones, segmented bar & settings sync:** Fixed 7 broken Hub/Search navigation routes via `FEATURE_PAGE_ROUTES`, fixed `userTimezones` profile clock rendering when `betterProfile` is bundled with badges off (`#37`, thanks `@FexFIZZ`), added wrapping layout for `>4`-item `bettercordSegmented` controls, and synced draft `useState` hooks across all settings pages\n* **Discord - Strict Morphe patch selection parity:** Fixed leftover hooks and UI entries when Morphe patches are disabled by enforcing exclusive CLI selection filtering across Better UI overrides, Extensions Studio, and Presets\n* **Discord - No-branding Morphe manifest decoding:** Fixed `diagnosticsRestartManifest` and `aiReplyManifest` using `resourcePatch` instead of `rawResourcePatch` so patching without **Custom branding** or **Background media** never hits `SAXParseException`\n* **Discord - Web Quest Runner (`quests`):** Fixed `st.api.post is not a function` with full-export REST discovery + `fetch` fallback, added `PLAY_ON_DESKTOP` & `STREAM_ON_DESKTOP` store hooks with cleanup, `stream_progress_seconds`, `Chrome/146` UA, and login `originWhitelist` (`#44`, thanks `@6ixOnTop`)\n* **Discord - Quest Auto-Logout Safe Mode (`quests`):** Fixed auto-logouts by enabling `questsSafeMode` across upgrades to block `desktop: true` requests on mobile tokens, clamping `video-progress` `leeway = 0`, adding post-enroll reaction pacing, and preloading `#8804` (`#45`, thanks `@pohir88-lang`)\n* **Discord - Notifications, Media Viewer, Custom Mods & Kotlin polish:** Fixed `forceMobileNotifications` muted-server/blocked-user/Quiet Hours filtering (`#6948`/`#5248`/`#11018`) & `DMs & @mentions` scope, preserved Discord CDN auth params in `betterMediaViewer` `Copy clean link`, added `metro.findByStoreName` to `customAddons`, and silenced Kotlin deprecation warnings in `Diagnostics.kt` & `ImageEditorDialog.kt`\n* **Discord - Picture-in-Picture & video background mode (`backgroundMedia`):** Fixed PiP black-screen rendering by switching video view instantiation to `TextureView` and adding a **Picture-in-Picture / Audio only** background video switcher (`#32`, thanks `@HUE-Stern`)\n* **Discord - Nitro Themes switch & saved gradients (`nitroThemes`):** Fixed the **Unlock Nitro themes** switch turning itself off after a restart once a gradient was saved, by storing saved theme data under its own key instead of over the switch, and recovering gradients saved in the old format\n* **Discord - Nitro Themes & 355.10 Perk Gates (`nitroThemes`, `unlockSoundboard`, `freeNitro`, `appIcons`, `unlockStreamQuality`):** Fixed `#10082` perk eligibility routing for Discord `355.10` (`#1395` `PerkConfigType`/object tokens & `#10081` `PremiumPerkGates` functions), hooked `#5534` `isNitroGatedMobileTheme`, forced `#17891` `themeSelector: null` when `\"nitro\"` or unset, captured synced & unsynced local gradient selections, and added `#11260` + `#19230` soundboard unlock hooks (`#47`, thanks `@XXXTofig`)\n* **Discord - Action Sheet Pipelines, Sheet Dismiss Keys & Props (`betterChannelMenu`, `fastDeleteChannels`, `viewRaw`, `hiddenChannels`):** Fixed stacked wrappers on `#10895`, `#12633`, `#15675`, and `#19068` using `sheetInnerPipeline` & `composeAfterHooks` with throw isolation, fixed `ChannelLongPress-<channelId>` dismiss keys (`#48`), cleared leaked `trailing`/`subLabel`/`badge`/`hint` props in `sheetAddRow`, updated delete/profile row variants to `\"danger\"`, and fixed `#18951` `ChannelInfo` forwarding (`#48`, thanks `@FexFIZZ`)\n\n### 🔧 Improvements\n\n* **Discord - Platform & Device Spoofer Presets, REST Headers & Live Re-IDENTIFY (`platformSpoof`):** Added **Galaxy S24** (`SM-S921B`), **Pixel 9 Pro**, **iPhone / iOS 18.3**, and sanitized **Custom JSON** presets (`__proto__`/`constructor` stripped), synced spoofed headers to both Gateway `IDENTIFY` (`#16119`) and REST `X-Super-Properties` (`#1350` + `#20824`), and added **Apply live (drop session)** re-IDENTIFY + updated UI & Morphe account-risk notice (`#46`, thanks `@ilickft`)\n* **Discord - Hide Upsells `357.17` Coachmarks & CI Hook Audit (`hideUpsells`):** Added `#9636.Coachmark` suppression (`hideUpsellsCoachmarks` toggle), 10 `355.10` upsell modules, plus 10 new `357.17` upsell/coachmark modules (`#16103`, `#14051`, `#14065`, `#14067`, `#14093`, `#16631`, `#17590`, `#17591`, `#18224`, `#18225`), replaced removed `ShopNitroUpsellBanner` with `ExpressiveNitroUpsell` (`#11359`), and added Gates #8–#9 in `port_check.py` auditing `70_activate_init` hook exports, `ChannelLongPress` dismiss keys, and extension R8 reflection classes\n* **Discord - `357.17 - Stable` (`357017`) Upgrade, Privacy Blockers & Hook Pipelines:** Upgraded all HBC98, DEX/R8, Media3 (`Lkg/q;` / `Les/x1;` / `Lju/x;`), OkHttp (`Lo90/h;` / `Lk90/*`), Pastel reply, Font/Emoji, Highlight drawer, Handsfree, and Metro bindings from `355.10` to **Discord `357.17 - Stable` (`357017`)**, added 5 new `HbcPrivacy` telemetry blockers (`105` total HBC targets), added 3 `performanceBoost` tracker hooks (`#19515`, `#16749`, `#19840`), consolidated stacked wrappers on `ChatInput`, `UserProfileMutuals`, `ChatViewWrapper`, `GuildTag`, and `MessageActionCreators` into throw-isolated pipelines (`composeAfterHooks` / `composeMethodPipeline`), added **Copy effective JSON** to `PlatformSpoofSettings`, and fixed `hbc.py` stale `.index.pkl` cache detection in `upgrade_port.py`\n\n* **Discord - Streamlined Hub, Tabbed Studios & Quick Tweaks UI:** Redesigned **Bettercord Hub** with a 2-column Studio Cards Grid + collapsible drawers, converted `FeatureFilterBar` to a compact 2-row toolbar (`Beta` filter chip + always-visible Quick Jump / Edit / Active count), refactored **Quest Studio**, **AI Companion Studio**, **Custom Wallpapers**, and **Rich Presence Studio** into clean segmented tabs, added real custom text-input editing + DM/friend pickers to **Local Nicknames**, snippet editing to **Quick Replies**, and in-settings DM/channel picking to **Favorite Channels** (`#18`, `#41`, `#42`)\n* **Discord - Native Image Editor studio overhaul (`imageEditor`):** Redesigned `ImageEditorDialog.kt` top header chrome (wrapping `centerCapsule` cleanly inside `centerWrapper` to prevent button overlap on narrow screens), `dp()`-scaled responsive sizing, dynamic Undo/Redo dimming, double-tap canvas zoom toggle (`1x` / `2.2x`), proper JPEG vs PNG alpha preservation, working vertical/horizontal aspect-locked crop drags, zero-copy overlay undo history with safe bitmap recycling, UI-thread render capture, post-edit upload compression order, and stale temp file cleanup (`#19`, thanks `@2kshoka`)\n* **Discord - Cross-patch stability & correctness fixes:** Fixed `ScrollPerf` Safe Mode flag path, fixed `BackgroundMedia` `\"audio\"`-mode `pipPlayer` timer leak, fixed `MediaCompressor` early audio output format initialization, wired SAF fonts directly to `SystemFont`, scoped `customWallpaper` transparency to active wallpapered channels only, preserved disabled state across `customAddons` SAF sync, and added Kotlin 4-bit `requireLowRegisters` + `requireUnpatched` guards\n* **Discord - Brazilian Portuguese translation overhaul (`pt-BR`):** Integrated `@ViictorNunes`'s native Brazilian Portuguese translation improvements (`1,110` updated localization strings and `2,128` override polishings, `#39`, Co-authored with `@ViictorNunes`)\n* **Discord - User Timezones relative diffs, Region Tabs & Profile badge (`userTimezones`):** Upgraded `TimezonePickerSheet` with region tabs (`Popular` | `UTC` | `Americas` | `Europe` | `Asia/Pacific` | `All`) and close header, added relative offset calculation (`+2h ahead` / `-5h behind` / `Same as you`) across profiles and optional chat badges, resolved `@username` labels, `Pick DM or friend...`, `Clear all`, and standalone `#15872` profile badge support (`#34`, `#37`, thanks `@masterwukong`, `@FexFIZZ`)\n* **Discord - Contributors & Discord upgrade tooling:** Added `@NaenWhite` (`#36`) to README bug-report credits and added cross-platform `scripts/hbc/upgrade_port.py` for future Discord Android target upgrades\n* **Discord - Custom AMOLED accent & Rich Presence controls (`amoledPreset`, `customRPC`):** Added full custom hex/RGB accent tuning for AMOLED themes (`#33`, thanks `@masterwukong`) and elapsed time offset, timer reset, conditional rule badge, time-window/status auto-apply rules, and auto media detection for Custom Rich Presence (`#42`, thanks `@FexFIZZ`)\n* **Discord - Custom Mods sandbox upgrades (`customAddons`):** Added SAF `mods/` folder sync, `// @name/@description/@author/@version` header parsing, in-app `Edit code` sheet action, `patcher.before`, persistent per-mod `storage`, starter templates, minimal `vendetta` wrapper (`metro`/`patcher`/`storage`), and explicit Vencord desktop DOM notice (`#43`, thanks `@FexFIZZ`)\n* **Discord - Contributors & thanks:** Huge thanks to `@masterwukong` (`#33`, `#34`, `#35`), `@NaenWhite` (`#36`), `@FexFIZZ` (`#37`, `#41`, `#42`, `#43`, `#48`), `@RABIDYOTE` (`#38`), `@ViictorNunes` (`#39`), `@Everettwuzhere` (`#40`), `@6ixOnTop` (`#44`), `@pohir88-lang` (`#45`), `@ilickft` (`#46`), `@XXXTofig` (`#47`), `@HUE-Stern` (`#32`), and `@2kshoka` (`#19`) for bug reports, translations, and feature ideas shaping `v0.0.13`\n",
+  "created_at": "2026-12-26T06:35:00",
+  "version": "0.0.14",
+  "description": "## [0.0.14](https://github.com/Kevz-ozz/Bettercord-Patches/compare/v0.0.13...v0.0.14) (2026-12-26)\n\n### 🚀 Updated App Support\n\n* **Discord - 359.24 Stable Port (218 patches):** Christmas release targeting Discord `359.24 - Stable` (`359024`) with 218 Morphe patches, updated HBC98 prelude offsets, privacy targets, Metro module IDs, and 29-locale i18n parity\n\n### ✨ New Features\n\n* **Discord - Phoenix Runtime & 32 QuickJS-NG Plugins (Opt-In):** Universal 4-ABI QuickJS-NG runtime (`default = false`) with draggable `MainPhoenix`-only BC Hub pill, animated 3-tab Hub sheet, and 32 starter plugins (adds 15 new plugins including Zalgo cleaner, Unicode confusables, invite sanitizer, ping guard, markdown table hint, extra shortcodes, hidden-chars strip, tone indicators, scam-link guard, calc, unit convert, dice roll, color hex preview, md decode, and spoiler count hint)\n* **Discord - 18 New Patches & Hub Overhaul:** Added 18 new patches bringing the total to 218, upgraded `FeaturePageShell` with color-coded filter bar and `ExtensionsStudio`, upgraded 12 settings pages with plain-English descriptions, added real Live Hub Pill, and wired live hooks (`readMoreCollapse`, `betterPolls`, `alwaysOnline`, `typingSpoofer`, `autoReact`, `quickEditLast`, `showPronouns`, `dynamicPill`)\n* **Discord - Stay on Classic Discord (Opt-In):** Added opt-in **Stay on classic Discord** patch (`default = false`) to force the classic React Native client without silently blocking the Phoenix Runtime lab patch (credit `@Deoxizn`, PR `#90`)\n\n### 🐛 Bug Fixes\n\n* **Discord - 359.24 MessageViewReplyPreview & Label Fixes:** Fixed `359.24` `MessageViewReplyPreview` crash, 15 missing option keys, 16 row icons, `segKeys`, and `bcName` labels (`lab82`)\n* **Discord - Bettercord Lock, Biometrics & Voice DSP:** Fixed `USE_BIOMETRIC` permission crash, declared `biometricManifest` before `bettercordSettings`, hardened launch/resume with Keyguard fallback, synced `voiceChanger` DSP, fixed 5 stale UI screens, and quieted RN 0.86 worklet logs\n* **Discord - Hard Desktop Quest Logout Block (`#45`, `#57`):** Fixed background desktop Quest heartbeats revoking mobile tokens by intentionally blocking desktop-only quests (`PLAY_ON_DESKTOP*`, `STREAM_ON_DESKTOP*`, desktop-only `PLAY_ACTIVITY`) on Android\n* **Discord - Message Highlights, Gemini Nano & Issue `#92`:** Fixed `#84` stale gutter width lookup, `#79` Gemini Nano preview fallback (PR `#83`, `@KuroZantetsuken`), `#92` fix, `quickEditRemember` undeclared identifier, and Hermes record cloning crashes\n\n### 🔧 Improvements\n\n* **Discord - Christmas Release Notes & Known Limitations:** This Christmas release is not fully tested across every device or toggle yet; desktop-only quests remain intentionally blocked on Android to protect logins, Voice Changer is EQ-only for now, and `#50` Display Name Style font preview, `#88` SFX, and Vice City theme fixes are still pending\n* **Discord - Credits & Thanks:** Thanks to `@Deoxizn` (PR `#90` Stay on classic Discord), `@KuroZantetsuken` (PR `#83` Gemini Nano fallback), QuickJS-NG (MIT), and `sunbird-tools` (`sunbird` EUPL-1.2 / `morphe-patches` GPL-3.0) for Phoenix lifecycle notes and reference patterns",
   "apps": [
     {
       "app_name": "Discord - Talk, Play, Hang Out",
       "package": "com.discord",
       "patches": [
         {
+          "name": "1-tap edit last message",
+          "description": "Quickly jumps to editing your most recent sent message in the current channel.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
+          ]
+        },
+        {
           "name": "AI DM draft reply",
           "description": "On-device Gemini Nano, local LLM, and BYOK draft-only AI tools for replies, rewrites, chat summaries, and smart settings search.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -25,7 +34,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -34,7 +43,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -43,7 +52,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Always Super Reactions UX",
+          "description": "Skips the First Send action sheet (#5243) and suppresses local out-of-super-reactions prompts (#11541). Server quota still applies.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -52,7 +70,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Always online keeper (Risk)",
+          "description": "Account Risk: opt-in anti-idle presence keeper for testing (pairs with Custom idle).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -61,7 +88,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -70,7 +97,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -79,7 +106,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -88,7 +115,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "App biometric lock (Beta)",
+          "description": "Locks Discord behind fingerprint or device credential via native BettercordLock.kt after a chosen timeout.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -97,7 +133,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -106,7 +142,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Auto-retry failed sends",
+          "description": "Automatically queues failed outgoing messages (offline, 429, 5xx) and retries with backoff.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -115,7 +160,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -124,7 +169,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -133,7 +178,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -142,7 +187,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Better device sessions",
+          "description": "Adds local custom labels for your signed-in Discord devices (#16849/#17048).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -151,7 +205,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Better message forwards",
+          "description": "Unlocks client-side Forward checks (#12093) and enhances forward metadata.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -160,7 +223,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Better poll details",
+          "description": "Cleaner poll leader indicators, totals, and countdown display (#8455/#12127).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -169,7 +241,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -178,7 +250,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -187,7 +259,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -196,16 +268,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
           "name": "Bettercord Phoenix Runtime & Hub (Lab)",
-          "description": "Universal 4-ABI QuickJS-NG runtime, 3-tab Bettercord Phoenix Hub v2, and 17 starter plugins (BC Hub pill shows strictly in MainPhoenix).",
+          "description": "Universal 4-ABI QuickJS-NG runtime, 3-tab Bettercord Phoenix Hub v2, and 32 starter plugins (BC Hub pill shows strictly in MainPhoenix).",
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -214,7 +286,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -223,7 +295,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -232,7 +304,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -241,7 +313,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -250,7 +322,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -259,7 +331,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -268,7 +340,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -277,7 +349,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -286,7 +358,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -295,7 +367,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Channel Summaries (Unlock)",
+          "description": "Unlocks Discord's built-in hidden Channel Summaries experiment on mobile (#11708).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -304,7 +385,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -313,7 +394,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -322,7 +403,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -331,7 +412,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -340,7 +421,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -349,7 +430,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Collapse long messages",
+          "description": "Folds giant walls of text behind a clean Read more / Show less toggle.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -358,7 +448,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -367,7 +457,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -376,7 +466,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -385,7 +475,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -394,7 +484,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -403,7 +493,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -412,7 +502,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -421,7 +511,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -430,7 +520,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -439,7 +529,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -448,7 +538,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -457,7 +547,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -466,7 +556,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -475,7 +565,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -484,7 +574,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -518,7 +608,7 @@
             }
           ],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -527,7 +617,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -536,7 +626,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -545,7 +635,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -554,7 +644,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -563,7 +653,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -572,7 +662,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -581,7 +671,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -590,7 +680,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -604,25 +694,25 @@
             }
           ],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
           "name": "Disable advertising identifiers",
-          "description": "Stops Discord and AppsFlyer from reading your Google advertising ID. Always on once patched.",
+          "description": "Stops advertising ID reading. Always on once patched.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
           "name": "Disable analytics",
-          "description": "Stops Discord's usage tracking and the analytics events it uploads. Always on once patched.",
+          "description": "Stops usage tracking and analytics. Always on once patched.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -631,25 +721,25 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
           "name": "Disable crash reporting",
-          "description": "Stops crash reports, screenshots and system logs from being sent to Sentry. Always on once patched.",
+          "description": "Stops crash reports going to Sentry. Always on once patched.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
           "name": "Disable install attribution",
-          "description": "Stops AppsFlyer from tracking how you installed the app. Some invite links that open before install may not work.",
+          "description": "Stops install tracking. Pre-install invite links may break.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -658,16 +748,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
           "name": "Disable telemetry and touch logging",
-          "description": "Stops performance tracking, per-screen smoothness stats and records of what you tap. Always on once patched.",
+          "description": "Stops performance and tap tracking. Always on once patched.",
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -676,7 +766,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -685,7 +775,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -694,7 +784,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -703,7 +793,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Dynamic status pill (Beta)",
+          "description": "Shows a compact edge-to-edge status pill for active call timer, voice speed, and Undo Send countdown.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -712,7 +811,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -721,7 +820,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -730,7 +829,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -739,7 +838,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -748,7 +847,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -757,7 +856,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -766,7 +865,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -775,7 +874,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -784,7 +883,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -793,7 +892,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -802,7 +901,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -811,7 +910,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -820,7 +919,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -829,7 +928,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -838,7 +937,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -847,7 +946,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -856,7 +955,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -865,7 +964,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -874,7 +973,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -883,7 +982,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -892,7 +991,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -901,7 +1000,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -910,7 +1009,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -919,7 +1018,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -928,7 +1027,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -937,7 +1036,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -946,7 +1045,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -955,7 +1054,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -964,7 +1063,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -973,7 +1072,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -982,7 +1081,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -991,7 +1090,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1000,7 +1099,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1009,7 +1108,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1018,7 +1117,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1027,7 +1126,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1036,7 +1135,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Lossless image upload V2",
+          "description": "Enables Discord's built-in mobile lossless image upload pipeline experiment (#6609).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1045,7 +1153,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Media & Voice experiments",
+          "description": "Unlocks hidden mobile experiments: Voice in Threads, Media Viewer Video Perf, AV1 bitrate, and Stage Video.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1054,7 +1171,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1063,7 +1180,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1072,7 +1189,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Offline chat micro-tools",
+          "description": "Built-in calculator, dice roller, Base64/Hex/ROT13 encoder, and unit converter right in Bettercord.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1081,7 +1207,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1090,7 +1216,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1099,7 +1225,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1108,7 +1234,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1117,7 +1243,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1126,7 +1252,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1135,7 +1261,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1144,7 +1270,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1153,7 +1279,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1162,7 +1288,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1171,7 +1297,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Pre-send secret & token guard",
+          "description": "Warns before accidentally sending a Discord token, API key, JWT, or private key.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1180,7 +1315,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1189,7 +1324,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1198,7 +1333,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1207,7 +1342,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1216,7 +1351,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1225,7 +1360,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1234,7 +1369,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1243,7 +1378,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1252,7 +1387,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1261,7 +1396,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1270,7 +1405,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1279,7 +1414,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1288,7 +1423,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1297,7 +1432,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1306,7 +1441,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Request Inspector",
+          "description": "Dedicated page showing redacted HTTP request counts, 4xx/5xx error counts, Copy JSON, and Clear controls.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1315,7 +1459,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1324,7 +1468,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1333,7 +1477,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Rule-based auto-react (Risk)",
+          "description": "Account Risk: single-emoji auto-reaction for chosen test channels with a hard 3s+ cooldown.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1342,7 +1495,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1351,7 +1504,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Scam & phishing link warnings",
+          "description": "Offline lookalike host detector (dlscord, discrod, punycode, suspicious .gift) that warns before opening or sending.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1360,7 +1522,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1369,7 +1531,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1378,7 +1540,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1387,7 +1549,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1396,7 +1558,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1405,7 +1567,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1414,7 +1576,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1423,7 +1585,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1432,7 +1594,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1441,7 +1603,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1450,7 +1612,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1459,7 +1621,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1468,7 +1630,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1477,7 +1639,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Show pronouns helper",
+          "description": "Surfaces Discord's pronoun formatter cleanly (#5952/#14837).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1486,7 +1657,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1495,7 +1666,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1504,7 +1675,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1513,7 +1684,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1522,7 +1693,16 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Soundmoji & soundpacks",
+          "description": "Unlocks hidden Soundmoji rendering (#6743) and local notification soundpacks (#6748).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1531,7 +1711,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1540,7 +1720,43 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Stay on classic Discord",
+          "description": "Blocks Discord from switching the classic React Native client into Phoenix on restart, so Bettercord's classic settings and features remain available without clearing app storage. Opt-in (off by default) so it never silently blocks 'Bettercord Phoenix Runtime & Hub (Lab)'. Standalone classic-client lock (no Bettercord settings dependency).",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Storage Manager",
+          "description": "Dedicated page showing Bettercord's local storage and buffer footprint with 1-tap Clear controls.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Strip JPEG EXIF metadata",
+          "description": "Removes GPS, camera, XMP, and IPTC metadata segments from JPEG images before upload.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Strip hidden zero-width chars",
+          "description": "Removes invisible zero-width Unicode characters and bidi overrides from outgoing messages.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1549,7 +1765,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Tone indicators helper",
+          "description": "Quick reference and picker for /s, /j, /hj, /gen, /srs, /lh, /pos, /neg, and /nm tags.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1558,7 +1783,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1567,7 +1792,25 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Typing indicator spoofer (Risk)",
+          "description": "Account Risk: keeps the typing indicator active for testing with a mandatory auto-stop timer.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Undo Send delay",
+          "description": "Holds outgoing messages for 3, 5, or 10 seconds so you can cancel before they are sent.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1576,7 +1819,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1585,7 +1828,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1594,7 +1837,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1603,7 +1846,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1612,7 +1855,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1621,7 +1864,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1630,7 +1873,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1639,7 +1882,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1648,7 +1891,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1657,7 +1900,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1666,7 +1909,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1675,7 +1918,7 @@
           "use": false,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1684,7 +1927,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1693,7 +1936,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1702,7 +1945,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Voice changer preset (Beta)",
+          "description": "Configures Beta voice preset & AudioEffect EQ/BassBoost profiles via BettercordVoiceDsp.kt. Live mic PCM shifting requires a native ADM hook.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         },
         {
@@ -1711,7 +1963,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1720,7 +1972,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1729,7 +1981,7 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
           ]
         },
         {
@@ -1738,7 +1990,16 @@
           "use": true,
           "options": [],
           "compatible_versions": [
-            "359.20 - Stable"
+            "359.24 - Stable"
+          ]
+        },
+        {
+          "name": "Voice-message speed pill",
+          "description": "Choose your default voice-message playback speed (1.0x / 1.25x / 1.5x / 2.0x) right from Features.",
+          "use": false,
+          "options": [],
+          "compatible_versions": [
+            "359.24 - Stable"
           ]
         }
       ],
@@ -1746,11 +2007,11 @@
     }
   ],
   "patches_name": "Kevz-ozz",
-  "fingerprint": "d595e74f6ab9a3be05858a4e14f530b8b7ca672a3f80cac61174d2ce22811264",
-  "release_notes": "## [0.0.14-beta.5](https://github.com/Kevz-ozz/Bettercord-Patches/compare/v0.0.14-beta.4...v0.0.14-beta.5) (2026-12-24)\n\n### ✨ New Features\n\n* **Discord - Phoenix Runtime & BC Hub v2 (Opt-In Beta, 189 patches):** Adds universal 4-ABI QuickJS-NG (`v0.9.0`, 16 KB page-aligned) runtime (`default = false`, opt-in in Morphe), a `MainPhoenix`-only draggable BC Hub pill with edge-snap and saved position, animated 3-tab Hub sheet (`Plugins` with Enable All/Disable All, `Tools`, Material You accent, BC Hub Diagnostics banner), and **17 starter QuickJS plugins** (anti-tracking headers, clean links, code fence lang, event logger, fix embeds, format helpers, link preview hint, no typing notice, quick replies, reveal masked links, silent messages, smart quotes, split messages, spoiler guard, text macros, timestamp builder, word filter). Classic `MainActivity` is untouched\n* **Discord - 120 Hz Motion Presets & Diagnostics:** Added 120 Hz Motion Preset chips (`Instant`, `Snappy Spring`, `Crisp 0.7x`, `Balanced`, `Silky`), unified `isPhoenixAct` detection (`phoenix` / `nativeapp`) with Project Phoenix notice banner, last-auth forensic recorder (`--- Last Auth / Logout Event ---`), and `app.morphe.manager` `<queries>` package visibility for Android 11–17 (`morphe=unknown` fix)\n\n### 🐛 Bug Fixes\n\n* **Discord - Hard Desktop Quest Logout Block (`#45`, `#57`):** Fixed the remaining HTTP 401 logout root cause where background `POST .../quests/.../heartbeat` requests revoked mobile tokens. `questTask()` now unconditionally filters `PLAY_ON_DESKTOP*` and desktop-only `PLAY_ACTIVITY`, and `questRequest()` hard-blocks `desktop=true` heartbeats even when Safe Mode is off. Mobile `WATCH_VIDEO` quests verified `200 OK` 3/3 with zero logout\n* **Discord - Message Highlights Bar Width (`#84`):** Fixed the stale `357.17` hardcoded `GUTTER_WIDTH_DIMEN` (`0x7f070377`) with dynamic `message_gutter_width` lookup on `359.20`\n* **Discord - Display Name Style Fonts (`#50`):** Fixed custom Nitro Display Name Style font visibility regression introduced after `0.0.12` (`lab57`)\n* **Discord - Gemini Nano Preview Fallback (`#79`, PR `#83`):** Fixed `status=0` unavailable devices by falling back to Gemini Nano preview model variants\n* **Discord - Fake Nitro, `revealMaskedLinks` & `sendOps`:** Fixed `revealMaskedLinks` rewriting Fake Nitro Discord CDN emoji/sticker links (`isDiscordMediaCdnUrl`), reordered `sendOps` so text/link transforms run before Fake Nitro and splitting, removed duplicate `_sendMessage` hook, and swapped `Object.assign({})` calls to `cloneRecord` in hot paths\n* **Discord - Boot Warnings & PiP Diagnostics (`#32`):** Fixed `createParserState`, `expandBarHeights`, and Zod `default` hook warning noise via `bcWarnOnce`, replaced 8 raw `global.__r` calls with `safeRequire`, synced `QUEST_WEB_UA` to Chrome/148, and upgraded `BackgroundMedia.kt` PiP `Log.WARN` diagnostics\n\n### 🔧 Improvements\n\n* **Discord - Troubleshooting Docs & CI Hygiene (PR `#85`):** Added `TROUBLESHOOTING.md` (including the `#74`/`#76` `.apkx` + **Optimize for device architecture** workaround for `AppState TurboModule not found`), CI `concurrency`, and `retention-days: 7` artifact retention\n* **Discord - Hub UI Polish & Diagnostics:** Polished Hub UI layout (`lab57`), added `Diagnostics.kt` ABI/Phoenix/auth summary improvements, and cleaned up stray EOF lines\n",
-  "release_tag": "v0.0.14-beta.5",
-  "release_date": "2026-12-24T16:37:10Z",
-  "isPreRelease": true,
+  "fingerprint": "120f2efce22516a797467ff9f4eeb0fd2ea88564700344269b3b0f6778274307",
+  "release_notes": "## [0.0.14](https://github.com/Kevz-ozz/Bettercord-Patches/compare/v0.0.13...v0.0.14) (2026-12-26)\n\n### 🚀 Updated App Support\n\n* **Discord - 359.24 Stable Port (218 patches):** Christmas release targeting Discord `359.24 - Stable` (`359024`) with 218 Morphe patches, updated HBC98 prelude offsets, privacy targets, Metro module IDs, and 29-locale i18n parity\n\n### ✨ New Features\n\n* **Discord - Phoenix Runtime & 32 QuickJS-NG Plugins (Opt-In):** Universal 4-ABI QuickJS-NG runtime (`default = false`) with draggable `MainPhoenix`-only BC Hub pill, animated 3-tab Hub sheet, and 32 starter plugins (adds 15 new plugins including Zalgo cleaner, Unicode confusables, invite sanitizer, ping guard, markdown table hint, extra shortcodes, hidden-chars strip, tone indicators, scam-link guard, calc, unit convert, dice roll, color hex preview, md decode, and spoiler count hint)\n* **Discord - 18 New Patches & Hub Overhaul:** Added 18 new patches bringing the total to 218, upgraded `FeaturePageShell` with color-coded filter bar and `ExtensionsStudio`, upgraded 12 settings pages with plain-English descriptions, added real Live Hub Pill, and wired live hooks (`readMoreCollapse`, `betterPolls`, `alwaysOnline`, `typingSpoofer`, `autoReact`, `quickEditLast`, `showPronouns`, `dynamicPill`)\n* **Discord - Stay on Classic Discord (Opt-In):** Added opt-in **Stay on classic Discord** patch (`default = false`) to force the classic React Native client without silently blocking the Phoenix Runtime lab patch (credit `@Deoxizn`, PR `#90`)\n\n### 🐛 Bug Fixes\n\n* **Discord - 359.24 MessageViewReplyPreview & Label Fixes:** Fixed `359.24` `MessageViewReplyPreview` crash, 15 missing option keys, 16 row icons, `segKeys`, and `bcName` labels (`lab82`)\n* **Discord - Bettercord Lock, Biometrics & Voice DSP:** Fixed `USE_BIOMETRIC` permission crash, declared `biometricManifest` before `bettercordSettings`, hardened launch/resume with Keyguard fallback, synced `voiceChanger` DSP, fixed 5 stale UI screens, and quieted RN 0.86 worklet logs\n* **Discord - Hard Desktop Quest Logout Block (`#45`, `#57`):** Fixed background desktop Quest heartbeats revoking mobile tokens by intentionally blocking desktop-only quests (`PLAY_ON_DESKTOP*`, `STREAM_ON_DESKTOP*`, desktop-only `PLAY_ACTIVITY`) on Android\n* **Discord - Message Highlights, Gemini Nano & Issue `#92`:** Fixed `#84` stale gutter width lookup, `#79` Gemini Nano preview fallback (PR `#83`, `@KuroZantetsuken`), `#92` fix, `quickEditRemember` undeclared identifier, and Hermes record cloning crashes\n\n### 🔧 Improvements\n\n* **Discord - Christmas Release Notes & Known Limitations:** This Christmas release is not fully tested across every device or toggle yet; desktop-only quests remain intentionally blocked on Android to protect logins, Voice Changer is EQ-only for now, and `#50` Display Name Style font preview, `#88` SFX, and Vice City theme fixes are still pending\n* **Discord - Credits & Thanks:** Thanks to `@Deoxizn` (PR `#90` Stay on classic Discord), `@KuroZantetsuken` (PR `#83` Gemini Nano fallback), QuickJS-NG (MIT), and `sunbird-tools` (`sunbird` EUPL-1.2 / `morphe-patches` GPL-3.0) for Phoenix lifecycle notes and reference patterns\n",
+  "release_tag": "v0.0.14",
+  "release_date": "2026-12-25T21:28:06Z",
+  "isPreRelease": false,
   "stars": 0,
   "avatarUrl": "https://avatars.githubusercontent.com/u/88216232?v=4&s=128",
   "repoDescription": "149 signed Morphe patches for Discord Android 352.17 — offline-first QoL plugins, Rich Presence Studio, pitch-black AMOLED, Custom Branding, and privacy guards.",

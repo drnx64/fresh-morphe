@@ -1,0 +1,156 @@
+{
+  "bundle": "sq-sw",
+  "channel": "stable",
+  "repo_url": "https://github.com/sq-sw/morphe-patches",
+  "created_at": "2026-12-26T11:25:03Z",
+  "version": "1.1.6",
+  "description": "- Исправлен конфликт патчей аналитики с push-уведомлениями. В манифесте сохранены обработчики доставки, нажатий и истечения срока уведомлений. Отчёты об их использовании остаются отключены стандартным набором.\n- **Hide Favorite Artists announcement** теперь работает независимо от **Hide promotional pop-ups**. Общий фильтр больше не сравнивает названия объявлений при каждом вызове.\n- **Disable AppsFlyer** пропускает обращения к SDK при получении данных рекламной ссылки, успешном входе и открытии ссылок. Удалены лишние запросы к другим приложениям из манифеста.\n- В конфигурации AppMetrica отключены сбор рекламных идентификаторов и геолокации, автоматический учёт сессий и открытий приложения. Патчи аналитики больше не обходят все классы APK.\n\nСостав набора прежний. Из 19 патчей по умолчанию включены 18. Для применения обновите источник и заново пропатчите оригинальный архив #172gpr или #177gpr.",
+  "apps": [
+    {
+      "app_name": "Yandex Music, Books & Podcasts",
+      "package": "ru.yandex.music",
+      "patches": [
+        {
+          "name": "Disable AppsFlyer",
+          "description": "Skips AppsFlyer startup, initialization, event logging and the install referrer receiver.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Disable Music telemetry and Crashlytics uploads",
+          "description": "Skips technical metric exports and keeps Firebase Crashlytics automatic collection off.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Disable analytics libraries",
+          "description": "Limits AppMetrica reporting, location and ad identifier tracking. Suppresses push analytics without removing notification actions.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Disable analytics manifest components",
+          "description": "Removes advertising permissions and tracker queries, disables AppMetrica services and Firebase collection, and keeps push handlers.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Disable media card restoration",
+          "description": "Disables Media3 playback resumption and removes the media notification after playback pauses and the foreground grace period ends.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Disable screenshot detection",
+          "description": "Stops Music, stories, web chat and AppMetrica from listening for screenshots. Keeps manual sharing available.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Disable video watch tracking",
+          "description": "Skips the OTT video event tracker, including start, progress and heartbeat reports.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Fix install conflict with Yandex apps",
+          "description": "Removes the duplicate declaration of a Yandex signature permission so the re-signed app can coexist with Yandex Market.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Hide Favorite Artists announcement",
+          "description": "Hides the bottom sheet announcing the monthly top artists feature.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Hide Plus badge notifications",
+          "description": "Suppresses automatic Plus badge notifications, including offers. Keeps the Plus button available.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Hide ads in What to listen to",
+          "description": "Removes promotional banner blocks and skips Special and Featured cards carrying an ad disclaimer.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Hide cookie consent screen",
+          "description": "Skips the Music welcome screen without accepting or declining cookies. Does not block cookies or change saved consent.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Hide promotional pop-ups",
+          "description": "Skips feature announcements and automatic messages at launch, on music tabs and in the full-screen player.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Hide promotional stories",
+          "description": "Closes promo story cards before loading slides, including links to these cards.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Limit VPN and network data collection",
+          "description": "Stops known VPN probes and limits SIM, carrier, Wi-Fi and DNS reads. Servers still see the connection IP. May affect sign-in, region selection and network diagnostics.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Limit queue restore delay",
+          "description": "Waits at most 750 ms for cross-device sync before trying the saved local queue. Affects My Wave and the mini-player.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Prefetch Plus menu resources",
+          "description": "Enables the Plus SDK's resource cache. Uses extra data and storage. WebView falls back to normal loading for unfinished files.",
+          "use": false,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Remove launch promotion",
+          "description": "Skips the server-driven full-screen splash promotion shown when opening Yandex Music.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        },
+        {
+          "name": "Use a separate Yandex ID account type",
+          "description": "Uses Passport's standalone SSO account type for the re-signed app. Sign in again inside Yandex Music.",
+          "use": true,
+          "options": [],
+          "compatible_versions": []
+        }
+      ],
+      "developer": "Direct Cursus Computer Systems Trading LLC"
+    }
+  ],
+  "patches_name": "sq-sw",
+  "fingerprint": "80b2c7f66c0068c23eea7f2a29c575728e0f3da9f0386687c844d2aa73c86e63",
+  "release_notes": "- Исправлен конфликт патчей аналитики с push-уведомлениями. В манифесте сохранены обработчики доставки, нажатий и истечения срока уведомлений. Отчёты об их использовании остаются отключены стандартным набором.\n- **Hide Favorite Artists announcement** теперь работает независимо от **Hide promotional pop-ups**. Общий фильтр больше не сравнивает названия объявлений при каждом вызове.\n- **Disable AppsFlyer** пропускает обращения к SDK при получении данных рекламной ссылки, успешном входе и открытии ссылок. Удалены лишние запросы к другим приложениям из манифеста.\n- В конфигурации AppMetrica отключены сбор рекламных идентификаторов и геолокации, автоматический учёт сессий и открытий приложения. Патчи аналитики больше не обходят все классы APK.\n\nСостав набора прежний. Из 19 патчей по умолчанию включены 18. Для применения обновите источник и заново пропатчите оригинальный архив #172gpr или #177gpr.",
+  "release_tag": "v1.1.6",
+  "release_date": "2026-12-26T11:25:03Z",
+  "isPreRelease": false
+}
