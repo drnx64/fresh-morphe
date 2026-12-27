@@ -2,9 +2,9 @@
   "bundle": "morphe-patches-23",
   "channel": "dev",
   "repo_url": "https://github.com/ShindouAris/morphe-patches",
-  "created_at": "2026-12-21T06:57:38",
-  "version": "1.19.0",
-  "description": "## [1.19.0](https://github.com/ShindouAris/morphe-patches/compare/v1.18.0...v1.19.0) (2026-12-21)\n\n### ✨ New Features\n\n* **Google Maps:** add navigation turn preview card (V1 and V2) ([64a5bf4](https://github.com/ShindouAris/morphe-patches/commit/64a5bf40aec6f1146a8ac5bc11ef383c8ea7deb3))\n\n### 🐛 Bug Fixes\n\n* **Google Maps:** disclose turn preview data use and bound tile requests and cache lifetime ([efff571](https://github.com/ShindouAris/morphe-patches/commit/efff571d39f26fc9e2de32a8ae257aaae79e91f9))",
+  "created_at": "2026-12-27T07:17:20",
+  "version": "1.20.0",
+  "description": "## [1.20.0](https://github.com/ShindouAris/morphe-patches/compare/v1.19.0...v1.20.0) (2026-12-27)\n\n### ✨ New Features\n\n* **Google Maps:** add Clean navigation map patch with 4-corner button positioning ([90d874e](https://github.com/ShindouAris/morphe-patches/commit/90d874e792ca1c54ab35905520ef81543a229dcd))\n* support Morphe microG-RE 8.0.0 in Maps, Waze and WYN ([f9a62c3](https://github.com/ShindouAris/morphe-patches/commit/f9a62c36cdd246b08af11985981dadd070688976))\n* **waze:** merge familiar and headless alert audio from PR [#10](https://github.com/ShindouAris/morphe-patches/issues/10) ([48557a6](https://github.com/ShindouAris/morphe-patches/commit/48557a67acff15ca58ec28d967587cc4734b6d3f))\n* **waze:** restore audio for familiar permanent hazards ([e5544df](https://github.com/ShindouAris/morphe-patches/commit/e5544df54f9f48cbd054572288f48754c4047450))\n\n### 🔧 Improvements\n\n* **Google Maps:** speed up Turn Preview V2 tile loading ([a0c87a0](https://github.com/ShindouAris/morphe-patches/commit/a0c87a0155aca6b28310ca242ce841ad55dc8d80))\n\n### 🐛 Bug Fixes\n\n* **Google Maps:** fix Turn Preview V1/V2 geometry, U-turn, roundabout, and transition edge cases ([3f9ba21](https://github.com/ShindouAris/morphe-patches/commit/3f9ba21f7f22c10e5d3be1bcab004c615914643e))\n* **Google Maps:** support MERGE/SIDE_UNSPECIFIED/STRAIGHT in Turn Preview V2 and stabilize approach bearing ([bc4f00a](https://github.com/ShindouAris/morphe-patches/commit/bc4f00ac57ca36f3c2bffc1b21650742528fb290))\n* **maps:** merge Turn Preview maneuver and bearing fixes from PR [#13](https://github.com/ShindouAris/morphe-patches/issues/13) ([718aa66](https://github.com/ShindouAris/morphe-patches/commit/718aa6617c010e837bcb9d9daf600d4b3e66c327))\n* **maps:** prevent crash when requesting Waze Mod access from the phone overlay ([24059e1](https://github.com/ShindouAris/morphe-patches/commit/24059e165cff7eed053e1ae2ba28840d8571eb49))\n* **waze:** trigger native alert audio in headless background mode ([cae2377](https://github.com/ShindouAris/morphe-patches/commit/cae23778faa940b3028417ce07272bb0b79ebdbb))",
   "apps": [
     {
       "app_name": "Google Maps",
@@ -30,7 +30,7 @@
         },
         {
           "name": "Add microG-RE support",
-          "description": "Enables Google sign-in through microG-RE (MicroG-RE or ReVanced GmsCore). Not for root installs; for original microG, use Add original microG support.",
+          "description": "Enables Google sign-in through microG-RE 8.0.0 or newer by Morphe. Not for root installs; for original microG, use Add original microG support.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -128,6 +128,15 @@
               "description": "With Add microG-RE support and the default package name, keep org.ungoogled.android.apps.maps to update an existing installation. Use the same signing key to keep app data."
             }
           ],
+          "compatible_versions": [
+            "26.44.06.1006895251"
+          ]
+        },
+        {
+          "name": "Clean navigation map",
+          "description": "Adds a Customization > UI toggle (off by default) that places a one-tap button (configurable to any corner, bottom right by default) to hide place icons/names and surrounding street names during active turn-by-turn navigation while keeping the current street pill, upcoming turn road name, route, traffic, and Maps' default saved places. Automatically restores full labels when navigation ends.",
+          "use": true,
+          "options": [],
           "compatible_versions": [
             "26.44.06.1006895251"
           ]
@@ -335,7 +344,7 @@
       "patches": [
         {
           "name": "Add microG-RE support for Waze",
-          "description": "Signs in to your Google account through microG-RE (MicroG-RE or ReVanced GmsCore) instead of Google Play services. Not for root installs; for original microG, use Add original microG support for Waze.",
+          "description": "Signs in to your Google account through Morphe MicroG-RE 8.0.0 or newer instead of Google Play services. Not for root installs; for original microG, use Add original microG support for Waze.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -378,7 +387,7 @@
       "patches": [
         {
           "name": "Add microG-RE support for WYN",
-          "description": "Uses official MicroG-RE for Google sign-in, location and Firebase push. Requires MicroG-RE 7.4.0 or newer signed by Morphe.",
+          "description": "Uses official MicroG-RE for Google sign-in, location and Firebase push. Requires MicroG-RE 8.0.0 or newer signed by Morphe.",
           "use": false,
           "options": [],
           "compatible_versions": [
@@ -426,11 +435,11 @@
     }
   ],
   "patches_name": "ShindouAris Patches",
-  "fingerprint": "62670809c83b8f333342f0a4377b62ce9469c1a8293411dcf00ddd8ecdd59b2e",
-  "release_notes": "## [1.19.0](https://github.com/ShindouAris/morphe-patches/compare/v1.18.0...v1.19.0) (2026-12-21)\n\n### ✨ New Features\n\n* **Google Maps:** add navigation turn preview card (V1 and V2) ([64a5bf4](https://github.com/ShindouAris/morphe-patches/commit/64a5bf40aec6f1146a8ac5bc11ef383c8ea7deb3))\n\n### 🐛 Bug Fixes\n\n* **Google Maps:** disclose turn preview data use and bound tile requests and cache lifetime ([efff571](https://github.com/ShindouAris/morphe-patches/commit/efff571d39f26fc9e2de32a8ae257aaae79e91f9))\n",
-  "release_tag": "v1.19.0",
-  "release_date": "2026-12-21T06:59:32Z",
-  "isPreRelease": false,
+  "fingerprint": "7cfa6b97c47b59479234c9572c5c3eeca31fed8841b457fd71b71e3b25539121",
+  "release_notes": "## [1.21.0-dev.3](https://github.com/ShindouAris/morphe-patches/compare/v1.21.0-dev.2...v1.21.0-dev.3) (2026-12-27)\n\n### ✨ New Features\n\n* **maps:** connect to the Waze Mod Store package on Android Auto ([9c04022](https://github.com/ShindouAris/morphe-patches/commit/9c04022b05280d725440b31d66b6d2c3a9f02a0f))\n",
+  "release_tag": "v1.21.0-dev.3",
+  "release_date": "2026-12-27T17:12:28Z",
+  "isPreRelease": true,
   "stars": 1,
   "avatarUrl": "https://avatars.githubusercontent.com/u/92295497?v=4&s=128",
   "repoDescription": "My patches for Driving apps ;)",
